@@ -524,21 +524,21 @@ describe("configured self-update command", () => {
 	test("fills placeholders in every argument", () => {
 		const command = makeConfiguredSelfUpdateCommand(
 			["wrapper", "install", "{installSpec}", "--name={packageName}", "--version", "{version}", "{unknown}"],
-			{ packageName: "@earendil-works/pi-coding-agent", version: "1.2.3" },
+			{ packageName: "@earendil-works/pi-coding-agent", installSpec: "@earendil-works/pi-coding-agent@latest" },
 		);
 
 		expect(command).toEqual({
 			command: "wrapper",
 			args: [
 				"install",
-				"@earendil-works/pi-coding-agent@1.2.3",
+				"@earendil-works/pi-coding-agent@latest",
 				"--name=@earendil-works/pi-coding-agent",
 				"--version",
-				"1.2.3",
+				"{version}",
 				"{unknown}",
 			],
 			display:
-				"wrapper install @earendil-works/pi-coding-agent@1.2.3 --name=@earendil-works/pi-coding-agent --version 1.2.3 {unknown}",
+				"wrapper install @earendil-works/pi-coding-agent@latest --name=@earendil-works/pi-coding-agent --version {version} {unknown}",
 		});
 	});
 });

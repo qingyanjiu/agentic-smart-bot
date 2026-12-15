@@ -173,9 +173,8 @@ function getSelfUpdateCommandForMethod(
 			const [command = "npm", ...npmArgs] = npmCommand ?? [];
 			const inferred = npmCommand?.length ? undefined : getInferredNpmInstall();
 			const prefixArgs = [...npmArgs, ...(inferred ? ["--prefix", inferred.prefix] : [])];
-			// pi.dev advertises releases immediately, so a configured npm age gate would
-			// block the update. npm has no per-package age gate, so this also lets new
-			// transitive dependency releases through. Managed installs avoid this.
+			// npm has no per-package age gate, so the update turns off one configured by default;
+			// this also lets new transitive dependency releases through.
 			const installStep = makeSelfUpdateCommandStep(command, [
 				...prefixArgs,
 				"install",
@@ -344,18 +343,17 @@ export function getConfiguredSelfUpdateArgv(setting: string[] | undefined): stri
 	return setting?.length ? setting : undefined;
 }
 
-/** Fill the `{packageName}`, `{version}`, and `{installSpec}` placeholders of a configured self-update command. */
+/** Fill the `{packageName}` and `{installSpec}` placeholders of a configured self-update command. */
 export function makeConfiguredSelfUpdateCommand(
 	argv: string[],
-	release: { packageName: string; version: string },
+	target: { packageName: string; installSpec: string },
 ): SelfUpdateCommand {
 	const values: Record<string, string> = {
-		packageName: release.packageName,
-		version: release.version,
-		installSpec: `${release.packageName}@${release.version}`,
+		packageName: target.packageName,
+		installSpec: target.installSpec,
 	};
 	const [command = "", ...args] = argv.map((arg) =>
-		arg.replace(/\{(packageName|version|installSpec)\}/g, (_, name: string) => values[name]),
+		arg.replace(/\{(packageName|installSpec)\}/g, (_, name: string) => values[name]),
 	);
 	return makeSelfUpdateCommandStep(command, args);
 }
@@ -368,7 +366,7 @@ export function getSelfUpdateUnavailableInstruction(
 	const method = detectInstallMethod();
 	const target = normalizeSelfUpdatePackageTarget(updatePackageTarget);
 	if (method === "bun-binary") {
-		return `Download from: https://github.com/earendil-works/pi/releases/latest`;
+		return `This is a standalone binary; install its new version the same way you installed this one.`;
 	}
 	const command = getSelfUpdateCommandForMethod(method, packageName, target, npmCommand);
 	// Path-based detection also matches installs that only live under a package manager's directory,

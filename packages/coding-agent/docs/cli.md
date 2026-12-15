@@ -282,7 +282,7 @@ Running `pi update` without a target updates Pi itself.
 | Refresh model catalogs | `pi update --models` |
 | Update Pi and all installed packages | `pi update --all` |
 
-Add `--force` to reinstall Pi when the selected update includes Pi.
+`pi update` installs the package's `latest` dist-tag with the package manager that provides this installation (npm, pnpm, yarn, or bun), then reports the version the `pi` on `PATH` prints. It does no version lookup before it updates.
 
 `pi update` cannot update Pi when another package manager provides it, such as Nix. Update Pi with that package manager, for example `nix profile upgrade pi`. Package and model catalog updates still work.
 
@@ -291,10 +291,10 @@ Add `--force` to reinstall Pi when the selected update includes Pi.
 If a wrapper or another package manager provides Pi, set `PI_SELF_UPDATE_COMMAND` so `pi update` runs its update command:
 
 ```sh
-export PI_SELF_UPDATE_COMMAND="mise use -g npm:{packageName}@{version}"
+export PI_SELF_UPDATE_COMMAND="mise use -g npm:{installSpec}"
 ```
 
-`pi update` runs it only when pi.dev has a newer release, replacing `{packageName}`, `{version}`, and `{installSpec}` (`{packageName}@{version}`) with that release. The value is split on spaces. For arguments with spaces, use the `selfUpdateCommand` setting in `~/.pi/agent/settings.json` instead, an argv array such as `["nix", "profile", "upgrade", "pi"]`.
+`pi update` runs it, replacing `{packageName}` and `{installSpec}` (`{packageName}@latest`). The value is split on spaces. For arguments with spaces, use the `selfUpdateCommand` setting in `~/.pi/agent/settings.json` instead, an argv array such as `["nix", "profile", "upgrade", "pi"]`.
 
 ### Aliases and command options
 
