@@ -131,7 +131,7 @@ describe("shareSession", () => {
 			"--public=false",
 			expect.any(String),
 		]);
-		expect(statuses[0]).toContain("https://pi.dev/session/#forced-gist");
+		expect(statuses[0]).toContain("https://gist.github.com/test/forced-gist");
 	});
 
 	// #10585: /share runs from the editor's submit handler, so a full or unwritable temp dir must not throw.

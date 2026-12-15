@@ -124,12 +124,9 @@ const mcpOAuthJson = obj(
 		clientRegistration: opt(
 			annotated(mcpOAuthProperties.clientRegistration.schema, {
 				description:
-					"How pi identifies itself without clientId. auto (default): pi's Client ID Metadata Document on " +
-					"pi.dev when the authorization server supports it, otherwise dynamic client registration; with " +
-					"clientName or a callbackUrl other than /callback on localhost or 127.0.0.1, always dynamic " +
-					"client registration. dcr: always dynamic client registration. cimd: always the document; " +
-					"cannot be combined with clientId or clientName, and callbackUrl must be /callback on " +
-					"localhost or 127.0.0.1.",
+					"How the client identifies itself without clientId. auto (default): always dynamic client " +
+					"registration. dcr: always dynamic client registration. cimd: needs Client ID Metadata Documents, " +
+					"which this build does not ship, so it fails at sign-in.",
 			}),
 		),
 	},
