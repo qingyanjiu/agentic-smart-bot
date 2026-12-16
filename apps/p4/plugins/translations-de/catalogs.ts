@@ -15,11 +15,9 @@ import { catalog as loginImport } from "./catalogs/login-import.ts";
 import { catalog as mcp } from "./catalogs/mcp.ts";
 import { catalog as mentions } from "./catalogs/mentions.ts";
 import { catalog as notes } from "./catalogs/notes.ts";
-import { catalog as ports } from "./catalogs/ports.ts";
 import { catalog as preferences } from "./catalogs/preferences.ts";
 import { catalog as prompt } from "./catalogs/prompt.ts";
 import { catalog as providers } from "./catalogs/providers.ts";
-import { catalog as radius } from "./catalogs/radius.ts";
 import { catalog as secrets } from "./catalogs/secrets.ts";
 import { catalog as sessions } from "./catalogs/sessions.ts";
 import { catalog as signIn } from "./catalogs/sign-in.ts";
@@ -47,11 +45,9 @@ export const catalogs = [
 	mentions,
 	notes,
 	htmlWidgets,
-	ports,
 	preferences,
 	prompt,
 	providers,
-	radius,
 	secrets,
 	sessions,
 	signIn,

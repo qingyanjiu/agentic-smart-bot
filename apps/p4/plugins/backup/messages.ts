@@ -41,8 +41,6 @@ export const messages = backupPlugin.messages({
 		// A pick of where backups go that a newer one overtook (the newer one is saved).
 		targetSuperseded: "A newer choice of where backups go was saved.",
 		folder: "A folder",
-		radius: "Your Radius account",
-		useRadius: "Back up to your Radius account",
 		restoreTitle: "Restore a Pi",
 		restoreWhy: "Bring back one of your Pis from its backup.",
 		restoreFolder: "A folder",
@@ -77,8 +75,6 @@ export const messages = backupPlugin.messages({
 		restoreKeyWrong: "That key doesn't open this backup's logins. Nothing changed: this Pi is still new.",
 		restoreBack: "Back",
 		restoreDone: "Restoring your Pi… This page reloads once it's ready.",
-		radiusSignedOut: "This Pi is not signed in to Radius now.",
-		radiusOtherOrganization: "This Pi is signed in to another Radius organization than the one its backups are in.",
 		noTargetType: (type: string) => `There is no backup target of type ${type} here.`,
 		badTargetSettings: (reason: string) => `These settings do not fit the backup target: ${reason}`,
 		machineUnavailable: "The machine of this folder is not reachable now.",

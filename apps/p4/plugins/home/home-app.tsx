@@ -10,10 +10,8 @@ import { type AppProps, useComponent, useHeld, useMessages, useWorkspace } from 
 import { RestoreBackup } from "@earendil-works/p4/v1/web/backup";
 import { AppTiles } from "@earendil-works/p4/v1/web/chrome";
 import { ImportLogins } from "@earendil-works/p4/v1/web/login-import";
-import { RadiusSetup } from "@earendil-works/p4/v1/web/radius";
 import { FirstLogin } from "@earendil-works/p4/v1/web/sessions";
 import { type ReactNode, useState } from "react";
-import { AboutRadius } from "./about-radius.tsx";
 import styles from "./home.module.css";
 import { RoamIntro } from "./intro.tsx";
 import { MachinesCard } from "./machines-card.tsx";
@@ -33,11 +31,9 @@ function Launcher({ entering }: { readonly entering: boolean }) {
 	const Tiles = useComponent(AppTiles);
 	const Import = useComponent(ImportLogins);
 	const Restore = useComponent(RestoreBackup);
-	const Radius = useComponent(RadiusSetup);
 	return (
 		<Container className={styles.home} data-home-app="">
 			<Stack align="stretch" className={entering ? styles.entering : undefined} direction="column" gap="large">
-				{Radius === undefined ? null : <Radius />}
 				<PiFirstLogin importCard={Import === undefined ? undefined : <Import />} />
 				<MachinesCard />
 				{Restore === undefined ? null : <Restore />}
@@ -47,7 +43,6 @@ function Launcher({ entering }: { readonly entering: boolean }) {
 					</Heading>
 					{Tiles === undefined ? null : <Tiles />}
 				</Stack>
-				{Radius === undefined ? <AboutRadius /> : null}
 			</Stack>
 		</Container>
 	);

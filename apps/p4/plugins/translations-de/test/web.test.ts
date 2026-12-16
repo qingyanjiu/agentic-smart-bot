@@ -43,9 +43,6 @@ describe("the German catalogs", { skip: BROWSER_SKIP }, () => {
 				await browser.wait(
 					`document.querySelector('[data-app-tile="pi.coding.app"]')?.textContent.includes("Programmieren")`,
 				);
-				await browser.wait(
-					'document.querySelector(\'[data-radius-setup="sign-in"]\')?.textContent.includes("Bei Radius anmelden")',
-				);
 				await browser.screenshot(join(SHOTS, `german-home-${form}.png`));
 				assert.deepEqual(browser.errors, []);
 				assert.deepEqual(page.server.errors, []);

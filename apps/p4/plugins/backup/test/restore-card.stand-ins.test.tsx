@@ -47,12 +47,27 @@ const HOUR = 3_600_000;
 /** The time as the card shows it for a day before yesterday, in the test's language. */
 const shown = (at: number) => formatTime(at, { dateStyle: "medium", timeStyle: "short" });
 
-/** The card's backup buttons once the owner chose Radius, with `backups` there. */
+/** The folder the card's picker picks: on This device, `~/backups`. */
+const PICKED = { machine: "this-device" as MachineId, folder: "~/backups" as FolderPath };
+
+/** What the card sends as the picked folder's target (`fromFolder` in `restore-card.tsx`). */
+const PICKED_TARGET = { type: "folder", settings: { machine: PICKED.machine, path: PICKED.folder } };
+
+/** The card's folder picker stood in: one button that picks `PICKED`. */
+function Picker({ onChange }: LocationPickerProps) {
+	return (
+		<button data-test-picker="" onClick={() => onChange?.(PICKED)} type="button">
+			{PICKED.machine} {PICKED.folder}
+		</button>
+	);
+}
+
+/** The card's backup buttons once the owner picked a folder, with `backups` there. */
 async function choices(t: TestContext, backups: readonly PiBackup[]) {
 	return (await choicesOn(t, backups, [])).buttons;
 }
 
-/** The card's page and its backup buttons once the owner chose Radius, with `backups` there; each restore's arguments in `restores`. */
+/** The card's page and its backup buttons once the owner picked a folder, with `backups` there; each restore's arguments in `restores`. */
 async function choicesOn(t: TestContext, backups: readonly PiBackup[], restores: unknown[]) {
 	const page = await pageStandIns(
 		{
@@ -65,7 +80,7 @@ async function choicesOn(t: TestContext, backups: readonly PiBackup[], restores:
 					{ thing: ids.thing("backup", BackupKind), kind: BackupKind.name, name: "Backup", ticks: ["manage"] },
 				],
 			},
-			components: [componentOf(LocationPicker, () => null)],
+			components: [componentOf(LocationPicker, Picker)],
 			serve: [
 				standIn(BackupKind, () => ({
 					enabled: () => constant(false),
@@ -91,9 +106,9 @@ async function choicesOn(t: TestContext, backups: readonly PiBackup[], restores:
 	page.render(<RestoreCard />);
 	await page.user.click(
 		await waitFor(() => {
-			const radius = document.querySelector<HTMLElement>("[data-backup-restore-radius]");
-			assert.ok(radius);
-			return radius;
+			const pick = document.querySelector<HTMLElement>("[data-test-picker]");
+			assert.ok(pick);
+			return pick;
 		}),
 	);
 	const buttons = await waitFor(() => {
@@ -150,14 +165,14 @@ it("restores with the old Pi's recovery key when typed, and without one when the
 	await page.user.type(field, " 7K2M-Q9XD ");
 	await page.user.click(button);
 	await waitFor(() => assert.equal(restores.length, 1));
-	assert.deepEqual(restores[0], { target: { type: "radius", settings: {} }, device: LATER, key: "7K2M-Q9XD" });
+	assert.deepEqual(restores[0], { target: PICKED_TARGET, device: LATER, key: "7K2M-Q9XD" });
 	await page.user.clear(field);
 	await page.user.click(button);
 	await waitFor(() => assert.equal(restores.length, 2));
-	assert.deepEqual(restores[1], { target: { type: "radius", settings: {} }, device: LATER }, "no key: none sent");
+	assert.deepEqual(restores[1], { target: PICKED_TARGET, device: LATER }, "no key: none sent");
 	await page.user.type(field, "7K2M");
 	await page.user.click(page.screen.getByRole("button", { name: "Back" }));
-	await page.user.click(document.querySelector<HTMLElement>("[data-backup-restore-radius]")!);
+	await page.user.click(document.querySelector<HTMLElement>("[data-test-picker]")!);
 	const again = await waitFor(() => {
 		const found = document.querySelector<HTMLInputElement>("[data-backup-restore-key]");
 		assert.ok(found !== null);
@@ -221,7 +236,7 @@ it("shows how far a restore is with Cancel, and a cancelled one says so above th
 					{ thing: ids.thing("backup", BackupKind), kind: BackupKind.name, name: "Backup", ticks: ["manage"] },
 				],
 			},
-			components: [componentOf(LocationPicker, () => null)],
+			components: [componentOf(LocationPicker, Picker)],
 			serve: [
 				standIn(BackupKind, ({ self }) => ({
 					enabled: () => constant(false),
@@ -257,7 +272,7 @@ it("shows how far a restore is with Cancel, and a cancelled one says so above th
 	assert.equal(shownProgress, "Restoring your Pi… 3 of 7 sessions");
 	assert.match(document.querySelector('[data-backup-restore="pulling"]')?.textContent ?? "", /Changes made elsewhere/);
 	await page.user.click(document.querySelector<HTMLElement>("[data-backup-restore-cancel]")!);
-	await waitFor(() => assert.ok(document.querySelector("[data-backup-restore-radius]") !== null, "the steps again"));
+	await waitFor(() => assert.ok(document.querySelector("[data-test-picker]") !== null, "the steps again"));
 	assert.equal(cancels, 1);
 	await waitFor(() =>
 		assert.match(document.querySelector("[data-backup-restore]")?.textContent ?? "", /The restore was cancelled/),
@@ -280,7 +295,7 @@ it("says a stuck restore holds the Pi, with no steps to try again", async (t) =>
 					{ thing: ids.thing("backup", BackupKind), kind: BackupKind.name, name: "Backup", ticks: ["manage"] },
 				],
 			},
-			components: [componentOf(LocationPicker, () => null)],
+			components: [componentOf(LocationPicker, Picker)],
 			serve: [
 				standIn(BackupKind, () => ({
 					enabled: () => constant(false),
@@ -308,7 +323,7 @@ it("says a stuck restore holds the Pi, with no steps to try again", async (t) =>
 	});
 	assert.match(said, /the mark couldn't be removed/);
 	assert.match(said, /mark sync failed/);
-	assert.ok(document.querySelector("[data-backup-restore-radius]") === null, "no steps to try again");
+	assert.ok(document.querySelector("[data-test-picker]") === null, "no steps to try again");
 });
 
 /** A folder picker that picks `~/a`, then `~/b`, on its two buttons. */
@@ -450,7 +465,7 @@ for (const earlier of ["new", "refused"] as const)
 		// A round trip on the same link: whatever was answered before it reached the page, React's next turn rendered.
 		const roundTrip = async () => {
 			const probe = page.host.hold(BackupKind.contract, { workspace: pi, thing }, context);
-			await withTicks(probe, "manage")!.backupsIn({ type: "radius", settings: {} }, context);
+			await withTicks(probe, "manage")!.backupsIn(PICKED_TARGET, context);
 			probe.release();
 			await new Promise((resolve) => setImmediate(resolve));
 		};

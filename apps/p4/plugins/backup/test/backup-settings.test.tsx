@@ -106,7 +106,7 @@ async function sheetOver(n: number, hidden: readonly number[] = []) {
 				rows,
 				standIn(BackupKind, ({ self, answer }) => ({
 					enabled: () => constant(true),
-					target: () => constant({ target: "target-1" as BackupTargetId, type: "radius", settings: {} }),
+					target: () => constant({ target: "target-1" as BackupTargetId, type: "folder", settings: {} }),
 					server: () => constant(null),
 					counts: () => counts.watch(self),
 					setEnabled: (args, ctx) => answer("setEnabled", args, ctx),
@@ -240,7 +240,7 @@ async function settingsFor(owner: boolean, enabled: boolean, readOnly: boolean):
 			serve: [
 				standIn(BackupKind, ({ answer }) => ({
 					enabled: () => constant(enabled),
-					target: () => constant({ target: "target-1" as BackupTargetId, type: "radius", settings: {} }),
+					target: () => constant({ target: "target-1" as BackupTargetId, type: "folder", settings: {} }),
 					server: () => constant(null),
 					counts: () => constant({ synced: 0, retrying: 0, paused: 0, stopped: 0 }),
 					setEnabled: (args, ctx) => answer("setEnabled", args, ctx),
@@ -352,7 +352,6 @@ describe("the backup thing's Settings part read only", () => {
 		// No place chosen: no sessions' states to show (a state is a place's).
 		for (const absent of [
 			"[data-backup-target] [data-sessions-location]",
-			"[data-backup-radius]",
 			"[data-backup-clear]",
 			"[data-backup-state]",
 		])

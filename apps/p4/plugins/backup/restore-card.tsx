@@ -205,22 +205,13 @@ function Steps({
 					<>
 						<Text>{t("restoreWhy")}</Text>
 						<RestoreMachines pi={pi} />
-						<Stack align="start" direction="row" gap="small">
-							<LocationPicker
-								empty={messages.message("restoreFolder")}
-								look="pill"
-								onChange={fromFolder}
-								value={null}
-								workspace={pi}
-							/>
-							<Button
-								data-backup-restore-radius=""
-								disabled={looking.pending}
-								onClick={() => look({ type: "radius", settings: {} })}
-							>
-								{t("radius")}
-							</Button>
-						</Stack>
+						<LocationPicker
+							empty={messages.message("restoreFolder")}
+							look="pill"
+							onChange={fromFolder}
+							value={null}
+							workspace={pi}
+						/>
 					</>
 				) : step.backups.length === 0 ? (
 					<>

@@ -95,9 +95,7 @@ export function BackupSettings({
 							empty={
 								target === null
 									? messages.message("chooseTarget")
-									: target.type === "radius"
-										? messages.message("radius")
-										: messages.message("otherTarget", target.type)
+									: messages.message("otherTarget", target.type)
 							}
 							look="row"
 							onChange={readOnly ? undefined : choose}
@@ -108,14 +106,6 @@ export function BackupSettings({
 					data={{ "data-backup-target": "" }}
 					label={t("where")}
 				/>
-				{readOnly || target?.type === "radius" ? null : (
-					<ActionRow
-						data={{ "data-backup-radius": "" }}
-						disabled={action.pending}
-						label={t("useRadius")}
-						onChoose={() => action.run((ctx) => manage.setTarget({ type: "radius", settings: {} }, ctx))}
-					/>
-				)}
 				{readOnly || target === null ? null : (
 					<ActionRow
 						data={{ "data-backup-clear": "" }}

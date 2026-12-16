@@ -43,8 +43,6 @@ export const catalog = {
 		noSession: "Diese Sitzung existiert nicht mehr.",
 		targetSuperseded: "Eine neuere Wahl, wohin Sicherungen gehen, wurde gespeichert.",
 		folder: "Ein Ordner",
-		radius: "Dein Radius-Konto",
-		useRadius: "In deinem Radius-Konto sichern",
 		restoreTitle: "Ein Pi wiederherstellen",
 		restoreWhy: "Hol eines deiner Pis aus seiner Sicherung zurück.",
 		restoreFolder: "Ein Ordner",
@@ -77,9 +75,6 @@ export const catalog = {
 			"Dieser Schlüssel öffnet die Anmeldungen dieser Sicherung nicht. Nichts wurde geändert: Dieses Pi ist noch neu.",
 		restoreBack: "Zurück",
 		restoreDone: "Dein Pi wird wiederhergestellt… Diese Seite lädt neu, sobald es bereit ist.",
-		radiusSignedOut: "Dieses Pi ist derzeit nicht bei Radius angemeldet.",
-		radiusOtherOrganization:
-			"Dieses Pi ist bei einer anderen Radius-Organisation angemeldet als der, in der seine Sicherungen liegen.",
 		noTargetType: (type: string) => `Hier gibt es kein Sicherungsziel vom Typ ${type}.`,
 		badTargetSettings: (reason: string) => `Diese Einstellungen passen nicht zum Sicherungsziel: ${reason}`,
 		machineUnavailable: "Der Rechner dieses Ordners ist momentan nicht erreichbar.",

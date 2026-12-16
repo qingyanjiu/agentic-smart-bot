@@ -1,8 +1,7 @@
 // Holders of an older model provider interface version keep working while the kinds implement the current one: a
 // holder of the kind version implementing `ModelProviderV3` (a page or plugin built before version 4) reads `info`,
 // `modelsRefreshedAt` and `refreshModels`, and gets neither `promptCache` nor `setPromptCache`, also while a holder of
-// the current version changes the settings; for a built-in kind (Anthropic's). The Radius plugin's kind has its own
-// case (`plugins/radius/test/models-versions.test.ts`).
+// the current version changes the settings; for a built-in kind (Anthropic's).
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";

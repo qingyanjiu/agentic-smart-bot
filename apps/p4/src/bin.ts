@@ -50,7 +50,7 @@ import { type RunningServer, type ServerEnd, startServer } from "./server.ts";
 import { watchStalls } from "./stall-watch.ts";
 
 const USAGE = `Usage: p4 [command] [--pi <name> | --dir <path>] [--port <n>] [--wait <s>] [--json]
-          [--from <folder> | --radius] [--device <id>]
+          [--from <folder>] [--device <id>]
 
 A Pi (--pi <name>; without it the Pi named "default") keeps its files where this system puts each kind: its config
 (pi.json, plugins/), its data, its log and its cache. On macOS its config is in ~/.config/pi/server/<name>, the rest
@@ -71,11 +71,9 @@ Commands:
   list       The Pis on this machine and their state
   paths      Where the Pi keeps its files: config, its plugin roots (its own first), data, state (its log), cache
   restore    Make a new Pi from a backup and start it, as plain p4 does (its port and the restored owner's sign-in
-             link). Without --from it starts the new Pi and asks: a folder on this computer, your Radius account
-             (--radius: without asking; signs this Pi in to Radius, printing a code to approve, when it isn't), or a
-             folder on a machine (your Radius machines once the Pi signs in to Radius; another one is connected in
-             the new Pi's page, its link printed); then whose backup (--device: that one). --from <folder>: a folder
-             on this computer, without asking, into a Pi not made yet
+             link). Without --from it starts the new Pi and asks: a folder on this computer, or a folder on a machine
+             (another one is connected in the new Pi's page, its link printed); then whose backup (--device: that
+             one). --from <folder>: a folder on this computer, without asking, into a Pi not made yet
 
 Options:
   --pi <name>   The Pi of that name (lower case letters, digits, - and _); "default" is the default Pi
@@ -85,7 +83,6 @@ Options:
   --wait <s>    For stop and restart: how long the server gets to stop before it is killed (at least 1; default 10)
   --json        For paths and list: print one JSON object
   --from <path> For restore: a backup folder on this computer
-  --radius      For restore: your Radius account
   --device <id> For restore: whose backup, when the folder holds several Pis'
   --version     Print p4's version
   --help        Print this help`;
@@ -105,16 +102,7 @@ const APPLY_MS = 5 * 60_000;
 const RESTORE_MS = 10 * 60_000;
 
 /** Where a backup is, as the backup's commands take it (`plugins/backup/commands.ts`). */
-type From = { kind: "radius" } | { kind: "folder"; path: string; machine?: string };
-
-/** The owner's Radius account, as the backup's commands name it. */
-const RADIUS: From = { kind: "radius" };
-
-/**
- * How long the command waits for the owner's Radius machines to come to a Pi that just signed in (an owner with none
- * waits it out once; "connect another…" lists them again later).
- */
-const MACHINES_MS = 30_000;
+type From = { kind: "folder"; path: string; machine?: string };
 
 /** No holder of a socket (also for a data directory that does not exist). */
 const NONE = { kind: "none" } as const;
@@ -155,7 +143,6 @@ type Flags = {
 	readonly wait?: string;
 	readonly json?: boolean;
 	readonly from?: string;
-	readonly radius?: boolean;
 	readonly device?: string;
 };
 
@@ -175,7 +162,6 @@ function commandLine() {
 				wait: { type: "string" },
 				json: { type: "boolean" },
 				from: { type: "string" },
-				radius: { type: "boolean" },
 				device: { type: "string" },
 				version: { type: "boolean" },
 				help: { type: "boolean" },
@@ -201,8 +187,8 @@ async function run([command = "start", ...rest]: readonly string[], flags: Flags
 	if (command === "list" && (flags.pi !== undefined || flags.dir !== undefined)) usage();
 	if (flags.json === true && command !== "paths" && command !== "list") usage();
 	const restores = command === "restore";
-	const restoreFlags = flags.from !== undefined || flags.radius === true || flags.device !== undefined;
-	if ((restoreFlags && !restores) || (flags.from !== undefined && flags.radius === true)) usage();
+	const restoreFlags = flags.from !== undefined || flags.device !== undefined;
+	if (restoreFlags && !restores) usage();
 	const pinned = command === "server" ? pinnedDirs() : undefined;
 	// A supervisor's server is started on its pinned directories alone.
 	if (pinned !== undefined && (flags.pi !== undefined || flags.dir !== undefined)) usage();
@@ -534,17 +520,16 @@ async function requireMissingOrEmpty(dataDir: string): Promise<void> {
 	if (there.length > 0) throw new Error(`p4: ${dataDir} is not empty: restore --from makes a new Pi only`);
 }
 
-/** Where `--from` or `--radius` says the backup is; `undefined`: neither, so `restore` asks. */
+/** Where `--from` says the backup is; `undefined`: none, so `restore` asks. */
 function fromFlags(flags: Flags): From | undefined {
-	if (flags.radius === true) return RADIUS;
 	return flags.from === undefined ? undefined : { kind: "folder", path: resolve(flags.from) };
 }
 
 /**
  * `p4 restore`: starts the new Pi (or uses the one running) and restores it through its backup plugin's commands, as
- * its page's restore card does: where the backup is (`from`, else asked: a folder on this computer, the owner's Radius
- * account, this Pi signed in to Radius first when it isn't, or a folder on a machine), then whose (`device`, else the
- * only one, else asked). The server restarts into the restored Pi; its port and owner link are printed.
+ * its page's restore card does: where the backup is (`from`, else asked: a folder on this computer or on a machine),
+ * then whose (`device`, else the only one, else asked). The server restarts into the restored Pi; its port and owner
+ * link are printed.
  */
 async function restore(
 	resolved: PiDirs,
@@ -557,7 +542,6 @@ async function restore(
 	const prompts = answers();
 	try {
 		const from = given ?? (await whereFrom(dataDir, prompts));
-		if (from.kind === "radius") await radiusSignIn(dataDir);
 		const listed = await commandOn(dataDir, "backup-list", { from });
 		const backups = backupsOf(listed);
 		if (backups.length === 0) throw new Error("p4: there is no Pi's backup there");
@@ -575,34 +559,21 @@ async function restore(
 	console.log(`p4 on ${dataDir}, port ${restarted.port}${await opening(dataDir)}`);
 }
 
-/** Where the backup is, as the person answers: a folder on this computer, the owner's Radius account, or a machine. */
+/** Where the backup is, as the person answers: a folder on this computer or on a machine. */
 async function whereFrom(dataDir: string, prompts: Answers): Promise<From> {
-	const where = await choose(prompts, "Restore from", [
-		"a folder on this computer",
-		"your Radius account",
-		"a folder on a machine",
-	]);
+	const where = await choose(prompts, "Restore from", ["a folder on this computer", "a folder on a machine"]);
 	if (where === 0) return { kind: "folder", path: resolve(await prompts.ask("Folder: ")) };
-	if (where === 1) return RADIUS;
 	const machine = await machineOf(dataDir, prompts);
 	// A path on that machine: taken as written (this computer's working directory means nothing there).
 	return { kind: "folder", machine, path: await prompts.ask("Folder on it (its full path): ") };
 }
 
 /**
- * A machine the owner may use in this Pi, as the person picks it. The Pi is offered a Radius sign-in first when it has
- * none (the owner's Radius machines come to it then). Connecting another one is the new Pi's page's (an SSH host's
- * make form tests and installs it): the command prints the owner link, waits for Enter and lists them again.
+ * A machine the owner may use in this Pi, as the person picks it. Connecting another one is the new Pi's page's (an
+ * SSH host's make form tests and installs it): the command prints the owner link, waits for Enter and lists them
+ * again.
  */
 async function machineOf(dataDir: string, prompts: Answers): Promise<string> {
-	if (!(await radiusSignedIn(dataDir))) {
-		const yes = await prompts.ask("Sign this Pi in to Radius, to use your Radius machines? [Y/n] ");
-		if (yes.toLowerCase() !== "n") {
-			const before = machinesOf(await commandOn(dataDir, "backup-machines")).length;
-			await radiusSignIn(dataDir);
-			await radiusMachines(dataDir, before);
-		}
-	}
 	for (;;) {
 		const machines = machinesOf(await commandOn(dataDir, "backup-machines"));
 		const picked = await choose(prompts, "Which machine", [...machines.map(({ name }) => name), "connect another…"]);
@@ -610,15 +581,6 @@ async function machineOf(dataDir: string, prompts: Answers): Promise<string> {
 		if (machine !== undefined) return machine.machine;
 		console.log(`Connect it in the new Pi: open ${await ownerLink(dataDir)}, then + New, SSH host`);
 		await prompts.ask("Press Enter once it is connected… ");
-	}
-}
-
-/** Waits until the owner's Radius machines came to the Pi on `dataDir` (more than `before`) or `MACHINES_MS` passed. */
-async function radiusMachines(dataDir: string, before: number): Promise<void> {
-	const deadline = Date.now() + MACHINES_MS;
-	while (Date.now() < deadline) {
-		if (machinesOf(await commandOn(dataDir, "backup-machines")).length > before) return;
-		await sleep(1000);
 	}
 }
 
@@ -675,33 +637,6 @@ function refusedIn(answer: unknown): void {
 	const refused = answer as { readonly kind?: string; readonly text?: string };
 	if (refused.kind === "refused") throw new Error(`p4: ${refused.text}`);
 }
-
-/**
- * Signs the Pi on `dataDir` in to Radius through the Radius plugin's commands, unless it is: prints the device code and
- * where to approve it, then waits until the sign-in is done (or fails).
- */
-async function radiusSignIn(dataDir: string): Promise<void> {
-	if (await radiusSignedIn(dataDir)) return;
-	let account = (await commandOn(dataDir, "radius-login")) as Account;
-	if (account.status === "signingIn" && account.code) {
-		console.log(`Sign in to Radius: open ${account.uri} and enter ${account.code}`);
-	}
-	for (;;) {
-		await sleep(2000);
-		account = (await commandOn(dataDir, "radius-status")) as Account;
-		if (account.status === "signedIn") break;
-		if (account.status !== "signingIn") throw new Error("p4: the Radius sign-in did not finish");
-	}
-	console.log("p4: signed in to Radius");
-}
-
-/** Whether the Pi on `dataDir` is signed in to Radius. */
-async function radiusSignedIn(dataDir: string): Promise<boolean> {
-	return ((await commandOn(dataDir, "radius-status")) as Account).status === "signedIn";
-}
-
-/** The Radius plugin's sign-in as its commands answer it (`plugins/radius/commands.ts`), as its page shows it. */
-type Account = { readonly status: string; readonly code?: string | null; readonly uri?: string | null };
 
 /** The person's answers on stdin, a line each: `ask` prints a question, takes the next line (kept if it came early). */
 type Answers = { ask(question: string): Promise<string>; close(): void };

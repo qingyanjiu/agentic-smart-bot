@@ -599,7 +599,7 @@ export default defineFacet((host) => {
 
 	// A Pi in use is never written over: `--from` refuses a data directory that holds anything (below), the restore on
 	// the Pi's page a Pi with sessions (`notNewPi`, the backup plugin's onboarding test).
-	it("restore asks whose backup when a folder holds several Pis', and takes --from or --radius, not both", async (t) => {
+	it("restore asks whose backup when a folder holds several Pis', and takes --from for restore alone", async (t) => {
 		const { p4, home } = await homeOf(t);
 		const folder = join(home, "backups");
 		await mkdir(folder);
@@ -629,9 +629,7 @@ export default defineFacet((host) => {
 		assert.match(which.out, /bbb/);
 		assert.match(which.out, /no answer: the input ended/);
 		await p4("stop", "--pi", "two");
-		assert.equal((await p4("restore", "--from", folder, "--radius")).code, 2, "a folder or Radius, not both");
 		assert.equal((await p4("status", "--from", folder)).code, 2, "--from is restore's only");
-		assert.equal((await p4("status", "--radius")).code, 2, "--radius is restore's only");
 	});
 
 	it("restore --from never writes over a Pi made before, also one with no session yet", async (t) => {
@@ -676,9 +674,9 @@ export default defineFacet((host) => {
 		const { home, env } = await homeOf(t);
 		const folder = join(home, "backups");
 		await backedUpTo(folder);
-		// The answers: a folder on a machine; no Radius sign-in; connect another…, Enter (none connected); then the first
-		// (a fresh Pi's only one: This device); its path.
-		const input = `3\nn\n2\n\n1\n${folder}\n`;
+		// The answers: a folder on a machine; connect another…, Enter (none connected); then the first (a fresh Pi's only
+		// one: This device); its path.
+		const input = `2\n2\n\n1\n${folder}\n`;
 		const ran = await withInput(["restore", "--pi", "two", "--port", "0"], env, input);
 		assert.equal(ran.code, 0, ran.out);
 		assert.match(ran.out, /Which machine:\n {2}1\) \S.*\n {2}2\) connect another…/);

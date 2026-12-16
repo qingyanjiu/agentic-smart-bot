@@ -21,7 +21,7 @@ let pi: TestServer;
 let ann: Extract<P4Principal, { kind: "person" }>;
 
 beforeEach(async () => {
-	pi = await testServer({ plugins: [PROBE], leaveOut: ["radius"] }, context);
+	pi = await testServer({ plugins: [PROBE] }, context);
 	ann = await person(pi, { name: "Ann" }, context);
 });
 

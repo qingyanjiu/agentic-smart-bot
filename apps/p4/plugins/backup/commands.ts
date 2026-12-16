@@ -1,6 +1,5 @@
 // The backup's server commands for `p4 restore` (the owner's, over the data directory's socket), over the onboarding's
-// `backupsIn` and `restore` as the page's restore card calls them. The owner's Radius account is read through this
-// Pi's own Radius sign-in.
+// `backupsIn` and `restore` as the page's restore card calls them.
 
 import {
 	type Context,
@@ -15,7 +14,6 @@ import {
 	type P4Principal,
 	type Static,
 	str,
-	union,
 } from "@earendil-works/p4/v1";
 import { type MachineId, Machines, ThisDevice } from "@earendil-works/p4/v1/environments";
 import { OneThing, ServerCommands, ServerRuntime, Things } from "@earendil-works/p4/v1/server";
@@ -25,10 +23,11 @@ import { Onboarding } from "./onboarding.ts";
 import { backupPlugin } from "./plugin.ts";
 
 /** Where the backups are, as the command line names it. */
-const From = union([
-	obj({ kind: lit("radius") }),
-	obj({ kind: lit("folder"), path: str({ min: 1, max: 4096 }), machine: opt(str<MachineId>({ min: 1, max: 200 })) }),
-]);
+const From = obj({
+	kind: lit("folder"),
+	path: str({ min: 1, max: 4096 }),
+	machine: opt(str<MachineId>({ min: 1, max: 200 })),
+});
 
 /** `backup-list`'s arguments. */
 const ListArgs = obj({ from: From });
@@ -112,11 +111,9 @@ function checked<S extends typeof ListArgs | typeof RestoreArgs>(schema: S, args
 	return args as Static<S>;
 }
 
-/** The target choice of `from`: a folder on its machine (This device's, `thisDevice`, when none), or Radius. */
+/** The target choice of `from`: a folder on its machine (This device's, `thisDevice`, when none). */
 function targetOf(from: Static<typeof From>, thisDevice: MachineId): TargetChoice {
-	return from.kind === "radius"
-		? { type: "radius", settings: {} }
-		: { type: "folder", settings: { machine: from.machine ?? thisDevice, path: from.path } };
+	return { type: "folder", settings: { machine: from.machine ?? thisDevice, path: from.path } };
 }
 
 /** `run`'s answer, or a refusal with its text: the backup's own message in English, else the error's. */

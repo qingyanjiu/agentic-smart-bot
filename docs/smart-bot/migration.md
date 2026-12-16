@@ -39,7 +39,7 @@
 | # | 项 | 位置 | 状态 |
 |---|---|---|---|
 | 1 | 自更新 / 安装器不再访问 pi.dev | 见下方"阶段 2 第 1 项" | 已完成 |
-| 2 | Radius（`radius.pi.dev`） | `packages/ai/src/providers/radius-config.ts`、`coding-agent/src/core/model-runtime.ts` 的 `configureRadiusProviders`、coding-agent 内 radius 相关逻辑 | 待做 |
+| 2 | Radius（`radius.pi.dev`） | 分两步：Slice 1（p4 侧，已完成）见下；Slice 2（`packages/ai` + `packages/coding-agent`）待做 | 进行中 |
 | 3 | 品牌改名为 SMART_BOT | `coding-agent/package.json` 的 `piConfig`（`APP_NAME`、`CONFIG_DIR_NAME`）、`packages/*` 的包名 `@earendil-works/*`、`packages/ai` 的 User-Agent 前缀 `pi/` 与 `PI_ATTRIBUTION`、环境变量前缀 `PI_*` | 待做 |
 | 4 | `packages/ai` 的 Google AI Ultra provider 工厂 | `providers/google-ai-ultra.ts`、`providers/all.ts`、`auth/oauth/load.ts` 的 loader、`bun-oauth.ts`、`lazy-oauth.ts`、`types.ts`、相关测试 | 待定（阶段 1 已不注册） |
 | 5 | `apps/` 只留页面端 `apps/p4` | 删 `apps/p2`、`apps/p2-mac`、`apps/p4-mac`、`apps/p4-windows` 与 p4 的命令行安装/发布脚本 | 已完成（阶段 3） |
@@ -65,7 +65,20 @@
 - 修正引用：`plugins/host-bridge/test/conformance.test.ts`（删去读 Swift/C# 源码的 `desktop hosts' number readers` 用例与相关 import）、`test/mutations.ts`（删去 release-local / release-lock 的 7 条 mutation）、`test/timings.json`（删 4 个已删测试的条目）、`test/test-changes.test.ts`（示例路径改为 `apps/web/src/x.ts`）、`apps/p4/docs/{README,testing,base,process}.md`、`AGENTS.md`（p2 两节删除，`apps/p2` 的命令注意改为 `apps/p4`）、`.pi/skills/release.md`（删 p4-mac pins 段落）。
 - 保留：`apps/p4` 的 `scripts/build-release.ts`（`npm run build`）、`bounded.ts`、`check-machine-paths.ts`、`check-doc-imports.sh`、`test.ts` / `test-plan.ts` / `test-changes.ts`。
 - 删后仍指向旧壳的只剩注释文字：`apps/p4/scripts/bounded.ts`、`build-release.ts`、`plugins/chrome/test/entry-focus.test.ts`、`tsconfig.build.json`、`src/api/v1/testing/machine-kit.ts`；`packages/{chord,durable,env}/docs` 与 `scripts/sync-versions.test.mjs` 里的 `p2` 是上游文档叙述或临时 fixture 目录名。均未改。
+- 阶段 3 保留：已列在上面（`build-release.ts` 等）。
+#### 阶段 2 第 2 项 Slice 1：p4 侧 Radius、端口转发删除（已完成）
 
+决定：Radius 的登录、模型/provider、机器、MCP 同步、端口转发、Remote access 全部删除（用户确认 Remote access 用不上），不做兼容层；`packages/ai` 与 `packages/coding-agent` 里的 Radius 依赖它们互相引用，留到 Slice 2 一起删。
+
+- 删插件 `apps/p4/plugins/radius`（108 个文件：账号/登录、模型 provider、机器与端口转发载体 `device-carrier.ts`、Remote access 的 relay/iframe 壳、MCP 同步、命令与类型）。
+- 删插件 `apps/p4/plugins/ports`（端口转发：`agent-tools.ts`、`contract*.ts`、`machine-carrier.ts`、页面 `web.tsx`/`forward-sheet.tsx`/`forwards-settings.tsx`/`open-sheet.tsx`/`tool-cards.tsx`、`worker.ts`、`server.ts`、测试 9 个）。理由：它唯一的 carrier 贡献者就是被删的 Radius 插件（`ForwardCarriers` 是它注册的 registry，contributor 只有 Radius），用户已选「端口转发全删」，留着一个永远没有贡献者的插件没有意义。同时删 `apps/p4/test/plugins/ports-carrier`（它的测试载体）与 `test/agent-tool-names.test.ts` 里的 `plugins/ports` 与 3 个端口转发工具清单项。
+- 删 home 的 `about-radius.tsx`，改 `home-app.tsx`（去 `RadiusSetup`/`AboutRadius`）、`machines-card.tsx`（去 Radius 账号与机器列表）、`home/messages.ts`（去 radius 文案，改写 `machinesWhy`）。
+- 改 backup：删 `radius.ts`、`radius-remote.ts` 与 `test/radius*.test.ts`；`contract.ts` 的 `From`/`TargetChoice` 只剩 folder；`commands.ts` 的 `targetOf` 简化；`server.ts` 不再提供 `serveRadiusTarget`；`restore-card.tsx`、`backup-settings.tsx`、`messages.ts` 去掉 Radius 分支与文案。
+- 改 `apps/p4/src/bin.ts`：用法文本去 `--radius`，`From` 只留 folder，删 `Flags.radius`/`fromFlags` 的 radius 分支、`radiusMachines`、`radiusSignIn`、`radiusSignedIn`、`Account` 类型、`MACHINES_MS`；`restore` 的「Restore from」只剩「本机文件夹 / 机器上的文件夹」两项；`machineOf` 不再提示 Radius 登录。
+- 删 `plugins/auth/test/radius-redirect.test.ts`、`test/radius-stand-in.ts`、`test/plugins/radius-access/`、`plugins/translations-de/catalogs/radius.ts` 与 `ports.ts`（`catalogs.ts`、`test/catalogs.test.ts` 同步）。
+- 同步测试：`plugins/home/test/home-app.test.ts`（去 `RADIUS_ACCESS` 插件、`RADIUS_FIRST`、About Radius 用例）、`plugins/backup/test/{backup-settings,restore-card.stand-ins,restore-card}.test.*`（目标改成 folder 流程）、`plugins/backup/test/mutations.ts`（去 radius 条目）、`plugins/translations-de/test/web.test.ts`、`plugins/auth/test/callback-route.test.ts`、`test/support.ts`（`WITHOUT_APPS` 去 `radius`）、`test/command.test.ts`（`--radius` 断言删除、机器选择输入序列 `3\nn\n2\n\n1\n` → `2\n2\n\n1\n`）。`test/timings.json` 删掉 45 个已删测试的条目（保留其它预存陈旧条目）。
+- 保留到 Slice 2：`apps/p4/src/api/v1/shared/providers.ts` 的 `radiusGateway()` 与 `loadProvider("radius")` 接线、`src/api/v1/server.ts` 的 `radiusGateway` 导出、`test/radius-provider.test.ts`、`test/entry-points.test.ts` 的 `radiusGateway`、`plugins/providers/kinds.ts` 的 radius 条目与 `provider-catalog.ts` 的 `providerType !== "radius"` 特判（`kinds.test.ts` 与 pi-ai 的 `builtinProviders()` 双向钉住，必须与 pi-ai 同批改）、`plugins/auth/test/pi-ai-sites.ts` / `pi-ai-texts.test.ts` 的 radius 站点、`plugins/providers/test/*` 里以 radius 当通用 provider 类型名的 stand-in。
+- 保留未改：`apps/p4/docs/target-api.md`、`apps/p4/docs/names.md` 里描述 Radius 的设计文档段落（历史设计文档，代码已不存在）。
 ## 决策与说明
 
 - 为什么删壳：壳（原生窗口、host bridge、启动 p4、Sparkle 更新、签名公证）只服务原生应用与分发，页面本身不依赖它（是壳反向连页面）；内部使用直接浏览器打开 p4 的页面即可，以后用我们自己的框架套壳。签名只在对外分发时要处理（Gatekeeper / SmartScreen）。
@@ -75,6 +88,8 @@
 - 自更新为什么改成装 `@latest`：pi.dev 的版本接口是上游基础设施，删掉后最省事的替代是让 npm/pnpm/yarn/bun 自己解析 `latest`；代价是 `pi update` 不再有"已是最新，无需重装"的短路，也不再接受 `--force`。以后要更精细的升级策略（查我们自己的版本接口、灰度等）自己写。
 - 模型数据来源：去掉远程 overlay 后，模型数据只来自构建期生成的 `packages/ai/src/providers/data`（`npm run generate:models` 从 models.dev 等上游抓，不经 pi.dev）；该目录被 gitignore，需要在构建镜像里生成。
 - `scripts/check-model-catalog-compat.mjs` 里还有一句提到 `remote-catalog-provider.ts` 的注释，属于注释文字，未改。
+- 端口转发为什么跟着 Radius 删：转发载体（`ForwardCarrier`）由 Radius 插件提供，链路上是 Radius relay；没有 Radius 就没有任何机器种类能转发，保留插件只剩空壳。
+- 为什么分两步删 Radius：`packages/ai` 的 radius provider 与 `packages/coding-agent` 的 radius 逻辑互相引用，且 p4 的 `kinds.ts` 与 `test/radius-provider.test.ts` 指向 pi-ai 的 radius provider；先删 p4 插件（立即减少 1600+ 行页面/服务器代码），再和 `packages/*` 同批删干净。
 
 ## 剩余的上游厂商引用（阶段 2 第 1 项之后仍存在）
 
@@ -101,9 +116,16 @@
   - `apps/p4` 定向测试：`plugins/host-bridge/test/conformance.test.ts`、`test/test-changes.test.ts`、`test/test-plan.test.ts`，26 个用例全部通过（`node --conditions=source --test ...`，本机 Node v22.21.1，p4 的 `engines` 写的是 >=26.3.1）。
   - `apps/p4/scripts/check-doc-imports.sh` 通过（349 imported names，no misses）。
   - 未跑：`apps/p4` 的完整 `npm test`（浏览器/页面测试需要 `CHROMIUM_BIN`，且耗时长）、`test:recipes`、`test:bench`。
+  - 阶段 2 第 2 项 Slice 1（p4 侧 Radius/端口转发删除）：
+    - `cd apps/p4 && npm run check` 通过（biome 2726 files、`tsc --noEmit` 0 错误、`check:machine-paths`）；`bash scripts/check-doc-imports.sh` 通过（349 imported names）。
+    - 可在本机跑的定向测试：`plugins/backup/test/backup-settings.test.tsx`（6/6）、`plugins/backup/test/restore-card.stand-ins.test.tsx`（10/10）、`plugins/auth/test/callback-route.test.ts`（8/8）。这三份跑起来需要一个只读 `node:test` 的 `getTestContext` 垫片（Node 22 没有该 API），放在 `$PI_SCRATCH_DIR`，未改仓库；另加 `--import @earendil-works/p4/v1/testing/page` 才能加载 `.tsx`（仓库 `scripts/test.ts` 里就是这么加的）。
+    - 未跑：`test/command.test.ts`（`within()` 依赖 Node ≥26.1 的 `node:test.getTestContext`，本机只有 v22.21.1，全部 restore 用例在 helper 里就报 `getTestContext is not a function`，与改动无关）、浏览器用例 `plugins/backup/test/restore-card.test.ts`、`plugins/translations-de/test/web.test.ts`（缺 `CHROMIUM_BIN`）。
+    - 本机没有任何 Node ≥26，p4 的 `engines` 要求 `>=26.3.1`：这是当前环境对 p4 测试的硬限制，不是本次改动带来的。
 
 ## 进度日志
 
 - 2026-12-15：断开 origin、打基线 tag、切 `smart-bot` 分支；完成阶段 1 的代码改动（见上表）；通过 check 与定向测试。
 - 2026-12-15：完成阶段 2 第 1 项（自更新/安装器去 pi.dev，见上）；重新生成 schema；通过 check 与相关测试；剩余 2 个预存失败已核对为基线同样失败。
 - 2026-12-15：完成阶段 3（只留页面端）：删 `apps/p2`、`apps/p2-mac`、`apps/p4-mac`、`apps/p4-windows` 与 p4 的命令行安装/发布链、6 个 workflow、p2 skill；修 p4 测试/文档引用与 `AGENTS.md`；刷新 lockfile；根 check、p4 check、p4 定向测试均通过。
+
+- 2026-12-15：完成阶段 2 第 2 项 Slice 1（p4 侧 Radius 与端口转发删除）：删 `plugins/radius`、`plugins/ports`、home/backup/bin 的 Radius 分支、相关测试与 timings 条目；p4 check 与可在本机跑的单测通过；`packages/ai` 与 `packages/coding-agent` 的 Radius 留作 Slice 2。

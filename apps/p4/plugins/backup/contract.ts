@@ -106,7 +106,7 @@ export const Counts = obj({ synced: num(), retrying: num(), paused: num(), stopp
 export type Counts = Static<typeof Counts>;
 
 /**
- * Where backups go, as the owner chose it: a target type (`BackupTargets` in `targets.ts`: `folder`, `radius`, …)
+ * Where backups go, as the owner chose it: a target type (`BackupTargets` in `targets.ts`: `folder`, …)
  * and its settings, of that type's schema.
  */
 export const TargetChoice = obj({ type: str({ min: 1, max: 100 }), settings: unknown() });
