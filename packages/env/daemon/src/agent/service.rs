@@ -348,7 +348,7 @@ mod platform {
             .map(|word| systemd_quote(&word))
             .collect();
         let text = format!(
-            "[Unit]\nDescription=pi-env agent (Radius)\nAfter=network-online.target\nWants=network-online.target\n\n\
+            "[Unit]\nDescription=pi-env agent\nAfter=network-online.target\nWants=network-online.target\n\n\
              [Service]\nExecStart={}\nRestart=always\nRestartSec=2\n\n\
              [Install]\nWantedBy=default.target\n",
             command.join(" ")
@@ -526,7 +526,7 @@ mod platform {
         let xml = format!(
             "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n\
              <Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n\
-             <RegistrationInfo><Description>pi-env agent (Radius)</Description></RegistrationInfo>\r\n\
+             <RegistrationInfo><Description>pi-env agent</Description></RegistrationInfo>\r\n\
              <Triggers><LogonTrigger><Enabled>true</Enabled><UserId>{user}</UserId></LogonTrigger></Triggers>\r\n\
              <Principals><Principal id=\"Author\"><UserId>{user}</UserId><LogonType>InteractiveToken</LogonType>\
              <RunLevel>LeastPrivilege</RunLevel></Principal></Principals>\r\n\

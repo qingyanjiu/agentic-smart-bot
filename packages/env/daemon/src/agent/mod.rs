@@ -1,4 +1,4 @@
-//! `pi-env agent` and its setup commands (docs/agent.md): a machine enrolled with Radius that serves pi-env sessions
+//! `pi-env agent` and its setup commands (docs/agent.md): a machine enrolled with a gateway that serves pi-env sessions
 //! and port forwards to its owner through the relay, kept running by a user service.
 //!
 //! - `install`: copy this binary into the data directory, enroll, and install and start the service.
@@ -30,8 +30,6 @@ use serde_json::{Value, json};
 use state::{AgentConfig, Credentials, State};
 use std::io::Read;
 use std::sync::{Arc, Mutex};
-
-const DEFAULT_GATEWAY: &str = "https://radius.pi.dev";
 
 const USAGE: &str = "usage:
   pi-env install [--gateway URL] [--code CODE | --code-stdin] [--name NAME] [--state DIR] [--no-service]
@@ -162,7 +160,7 @@ impl Options {
 fn enroll(options: &Options) -> Result<AgentConfig, String> {
     let state = &options.state;
     let existing = state.agent()?;
-    let origin = Origin::parse(&gateway(options, existing.as_ref()))?;
+    let origin = Origin::parse(&gateway(options, existing.as_ref())?)?;
     let gateway = origin.text();
     if let Some(mut config) = kept(options)? {
         if options.name.is_some() && options.name != config.name {
@@ -185,7 +183,7 @@ fn enroll(options: &Options) -> Result<AgentConfig, String> {
             let server_id = new_server_id();
             let grant = oauth::device_flow(&origin, &server_id, |url, code| {
                 eprintln!(
-                    "To register this machine with Radius, open {url} and confirm the code {code}"
+                    "To register this machine, open {url} and confirm the code {code}"
                 );
             })
             .map_err(|error| format!("enrollment: {error}"))?;
@@ -249,13 +247,13 @@ fn redeem(
     Err("enrollment: the gateway kept refusing the server ID".into())
 }
 
-/// The gateway to enroll with: `--gateway`, else the enrolled one, else Radius' own.
-fn gateway(options: &Options, existing: Option<&AgentConfig>) -> String {
+/// The gateway to enroll with: `--gateway`, else the enrolled one; none otherwise.
+fn gateway(options: &Options, existing: Option<&AgentConfig>) -> Result<String, String> {
     options
         .gateway
         .clone()
         .or_else(|| existing.map(|config| config.gateway.clone()))
-        .unwrap_or_else(|| DEFAULT_GATEWAY.into())
+        .ok_or_else(|| "no gateway: pass --gateway or enroll first".to_string())
 }
 
 /// The enrollment that stays as it is: enrolled with this gateway, with credentials, and no code given.
@@ -264,7 +262,7 @@ fn kept(options: &Options) -> Result<Option<AgentConfig>, String> {
     let Some(config) = state.agent()? else {
         return Ok(None);
     };
-    let gateway = Origin::parse(&gateway(options, Some(&config)))?.text();
+    let gateway = Origin::parse(&gateway(options, Some(&config))?)?.text();
     let keep =
         options.code.is_none() && config.gateway == gateway && state.credentials()?.is_some();
     Ok(keep.then_some(config))

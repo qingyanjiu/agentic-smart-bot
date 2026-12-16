@@ -19,7 +19,6 @@ import { SettingsSchema } from "../src/core/settings-schema.ts";
 import { ColorValueSchema, ThemeJsonSchema } from "../src/modes/interactive/theme/theme-schema.ts";
 
 const packageDirectory = fileURLToPath(new URL("..", import.meta.url));
-const schemaBaseUrl = "https://pi.dev/schemas";
 const schemaDraft = "https://json-schema.org/draft/2020-12/schema";
 const generatedComment =
 	"This file is generated from TypeScript source. Do not edit it manually; run npm run generate:schemas.";
@@ -137,7 +136,6 @@ function serializeSchema(artifact: SchemaArtifact): string {
 	return `${JSON.stringify(
 		{
 			$schema: schemaDraft,
-			$id: `${schemaBaseUrl}/${artifact.filename}`,
 			$comment: generatedComment,
 			...schema,
 		},

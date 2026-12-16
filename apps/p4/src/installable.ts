@@ -65,7 +65,7 @@ export const INSTALLABLE_HEAD: readonly string[] = [
 	'<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">',
 	'<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f8f8">',
 	'<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616">',
-	'<meta name="apple-mobile-web-app-title" content="Pi">',
+	'<meta name="apple-mobile-web-app-title" content="SMART_BOT">',
 	'<meta name="mobile-web-app-capable" content="yes">',
 	'<meta name="apple-mobile-web-app-capable" content="yes">',
 ];

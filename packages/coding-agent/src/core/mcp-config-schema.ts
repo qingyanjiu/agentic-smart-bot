@@ -1,5 +1,5 @@
 /**
- * Source of the published `mcp.json` schema (https://pi.dev/schemas/mcp.schema.json).
+ * Source of the generated `mcp.json` schema (`schemas/mcp.schema.json`).
  *
  * The shared `mcpServers` fields come from pi-mcp's `config-schema`, the owner of that shape. This
  * file re-annotates some of them with pi's behavior (`${NAME}` and `!cmd` values, the session working

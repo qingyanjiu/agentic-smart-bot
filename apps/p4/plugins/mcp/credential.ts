@@ -3,29 +3,12 @@
 // only.
 
 import type { Context, Reference } from "@smart-bot/p4/v1";
-import type { McpClientMetadataDocuments, McpOAuthServerStore, McpOAuthState } from "@smart-bot/p4/v1/server";
+import type { McpOAuthServerStore, McpOAuthState } from "@smart-bot/p4/v1/server";
 import { type Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
 import type { McpServerId } from "./contract.ts";
 
-/**
- * pi's Client ID Metadata Documents on pi.dev: they list the loopback redirect addresses
- * `http://127.0.0.1/callback` and `http://localhost/callback` on any port, so a sign-in returning there may use them
- * where the authorization server takes them; elsewhere Pi registers itself (dynamic client registration).
- */
-const SMART_BOT_DOCUMENTS: McpClientMetadataDocuments = {
-	baseUrl: "https://pi.dev/oauth",
-	listsRedirectUrl: (redirectUrl) => {
-		const url = new URL(redirectUrl);
-		return (
-			url.protocol === "http:" &&
-			(url.hostname === "127.0.0.1" || url.hostname === "localhost") &&
-			url.pathname === "/callback"
-		);
-	},
-};
-
 /** How Pi names itself as an OAuth client, the same at a sign-in and at a refresh. */
-export const SMART_BOT_CLIENT = { clientName: "Pi", clientMetadataDocuments: SMART_BOT_DOCUMENTS } as const;
+export const SMART_BOT_CLIENT = { clientName: "SMART_BOT" } as const;
 
 /** A finished sign-in's credential: the address it signed in at and pi-mcp's OAuth state there. */
 export type McpCredential = { readonly url: string; readonly state: McpOAuthState };

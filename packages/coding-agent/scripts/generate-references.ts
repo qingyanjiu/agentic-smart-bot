@@ -58,7 +58,7 @@ const referenceArtifacts: readonly ReferenceArtifact[] = [
 		title: "Models Configuration",
 		intro: [
 			"This reference lists the fields of `models.json`. See [Configure a compatible endpoint](models.md#configure-a-compatible-endpoint) for examples and [Configuration](configuration.md#agent-directory) for the file location.",
-			'Add `"$schema": "https://pi.dev/schemas/models.schema.json"` to `models.json` for editor validation and completion.',
+			'For editor validation and completion, set `"$schema"` in `models.json` to the path of the generated [`schemas/models.schema.json`](../schemas/models.schema.json) (absolute, or relative to the file).',
 		].join("\n\n"),
 		sections: [
 			{

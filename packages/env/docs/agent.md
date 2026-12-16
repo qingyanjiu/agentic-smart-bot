@@ -43,9 +43,9 @@ or stay in `~/.smart-bot/env` on a machine enrolled there ("Files" below).
 - `paths` prints the data and state directories and the Tools folder (where a deployment over SSH puts pi-env on this
   machine), one `name  path` line each, or with `--json` `{data, state, tools}`. It changes nothing.
 
-The gateway defaults to `https://radius.pi.dev`; `http://` gateways (then `ws://`) are for local development and tests
-and only accepted for loopback hosts (`localhost`, 127.0.0.0/8, `[::1]`): `install`, `enroll` and `agent` refuse any
-other, since bearer tokens and sessions would cross the network in plain text.
+The gateway has no default: pass `--gateway URL` (or enroll with one first). `http://` gateways (then `ws://`) are for
+local development and tests and only accepted for loopback hosts (`localhost`, 127.0.0.0/8, `[::1]`): `install`,
+`enroll` and `agent` refuse any other, since bearer tokens and sessions would cross the network in plain text.
 
 `https` gateways are reached over TLS (rustls with aws-lc-rs) with the hybrid post-quantum key exchange
 X25519MLKEM768 when the gateway supports it, as Radius does: a session recorded over a classical key exchange could be

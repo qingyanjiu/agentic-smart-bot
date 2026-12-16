@@ -163,7 +163,7 @@ describe("the catalog", () => {
 		assert.equal(request?.url.pathname, "/api/models/providers/anthropic");
 		assert.equal(request?.url.searchParams.get("types"), "chat,image,classifier");
 		assert.equal(request?.url.searchParams.get("pi-version"), SMART_BOT_AI_VERSION);
-		assert.match(String(request?.headers["user-agent"]), /^pi\//u);
+		assert.match(String(request?.headers["user-agent"]), /^smart-bot\//u);
 	});
 
 	it("puts a catalog's model in the place of the shipped model of its id", async () => {

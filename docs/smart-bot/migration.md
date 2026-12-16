@@ -43,7 +43,7 @@
 | 3 | 品牌改名为 SMART_BOT | 见下方「阶段 2 第 3 项」：`APP_NAME=smart-bot`、配置目录 `.smart-bot`、包名 `@smart-bot/*`、UA `smart-bot/`、`SMART_BOT_*` 前缀、仓库 `.pi/` → `.smart-bot/` | 已完成 |
 | 4 | `packages/ai` 的 Google AI Ultra provider 工厂 | 已删（provider、OAuth、`google-interactions` API、模型数据、loader、类型与测试），见下 | 已完成 |
 | 5 | `apps/` 只留页面端 `apps/p4` | 删 `apps/p2`、`apps/p2-mac`、`apps/p4-mac`、`apps/p4-windows` 与 p4 的命令行安装/发布脚本 | 已完成（阶段 3） |
-| 6 | 文档、注释与 schema 里的 pi.dev / Earendil 引用 | 已删 `migrations.ts` 的链接、已删 Radius/Google AI Ultra 相关段落；**还剩**：`packages/coding-agent/src/core/mcp-config-schema.ts:2` 与 `packages/mcp/src/oauth/client-settings.ts:57` 的注释、主题 JSON 与 `mcp.json` 的 `$schema` URL（`https://pi.dev/schemas/…`，测试 `config-schemas.test.ts` 也钉着 `https://pi.dev/schemas`）、`README.md`/`AGENTS.md`/docs 里的 "pi" 品牌文案、release/publish 脚本（`preview-packages.mjs`、`release-notes.mjs`、`publish-release-announcement.mjs`）的 Earendil 仓库引用、CHANGELOG 历史条目 | 部分完成 |
+| 6 | 文档、注释与 schema 里的 pi.dev / Earendil 引用 | 已清（见下方「阶段 2 第 6 项」）；剩余只是更深层的 `pi` 命名与 Rust relay 协议（列在「剩余的上游厂商引用」） | 已完成 |
 | 7 | 补位功能 | 新代码 | 以后自己写：模型热更新目录、升级/分发、Google AI Ultra 登录（若需要）、自己的归属头 |
 
 #### 阶段 2 第 1 项（已完成）
@@ -133,6 +133,17 @@ p4 尾巴（随 Slice 2 一起清）：
 
 - 删 `src/providers/google-ai-ultra.ts`、`google-ai-ultra.models.ts`、`src/auth/oauth/google-ai-ultra.ts`、`catalog/providers/google-ai-ultra.ts`、`src/api/google-interactions*.ts`（api、lazy、errors；没有别的使用者）及 4 个对应测试；`src/providers/all.ts`、`auth/oauth/load.ts`、`bun-oauth.ts`、`lazy-oauth.ts`、`compat.ts`、`index.ts`、`types.ts`（`KnownProvider`、`KnownApi`、`ApiOptionsMap`）、`api/google-shared.ts`、`utils/retry.ts`（AI Ultra 额度相关的 3 条非重试规则）、`catalog/providers/index.ts` 同步；`packages/coding-agent/src/core/model-resolver.ts` 去掉 `google-ai-ultra` 默认模型；`scripts/build-coding-agent-bundle.mjs` 去掉该懒入口；根 `README.md`、`packages/ai/README.md`、`packages/coding-agent/README.md`、`docs/subscriptions.md` 删掉相关段落。
 - `npm run generate-models` 重新生成：`models.generated.ts` 只少 7 行 `google-ai-ultra`，`google-ai-ultra.models.ts` 与 gitignored 的 `data/google-ai-ultra.json` 不再生成。
+
+#### 阶段 2 第 6 项：pi.dev / Earendil 引用清理（已完成）
+
+- **schema**：`packages/coding-agent/scripts/generate-schemas.ts` 去掉 `schemaBaseUrl`（`https://pi.dev/schemas`），生成的 5 个 `schemas/*.json` 不再带 `$id`；`config-schemas.test.ts` 改断言本地 schema 路径；`src/modes/interactive/theme/{light,dark}.json`、`examples/extensions/dynamic-resources/dynamic.json` 去掉 `$schema` pi.dev 行；`generate-references.ts` 的提示文本改指 `schemas/models.schema.json` 并重新生成了 `docs/models-configuration.md`。
+- **文档**：`quickstart.md`、`coding-agent/README.md` 去掉 pi.dev 安装脚本与徽章，改为从源码构建；`settings.md`/`keybindings.md`/`mcp.md`/`models.md`/`models-configuration.md`/`themes.md`/`packages.md` 去掉 pi.dev `$schema` 指令、pi.dev 模型目录 overlay 文案、CIMD on pi.dev 段落、画廊链接；`docs/*.md` 里的 `github.com/earendil-works/pi/...` 链接改成仓库相对路径；根 `README.md` 重写为 SMART_BOT fork 说明（59 行）；`packages/ai/catalog/README.md`、`packages/env/docs/{agent,paths}.md`、`packages/mcp/README.md`、`packages/codemode/README.md`、`packages/durable/README.md` 与 `docs/spec.md`、`SECURITY.md` 同步；`packages/mcp/src/oauth/client-settings.ts:57` 示例 URL 改中性。
+- **代码与脚本**：`packages/coding-agent/src/experimental/source-resolver.ts` 的前缀过滤改成 `@smart-bot/`（改名后原本失效）；删 `earendil-announcement.ts` 与 `clankolas.png` 及 `/dementedelves` 命令、`getInteractiveAssetsDir`/`getBundledInteractiveAssetPath`、`copy-assets` 里的 png 拷贝；`utils/changelog.ts` 删掉把链接改写到 vendor GitHub 的 `GITHUB_REPO`/`LEGACY_REPO_RE`/`normalizeChangelogLinks`（`/changelog` 仍读本地 changelog），`changelog.test.ts` 同步；`core/package-manager.ts` 注释改 `@smart-bot/pi-*`。
+- **发布/公告工具**：删 `scripts/preview-packages.mjs`(+test)、`scripts/publish-release-announcement.mjs`(+test)、`scripts/release-notes.mjs`、`scripts/publish-model-catalog.mjs`(+test) 与 `.github/workflows/{preview-packages,publish-model-catalog}.yml`；`ci.yml` 去掉 preview-pack 步骤，`build-binaries.yml` 去掉 pi.dev 公告 job 并改用 `printf` 写发布说明，根 `package.json` 去掉 `check:model-catalog`、`release:fix-links`；`scripts/model-catalog-protocol.ts` 注释不再提 pi.dev（`check-model-catalog-compat.mjs` 仍用它）；`scripts/release.mjs` 去掉 pi.dev 公告字样。
+- **Rust daemon**：`packages/env/daemon/src/agent/mod.rs` 删掉 `DEFAULT_GATEWAY = "https://radius.pi.dev"`，`gateway()` 无 `--gateway` 且无已登记配置时返回错误（不再默认连 vendor 网关）；`service.rs` 的服务描述去掉 "(Radius)"，`docs/agent.md` 同步。本机 cargo 太旧（不支持 edition 2024），Rust 改动**未经编译验证**。
+- **p4**：`plugins/mcp/credential.ts` 删掉 pi.dev 的 Client ID Metadata Documents（`https://pi.dev/oauth`），MCP OAuth 只走动态客户端注册，`clientName` 改 `SMART_BOT`；页面 `<title>` 与 PWA `apple-mobile-web-app-title` 改 `SMART_BOT`（`src/server.ts`、`src/installable.ts`）；`provider-catalog.test.ts` 的 UA 断言改 `/^smart-bot\//`。
+- **其他**：`packages/coding-agent/package.json` 删 `repository`（vendor GitHub）；根 `tsconfig.json` 与 `examples/tsconfig.json` 删死引用 `@earendil-works/pi-agent-old`；`packages/coding-agent/src/config.ts` 修 `ENV_AGENT_DIR`/`ENV_SESSION_DIR`：`APP_NAME = smart-bot` 含连字符时原代码生成 `SMART-BOT_CODING_AGENT_DIR`，现规范成 `SMART_BOT_CODING_AGENT_DIR`（这是改名引入的 bug，主题/配置类测试因此曾失败）。
+- 保留：`git show`/注释里的 issue 链接（`github.com/earendil-works/pi/issues/...`）、`CHANGELOG.md` 历史条目、`packages/chord/src/contracts/README.md` 的 linear 链接、测试里当任意 URL 用的 `https://pi.dev/...` fixture。
 ## 决策与说明
 
 - 为什么删壳：壳（原生窗口、host bridge、启动 p4、Sparkle 更新、签名公证）只服务原生应用与分发，页面本身不依赖它（是壳反向连页面）；内部使用直接浏览器打开 p4 的页面即可，以后用我们自己的框架套壳。签名只在对外分发时要处理（Gatekeeper / SmartScreen）。
@@ -147,9 +158,7 @@ p4 尾巴（随 Slice 2 一起清）：
 
 ## 剩余的上游厂商引用（阶段 2 第 1 项之后仍存在）
 
-`radius-config.ts` 已随 Radius 删除，`packages/*/src` 里还剩 3 处 `pi.dev`：`packages/ai/src/utils/identity.ts:24` 的 `PI_ATTRIBUTION`（随阶段 2 第 3 项改名为 SMART_BOT 处理）、`packages/coding-agent/src/core/mcp-config-schema.ts:2` 与 `packages/mcp/src/oauth/client-settings.ts:57`（都是注释）。
-除此之外，**p4 仍有一个 pi.dev 的运行时依赖**（留给阶段 2 第 6 项一起处理）：`apps/p4/src/api/v1/shared/providers.ts` 的 `PI_DEV = "https://pi.dev"` 与 `modelCatalogOrigin()`，以及 `apps/p4/plugins/providers/provider-catalog.ts` 的 `PiDevCatalog`：服务器默认从 pi.dev 拉各 provider 的实时模型目录（可用 `P4_MODEL_CATALOG` 改指）。另外 `apps/p4/plugins/home/intro-blocks.ts` 画的是 pi.dev 的方块 logo 与 "Pi ROAM" 动画（品牌素材，随改名一起处理）。
-另有非 pi.dev 的 Earendil 引用待阶段 2 第 6 项处理：`packages/coding-agent/src/migrations.ts` 的 docs/CHANGELOG 链接（`https://github.com/earendil-works/pi/...`）。其余 `github.com/earendil-works/pi/issues/...` 都是代码注释里的 issue 链接。
+`packages/*/src` 已经没有任何 `pi.dev` 或 `github.com/earendil-works` 引用（除注释里的 issue 链接与外部 npm 依赖名 `@earendil-works/elanor-*`、`pi-images`、`gondolin*`）。剩余的是更深一层的 `pi` 命名：p4 的数据目录（`packages/env/src/paths.ts` 的 `~/.config/pi`、`~/Library/Application Support/Pi`）、插件与契约命名空间（`pi.*`、workspace kind `pi`）、页面文案里的 "Pi"、CLI 命令名 `pi`、`pi.*` localStorage 键；以及 `packages/env/daemon/src/agent` 的 relay 协议本身（`radius:` URN 等）仍是为 Radius 网关写的，Rust 代码这次只去掉了硬编码的 `https://radius.pi.dev` 默认网关。
 
 ## 验证记录
 
@@ -193,6 +202,10 @@ p4 尾巴（随 Slice 2 一起清）：
     - `packages/coding-agent` 定向 vitest（改名敏感的 12 个文件：config、paths、config-schemas、sdk-client-identity、session-share、settings-manager、settings-selector、args、mcp-extension、mcp-oauth-refresh、config-selector-keybindings、preferred-providers）：281 通过 / 1 跳过，全部通过。
     - `apps/p4` 可在本机跑的测试：`plugins/auth/test/pi-ai-texts.test.ts`、`test/test-changes.test.ts`、`test/test-plan.test.ts` 247 通过；`plugins/auth/test/{oauth-returns,redirect-catcher}.test.ts` 等 5 文件一轮 262/264（2 个失败是改名遗漏的 `test-changes.ts` 旧 scope 正则，已修，重跑 247/247 通过）。
     - 未跑：`./test.sh` 不能完整跑（本机 cargo 太旧，`packages/env/daemon` 的 edition 2024 无法构建，vitest 全局 setup 失败退出；pi-tui 另有 2 个计时/终端图像用例失败，与改名无关）；依赖 Node ≥26 或 `CHROMIUM_BIN` 的 p4 测试仍跑不了。
+    - 阶段 2 第 6 项（pi.dev / Earendil 清理）：根 `npm run check`、`cd apps/p4 && npm run check`、根与 p4 `npm run build` 均通过；`npm run test:scripts` 51/51；coding-agent `config-schemas`、`pi-user-agent`、`theme-export`、`theme-picker`、`resource-loader-theme`、`config`、`paths` 7 文件 78 通过；`changelog.test.ts` 4 通过，`agent-dir-arg`/`startup-session-name` 8 通过。
+    - 在 `$PI_SCRATCH_DIR/node26` 下载了官方 Node v26.3.1（官方 darwin-arm64 tarball）用于跑 p4：`apps/p4` 的 `plugins/mcp/test/{sign-in,credential,transport-draft}` 18/18、`plugins/providers/test/{kinds,provider-catalog,model-provider-store}` 与 `test/test-changes` 74/74 通过；`test/command.test.ts` 在本机不通过：多个用例的冷启动超过其 30 s 上限（机器慢），与改动无关。
+    - p4 服务用 Node 26 在临时目录（`$PI_SCRATCH_DIR/p4demo`，端口 8899）实际启动成功，页面 `<title>` 已是 `SMART_BOT`。
+    - 未验证：`packages/env/daemon` 的 Rust 改动（本机 cargo 不支持 edition 2024，无法编译/测试）。
 
 ## 进度日志
 
@@ -204,3 +217,5 @@ p4 尾巴（随 Slice 2 一起清）：
 - 2026-12-16：完成阶段 2 第 2 项 Slice 2（`packages/ai`、`packages/coding-agent`、`packages/evals/lab` 与 p4 尾巴的 Radius 删除）：根 check、p4 check、ai/coding-agent/p4 定向测试通过；Radius 相关代码与文档引用已清空，剩余仅为设计文档历史段落与版本迁移字面量。
 
 - 2026-12-16：完成阶段 2 第 3 项（改名 SMART_BOT：`smart-bot`/`.smart-bot`/`@smart-bot/*`/`SMART_BOT_*`）、第 4 项（删 Google AI Ultra 骨架并重生成模型数据）、p4 的 pi.dev 目录默认源与 Pi Roam 开场删除、`migrations.ts` 的 Earendil 链接删除；根 check、p4 check、双 build 通过；ai 全量 vitest 仅 4 个环境/性能类失败，coding-agent 与 p4 定向测试通过。
+
+- 2026-12-16：完成阶段 2 第 6 项（清 pi.dev/Earendil 引用：schema `$id`、文档与 README、announcement 组件、changelog 链接改写、发布/公告脚本与 workflow、Rust daemon 默认 Radius 网关、p4 的 pi.dev CIMD、页面标题），修 `ENV_AGENT_DIR` 连字符 bug；根/p4 check 与 build、相关测试通过；用 Node 26 实测 p4 页面可启动。

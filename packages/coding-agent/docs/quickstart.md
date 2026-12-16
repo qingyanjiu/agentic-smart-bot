@@ -4,39 +4,22 @@ Pi runs in your terminal and works with files on your machine. To use it, you ne
 
 For native Windows setup, read [Windows Setup](windows.md). For Android, read [Termux Setup](termux.md).
 
-## 1. Install Pi
+## 1. Build SMART_BOT
 
-Install Pi with the installer on macOS, Linux, or Windows:
-
-```bash tab="macOS / Linux"
-curl -fsSL https://pi.dev/install.sh | sh
-```
-
-```powershell tab="Windows"
-powershell -c "irm https://pi.dev/install.ps1 | iex"
-```
-
-Both installers pin all dependencies and update Pi with `pi update`. Alternatively, install Pi from npm, which does not pin transitive dependencies. This requires Node.js 22.19 or newer:
+This repository has no published installers or npm releases. Build the workspace from the repository root. It requires Node.js 22.19 or newer:
 
 ```bash
-npm install -g --ignore-scripts @smart-bot/pi-coding-agent
+npm ci --ignore-scripts
+npm run build
 ```
 
-Pi does not require dependency lifecycle scripts for a normal npm installation.
-
-With Nix on macOS or Linux, install the latest release from Pi's flake. Nix builds Pi from source:
+The build writes the CLI to `packages/coding-agent/dist/bundle/cli.js`, which npm links as the `pi` command in `node_modules/.bin`. Run it from the repository root:
 
 ```bash
-nix profile add github:earendil-works/pi/stable
+./node_modules/.bin/pi --version
 ```
 
-Older Nix versions use `nix profile install` instead. Update with `nix profile upgrade pi`; `pi update` cannot update a Nix installation. To pin a release, use a tag such as `github:earendil-works/pi/v1.0.0`.
-
-Verify the installation:
-
-```bash
-pi --version
-```
+Put that directory on your `PATH` to call `pi` from any folder. `./pi-test.sh` runs the CLI from source without a build.
 
 ## 2. Start Pi
 
@@ -117,24 +100,8 @@ Start with the least powerful mechanism that meets your need:
 | Connect an unsupported model service | [Custom provider](custom-provider.md) |
 | Install or distribute several resources | [Pi package](packages.md) |
 
-## Uninstall Pi
+## Uninstall
 
-If you installed Pi with npm, run:
+Nothing is installed outside the repository checkout. To remove the CLI, delete the checkout; if you added `node_modules/.bin` to your `PATH`, remove that entry.
 
-```bash
-npm uninstall -g @smart-bot/pi-coding-agent
-```
-
-If you used the installer, run it again and choose **Uninstall Pi**:
-
-```bash
-curl -fsSL https://pi.dev/install.sh | sh
-```
-
-If you installed Pi with Nix, run:
-
-```bash
-nix profile remove pi
-```
-
-None of these methods removes configuration, credentials, sessions, or installed Pi packages from `~/.smart-bot/agent/`.
+None of this removes configuration, credentials, sessions, or installed packages from `~/.smart-bot/agent/`.

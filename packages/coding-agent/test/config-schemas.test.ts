@@ -12,7 +12,6 @@ import { SettingsSchema } from "../src/core/settings-schema.ts";
 import { loadMcpConfig, OVERRIDE_KEYS, updateMcpServerConfig } from "../src/extensions/mcp/config.ts";
 import { validateThemeJson } from "../src/modes/interactive/theme/theme-schema.ts";
 
-const schemaBaseUrl = "https://pi.dev/schemas";
 const temporaryDirectories: string[] = [];
 
 afterEach(() => {
@@ -27,8 +26,9 @@ function createTemporaryDirectory(): string {
 	return directory;
 }
 
-function schemaUrl(name: "models" | "settings" | "keybindings" | "theme" | "mcp"): string {
-	return `${schemaBaseUrl}/${name}.schema.json`;
+/** `$schema` points at the generated schema file in `packages/coding-agent/schemas/`; no schema URL is hosted. */
+function schemaPath(name: "models" | "settings" | "keybindings" | "theme" | "mcp"): string {
+	return `packages/coding-agent/schemas/${name}.schema.json`;
 }
 
 describe("generated configuration schemas", () => {
@@ -139,7 +139,7 @@ describe("generated configuration schemas", () => {
 			name: "mcp.json",
 			artifact: "schemas/mcp.schema.json",
 			valid: {
-				$schema: `${schemaBaseUrl}/mcp.schema.json`,
+				$schema: schemaPath("mcp"),
 				mcpServers: {
 					filesystem: { command: "npx", args: ["-y", "@modelcontextprotocol/server-filesystem", "."] },
 					docs: {
@@ -174,7 +174,7 @@ describe("generated configuration schemas", () => {
 	it("accepts $schema in mcp.json and keeps it when /mcp saves a change", () => {
 		const directory = createTemporaryDirectory();
 		const path = join(directory, "mcp.json");
-		writeFileSync(path, JSON.stringify({ $schema: schemaUrl("mcp"), mcpServers: { docs: { command: "server" } } }));
+		writeFileSync(path, JSON.stringify({ $schema: schemaPath("mcp"), mcpServers: { docs: { command: "server" } } }));
 
 		const loaded = loadMcpConfig({ agentDir: directory, cwd: directory, projectTrusted: false });
 		expect(loaded.errors).toEqual([]);
@@ -182,7 +182,7 @@ describe("generated configuration schemas", () => {
 
 		updateMcpServerConfig(path, "docs", { enabled: false });
 		expect(JSON.parse(readFileSync(path, "utf-8"))).toEqual({
-			$schema: schemaUrl("mcp"),
+			$schema: schemaPath("mcp"),
 			mcpServers: { docs: { command: "server", enabled: false } },
 		});
 	});
@@ -382,7 +382,7 @@ describe("generated configuration schemas", () => {
 		writeFileSync(
 			path,
 			JSON.stringify({
-				$schema: schemaUrl("models"),
+				$schema: schemaPath("models"),
 				providers: { demo: { baseUrl: "http://localhost:9931/v1", models: [{ id: "demo" }] } },
 			}),
 		);
@@ -393,7 +393,7 @@ describe("generated configuration schemas", () => {
 
 		writeFileSync(
 			path,
-			JSON.stringify({ $schema: schemaUrl("models"), providers: { demo: { models: [{ id: "" }] } } }),
+			JSON.stringify({ $schema: schemaPath("models"), providers: { demo: { models: [{ id: "" }] } } }),
 		);
 		expect((await ModelConfig.load(path)).getError()).toContain("Invalid models.json schema");
 
@@ -405,13 +405,13 @@ describe("generated configuration schemas", () => {
 		const directory = createTemporaryDirectory();
 		writeFileSync(
 			join(directory, "settings.json"),
-			JSON.stringify({ $schema: schemaUrl("settings"), theme: "light", extensionSetting: { enabled: true } }),
+			JSON.stringify({ $schema: schemaPath("settings"), theme: "light", extensionSetting: { enabled: true } }),
 		);
 
 		const manager = SettingsManager.create(directory, directory);
 		expect(manager.getTheme()).toBe("light");
 		expect(manager.getGlobalSettings()).toMatchObject({
-			$schema: schemaUrl("settings"),
+			$schema: schemaPath("settings"),
 			extensionSetting: { enabled: true },
 		});
 	});
@@ -421,7 +421,7 @@ describe("generated configuration schemas", () => {
 		writeFileSync(
 			join(directory, "keybindings.json"),
 			JSON.stringify({
-				$schema: schemaUrl("keybindings"),
+				$schema: schemaPath("keybindings"),
 				"app.session.new": "ctrl+n",
 				"extension.invalid": "ctrl+not-a-key",
 			}),
@@ -436,7 +436,7 @@ describe("generated configuration schemas", () => {
 		const builtIn = JSON.parse(
 			readFileSync(new URL("../src/modes/interactive/theme/dark.json", import.meta.url), "utf-8"),
 		) as Record<string, unknown>;
-		expect(validateThemeJson("custom", { ...builtIn, $schema: schemaUrl("theme"), name: "custom" }).name).toBe(
+		expect(validateThemeJson("custom", { ...builtIn, $schema: schemaPath("theme"), name: "custom" }).name).toBe(
 			"custom",
 		);
 		expect(() => validateThemeJson("invalid", { ...builtIn, name: "invalid/name" })).toThrow(

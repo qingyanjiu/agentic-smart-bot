@@ -9,7 +9,7 @@ This table is the one statement of the layout. p4 (`apps/p4/src/files.ts`) and p
 `src/paths.ts`) implement it, and their tests check them against the shared fixture
 [`platform-paths.json`](platform-paths.json). Nothing else hardcodes a path: docs,
 scripts and agents ask the tool (`p4 paths`, `pi-env paths`). Two rows are another program's, outside the fixture:
-the Mac app's own files (the app) and the command-line install (pi.dev's installer, `apps/p4/docs/install.md`).
+the Mac app's own files (the app) and the command-line install that places Node, pi-env and p4's builds.
 
 ## The layout
 
