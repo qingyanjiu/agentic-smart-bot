@@ -2,6 +2,8 @@
 
 本文件是 SMART_BOT 改造的过程文档：范围、决策、每次改了什么、还剩什么。改动都在本地仓库，无远端。
 
+本目录下另一份文档：[dependencies.md](dependencies.md)（各包职责与依赖关系图，用于决定客户端要带哪些包）。
+
 ## 背景与目标
 
 - 以 pi 的 monorepo 为起点，做成我们自己的 agent 客户端（代号 SMART_BOT）。
