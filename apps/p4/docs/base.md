@@ -434,9 +434,9 @@ Under `apps/p4/`:
 | apply, restart needed | `src/applying.ts`, `src/base-code.ts`, `test/apply.test.ts`, `test/bases.test.ts` |
 | links and sign-ins at the route | `src/links.ts`, `src/route-recovery.ts`, `plugins/sign-in/sign-ins.ts` |
 | an API name | `target-api.md` §2, `test/entry-points.test.ts`, `test/api.test.ts` |
-| release, worker flags | `src/install.ts`, `test/release/release.test.ts` |
-| what a release loads late (pi-ai's OAuth flows, Bedrock) | `src/api/v1/shared/providers.ts`, `test/plugins/probe/late-loads.ts`, `test/release/release.test.ts` |
-| where a pi-env daemon comes from | `src/daemons.ts`, `test/daemons.test.ts`, `scripts/release-local.ts` (`missingDaemons`) |
+| release, worker flags | `src/install.ts` |
+| what a release loads late (pi-ai's OAuth flows, Bedrock) | `src/api/v1/shared/providers.ts`, `test/plugins/probe/late-loads.ts` |
+| where a pi-env daemon comes from | `src/daemons.ts`, `test/daemons.test.ts` |
 | the harness | `src/api/v1/testing.ts` and `src/api/v1/testing/`, `test/{topology,support,until,copied,mutate,mutations}.ts` |
 | page stand-ins | `src/api/v1/testing-page.ts`, `src/api/v1/testing/page/` (`page-stand-ins.ts`, then `model.ts`, `objects.ts`), `test/page-stand-ins.test.tsx` |
 | the page base | [page.md](page.md); `src/web/page.tsx`, `page-facet.ts`; `src/api/v1/web/{route,links,page-history,sheet,popup,viewport,held}.ts` |

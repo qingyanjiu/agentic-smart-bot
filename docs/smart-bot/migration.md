@@ -42,7 +42,7 @@
 | 2 | Radius（`radius.pi.dev`） | `packages/ai/src/providers/radius-config.ts`、`coding-agent/src/core/model-runtime.ts` 的 `configureRadiusProviders`、coding-agent 内 radius 相关逻辑 | 待做 |
 | 3 | 品牌改名为 SMART_BOT | `coding-agent/package.json` 的 `piConfig`（`APP_NAME`、`CONFIG_DIR_NAME`）、`packages/*` 的包名 `@earendil-works/*`、`packages/ai` 的 User-Agent 前缀 `pi/` 与 `PI_ATTRIBUTION`、环境变量前缀 `PI_*` | 待做 |
 | 4 | `packages/ai` 的 Google AI Ultra provider 工厂 | `providers/google-ai-ultra.ts`、`providers/all.ts`、`auth/oauth/load.ts` 的 loader、`bun-oauth.ts`、`lazy-oauth.ts`、`types.ts`、相关测试 | 待定（阶段 1 已不注册） |
-| 5 | `apps/p2*`、`apps/p4*` | 整个目录 | 待定（不 fork 就不带走） |
+| 5 | `apps/` 只留页面端 `apps/p4` | 删 `apps/p2`、`apps/p2-mac`、`apps/p4-mac`、`apps/p4-windows` 与 p4 的命令行安装/发布脚本 | 已完成（阶段 3） |
 | 6 | 文档、注释与 schema 里的 pi.dev / Earendil 引用 | `core/mcp-config-schema.ts` 的注释、`docs/*.md` 的 `$schema` URL、`migrations.ts` 的 docs/CHANGELOG 链接、`README.md`、`AGENTS.md` | 待做 |
 | 7 | 补位功能 | 新代码 | 以后自己写：模型热更新目录、升级/分发、Google AI Ultra 登录（若需要）、自己的归属头 |
 
@@ -55,8 +55,21 @@
 - bun 单文件的提示不再指向 `github.com/earendil-works/pi/releases`，改为说明"按安装它的方式安装新版本"。
 - `scripts/profile-coding-agent-node.mjs` 不再设置 `PI_SKIP_VERSION_CHECK`。
 
+#### 阶段 3：只留页面端（已完成）
+
+决定：只保留页面端的东西（`apps/p4` 的服务器 + 插件 + 页面），壳和分发链全部去掉；以后用我们自己的框架套壳。
+
+- 删除 `apps/p2`、`apps/p2-mac`、`apps/p4-mac`、`apps/p4-windows` 与 `.pi/skills/p2-ui.md`；`apps/` 只剩 `apps/p4`。
+- 删除 p4 的命令行安装/发布脚本：`scripts/install-pieces.ts`、`install-trial.ts`、`release-local.ts`、`release-lock.ts`、`tar-gz.ts`、`p4-launcher.sh`；对应测试 `test/install-pieces.test.ts`、`release-local.test.ts`、`release-lock.test.ts`、`tar-gz.test.ts`、`test/release/release.test.ts`；`apps/p4/docs/install.md`；根 `package.json` 的 `release:p4:local`、`pieces:p4:local`、`pieces:p4:trial` 与 `apps/p4` 的 `test:release`。
+- 删除 `.github/workflows/` 里依赖壳或发布链的 6 个 workflow：`p2-mac-nightly.yml`、`p4-build.yml`、`p4-mac-ci.yml`、`p4-mac-build.yml`、`p4-mac-release.yml`、`p4-release.yml`（`ci.yml` 仍跑 `apps/p4`，保留）。
+- 修正引用：`plugins/host-bridge/test/conformance.test.ts`（删去读 Swift/C# 源码的 `desktop hosts' number readers` 用例与相关 import）、`test/mutations.ts`（删去 release-local / release-lock 的 7 条 mutation）、`test/timings.json`（删 4 个已删测试的条目）、`test/test-changes.test.ts`（示例路径改为 `apps/web/src/x.ts`）、`apps/p4/docs/{README,testing,base,process}.md`、`AGENTS.md`（p2 两节删除，`apps/p2` 的命令注意改为 `apps/p4`）、`.pi/skills/release.md`（删 p4-mac pins 段落）。
+- 保留：`apps/p4` 的 `scripts/build-release.ts`（`npm run build`）、`bounded.ts`、`check-machine-paths.ts`、`check-doc-imports.sh`、`test.ts` / `test-plan.ts` / `test-changes.ts`。
+- 删后仍指向旧壳的只剩注释文字：`apps/p4/scripts/bounded.ts`、`build-release.ts`、`plugins/chrome/test/entry-focus.test.ts`、`tsconfig.build.json`、`src/api/v1/testing/machine-kit.ts`；`packages/{chord,durable,env}/docs` 与 `scripts/sync-versions.test.mjs` 里的 `p2` 是上游文档叙述或临时 fixture 目录名。均未改。
+
 ## 决策与说明
 
+- 为什么删壳：壳（原生窗口、host bridge、启动 p4、Sparkle 更新、签名公证）只服务原生应用与分发，页面本身不依赖它（是壳反向连页面）；内部使用直接浏览器打开 p4 的页面即可，以后用我们自己的框架套壳。签名只在对外分发时要处理（Gatekeeper / SmartScreen）。
+- 为什么连 p4 的命令行安装/发布脚本一起删：它们只服务 `dl.earendil.com` 的分发（pieces、pins、manifest），内部用不到；pins 原本存放在 `apps/p4-mac/scripts/pins/`，壳删掉后随之去掉。
 - 为什么先不做改名：`APP_NAME` 决定 `ENV_AGENT_DIR`（`<APP_NAME>_CODING_AGENT_DIR`）与配置目录，改名会牵动测试与用户路径，单独作为阶段 2 的一步。
 - 为什么保留 `version-check.ts`：阶段 2 第 1 项已删除（自更新不再查版本）。
 - 自更新为什么改成装 `@latest`：pi.dev 的版本接口是上游基础设施，删掉后最省事的替代是让 npm/pnpm/yarn/bun 自己解析 `latest`；代价是 `pi update` 不再有"已是最新，无需重装"的短路，也不再接受 `--force`。以后要更精细的升级策略（查我们自己的版本接口、灰度等）自己写。
@@ -82,7 +95,15 @@
   - 2 个失败用例是 `toggles built-in extensions in config global mode` 与 `cycles project built-in extension overrides in config local mode`。这两个用例在阶段 1 提交 `baa49e50b` 的干净 worktree 上同样失败（同样缺 dist 时用同机 Node 22 运行），与本次改动无关，属于该环境的预存问题；未修改它们。
   - 删除了依赖 pi.dev 版本查询与托管安装的用例（版本检查重试/跳过、托管暂存与并发、`--force` 拒绝、WSL 托管安装、按版本查询切换包名、重命名包安装失败等），并把保留的自更新用例改为无版本查询的行为（`@latest`、按 PATH 上的 `pi` 报告版本、配置命令占位符 `{installSpec}`/`{packageName}`）。
 
+- 阶段 3（只留页面端）：
+  - `npm install --package-lock-only --ignore-scripts`：`apps/p2` 是 workspace，删后刷新 lockfile（-335 行）。
+  - `npm run check`（根）通过；`cd apps/p4 && npm run check` 通过（biome 2880 files、`tsc --noEmit`、`check:machine-paths`）。
+  - `apps/p4` 定向测试：`plugins/host-bridge/test/conformance.test.ts`、`test/test-changes.test.ts`、`test/test-plan.test.ts`，26 个用例全部通过（`node --conditions=source --test ...`，本机 Node v22.21.1，p4 的 `engines` 写的是 >=26.3.1）。
+  - `apps/p4/scripts/check-doc-imports.sh` 通过（349 imported names，no misses）。
+  - 未跑：`apps/p4` 的完整 `npm test`（浏览器/页面测试需要 `CHROMIUM_BIN`，且耗时长）、`test:recipes`、`test:bench`。
+
 ## 进度日志
 
 - 2026-12-15：断开 origin、打基线 tag、切 `smart-bot` 分支；完成阶段 1 的代码改动（见上表）；通过 check 与定向测试。
 - 2026-12-15：完成阶段 2 第 1 项（自更新/安装器去 pi.dev，见上）；重新生成 schema；通过 check 与相关测试；剩余 2 个预存失败已核对为基线同样失败。
+- 2026-12-15：完成阶段 3（只留页面端）：删 `apps/p2`、`apps/p2-mac`、`apps/p4-mac`、`apps/p4-windows` 与 p4 的命令行安装/发布链、6 个 workflow、p2 skill；修 p4 测试/文档引用与 `AGENTS.md`；刷新 lockfile；根 check、p4 check、p4 定向测试均通过。

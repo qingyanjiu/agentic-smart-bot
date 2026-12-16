@@ -43,7 +43,7 @@ graph TD
 
 `coding-agent` 的 6 个内部依赖全是硬依赖（都在 `dependencies` 里，不是可选 peer）。带来 8 个包：`coding-agent`、`agent`、`ai`、`codemode`、`mcp`、`tui`、`schema`、`telemetry`。
 
-## 服务端栈（p4 / p2 及其依赖）
+## 服务端栈（p4 及其依赖）
 
 ```
 packages/chord   跨进程对象运行时：契约、文档、存储、插件热加载、HTTP、worker
@@ -54,15 +54,14 @@ packages/env     远程执行环境：daemon（Rust）+ @ 补全 / 持留终端 
  │  └─ chord, durable
 packages/evals   评测，无内部依赖
 
-apps/p2  原型（官方已标注废弃）：Node 服务器 + Web UI
-apps/p4  新一代服务器 + 插件 + 页面：chord, ai, codemode, durable, env, mcp, schema + UI 外部包
-apps/p2-mac / p4-mac / p4-windows  原生壳（macOS SwiftUI+WebView、Windows C#/.NET），不是 npm 包
+apps/p4  唯一的应用（阶段 3 只留页面端）：服务器 + 插件 + 页面：chord, ai, codemode, durable, env, mcp, schema + UI 外部包
 ```
+
+原来的 p2、p2-mac、p4-mac、p4-windows（原型与三个原生壳）和 p4 的命令行安装/发布链已在阶段 3 删除，见 `migration.md`。
 
 ```mermaid
 graph TD
   P4["apps/p4<br/>(服务器 + 插件 + 页面)"]
-  P2["apps/p2<br/>(原型, 将废弃)"]
   CH["chord"]
   DU["durable"]
   EN["env"]
@@ -80,14 +79,6 @@ graph TD
   P4 --> EN
   P4 --> MC2
   P4 --> SC2
-  P2 --> CH
-  P2 --> AI2
-  P2 --> CM2
-  P2 --> DU
-  P2 --> EN
-  P2 --> MC2
-  P2 --> SC2
-  P2 --> TE2
   DU --> CH
   DU --> AI2
   DU --> CM2
@@ -116,11 +107,11 @@ graph TD
 | `env` | 远程执行环境（Rust daemon） | chord, durable | 0 |
 | `evals` | 评测 | — | 0 |
 
-`apps/p2` 与 `apps/p4` 还依赖若干外部 UI 包（`@earendil-works/elanor-*`、`design-tokens`、`pi-images` 等），不在本仓库内。
+`apps/p4` 还依赖若干外部 UI 包（`@earendil-works/elanor-*`、`design-tokens`、`pi-images` 等），不在本仓库内。
 
 ## 对 SMART_BOT 的含义
 
 - **最小客户端**（走 SDK 或 RPC，自写界面）：`coding-agent` 及其 7 个传递依赖，共 8 个包。
-- **不需要**：`chord`、`durable`、`env`、`evals`，以及 `apps/` 下的 5 个应用。
+- **不需要**：`chord`、`durable`、`env`、`evals`，以及 `apps/p4`（那是“保留页面端”路线：服务器 + 插件 + 页面，走它才需要这一整套）。
 - `codemode` 与 `mcp` 是 `coding-agent` 的硬依赖，不能只带 6 个包；它们各只有 1 个外部依赖（`quickjs-wasi`、`cross-spawn`）。
 - `packages/ai/src/providers/data` 是构建期生成的模型数据（gitignored），打包客户端时要一起产出，见 `migration.md`。

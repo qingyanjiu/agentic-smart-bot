@@ -91,7 +91,7 @@ hooks, module state and globals are one. So a stand-in file:
 **Other suites in a gate.** Chord's suite (on Node 24, and its node, surfaces and store tests again on Node 26) runs
 only when the change touches `packages/chord`, a workspace package Chord depends on (its `package.json`'s
 dependencies, followed through theirs: today pi-schema and pi-telemetry) or the lockfile: `node
-scripts/test-changes.ts chord --range <a..b>` says whether, and why. p2's tests no longer run in the gates.
+scripts/test-changes.ts chord --range <a..b>` says whether, and why.
 
 When a grouped file fails and passes alone, a file before it in its group left something behind: `npm test --
 --ungrouped <files>` runs them one per process. `npm test -- --serial` is the serial run (one process at a time, each
