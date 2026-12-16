@@ -3,10 +3,10 @@
 // store (`storage_failed`) ends the server: the host closed itself, so it exits non-zero for the supervisor to start it
 // again. The base's facet and the route's admission are exported for the test topology (`test/topology.ts`).
 
-import { mkdir, readdir, readFile, realpath, stat } from "node:fs/promises";
+import { mkdir, readFile, realpath, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { homedir, hostname, userInfo } from "node:os";
-import { dirname, extname, join } from "node:path";
+import { extname, join } from "node:path";
 import {
 	type Address,
 	type AdmitSelf,
@@ -786,19 +786,13 @@ function signedOutHead(scripts: readonly SignedOutPageScript[]): string {
 	].join("\n");
 }
 
-/** The stylesheets every page of p4 links before its own: Elanor's Niphra fonts and the `pi` brand's tokens. */
-export const PAGE_STYLESHEETS = [
-	"/fonts/elanor/niphra-sans.css",
-	"/fonts/elanor/niphra-serif.css",
-	"/fonts/elanor/niphra-mono.css",
-	"/tokens.css",
-];
+/** The stylesheets every page of p4 links before its own: the SMART_BOT brand's tokens. */
+export const PAGE_STYLESHEETS = ["/tokens.css"];
 
 /** The content types of the page's files the server serves. */
 const MIME_TYPES: Readonly<Record<string, string>> = {
 	".css": "text/css; charset=utf-8",
 	".txt": "text/plain; charset=utf-8",
-	".woff2": "font/woff2",
 };
 
 /**
@@ -813,12 +807,10 @@ export type PageAsset = {
 };
 
 /**
- * The page's stable files, read once at the start: Elanor's Niphra fonts at `/fonts/elanor/` (Sans, Serif and Mono:
- * their stylesheets, files and licenses; each family splits its files by script with `unicode-range`, so a page loads
- * only those its text uses; the package's DepartureMono is not p4's and stays out), each unchanged so their relative
- * URLs hold, and the `pi` brand's tokens at `/tokens.css`, from the installed packages: stable URLs every page
- * links, the owner link's too, kept a day (they change only with an update of p4); then the installable app's files
- * (`installable.ts`). All public: fonts, colors, icons and the page's code are no secret.
+ * The page's stable files, read once at the start: the SMART_BOT brand's tokens at `/tokens.css`, from the installed
+ * `@earendil-works/design-tokens` package (stable URLs every page links, the owner link's too, kept a day because they
+ * change only with an update of p4), then the installable app's files (`installable.ts`). All public: colors, icons and
+ * the page's code are no secret.
  */
 export async function pageAssets(): Promise<ReadonlyMap<string, PageAsset>> {
 	const require = createRequire(import.meta.url);
@@ -830,14 +822,6 @@ export async function pageAssets(): Promise<ReadonlyMap<string, PageAsset>> {
 			cacheControl: A_DAY,
 			disposition: "inline",
 		});
-	const elanor = dirname(require.resolve("@earendil-works/elanor-fonts/niphra-sans.css"));
-	const files = ["niphra-sans.css", "niphra-serif.css", "niphra-mono.css"];
-	for (const directory of ["files", "licenses"]) {
-		for (const file of await readdir(join(elanor, directory))) {
-			if (file.toLowerCase().startsWith("niphra")) files.push(`${directory}/${file}`);
-		}
-	}
-	for (const file of files) await serve(`/fonts/elanor/${file}`, join(elanor, file));
 	await serve("/tokens.css", require.resolve("@earendil-works/design-tokens/pi.css"), MIME_TYPES[".css"]);
 	return assets;
 }

@@ -13,7 +13,7 @@ import type { PageAsset } from "./server.ts";
 const PUBLIC = join(ROOT, "src", "web", "public");
 
 /**
- * How long a browser keeps the page's stable files (the fonts, the tokens, the manifest, the icons): a day; they change
+ * How long a browser keeps the page's stable files (the tokens, the manifest, the icons): a day; they change
  * only with an update of p4, and a changed icon shows after that.
  */
 export const A_DAY = "public, max-age=86400";

@@ -30,7 +30,7 @@ export function useLinkHref(): (path: string) => string {
  * or one under `base` (a link base, `null`: none), what follows the base at a segment boundary (nothing is `/`) and
  * its query; the fragment dropped, nothing decoded. `undefined` for any other URL, one that does not parse, and an
  * address that is not one local path (`//host/…`) or that the router does not read (`/x/<plugin>/…`, `/_p4/…`,
- * `/fonts/…`): those are the browser's to follow.
+ * `/tokens.css`): those are the browser's to follow.
  */
 export function ownAddress(url: string, origin: string, base: string | null): string | undefined {
 	let parsed: URL;

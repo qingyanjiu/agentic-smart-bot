@@ -4,7 +4,7 @@
 // segment boundary (the base itself is `/`) and the query; the fragment is dropped. Anything else is no address of the
 // page's: a URL elsewhere, one only starting like the base, one that does not parse, one that is not http(s) (`blob:`,
 // `javascript:`), one whose address is not one local path (`//`, `//host/me`), and an address the router does not read
-// (`/x/<plugin>/…`, `/_p4/…`, `/fonts/…`, on the origin or under the base). A base that is a bare origin takes every
+// (`/x/<plugin>/…`, `/_p4/…`, `/tokens.css`, on the origin or under the base). A base that is a bare origin takes every
 // path on it.
 
 import assert from "node:assert/strict";
@@ -91,7 +91,7 @@ const CASES: readonly Case[] = [
 	{ name: "a plugin's route under the base", url: `${BASE}/x/pi.notes/export`, base: BASE, expected: undefined },
 	{ name: "the base's route on the origin", url: `${ORIGIN}/_p4/signed-in`, base: BASE, expected: undefined },
 	{ name: "the base's route under the base", url: `${BASE}/_p4/signed-in`, base: BASE, expected: undefined },
-	{ name: "a font on the origin", url: `${ORIGIN}/fonts/elanor/niphra-sans.css`, base: BASE, expected: undefined },
+	{ name: "a stylesheet on the origin", url: `${ORIGIN}/tokens.css`, base: BASE, expected: undefined },
 	{ name: "a path below /me on the origin", url: `${ORIGIN}/me/more`, base: BASE, expected: undefined },
 	{ name: "a path below /me under the base", url: `${BASE}/me/more`, base: BASE, expected: undefined },
 	{ name: "home under a bare-origin base", url: "https://shell.test/", base: "https://shell.test", expected: "/" },

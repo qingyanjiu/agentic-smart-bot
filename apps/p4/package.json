@@ -98,8 +98,6 @@
 		"@smart-bot/chord": "1.10.0",
 		"@earendil-works/design-tokens": "0.2.0",
 		"@earendil-works/elanor-code-themes": "0.1.1",
-		"@earendil-works/elanor-fonts": "0.2.1",
-		"@earendil-works/elanor-icons-react": "0.1.0",
 		"@earendil-works/elanor-markdown": "0.1.0",
 		"@earendil-works/elanor-react": "0.2.0",
 		"@smart-bot/pi-ai": "1.10.0",

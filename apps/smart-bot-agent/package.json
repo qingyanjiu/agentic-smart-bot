@@ -1,0 +1,14 @@
+{
+	"name": "@smart-bot/agent-service",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"description": "Standalone SMART_BOT agent WebSocket service for external business apps (agentic-app bridge protocol).",
+	"scripts": {
+		"start": "node --env-file-if-exists=.env src/main.ts"
+	},
+	"dependencies": {
+		"@smart-bot/pi-coding-agent": "1.10.0",
+		"ws": "8.21.0"
+	}
+}

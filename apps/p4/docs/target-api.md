@@ -7115,11 +7115,10 @@ the routes and views above.
   reported and renders nothing more. The chrome's own: `Me`, Pi (an app drawn at home, with no path, reads it there) and
   the owner's `pi.control.plugins`; the things layer's: `DefaultApp`, so home reads the install's default without a
   fetch.
-- **The type:** Elanor's Niphra fonts (Sans, Serif, Mono), served by the base at `/fonts/elanor/` from the pinned
-  `elanor-fonts` package. For now the page sets Elanor's UI font token (`--semantic-font-family-ui`) to the brand's
-  sans (`--primitive-font-family-sans-serif`, Niphra Sans), a deliberate override of the pi brand's serif UI token, as
-  Radius does; prose keeps the serif (`--semantic-font-family-prose`, Niphra Serif), code the mono (Niphra Mono). A
-  plugin's text set in the UI token, Elanor's components among it, is in Niphra Sans.
+- **The type:** p4 uses system font stacks and serves no font package. `src/web/page.css` overrides the brand's primitive
+  font families with system sans, serif and mono stacks and sets the UI token (`--semantic-font-family-ui`) to the sans
+  stack, so prose keeps the serif stack (`--semantic-font-family-prose`) and code the mono stack. A plugin's text set in
+  the UI token, Elanor's components among it, is in the system sans stack.
 - **Installable, and starting offline:** the base makes the page an app a phone or a desktop adds to its home screen: a
   web manifest (`/manifest.webmanifest`: "Pi", standalone, the Pi mark at 192 and 512 px, one maskable), the icons
   and iOS's touch icon, served to anyone (a home screen fetches them without the page's sign-in), named in the page's

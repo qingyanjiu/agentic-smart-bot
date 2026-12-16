@@ -191,7 +191,7 @@ describe("an invite link's page", { skip: BROWSER_SKIP }, () => {
 			);
 			assert.match(
 				await browser.evaluate<string>(`getComputedStyle(document.querySelector("label")).fontFamily`),
-				/^"Niphra Sans"/,
+				/(system-ui|-apple-system|BlinkMacSystemFont)/,
 			);
 			for (const target of ["#name", "#join button"]) {
 				const height = await browser.evaluate<number>(

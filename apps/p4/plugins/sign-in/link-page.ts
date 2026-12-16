@@ -117,8 +117,8 @@ export function linkRefused(signedIn: SignedInPerson | undefined, reason?: Refus
 	return { kind: "json", status: 403, value };
 }
 
-/** The stylesheets of p4's pages a link page needs (the base serves them at stable paths): Niphra Sans, the tokens. */
-const PAGE_STYLESHEETS = ["/fonts/elanor/niphra-sans.css", "/tokens.css"];
+/** The stylesheets of p4's pages a link page needs (the base serves them at stable paths): the brand's tokens. */
+const PAGE_STYLESHEETS = ["/tokens.css"];
 
 /** Where a provider serves the stylesheet, relative to its page (`/_p4/sign-in/<name>/`). */
 const LINK_STYLESHEET = "link.css";
@@ -187,8 +187,12 @@ function prelude(path: string): string[] {
  * least 48 px high, a phone's touch target.
  */
 const STYLESHEET = Buffer.from(`
-/* The page's UI font as the page sets it (src/web/page.css): the brand's sans (Niphra Sans) over its serif. */
-:root { --semantic-font-family-ui: var(--primitive-font-family-sans-serif); }
+/* p4's system-font stacks, matching src/web/page.css (link pages do not load page.css). */
+:root {
+	--primitive-font-family-sans-serif: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		"Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+	--semantic-font-family-ui: var(--primitive-font-family-sans-serif);
+}
 body {
 	margin: 0;
 	min-block-size: 100dvh;
