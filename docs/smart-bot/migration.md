@@ -125,7 +125,8 @@ p4 尾巴（随 Slice 2 一起清）：
 
 ## 剩余的上游厂商引用（阶段 2 第 1 项之后仍存在）
 
-`packages/*/src` 里还有 6 处 `pi.dev`，都在阶段 2 的清单里：`packages/ai/src/providers/radius-config.ts`（2 处，radius 网关）、`packages/ai/src/utils/identity.ts`（`PI_ATTRIBUTION`，随改名为 SMART_BOT 处理）、`packages/ai/src/models.ts`（注释）、`packages/coding-agent/src/core/mcp-config-schema.ts`（注释里的 schema 地址）、`packages/mcp/src/oauth/client-settings.ts`（注释）。
+`radius-config.ts` 已随 Radius 删除，`packages/*/src` 里还剩 3 处 `pi.dev`：`packages/ai/src/utils/identity.ts:24` 的 `PI_ATTRIBUTION`（随阶段 2 第 3 项改名为 SMART_BOT 处理）、`packages/coding-agent/src/core/mcp-config-schema.ts:2` 与 `packages/mcp/src/oauth/client-settings.ts:57`（都是注释）。
+除此之外，**p4 仍有一个 pi.dev 的运行时依赖**（留给阶段 2 第 6 项一起处理）：`apps/p4/src/api/v1/shared/providers.ts` 的 `PI_DEV = "https://pi.dev"` 与 `modelCatalogOrigin()`，以及 `apps/p4/plugins/providers/provider-catalog.ts` 的 `PiDevCatalog`：服务器默认从 pi.dev 拉各 provider 的实时模型目录（可用 `P4_MODEL_CATALOG` 改指）。另外 `apps/p4/plugins/home/intro-blocks.ts` 画的是 pi.dev 的方块 logo 与 "Pi ROAM" 动画（品牌素材，随改名一起处理）。
 另有非 pi.dev 的 Earendil 引用待阶段 2 第 6 项处理：`packages/coding-agent/src/migrations.ts` 的 docs/CHANGELOG 链接（`https://github.com/earendil-works/pi/...`）。其余 `github.com/earendil-works/pi/issues/...` 都是代码注释里的 issue 链接。
 
 ## 验证记录
@@ -161,6 +162,7 @@ p4 尾巴（随 Slice 2 一起清）：
     - `packages/coding-agent` 定向 vitest（fixer 运行）：`preferred-providers`、`session-share`、`settings-manager`、`args`、`auth-login`、`auth-logout`、`oauth-selector`、`mcp-command`、`mcp-extension`、`settings-selector`、`interactive-mode-status`、`model-runtime-auth-options` 12 文件 302 用例通过；另跑 `bug-report`、`config-schemas`、`model-resolver`、`suite/regressions/7027-credential-refresh-hang` 等 20 多个文件通过。
     - `apps/p4` 定向（fixer 运行，带 Node 22 的 `getTestContext` 垫片）：`plugins/auth/test/pi-ai-texts.test.ts` 226/226 通过，`oauth-returns` 10/10、`redirect-catcher` 7/7，`plugins/backup/test/backup-settings.test.tsx` 6/6、`restore-card.stand-ins.test.tsx` 10/10、`callback-route` 8/8。
     - 未跑：依赖 Node ≥26 的 p4 测试（`test/command.test.ts`、`test/radius-provider` 已删、浏览器用例需 `CHROMIUM_BIN`）；p4 完整 `npm test`。
+    - `npm run build`（根）：通过（coding-agent 的 bundle 91 files / 9.7 MiB）；`cd apps/p4 && npm run build`：通过（dist 1625 files / 11710 KiB）。
 
 ## 进度日志
 
