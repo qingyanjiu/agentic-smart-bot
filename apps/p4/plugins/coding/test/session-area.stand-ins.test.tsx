@@ -7,17 +7,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import {
-	allow,
-	constant,
-	BACKGROUND_CONTEXT as context,
-	Locate,
-	type SessionId,
-	ThingPlace,
-} from "@earendil-works/p4/v1";
-import { DESKTOP, ids, PHONE } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import type { PaneId } from "@earendil-works/p4/v1/web/layout";
+import { allow, constant, BACKGROUND_CONTEXT as context, Locate, type SessionId, ThingPlace } from "@smart-bot/p4/v1";
+import { DESKTOP, ids, PHONE } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import type { PaneId } from "@smart-bot/p4/v1/web/layout";
 import { waitFor } from "@testing-library/dom";
 import { at, codingStandIns, DEPLOY_FIX, P3, PI, sessionPlace } from "../../../test/coding-stand-ins.tsx";
 import { pathTo } from "../../../test/page-tools.ts";
@@ -158,7 +151,7 @@ describe("a session area's thing", () => {
 			{
 				tree: {
 					workspace: ROOT,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [
 						{

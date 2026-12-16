@@ -58,7 +58,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "input: { defaults }, fixed: true }],",
 		replace:
 			"input: { defaults }, fixed: true }, " +
-			'{ kind: (await import("@earendil-works/p4/v1")).InstructionsKind, name: "Rules", input: {}, fixed: false }],',
+			'{ kind: (await import("@smart-bot/p4/v1")).InstructionsKind, name: "Rules", input: {}, fixed: false }],',
 		tests: PROJECT,
 		fails: "a new project comes with its Session defaults alone",
 	},

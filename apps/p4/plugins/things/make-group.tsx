@@ -3,7 +3,7 @@
 // group made: the sheet says why and Make gives way to a link to the group's page, so it is never made twice.
 
 import { Button, ButtonLink, Text } from "@earendil-works/elanor-react";
-import { type GroupId, RUNGS, type Rung, type WorkspaceId } from "@earendil-works/p4/v1";
+import { type GroupId, RUNGS, type Rung, type WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	GroupIcon,
 	PickRow,
@@ -15,8 +15,8 @@ import {
 	useNames,
 	useNarrowViewport,
 	useWorkspace,
-} from "@earendil-works/p4/v1/web";
-import { useDialog } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { useDialog } from "@smart-bot/p4/v1/web/kit";
 import { useRef, useState } from "react";
 import { NameInPlace } from "./add-thing.tsx";
 import { ErrorLine } from "./error-line.tsx";

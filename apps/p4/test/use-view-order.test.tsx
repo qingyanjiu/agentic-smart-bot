@@ -1,14 +1,14 @@
 // The view order on the page (`use-view-order.ts`) and a workspace's row facts: the order reads the workspace's `info`
 // (its kind and what it opens with), never its `activity`, so a turn's facts (when last touched, what it asks of its
 // viewers) make no new pick: the page host and an app's `HostedView`, keyed on the pick, render nothing again. Run with
-// `node --import @earendil-works/p4/v1/testing/page` (testing.md, "The page, stand-ins").
+// `node --import @smart-bot/p4/v1/testing/page` (testing.md, "The page, stand-ins").
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, plugin, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPlace } from "@earendil-works/p4/v1/testing/page";
-import { useWorkspace, workspaceView } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, defineFacet, plugin, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace } from "@smart-bot/p4/v1/testing/page";
+import { useWorkspace, workspaceView } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { useViewOrder, type ViewPick } from "../src/things/use-view-order.ts";
@@ -20,7 +20,7 @@ const webshop = ids.workspace("webshop");
 /** Pi > webshop, a project with a workspace view any place has. */
 const TREE: StandInPlace = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [
 		{ workspace: webshop, kind: ids.kind("pi.coding.project"), name: "webshop", facts: { attention: "none" } },

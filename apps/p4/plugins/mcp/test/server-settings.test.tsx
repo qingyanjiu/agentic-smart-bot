@@ -6,18 +6,18 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import type { AttemptId } from "@earendil-works/p4/v1/auth";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { constant, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import type { AttemptId } from "@smart-bot/p4/v1/auth";
+import { ids } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
 	type StandInValue,
 	standIn,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { componentOf, useThing } from "@earendil-works/p4/v1/web";
-import { SignInForm, type SignInFormProps } from "@earendil-works/p4/v1/web/auth";
+} from "@smart-bot/p4/v1/testing/page";
+import { componentOf, useThing } from "@smart-bot/p4/v1/web";
+import { SignInForm, type SignInFormProps } from "@smart-bot/p4/v1/web/auth";
 import { waitFor } from "@testing-library/dom";
 import { McpServerKind, type McpStatus, type McpTool, type McpTransport } from "../contract.ts";
 import { messages } from "../messages.ts";
@@ -54,7 +54,7 @@ describe("an MCP server's tools on the page", () => {
 				builtIns: ["things"],
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Pi",
 					things: [{ thing: server, kind: McpServerKind.name, name: "Files", ticks: ["read"] }],
 				},
@@ -135,7 +135,7 @@ async function editable(
 			builtIns: ["things"],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [{ thing: server, kind: McpServerKind.name, name: "Files", ticks }],
 			},

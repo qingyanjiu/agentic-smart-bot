@@ -1,17 +1,18 @@
 // One pi-ai provider's chat models on the server (`ProviderCatalog`), shared by every account of it.
-// pi-ai's shipped models are merged with pi.dev's catalog, saved in the server's cache directory. The object goes live
-// only once it read the saved catalog, so no holder reads the shipped models while a saved catalog would change them;
-// a provider whose module won't load is told as data, its next registry entry tried again. Catalogs are checked only while the server fetches them
-// (`ServerRuntime.modelCatalogOrigin`; `null` in tests: the shipped models and the saved file, nothing refreshed).
+// pi-ai's shipped models are merged with the live catalog fetched from the configured origin, saved in the server's
+// cache directory. The object goes live only once it read the saved catalog, so no holder reads the shipped models
+// while a saved catalog would change them; a provider whose module won't load is told as data, its next registry entry
+// tried again. Catalogs are checked only while the server fetches them (`ServerRuntime.modelCatalogOrigin`,
+// `P4_MODEL_CATALOG`'s origin; `null` otherwise: the shipped models and the saved file, nothing refreshed).
 //
 // A check runs once the last refresh is older than four hours, then every four hours while the object is held: nothing
 // refreshes a provider nobody holds. The time shown (`refreshedAt`) moves only once the file holds the answer. A failed
 // check keeps the file and the time shown; the next comes after a quarter of an hour while there is no catalog at all,
 // else after the usual four hours. A person's Refresh checks at once, one check at a time with the schedule's.
 //
-// pi.dev's catalog is used only when it is newer than the shipped models (its `Last-Modified` after the built-in data's
-// generation, read from pi-ai's manifest alone): a catalog saved before an update that shipped newer data never
-// overrides it. An absent catalog is saved as an empty one published when pi.dev said so.
+// The fetched catalog is used only when it is newer than the shipped models (its `Last-Modified` after the built-in
+// data's generation, read from pi-ai's manifest alone): a catalog saved before an update that shipped newer data never
+// overrides it. An absent catalog is saved as an empty one published when the origin said so.
 
 import { join } from "node:path";
 import {
@@ -29,13 +30,13 @@ import {
 	sleep,
 	type Writable,
 	withCancel,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	getBuiltinModelDataGeneratedAt,
 	isModelType,
 	type ModelsStoreEntry,
 	ServerRuntime,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import { CatalogCache } from "./catalog-cache.ts";
 import { type ModelProviderType, ModelProviderTypes } from "./contract.server.ts";
 import type { ModelInfo, ModelsRefreshedAt, ProviderTypeId } from "./contract.ts";

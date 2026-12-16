@@ -1,4 +1,4 @@
-// The harness plugin's contract (`@earendil-works/p4/v1/harness`, target §9): conversations' names, places and models,
+// The harness plugin's contract (`@smart-bot/p4/v1/harness`, target §9): conversations' names, places and models,
 // and who sent an input. Data only; browser-safe (Durable's types only, nothing of Durable loads).
 
 import {
@@ -21,11 +21,11 @@ import {
 	TypedPath,
 	union,
 	unknown,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import type { MentionTypeName } from "@earendil-works/p4/v1/mentions";
-import type { ModelId, ProviderId } from "@earendil-works/p4/v1/providers";
-import type { ConversationId, InputEntry, UserInput } from "@earendil-works/pi-durable";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import type { MentionTypeName } from "@smart-bot/p4/v1/mentions";
+import type { ModelId, ProviderId } from "@smart-bot/p4/v1/providers";
+import type { ConversationId, InputEntry, UserInput } from "@smart-bot/pi-durable";
 import { senderText } from "./own.ts";
 import { harnessPlugin } from "./plugin.ts";
 

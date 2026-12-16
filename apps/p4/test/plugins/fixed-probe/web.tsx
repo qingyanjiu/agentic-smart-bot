@@ -1,8 +1,8 @@
 // The fixed things' page fixtures on the page: the crew's look with its fixed things' line, the bare workspace's
 // without one, and the fixtures' texts.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { FolderIcon, workspacePage } from "@earendil-works/p4/v1/web";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { FolderIcon, workspacePage } from "@smart-bot/p4/v1/web";
 import { Bare, Crew, label } from "./contract.ts";
 import { fixedProbePlugin } from "./plugin.ts";
 

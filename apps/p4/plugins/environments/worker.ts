@@ -16,8 +16,8 @@ import {
 	type KindName,
 	type RegistryTable,
 	type ThingId,
-} from "@earendil-works/p4/v1";
-import { conversationKey } from "@earendil-works/p4/v1/harness";
+} from "@smart-bot/p4/v1";
+import { conversationKey } from "@smart-bot/p4/v1/harness";
 import {
 	Connection,
 	type ConversationId,
@@ -28,7 +28,7 @@ import {
 	type PromptSection,
 	piEnvDaemons,
 	RemoteExecutionEnv,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import {
 	type HarnessLocation,
 	type HarnessPart,
@@ -36,7 +36,7 @@ import {
 	SessionHarness,
 	shownText,
 	thingHarness,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import { MachineV1, ThisDevice } from "./contract.ts";
 import {
 	type MachineEnvironment,

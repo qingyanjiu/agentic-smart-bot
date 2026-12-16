@@ -13,11 +13,11 @@ import {
 	type P4Principal,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing, Things } from "@earendil-works/p4/v1/server";
-import type { MachineKeep } from "@earendil-works/p4/v1/server/environments";
-import { person, type TestServer, testServer, thingsStore, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing, Things } from "@smart-bot/p4/v1/server";
+import type { MachineKeep } from "@smart-bot/p4/v1/server/environments";
+import { person, type TestServer, testServer, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { downloadPath, pagePath, uploadPath } from "../own.ts";
 import { filesRoute } from "../spot.ts";

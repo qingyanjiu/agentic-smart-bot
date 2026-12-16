@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Writable } from "node:stream";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { esbuildBuild } from "@earendil-works/chord/plugins";
+import { esbuildBuild } from "@smart-bot/chord/plugins";
 import { stop } from "esbuild";
 import { BaseCodeChanges, codeOf } from "../src/base-code-changes.ts";
 

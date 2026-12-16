@@ -6,10 +6,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { useWorkspace } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { useWorkspace } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 
@@ -60,7 +60,7 @@ describe("a page stand-in's frames", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [{ workspace: webshop, kind: ids.kind("pi.coding.project"), name: "webshop" }],
 				},

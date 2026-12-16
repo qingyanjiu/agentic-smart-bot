@@ -18,9 +18,9 @@ import {
 	type TableItem,
 	type ThingId,
 	until,
-} from "@earendil-works/p4/v1";
-import { ThingInterfaces, thingInterface, thingServer, workspaceServer } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ThingInterfaces, thingInterface, thingServer, workspaceServer } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { type World, world } from "./world.ts";
 
 const testNames = plugin("test");

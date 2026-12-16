@@ -2,7 +2,7 @@
 // A method neither the model nor a kind's stand-in answers is answered by the test's `answers`, refused where they give
 // none, naming the call: a test states what each call it causes answers.
 
-import type { Context, JsonValue } from "@earendil-works/p4/v1";
+import type { Context, JsonValue } from "@smart-bot/p4/v1";
 
 /** One method call the page made: the object's contract, its params, the method and its arguments. */
 export type StandInCall = {

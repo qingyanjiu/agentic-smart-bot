@@ -41,7 +41,7 @@ async function writeBenchPlugin(root: string, n: number, label: string): Promise
 	await writeFile(
 		join(dir, "worker.ts"),
 		[
-			'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
+			'import { constant, defineFacet, local, str } from "@smart-bot/chord";',
 			`const Item = local("bench.p${n}", { version: 1, params: {}, members: { label: str() } });`,
 			`export default defineFacet((host) => host.serve(Item, () => ({ label: constant(${JSON.stringify(label)}) })));`,
 		].join("\n"),
@@ -58,7 +58,7 @@ function summary(values: readonly number[]): string {
 const root = await mkdtemp(join(tmpdir(), "chord-bench-rollout-"));
 await cp(FIXTURES, root, { recursive: true });
 for (let n = 1; n < PLUGINS; n++) await writeBenchPlugin(root, n, "v0");
-const modules = { "@earendil-works/chord": chord };
+const modules = { "@smart-bot/chord": chord };
 const plugins = createPlugins(
 	{ roots: [root], kinds: { worker: { platform: "node", hostPackages: Object.keys(modules) } }, onError: () => {} },
 	context,

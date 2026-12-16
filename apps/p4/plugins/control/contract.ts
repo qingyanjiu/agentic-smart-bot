@@ -1,4 +1,4 @@
-// The control plugin's contract (`@earendil-works/p4/v1/control`): the owner's live view of plugins and Apply.
+// The control plugin's contract (`@smart-bot/p4/v1/control`): the owner's live view of plugins and Apply.
 // Data only: each plugin's state and the chip's status are worked out on the server by the one rule (failed wins over
 // changed; a failure counts only while it is a running host's current one).
 
@@ -21,7 +21,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { controlPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations-de`).

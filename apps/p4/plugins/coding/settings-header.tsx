@@ -2,9 +2,9 @@
 // end.
 
 import { IconButton } from "@earendil-works/elanor-react";
-import type { PathRow } from "@earendil-works/p4/v1";
-import { CloseIcon, SettingsPath, type SettingsTarget, useMessages } from "@earendil-works/p4/v1/web";
-import { TitleBarTitle } from "@earendil-works/p4/v1/web/chrome";
+import type { PathRow } from "@smart-bot/p4/v1";
+import { CloseIcon, SettingsPath, type SettingsTarget, useMessages } from "@smart-bot/p4/v1/web";
+import { TitleBarTitle } from "@smart-bot/p4/v1/web/chrome";
 import styles from "./coding.module.css";
 import { HeaderItem } from "./main-header.tsx";
 import { messages } from "./messages.ts";

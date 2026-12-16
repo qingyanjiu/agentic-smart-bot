@@ -3,7 +3,7 @@
 // owner flag is everyone's to see, so the pages' heads say it, not this part. A page showing both holds the person once
 // (`PersonHeld`), so the one hold follows the groups from its first answer whichever part renders first.
 
-import type { Person, PersonGroup, PersonId } from "@earendil-works/p4/v1";
+import type { Person, PersonGroup, PersonId } from "@smart-bot/p4/v1";
 import {
 	GroupIcon,
 	type Held,
@@ -18,8 +18,8 @@ import {
 	usePerson,
 	useTargetNames,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { useAllPeople } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { useAllPeople } from "@smart-bot/p4/v1/web/kit";
 import { createContext, memo, type ReactNode, useContext, useMemo } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { page } from "./page-messages.ts";

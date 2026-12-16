@@ -22,7 +22,7 @@ import {
 	Translations,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type Held,
 	PageConnection,
@@ -40,8 +40,8 @@ import {
 	useThing,
 	useWatch,
 	useWorkspace,
-} from "@earendil-works/p4/v1/web";
-import { PageRoot, useRoute } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { PageRoot, useRoute } from "@smart-bot/p4/v1/web/kit";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { BellKind, messages, PARTIAL } from "./contract.ts";
 import { FreshProbe, IdentityProbe, LoopsProbe } from "./identity.tsx";

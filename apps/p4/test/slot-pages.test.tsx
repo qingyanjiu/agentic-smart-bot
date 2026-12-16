@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import type { PageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import type { PageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { useLayoutEffect, useState } from "react";
 import { openedAsAnna, remount } from "./slot-pages.tsx";

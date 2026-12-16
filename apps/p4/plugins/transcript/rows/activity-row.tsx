@@ -6,7 +6,7 @@
 // the design's own sign of a working agent.
 
 import { Ticker } from "@earendil-works/elanor-react";
-import type { EpochMs, SessionId, TableItem } from "@earendil-works/p4/v1";
+import type { EpochMs, SessionId, TableItem } from "@smart-bot/p4/v1";
 import {
 	type AssistantMessage,
 	BuildIcon,
@@ -15,7 +15,7 @@ import {
 	useMessages,
 	useMessageText,
 	useRegistry,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import {
 	memo,
 	type ReactElement,

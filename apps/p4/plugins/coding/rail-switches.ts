@@ -1,8 +1,8 @@
 // The rail's things switch (target §20, "The rail"): whether the tree shows each level's things too (off at first).
 // Kept per person on this device, in a stored page slot.
 
-import { bool, obj } from "@earendil-works/p4/v1";
-import { usePageSlot } from "@earendil-works/p4/v1/web";
+import { bool, obj } from "@smart-bot/p4/v1";
+import { usePageSlot } from "@smart-bot/p4/v1/web";
 import type { RailSwitches } from "./rail-model.ts";
 import { codingWeb } from "./web-plugin.ts";
 

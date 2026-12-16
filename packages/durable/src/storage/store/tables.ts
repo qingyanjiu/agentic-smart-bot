@@ -3,8 +3,8 @@
 // value can be (`0` for an absent owner, which is never an id; `""` for an absent request id, which the Session never
 // lets be empty).
 
-import { defineTable, evolveTable, int, json, str, unknown } from "@earendil-works/chord";
-import type { JsonValue } from "@earendil-works/chord/json";
+import { defineTable, evolveTable, int, json, str, unknown } from "@smart-bot/chord";
+import type { JsonValue } from "@smart-bot/chord/json";
 import type { ConversationRecord, EntryRecord, SubmissionRecord, TaskRecord } from "../../types.ts";
 
 /** A record as one `json(...)` cell. */

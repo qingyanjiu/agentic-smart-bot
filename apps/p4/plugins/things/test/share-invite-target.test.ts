@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@smart-bot/p4/v1/testing";
 import { press } from "../../../test/page-tools.ts";
 import { holder } from "./share-page.ts";
 

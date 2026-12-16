@@ -1,9 +1,8 @@
-import type { TelemetrySpan } from "@earendil-works/pi-telemetry";
+import type { TelemetrySpan } from "@smart-bot/pi-telemetry";
 import type { AnthropicOptions } from "./api/anthropic-messages.ts";
 import type { AzureOpenAIResponsesOptions } from "./api/azure-openai-responses.ts";
 import type { BedrockOptions } from "./api/bedrock-converse-stream.ts";
 import type { GoogleOptions } from "./api/google-generative-ai.ts";
-import type { GoogleInteractionsOptions } from "./api/google-interactions.ts";
 import type { GoogleVertexOptions } from "./api/google-vertex.ts";
 import type { MistralOptions } from "./api/mistral-conversations.ts";
 import type { OpenAICodexResponsesOptions } from "./api/openai-codex-responses.ts";
@@ -74,7 +73,6 @@ export type KnownApi =
 	| "bedrock-converse-stream"
 	| "google-generative-ai"
 	| "google-vertex"
-	| "google-interactions"
 	| "pi-messages";
 
 export type Api = KnownApi | (string & {});
@@ -97,7 +95,6 @@ export type KnownProvider =
 	| "ant-ling"
 	| "anthropic"
 	| "google"
-	| "google-ai-ultra"
 	| "google-vertex"
 	| "openai"
 	| "azure"
@@ -311,7 +308,6 @@ export interface ApiOptionsMap {
 	"azure-openai-responses": AzureOpenAIResponsesOptions;
 	"google-generative-ai": GoogleOptions;
 	"google-vertex": GoogleVertexOptions;
-	"google-interactions": GoogleInteractionsOptions;
 	"mistral-conversations": MistralOptions;
 	"bedrock-converse-stream": BedrockOptions;
 	"pi-messages": PiMessagesOptions;
@@ -802,7 +798,7 @@ export type ConstrainedSamplingConfig =
 
 /**
  * A tool the model may call. `parameters` is the JSON Schema of its arguments: pi-schema's builders (which also type
- * the arguments, see `Static` in `@earendil-works/pi-schema`), TypeBox schemas, or any JSON Schema object.
+ * the arguments, see `Static` in `@smart-bot/pi-schema`), TypeBox schemas, or any JSON Schema object.
  */
 export interface Tool<TParameters extends object = object> {
 	name: string;

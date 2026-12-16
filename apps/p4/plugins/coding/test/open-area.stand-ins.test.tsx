@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context, sessionOf, type ThingId } from "@earendil-works/p4/v1";
-import { DESKTOP, ids, PHONE } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, standIn } from "@earendil-works/p4/v1/testing/page";
+import { constant, BACKGROUND_CONTEXT as context, sessionOf, type ThingId } from "@smart-bot/p4/v1";
+import { DESKTOP, ids, PHONE } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, standIn } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { at, codingStandIns, DEPLOY_FIX, P3, PI, sessionModels } from "../../../test/coding-stand-ins.tsx";
 import { type ConversationStandIn, conversationStandIn } from "../../../test/conversation-stand-in.ts";

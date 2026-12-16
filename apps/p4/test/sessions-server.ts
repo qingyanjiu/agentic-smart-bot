@@ -25,17 +25,11 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import {
-	OneThing,
-	ServerRuntime,
-	type WorkerRunner,
-	WorkerRunners,
-	WorkerRunnerWraps,
-} from "@earendil-works/p4/v1/server";
-import { AgentKind, type AgentThingId, SessionStart, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { builtInPlugin, ids, type KindServer, pluginFacet, thingsStore, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing, ServerRuntime, type WorkerRunner, WorkerRunners, WorkerRunnerWraps } from "@smart-bot/p4/v1/server";
+import { AgentKind, type AgentThingId, SessionStart, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { builtInPlugin, ids, type KindServer, pluginFacet, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import fauxServer from "../src/api/v1/testing/faux-model-provider/server.ts";
 import type { ThingsHost } from "../src/api/v1/testing/things-host.ts";
 import { usedRunner } from "../src/server.ts";

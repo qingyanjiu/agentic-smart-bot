@@ -8,8 +8,8 @@
 // only where that refuses (a guest of the session sees a thing coming down to it).
 
 import { Button, ButtonLink, FileCard } from "@earendil-works/elanor-react";
-import type { JsonValue, KindName, ManagedRow, ThingId, WorkspaceId } from "@earendil-works/p4/v1";
-import { ThingPlace } from "@earendil-works/p4/v1";
+import type { JsonValue, KindName, ManagedRow, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
+import { ThingPlace } from "@smart-bot/p4/v1";
 import {
 	ErrorLine,
 	type Hold,
@@ -20,8 +20,8 @@ import {
 	useLocate,
 	useMessages,
 	useNames,
-} from "@earendil-works/p4/v1/web";
-import { type CardCall, type ToolCard, useSessionSide } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web";
+import { type CardCall, type ToolCard, useSessionSide } from "@smart-bot/p4/v1/web/transcript";
 import { messages } from "./messages.ts";
 import styles from "./open-card.module.css";
 import { detailsOf, openForAsker, thingArgument } from "./open-shown.ts";

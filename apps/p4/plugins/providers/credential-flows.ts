@@ -2,9 +2,9 @@
 // The provider is loaded when a sign-in starts. Its failures are pi-ai's (`failures: "pi-ai"`): Auth passes on
 // only what its table of them keeps, so a provider's answer never reaches the person's page.
 
-import type { Credential, JsonValue, MessageData, Provider } from "@earendil-works/p4/v1";
-import type { FlowName } from "@earendil-works/p4/v1/auth";
-import type { CredentialFlow, CredentialMethod } from "@earendil-works/p4/v1/server/auth";
+import type { Credential, JsonValue, MessageData, Provider } from "@smart-bot/p4/v1";
+import type { FlowName } from "@smart-bot/p4/v1/auth";
+import type { CredentialFlow, CredentialMethod } from "@smart-bot/p4/v1/server/auth";
 import { messages } from "./messages.ts";
 import { ModelProviderStore } from "./own.server.ts";
 

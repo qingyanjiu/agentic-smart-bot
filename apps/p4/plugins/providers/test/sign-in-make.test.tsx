@@ -3,12 +3,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import type { FlowName } from "@earendil-works/p4/v1/auth";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { componentOf } from "@earendil-works/p4/v1/web";
-import { SignInForm } from "@earendil-works/p4/v1/web/auth";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import type { FlowName } from "@smart-bot/p4/v1/auth";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { componentOf } from "@smart-bot/p4/v1/web";
+import { SignInForm } from "@smart-bot/p4/v1/web/auth";
 import { waitFor } from "@testing-library/dom";
 import { signInMake } from "../sign-in-make.tsx";
 

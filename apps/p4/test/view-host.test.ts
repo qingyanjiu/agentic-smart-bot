@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@smart-bot/p4/v1/testing";
 
 describe("the view host's provider", { skip: BROWSER_SKIP }, () => {
 	it("gets the call of a part below it, a replace as its open, and the address stays", async () => {

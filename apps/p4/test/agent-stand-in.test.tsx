@@ -20,11 +20,11 @@ import {
 	type Source,
 	sessionOf,
 	until,
-} from "@earendil-works/p4/v1";
-import type { ConversationKey, InputAuthor, Location } from "@earendil-works/p4/v1/harness";
-import { AgentKind, ConversationChoice, type ConversationInfo, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, ROOT_CONVERSATION, type TestServer, testServer, thingsStore } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1";
+import type { ConversationKey, InputAuthor, Location } from "@smart-bot/p4/v1/harness";
+import { AgentKind, ConversationChoice, type ConversationInfo, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, ROOT_CONVERSATION, type TestServer, testServer, thingsStore } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { agentOf, agentRow, agentsStandIn, reportedRow } from "./agent-stand-in.ts";
 import { TranscriptAnswer } from "./plugins/transcript-answer/contract.ts";
 import { asAgents } from "./sessions-server.ts";
@@ -138,7 +138,7 @@ describe("a session's agent thing on stand-ins, against a real server's", () => 
 			{
 				tree: {
 					workspace: ids.workspace("pi"),
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [
 						{ workspace: SESSION, kind: SessionWorkspace.name, name: "Deploy fix", things: [agentRow(SESSION)] },

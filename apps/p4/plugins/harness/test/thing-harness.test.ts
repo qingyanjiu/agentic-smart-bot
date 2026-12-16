@@ -15,8 +15,8 @@ import {
 	type HostError,
 	type P4Principal,
 	type PluginFacet,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { Device, Remote } from "../../../test/things/devices.ts";
 import { Board, Defaults } from "../../../test/things/kinds.ts";
 import { workerBase } from "../../../test/things/worker-base.ts";

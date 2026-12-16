@@ -23,7 +23,7 @@ import {
 	type Tx,
 	uuidv7,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { Reads } from "./caches.ts";
 import { THINGS } from "./callers.ts";
 import {

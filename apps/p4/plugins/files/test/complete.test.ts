@@ -11,9 +11,9 @@ import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { checkValue, BACKGROUND_CONTEXT as context, type FolderPath } from "@earendil-works/p4/v1";
-import { type ExecutionEnv, NodeExecutionEnv } from "@earendil-works/p4/v1/server";
-import type { MachineHost } from "@earendil-works/p4/v1/server/environments";
+import { checkValue, BACKGROUND_CONTEXT as context, type FolderPath } from "@smart-bot/p4/v1";
+import { type ExecutionEnv, NodeExecutionEnv } from "@smart-bot/p4/v1/server";
+import type { MachineHost } from "@smart-bot/p4/v1/server/environments";
 import { COMPLETE_ENTRIES, COMPLETE_MAX, COMPLETE_MS, completeIn } from "../complete.ts";
 import { FilesCompleted } from "../contract.ts";
 

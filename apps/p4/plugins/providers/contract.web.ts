@@ -1,11 +1,11 @@
-// The providers plugin's page contract (`@earendil-works/p4/v1/web/providers`, target §14, §18).
+// The providers plugin's page contract (`@smart-bot/p4/v1/web/providers`, target §14, §18).
 // Its tokens' components are the web facet's, so a live apply changes them on every open page. `useSessionModels`
 // holds each provider's `ModelProviderModels` once for the page, shared across sessions and components, and answers a
 // hold's states, so a reader says a refusal or a failure instead of waiting for good.
 
-import type { Context, WorkspaceId } from "@earendil-works/p4/v1";
-import type { ModelChoice } from "@earendil-works/p4/v1/harness";
-import { plugin, type ReadData, useHeld, useHeldEach, useMessages } from "@earendil-works/p4/v1/web";
+import type { Context, WorkspaceId } from "@smart-bot/p4/v1";
+import type { ModelChoice } from "@smart-bot/p4/v1/harness";
+import { plugin, type ReadData, useHeld, useHeldEach, useMessages } from "@smart-bot/p4/v1/web";
 import { type Ref as ReactRef, useMemo, useState } from "react";
 import {
 	type ListedProvider,

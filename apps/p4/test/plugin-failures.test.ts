@@ -14,9 +14,9 @@ import {
 	type LoadedScript,
 	type ReloadReport,
 	type RunningHost,
-} from "@earendil-works/p4/v1";
-import { type PluginScript, runsAll } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { type PluginScript, runsAll } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { failedPlugins } from "../src/failure-lines.ts";
 import { PluginFailures } from "../src/plugin-failures.ts";
 import { recording } from "./observer.ts";

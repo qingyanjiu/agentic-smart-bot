@@ -8,15 +8,9 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	sessionOf,
-	type ThingId,
-	Workspace,
-	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, sessionOf, type ThingId, Workspace, type WorkspaceId } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { makeThing, makeWorkspace, Things } from "@smart-bot/p4/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -28,8 +22,8 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/p4/v1/worker";
 
 let t: TestServer;
 let h: TestHarness;

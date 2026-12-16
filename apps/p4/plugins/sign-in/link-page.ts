@@ -5,9 +5,9 @@
 // It is plain HTML before any sign-in (no page bundle), so it links the page's own stylesheets and the provider's
 // `link.css`: the CSP allows stylesheets only from the origin, no inline style.
 
-import { type Ctx, type P4Principal, type PersonId, SIGN_IN_STORAGE } from "@earendil-works/p4/v1";
-import type { HttpResponse, HttpRoute } from "@earendil-works/p4/v1/server";
-import { People, type RefusalReason } from "@earendil-works/p4/v1/server";
+import { type Ctx, type P4Principal, type PersonId, SIGN_IN_STORAGE } from "@smart-bot/p4/v1";
+import type { HttpResponse, HttpRoute } from "@smart-bot/p4/v1/server";
+import { People, type RefusalReason } from "@smart-bot/p4/v1/server";
 import { messages } from "./messages.ts";
 
 /** The page's storage key, as script text. */

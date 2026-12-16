@@ -81,12 +81,12 @@ const SHIMS: Plugin = {
 	name: "host-bridge-shims",
 	setup(builder) {
 		const shims: Record<string, string> = {
-			"@earendil-works/p4/v1": `${HERE}shim-v1.ts`,
-			"@earendil-works/p4/v1/web": `${HERE}shim-v1-web.ts`,
+			"@smart-bot/p4/v1": `${HERE}shim-v1.ts`,
+			"@smart-bot/p4/v1/web": `${HERE}shim-v1-web.ts`,
 		};
 		// Go's regular expressions, which esbuild runs, take no flags.
 		// biome-ignore lint/complexity/useRegexLiterals: a literal wants the `u` flag, which Go's syntax refuses.
-		const filter = new RegExp("^@earendil-works/p4/v1(/web)?$");
+		const filter = new RegExp("^@smart-bot/p4/v1(/web)?$");
 		builder.onResolve({ filter }, (args) => ({ path: shims[args.path]! }));
 	},
 };

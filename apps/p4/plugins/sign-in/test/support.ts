@@ -5,8 +5,8 @@
 import { randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context, P4Principal, PluginFacet, SignInId } from "@earendil-works/p4/v1";
-import type { ServerRuntime } from "@earendil-works/p4/v1/server";
+import type { Context, P4Principal, PluginFacet, SignInId } from "@smart-bot/p4/v1";
+import type { ServerRuntime } from "@smart-bot/p4/v1/server";
 import { SIGNED_IN, serverCoreFacet } from "../../../test/base.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import signInServer from "../server.ts";

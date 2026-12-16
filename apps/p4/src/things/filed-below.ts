@@ -1,7 +1,7 @@
 // Workspace ids filed under each of their ancestors, from their lines' path texts (the World's watched workspaces):
 // what a change at a workspace reaches below it, by key, with no walk of the tree.
 
-import type { WorkspaceId } from "@earendil-works/p4/v1";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
 import type { Caches } from "./caches.ts";
 import { addTo, removeFrom } from "./keyed-sets.ts";
 import { pathOf } from "./tables.ts";

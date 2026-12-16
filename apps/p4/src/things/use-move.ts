@@ -3,14 +3,8 @@
 // and live) with the move options' offers there, and the move itself, through the `Workspace` the server checks it in.
 // A page asks; it never recomputes the rule.
 
-import {
-	type Context,
-	type KindName,
-	type P4Principal,
-	type WorkspaceId,
-	withAbortSignal,
-} from "@earendil-works/p4/v1";
-import { type Owned, useAction, useHeld, useHost, useRegistry } from "@earendil-works/p4/v1/web";
+import { type Context, type KindName, type P4Principal, type WorkspaceId, withAbortSignal } from "@smart-bot/p4/v1";
+import { type Owned, useAction, useHeld, useHost, useRegistry } from "@smart-bot/p4/v1/web";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { NO_READ } from "../api/v1/web/access.ts";
 import type { Moving } from "./contract.web.ts";

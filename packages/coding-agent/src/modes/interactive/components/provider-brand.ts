@@ -3,7 +3,7 @@
  * color. Selectors apply them to the selected row only.
  */
 
-import { foregroundAnsi, mixColors, parseColor, type TUI } from "@earendil-works/pi-tui";
+import { foregroundAnsi, mixColors, parseColor, type TUI } from "@smart-bot/pi-tui";
 import { theme } from "../theme/theme.ts";
 
 /** Colors `text` for animation time `elapsedMs`. */

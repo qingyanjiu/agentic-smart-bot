@@ -1,8 +1,8 @@
 // A call's opened step on the steps view's timeline (target §18, "Tool cards"), for the run's and a script's calls.
 
 import { Text } from "@earendil-works/elanor-react";
-import type { MessageData } from "@earendil-works/p4/v1";
-import { useMessages, useMessageText } from "@earendil-works/p4/v1/web";
+import type { MessageData } from "@smart-bot/p4/v1";
+import { useMessages, useMessageText } from "@smart-bot/p4/v1/web";
 import type { ReactNode } from "react";
 import { outputShown, type StepPart, type StepPlace, stepLines, timelineStatus } from "./call-step.ts";
 import type { StepCode, ToolCall } from "./contract.web.ts";

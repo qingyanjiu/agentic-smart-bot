@@ -5,8 +5,8 @@
 // program's input, lets it end for 2 s, then kills its process group, and waits for a start still under way, so no
 // program outlives its attempt. The tools are told also when the first attempt fails: they are not coming.
 
-import { awaitWithContext, type Context, invalid, type Problem, withCancel } from "@earendil-works/p4/v1";
-import type { Location } from "@earendil-works/p4/v1/harness";
+import { awaitWithContext, type Context, invalid, type Problem, withCancel } from "@smart-bot/p4/v1";
+import type { Location } from "@smart-bot/p4/v1/harness";
 import {
 	type ExecutionEnv,
 	McpClient,
@@ -18,9 +18,9 @@ import {
 	McpTimeoutError,
 	PipeTransport,
 	STATELESS_PROTOCOL_VERSION,
-} from "@earendil-works/p4/v1/worker";
-import type { MachineProcessStarter } from "@earendil-works/p4/v1/worker/environments";
-import type { OpenHarness } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker";
+import type { MachineProcessStarter } from "@smart-bot/p4/v1/worker/environments";
+import type { OpenHarness } from "@smart-bot/p4/v1/worker/harness";
 import type { McpStatus } from "./contract.ts";
 import type { FileServer } from "./file-config.ts";
 import { FIRST_PAUSE_MS, followTools, type Listing, owned, pauseAfter } from "./mcp-session.ts";

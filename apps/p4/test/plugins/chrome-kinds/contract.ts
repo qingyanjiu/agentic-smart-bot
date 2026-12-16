@@ -3,7 +3,7 @@
 // front beside the navigation and its poster taking the whole page; and a tag kind with no view and no interface, which
 // opens in its Settings face.
 
-import { str } from "@earendil-works/p4/v1";
+import { str } from "@smart-bot/p4/v1";
 import { chromeKindsPlugin } from "./plugin.ts";
 
 /** A message of the fixtures (the chrome renders the views' titles). */

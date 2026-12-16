@@ -16,11 +16,11 @@ import {
 	until,
 	uuidv7,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import type { ProviderId } from "@earendil-works/p4/v1/providers";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
-import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import type { ProviderId } from "@smart-bot/p4/v1/providers";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
+import { AgentConversation, AgentKind, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	callAnswer,
 	ids,
@@ -32,8 +32,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/testing";
+import type { ConversationView, EntryRecord } from "@smart-bot/p4/v1/web";
 
 let t: TestServer;
 let owner: PagePerson;

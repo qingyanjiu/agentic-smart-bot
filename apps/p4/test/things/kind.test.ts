@@ -22,7 +22,7 @@ import {
 	type ThingKind,
 	tickMapping,
 	ticksOf,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 
 const testNames = plugin("test");
 

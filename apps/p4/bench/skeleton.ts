@@ -23,7 +23,7 @@ import { cp, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import type { ApplyAnswer } from "@earendil-works/p4/v1/server";
+import type { ApplyAnswer } from "@smart-bot/p4/v1/server";
 import { COMMAND } from "../src/install.ts";
 import { askServer, type Reply, type ServerAnswer } from "../src/local-socket.ts";
 import { childrenOf, PROBE } from "../test/support.ts";

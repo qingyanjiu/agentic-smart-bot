@@ -1,9 +1,9 @@
 // A tool call as its card sees it (target §18, "Tool cards"): from Durable's live slot while it runs, then its result.
 // How it ended comes from the result's last diagnostic: `interrupted` (a restart cut it) counts as an error.
 
-import type { JsonObject, JsonValue, MessageData, SessionId, TableItem } from "@earendil-works/p4/v1";
-import type { ImageReference } from "@earendil-works/p4/v1/sessions";
-import type { EntryRecord } from "@earendil-works/p4/v1/web";
+import type { JsonObject, JsonValue, MessageData, SessionId, TableItem } from "@smart-bot/p4/v1";
+import type { ImageReference } from "@smart-bot/p4/v1/sessions";
+import type { EntryRecord } from "@smart-bot/p4/v1/web";
 import type {
 	CallStatus,
 	CardArgs,

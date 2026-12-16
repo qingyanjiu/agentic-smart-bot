@@ -27,10 +27,10 @@ import {
 	type Workspace,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
-import type { Location, ModelChoice } from "@earendil-works/p4/v1/harness";
-import type { ProviderRows } from "@earendil-works/p4/v1/providers";
-import { AgentConversation, type SendPart, SessionWorkspace, type WhenBusy } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import type { Location, ModelChoice } from "@smart-bot/p4/v1/harness";
+import type { ProviderRows } from "@smart-bot/p4/v1/providers";
+import { AgentConversation, type SendPart, SessionWorkspace, type WhenBusy } from "@smart-bot/p4/v1/sessions";
 import {
 	ErrorLine,
 	type Held,
@@ -44,8 +44,8 @@ import {
 	usePageSlot,
 	useWatch,
 	useWorkspace,
-} from "@earendil-works/p4/v1/web";
-import { ModelPicker, type SessionModelsHold, useSessionModels } from "@earendil-works/p4/v1/web/providers";
+} from "@smart-bot/p4/v1/web";
+import { ModelPicker, type SessionModelsHold, useSessionModels } from "@smart-bot/p4/v1/web/providers";
 import {
 	FirstLogin,
 	LocationPicker,
@@ -53,8 +53,8 @@ import {
 	useMainConversation,
 	useNearestDefaults,
 	useSessionAgent,
-} from "@earendil-works/p4/v1/web/sessions";
-import { AttachDrop, Composer, type ComposerHandle, type FilesAtSend } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web/sessions";
+import { AttachDrop, Composer, type ComposerHandle, type FilesAtSend } from "@smart-bot/p4/v1/web/transcript";
 import {
 	type RefObject,
 	useCallback,

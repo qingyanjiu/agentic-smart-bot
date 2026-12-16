@@ -18,7 +18,7 @@ import {
 	type Tx,
 	untilAborted,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { type RunningCalls, untilQuiet } from "./calls.ts";
 import type { ServerHooks } from "./hooks.ts";
 import {

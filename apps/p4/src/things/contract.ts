@@ -5,7 +5,7 @@
 // `workspace.ts`; the store's and the index's objects are server only (`contract.server.ts`).
 //
 // Import order: `/v1` is the entry. It re-exports this module, and this module imports `/v1`, so importing this
-// file before `@earendil-works/p4/v1` throws a `ReferenceError` (a name used before the cycle initialized it). Plugin
+// file before `@smart-bot/p4/v1` throws a `ReferenceError` (a name used before the cycle initialized it). Plugin
 // authors import only `/v1`; the things layer's tests (`test/things/`) import `/v1` first (testing.md).
 
 import {
@@ -37,7 +37,7 @@ import {
 	unknown,
 	type ViewId,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { InviteId } from "./people.ts";
 import { thingsPlugin } from "./plugin.ts";
 
@@ -243,7 +243,7 @@ export const NO_GROUP = "" as GroupId;
 /** No thing: a param's when none is asked (`ShareList`'s, `PartyInherited`'s and `InvitePreview`'s `thing`). */
 export const NO_THING = "" as ThingId;
 
-/** No workspace: a param's when none is asked (`TargetNames`' `at`); `Workspace`'s `""` is Pi (`PI_WORKSPACE`). */
+/** No workspace: a param's when none is asked (`TargetNames`' `at`); `Workspace`'s `""` is Pi (`SMART_BOT_WORKSPACE`). */
 export const NO_WORKSPACE = "" as WorkspaceId;
 
 /** No person: an invite's `redeemedBy` while no new person waits on it, a list's asker that is no person. */

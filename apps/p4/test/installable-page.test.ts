@@ -8,8 +8,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, type OpenedPage, openPage, owner, PHONE } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, type OpenedPage, openPage, owner, PHONE } from "@smart-bot/p4/v1/testing";
 
 /**
  * What the worker kept: "kept" once it holds the page, the base bundle the page names and the tokens, else what is

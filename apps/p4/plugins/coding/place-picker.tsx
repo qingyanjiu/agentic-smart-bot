@@ -3,8 +3,8 @@
 // so the places below the root and their changes reach the page only then.
 
 import { Button, Stack } from "@earendil-works/elanor-react";
-import { type KindName, matchesWords, Pi, type WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { type KindName, matchesWords, Pi, type WorkspaceId } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	CheckIcon,
 	ChoiceRow,
@@ -20,7 +20,7 @@ import {
 	useRolePlaces,
 	useWorkspace,
 	type WholeHold,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useMemo, useState } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

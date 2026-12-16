@@ -15,7 +15,7 @@
 // the open archive lists by the topmost of them only (a line below it reaches no list the topmost doesn't):
 // O(topmost changed lines × open lists × depth), and its other changes by key.
 
-import type { PartyKey, PersonId, ThingId, ThingOrWorkspaceId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { PartyKey, PersonId, ThingId, ThingOrWorkspaceId, WorkspaceId } from "@smart-bot/p4/v1";
 import type { WorkspaceLine } from "./caches.ts";
 import { addTo, removeFrom } from "./keyed-sets.ts";
 import { pathOf } from "./tables.ts";

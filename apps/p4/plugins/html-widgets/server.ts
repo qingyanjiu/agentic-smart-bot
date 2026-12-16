@@ -19,7 +19,7 @@ import {
 	type Self,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	Gives,
 	Http,
@@ -28,8 +28,8 @@ import {
 	ServerRuntime,
 	thingServer,
 	WorkspaceKindOf,
-} from "@earendil-works/p4/v1/server";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
+} from "@smart-bot/p4/v1/server";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
 import { type FrameRow, type VersionRow, type WidgetErrors, WidgetId, WidgetKind } from "./contract.ts";
 import { framedPage, frameHeaders } from "./frame.ts";
 import { OpenFrames, serveOpenFrames } from "./frames.ts";

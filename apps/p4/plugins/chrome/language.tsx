@@ -1,9 +1,9 @@
 // The person's language editor, listing languages offered by installed catalogs.
 
 import { Dropdown, Stack } from "@earendil-works/elanor-react";
-import { checkValue, Translations } from "@earendil-works/p4/v1";
-import { ErrorLine, useAction, useMessages, usePopup, useRegistry } from "@earendil-works/p4/v1/web";
-import { usePreference } from "@earendil-works/p4/v1/web/preferences";
+import { checkValue, Translations } from "@smart-bot/p4/v1";
+import { ErrorLine, useAction, useMessages, usePopup, useRegistry } from "@smart-bot/p4/v1/web";
+import { usePreference } from "@smart-bot/p4/v1/web/preferences";
 import { useMemo } from "react";
 import { Language } from "./language-preference.ts";
 import { messages } from "./messages.ts";

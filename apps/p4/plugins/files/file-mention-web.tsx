@@ -20,17 +20,12 @@
 // its machine's `Files`): a path is a file mention once the machine says it names a file or a folder (`filePathRead`);
 // until then, and outside a session, it shows as written.
 
-import type { FacetSelf, SessionId } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import type { MentionScope, MentionWhere } from "@earendil-works/p4/v1/mentions";
-import { DescriptionIcon, useAction, useMessages, useNames, useWorkspace } from "@earendil-works/p4/v1/web";
-import {
-	mentionType,
-	type PathReaderProps,
-	type SourceProps,
-	useMentionSearch,
-} from "@earendil-works/p4/v1/web/mentions";
+import type { FacetSelf, SessionId } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import type { MentionScope, MentionWhere } from "@smart-bot/p4/v1/mentions";
+import { DescriptionIcon, useAction, useMessages, useNames, useWorkspace } from "@smart-bot/p4/v1/web";
+import { mentionType, type PathReaderProps, type SourceProps, useMentionSearch } from "@smart-bot/p4/v1/web/mentions";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFailureText } from "./failure-text.ts";
 import { FileChip } from "./file-chip.tsx";

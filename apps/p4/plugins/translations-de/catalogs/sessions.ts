@@ -1,7 +1,7 @@
 // German catalog for pi.sessions.
 
-import type { MessagesOf, Translation } from "@earendil-works/p4/v1";
-import type { messages } from "@earendil-works/p4/v1/sessions";
+import type { MessagesOf, Translation } from "@smart-bot/p4/v1";
+import type { messages } from "@smart-bot/p4/v1/sessions";
 
 export const catalog = {
 	namespace: "pi.sessions",

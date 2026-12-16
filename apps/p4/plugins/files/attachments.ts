@@ -4,8 +4,8 @@
 // never meet, with no check that could race (the upload route's rename replaces what is there).
 
 import { randomBytes } from "node:crypto";
-import type { Context, WorkspaceId } from "@earendil-works/p4/v1";
-import type { MachineHost } from "@earendil-works/p4/v1/server/environments";
+import type { Context, WorkspaceId } from "@smart-bot/p4/v1";
+import type { MachineHost } from "@smart-bot/p4/v1/server/environments";
 import { UPLOADS_FOLDER } from "./contract.ts";
 import { joined, must, placedIn } from "./places.ts";
 

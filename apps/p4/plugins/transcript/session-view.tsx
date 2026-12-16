@@ -5,9 +5,9 @@
 // Showing it holds the session's presence (`SessionPresence`): the reader is here.
 
 import { Notice } from "@earendil-works/elanor-react";
-import { checkValue, sessionOf } from "@earendil-works/p4/v1";
-import { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { AgentConversation, SessionPresence } from "@earendil-works/p4/v1/sessions";
+import { checkValue, sessionOf } from "@smart-bot/p4/v1";
+import { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { AgentConversation, SessionPresence } from "@smart-bot/p4/v1/sessions";
 import {
 	ErrorLine,
 	NotAvailable,
@@ -15,9 +15,9 @@ import {
 	useHeld,
 	type ViewRoute,
 	type WorkspaceViewProps,
-} from "@earendil-works/p4/v1/web";
-import { SessionLocation, useMainConversation } from "@earendil-works/p4/v1/web/sessions";
-import { SubagentsBar, SubagentTitle } from "@earendil-works/p4/v1/web/subagents";
+} from "@smart-bot/p4/v1/web";
+import { SessionLocation, useMainConversation } from "@smart-bot/p4/v1/web/sessions";
+import { SubagentsBar, SubagentTitle } from "@smart-bot/p4/v1/web/subagents";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import {
 	AttachDrop,

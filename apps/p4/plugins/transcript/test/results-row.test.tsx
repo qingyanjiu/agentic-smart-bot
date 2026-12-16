@@ -14,12 +14,12 @@ import {
 	plugin,
 	str,
 	Translations,
-} from "@earendil-works/p4/v1";
-import { defineMentionType, type MentionWhere } from "@earendil-works/p4/v1/mentions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { DescriptionIcon, type EntryRecord } from "@earendil-works/p4/v1/web";
-import { mentionType, type PathSubject } from "@earendil-works/p4/v1/web/mentions";
+} from "@smart-bot/p4/v1";
+import { defineMentionType, type MentionWhere } from "@smart-bot/p4/v1/mentions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { DescriptionIcon, type EntryRecord } from "@smart-bot/p4/v1/web";
+import { mentionType, type PathSubject } from "@smart-bot/p4/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { KnownMentionsContext, PathChipPart } from "../answer-chips.tsx";
 import { resultPlacement } from "../cards.ts";

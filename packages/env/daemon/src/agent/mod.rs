@@ -474,7 +474,7 @@ fn run_agent(options: &Options) -> Result<(), String> {
 }
 
 /// The warnings for `XDG_*` variables pi-env does not follow (`paths::ignored_variables`), when `state` is the
-/// platform's directories: with `--state` or `~/.pi/env` no variable would have placed them.
+/// platform's directories: with `--state` or `~/.smart-bot/env` no variable would have placed them.
 fn ignored_variables(state: &State) -> Vec<String> {
     if state.one {
         Vec::new()

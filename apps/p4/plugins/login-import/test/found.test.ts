@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BUILT_IN_PROVIDERS, providerTypeOf } from "@earendil-works/p4/v1/providers";
+import { BUILT_IN_PROVIDERS, providerTypeOf } from "@smart-bot/p4/v1/providers";
 import { type Candidate, dedupe } from "../found.ts";
 import type { FoundSource } from "../own.ts";
 

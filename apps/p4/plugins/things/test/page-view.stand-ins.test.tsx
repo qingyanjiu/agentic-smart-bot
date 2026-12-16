@@ -8,19 +8,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, plugin, Translations } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import {
-	type AppProps,
-	appView,
-	FolderIcon,
-	navigate,
-	PageView,
-	useLinks,
-	usePageView,
-} from "@earendil-works/p4/v1/web";
-import { useDrawingApp, useRoute } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT as context, defineFacet, plugin, Translations } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { type AppProps, appView, FolderIcon, navigate, PageView, useLinks, usePageView } from "@smart-bot/p4/v1/web";
+import { useDrawingApp, useRoute } from "@smart-bot/p4/v1/web/kit";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { type ComponentProps, useEffect, useState } from "react";
 
@@ -159,7 +151,7 @@ function Flipping() {
 function opened(address = START): Promise<PageStandIns> {
 	return pageStandIns(
 		{
-			tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+			tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 			builtIns: ["things"],
 			facets: [{ name: "p4-piece-probe", facet: pieceWeb }],
 			address,
@@ -289,7 +281,7 @@ describe("an open from inside an app", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					opensWith: { kind: "app", app: ids.view(GEAR) },
 				},
@@ -327,7 +319,7 @@ describe("an arrival address", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					things: [{ thing, kind: ids.kind("pi.notes.notes"), name: "Plans", ticks: ["read"] }],
 				},

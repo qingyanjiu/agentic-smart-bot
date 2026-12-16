@@ -13,7 +13,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ThingId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { ThingId, WorkspaceId } from "@smart-bot/p4/v1";
 import { collected } from "../../../test/until.ts";
 import type { RailRow } from "../contract.web.ts";
 import {
@@ -423,7 +423,7 @@ describe("the rail model's menus", () => {
 		const root: RailRow = {
 			kind: "workspace",
 			workspace: RAIL.pi,
-			workspaceKind: "pi.things.pi" as never,
+			workspaceKind: "pi.things.smart-bot" as never,
 			name: "Global",
 			path: [RAIL.pi],
 			presence: { kind: "present", touchedAt: 0 as never, attention: "none", summary: null, marks: {} },

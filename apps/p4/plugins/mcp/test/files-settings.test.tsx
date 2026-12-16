@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, standIn, standInValue } from "@earendil-works/p4/v1/testing/page";
-import { useLocate, useThing } from "@earendil-works/p4/v1/web";
+import { allow, constant, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { useLocate, useThing } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { McpTool } from "../contract.ts";
 import { type FileStatus, McpFileStatus } from "../file-status.ts";
@@ -66,7 +66,7 @@ function opened(reported: ReturnType<typeof standInValue<FileStatus>> | "fails")
 			builtIns: ["things"],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				children: [
 					{
@@ -157,8 +157,8 @@ describe("the MCP files' sheets", () => {
 
 	it("two entries of one name left out of two files open one sheet each", async () => {
 		const both = [
-			{ path: "/home/anna/.pi/p4/mcp.json", server: "x" },
-			{ path: "/work/.pi/mcp.json", server: "x" },
+			{ path: "/home/anna/.smart-bot/p4/mcp.json", server: "x" },
+			{ path: "/work/.smart-bot/mcp.json", server: "x" },
 		];
 		page = await opened(standInValue<FileStatus>(placed([], both)));
 		page.render(<Part />);
@@ -192,7 +192,7 @@ describe("the MCP files' servers on the page", () => {
 				builtIns: ["things"],
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Pi",
 					children: [
 						{
@@ -265,7 +265,7 @@ describe("the MCP files' part at a project", () => {
 				builtIns: ["things"],
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Pi",
 					things: [{ thing: files, kind: McpFilesKind.name, name: "mcp.json", ticks: ["read"] }],
 					children: [{ workspace: project, kind: ids.kind("pi.coding.project"), name: "webshop" }],

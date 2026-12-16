@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { admin, type Caller, editor, type Party, participant, type Role, viewer } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { admin, type Caller, editor, type Party, participant, type Role, viewer } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { managedByKey, sourceKey } from "../../src/things/contract.ts";
 import { type CallerParties, type RoleRowView, roleAt, type WalkStep } from "../../src/things/role-at.ts";
 import { probe } from "./world-probe.ts";

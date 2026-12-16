@@ -1,17 +1,9 @@
-// The harness plugin's contract for worker facets (`@earendil-works/p4/v1/worker/harness`, target §6, §19).
+// The harness plugin's contract for worker facets (`@smart-bot/p4/v1/worker/harness`, target §6, §19).
 // `HeldThings` and `SessionSettings` are the sessions plugin's to publish and the harness's to apply (Chord §25: an
 // optional dependency is a registry its dependent owns).
 
-import type {
-	Context,
-	EpochMs,
-	NativeWatchable,
-	Reference,
-	TableItem,
-	Watchable,
-	Workspace,
-} from "@earendil-works/p4/v1";
-import type { AgentKind } from "@earendil-works/p4/v1/sessions";
+import type { Context, EpochMs, NativeWatchable, Reference, TableItem, Watchable, Workspace } from "@smart-bot/p4/v1";
+import type { AgentKind } from "@smart-bot/p4/v1/sessions";
 import type {
 	CompactionSettings,
 	HarnessSettings as DurableSettings,
@@ -20,8 +12,8 @@ import type {
 	Harness,
 	SubmissionId,
 	ToolExecutionApi,
-} from "@earendil-works/pi-durable";
-import type { ExecutionEnv } from "@earendil-works/pi-durable/env";
+} from "@smart-bot/pi-durable";
+import type { ExecutionEnv } from "@smart-bot/pi-durable/env";
 import type {
 	ConversationKey,
 	DrawnEntry,

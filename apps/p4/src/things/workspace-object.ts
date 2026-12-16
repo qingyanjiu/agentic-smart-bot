@@ -32,8 +32,8 @@ import {
 	type Watchable,
 	WorkspaceId,
 	whileFollowed,
-} from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
 import { DENIED } from "./admission.ts";
 import type { WorkspaceLine } from "./caches.ts";
 import { actorOfPrincipal, callerOfKey, callerOfPrincipal, SERVER, sourceOfPrincipal } from "./callers.ts";

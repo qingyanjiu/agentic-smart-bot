@@ -2,9 +2,9 @@
 // Use (the agents', Viewer) gives it. The plugin seeds one in Pi, so every session has it unless a place hides it or
 // a nearer one overrides it. No state, no view: the subagents live on the session's agent thing. Losing Use only stops
 // offering the tool: messages already queued for a subagent are still delivered. Data only
-// (`@earendil-works/p4/v1/subagents`): every facet imports it.
+// (`@smart-bot/p4/v1/subagents`): every facet imports it.
 
-import { type IdOf, obj, str, viewer } from "@earendil-works/p4/v1";
+import { type IdOf, obj, str, viewer } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { subagentsPlugin } from "./plugin.ts";
 

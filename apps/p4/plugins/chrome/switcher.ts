@@ -3,9 +3,9 @@
 // app: the one drawing the page, Home at home with no app, else "Apps". It reads page-wide holds (the `Apps`
 // registry): opening it fetches nothing.
 
-import type { MessageData } from "@earendil-works/p4/v1";
-import { homePath, type RegisteredApp, type RegisteredApps, useLinkHref, useLinks } from "@earendil-works/p4/v1/web";
-import type { PageShown } from "@earendil-works/p4/v1/web/kit";
+import type { MessageData } from "@smart-bot/p4/v1";
+import { homePath, type RegisteredApp, type RegisteredApps, useLinkHref, useLinks } from "@smart-bot/p4/v1/web";
+import type { PageShown } from "@smart-bot/p4/v1/web/kit";
 import { useMemo } from "react";
 
 /** One entry: an app and `href`, its link's (under the host's link base). */

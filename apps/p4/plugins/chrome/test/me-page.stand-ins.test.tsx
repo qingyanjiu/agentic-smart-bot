@@ -13,10 +13,10 @@ import {
 	PAGE_SIGN_IN_STORAGE,
 	type PiPersonRow,
 	SIGN_OUT_PATH,
-} from "@earendil-works/p4/v1";
-import { MySignIn, MySignIns } from "@earendil-works/p4/v1/sign-in";
-import { DESKTOP, ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1";
+import { MySignIn, MySignIns } from "@smart-bot/p4/v1/sign-in";
+import { DESKTOP, ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { MePage } from "../me-page.tsx";
 import { SIGN_OUT_FAILED } from "./chrome-page.ts";
@@ -78,7 +78,7 @@ async function opened(owner: boolean): Promise<PageStandIns> {
 	page = await pageStandIns(
 		{
 			as: { person: anna, name: "Anna", owner },
-			tree: { workspace: ids.workspace("pi"), kind: ids.kind("pi.things.pi"), name: "Pi" },
+			tree: { workspace: ids.workspace("pi"), kind: ids.kind("pi.things.smart-bot"), name: "Pi" },
 			people: [row],
 			serve: [SIGN_INS],
 			// The chrome's words and the preferences' editors registry it reads.

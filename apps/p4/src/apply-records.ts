@@ -5,8 +5,8 @@
 
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { type ApplyRecord, ApplyRecord as ApplyRecordSchema } from "@earendil-works/p4/v1";
-import { checkValue } from "@earendil-works/p4/v1/server";
+import { type ApplyRecord, ApplyRecord as ApplyRecordSchema } from "@smart-bot/p4/v1";
+import { checkValue } from "@smart-bot/p4/v1/server";
 import { FollowedValue } from "./followed-value.ts";
 
 /** The records of the applies on a Pi: the last one, followed, and its file. */

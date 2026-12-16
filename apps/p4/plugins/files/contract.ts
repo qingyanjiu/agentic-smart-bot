@@ -1,4 +1,4 @@
-// Files' contract (`@earendil-works/p4/v1/files`, target §4, "Calls naming another thing"): a person's view of one
+// Files' contract (`@smart-bot/p4/v1/files`, target §4, "Calls naming another thing"): a person's view of one
 // machine's files from a workspace, the whole machine as its connection reaches it. `Files { workspace, machine }`
 // shows the machine's home folder (followed), and answers what a path names, the files below a folder best matching a
 // query (`search`: the `file` mention type's source), a folder's entries best matching a name's start (`complete`: the
@@ -37,8 +37,8 @@ import {
 	union,
 	WorkspaceId,
 	whileFollowed,
-} from "@earendil-works/p4/v1";
-import { MachineId } from "@earendil-works/p4/v1/environments";
+} from "@smart-bot/p4/v1";
+import { MachineId } from "@smart-bot/p4/v1/environments";
 import { PlacedFilePath } from "./file-mention.ts";
 import { filesPlugin } from "./plugin.ts";
 
@@ -262,7 +262,7 @@ export const Files = filesPlugin.remote("files", {
 });
 
 /** The uploads folders' folder in a machine's home, relative to it: one folder per workspace below it. */
-export const UPLOADS_FOLDER = ".pi/p4/uploads";
+export const UPLOADS_FOLDER = ".smart-bot/p4/uploads";
 
 /** The most bytes one upload carries: 2 GiB. */
 export const FILES_UPLOAD_MAX = 2 * 1024 * 1024 * 1024;

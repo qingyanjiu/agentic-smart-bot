@@ -14,7 +14,7 @@ import {
 	useHeld,
 	useMakeState,
 	useMessages,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { type AddressDraft, AddressFields, addressOf, NO_ADDRESS } from "./address-fields.tsx";
 import type { SignInChoice, SshAddress, SshHostInput } from "./contract.ts";

@@ -1,8 +1,8 @@
 // The kinds' data as the things plugin's parts read it (`ThingKindsView`, held while the part is mounted): the members
 // a part names, or `undefined` while they load or can't be read.
 
-import { ThingKindsView } from "@earendil-works/p4/v1";
-import { type Read, type ReadData, useHeld } from "@earendil-works/p4/v1/web";
+import { ThingKindsView } from "@smart-bot/p4/v1";
+import { type Read, type ReadData, useHeld } from "@smart-bot/p4/v1/web";
 
 /** The members `read` names of the kinds' data, `undefined` while they load or can't be read. */
 export function useKindsData<const R extends Read<typeof ThingKindsView>>(

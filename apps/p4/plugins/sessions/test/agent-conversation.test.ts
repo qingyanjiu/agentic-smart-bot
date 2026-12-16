@@ -31,16 +31,16 @@ import {
 	until,
 	type WithTicks,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { ConversationKey, conversationKey, INPUT_ENTRY } from "@earendil-works/p4/v1/harness";
-import { ids, ROOT_CONVERSATION, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ConversationKey, conversationKey, INPUT_ENTRY } from "@smart-bot/p4/v1/harness";
+import { ids, ROOT_CONVERSATION, within } from "@smart-bot/p4/v1/testing";
 import {
 	type ConversationView,
 	fauxAssistantMessage,
 	ROOT_CONVERSATION_ID,
 	type SubmissionId,
-} from "@earendil-works/p4/v1/worker";
-import type { OpenHarness } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker";
+import type { OpenHarness } from "@smart-bot/p4/v1/worker/harness";
 import {
 	FAUX,
 	type HarnessWorld,

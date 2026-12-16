@@ -5,17 +5,17 @@
 // with the card.
 
 import { randomUUID } from "node:crypto";
-import { defineFacet, type P4Principal } from "@earendil-works/p4/v1";
-import { flowOf } from "@earendil-works/p4/v1/auth";
+import { defineFacet, type P4Principal } from "@smart-bot/p4/v1";
+import { flowOf } from "@smart-bot/p4/v1/auth";
 import {
 	BUILT_IN_MODEL_PROVIDERS,
 	BUILT_IN_PROVIDERS,
 	type ProviderTypeId,
 	providerTypeOf,
-} from "@earendil-works/p4/v1/providers";
-import { admitOwner } from "@earendil-works/p4/v1/server";
-import { CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { ShellEnv } from "@earendil-works/p4/v1/server/shell-env";
+} from "@smart-bot/p4/v1/providers";
+import { admitOwner } from "@smart-bot/p4/v1/server";
+import { CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { ShellEnv } from "@smart-bot/p4/v1/server/shell-env";
 import { type Deduped, dedupe } from "./found.ts";
 import { type Held, LoginImport } from "./own.ts";
 import { readLogins } from "./sources.ts";

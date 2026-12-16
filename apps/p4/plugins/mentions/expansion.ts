@@ -23,11 +23,11 @@ import {
 	type P4Principal,
 	reportError,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import type { ConversationKey, ExpandedMention, PlacedMention } from "@earendil-works/p4/v1/harness";
-import { WorkerRuntime } from "@earendil-works/p4/v1/worker";
-import { type OpenHarness, SessionHarness, type SessionObjects } from "@earendil-works/p4/v1/worker/harness";
-import type { ImageContent, TextContent } from "@earendil-works/pi-ai";
+} from "@smart-bot/p4/v1";
+import type { ConversationKey, ExpandedMention, PlacedMention } from "@smart-bot/p4/v1/harness";
+import { WorkerRuntime } from "@smart-bot/p4/v1/worker";
+import { type OpenHarness, SessionHarness, type SessionObjects } from "@smart-bot/p4/v1/worker/harness";
+import type { ImageContent, TextContent } from "@smart-bot/pi-ai";
 import {
 	type Budget,
 	type ExpandAt,

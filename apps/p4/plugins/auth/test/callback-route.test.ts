@@ -9,10 +9,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { type IncomingMessage, request } from "node:http";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type P4Principal, until } from "@earendil-works/p4/v1";
-import { type Attempt, type AttemptId, CredentialSignIn } from "@earendil-works/p4/v1/auth";
-import { CredentialSignIns, OAUTH_CALLBACK_PATH } from "@earendil-works/p4/v1/server/auth";
-import { person, type TestServer, testServer, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type P4Principal, until } from "@smart-bot/p4/v1";
+import { type Attempt, type AttemptId, CredentialSignIn } from "@smart-bot/p4/v1/auth";
+import { CredentialSignIns, OAUTH_CALLBACK_PATH } from "@smart-bot/p4/v1/server/auth";
+import { person, type TestServer, testServer, within } from "@smart-bot/p4/v1/testing";
 import { PROBE_HOST as HTTPS_HOST, PROBE_FLOW } from "../../../test/plugins/redirect-probe/own.ts";
 
 const PROBE = new URL("../../../test/plugins/redirect-probe", import.meta.url).pathname;

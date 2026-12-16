@@ -15,7 +15,7 @@ import { chmod, mkdir, mkdtemp, open, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { type Context, epochOf, sqliteBackend } from "@earendil-works/p4/v1";
+import { type Context, epochOf, sqliteBackend } from "@smart-bot/p4/v1";
 import {
 	FileSyncStateStore,
 	LOG_START,
@@ -24,7 +24,7 @@ import {
 	type RemoteListing,
 	type SessionSyncStore,
 	type SyncFileSystem,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import type { BackupTargetId, PiBackup } from "./contract.ts";
 import { backupPlugin } from "./plugin.ts";
 import { bookmarksOf } from "./uploader.ts";

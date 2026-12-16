@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { redirect, type Sheet, useSheet } from "@earendil-works/p4/v1/web";
-import { useDialog } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { redirect, type Sheet, useSheet } from "@smart-bot/p4/v1/web";
+import { useDialog } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { StrictMode, startTransition, useEffect, useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";

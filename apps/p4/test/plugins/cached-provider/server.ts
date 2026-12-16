@@ -3,10 +3,10 @@
 // workers, not itself) and given in each request's auth as the test model provider's are, and the models' definitions
 // (`ModelDefinitions`).
 
-import { constant, defineFacet, invalid, type P4Principal, type Self, type ThingId } from "@earendil-works/p4/v1";
-import { DEFAULT_PROMPT_CACHE, type ModelsRefreshedAt } from "@earendil-works/p4/v1/providers";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { ModelDefinitions, ModelRows, modelRows } from "@earendil-works/p4/v1/server/providers";
+import { constant, defineFacet, invalid, type P4Principal, type Self, type ThingId } from "@smart-bot/p4/v1";
+import { DEFAULT_PROMPT_CACHE, type ModelsRefreshedAt } from "@smart-bot/p4/v1/providers";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { ModelDefinitions, ModelRows, modelRows } from "@smart-bot/p4/v1/server/providers";
 import { SCRIPT_ENV } from "../../../src/api/v1/testing/faux-model-provider/contract.ts";
 import { CACHED_MODELS, CACHED_PROVIDER, CachedProvider, OldProvider } from "./contract.ts";
 import { cachedProviderPlugin } from "./plugin.ts";

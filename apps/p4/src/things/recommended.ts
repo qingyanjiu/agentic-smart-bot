@@ -1,7 +1,7 @@
 // The `Recommended` registry (target §18, §19): what "+ New" puts first at a place.
 // Page-only in use; data only (tokens, no components).
 
-import type { KindName, ViewId } from "@earendil-works/p4/v1";
+import type { KindName, ViewId } from "@smart-bot/p4/v1";
 import type { AnyKind } from "./kind.ts";
 import type { Makes } from "./makes.ts";
 import { thingsPlugin } from "./plugin.ts";

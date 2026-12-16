@@ -6,8 +6,8 @@
 // file shown in place when a viewer shows it (`FilePreview`: a picture, a sound, a PDF, a page; nothing for a reader
 // without Use on its machine).
 
-import { FilePreview } from "@earendil-works/p4/v1/web/files";
-import { PathChip, type ToolCall, type ToolCard } from "@earendil-works/p4/v1/web/transcript";
+import { FilePreview } from "@smart-bot/p4/v1/web/files";
+import { PathChip, type ToolCall, type ToolCard } from "@smart-bot/p4/v1/web/transcript";
 import styles from "./coding-cards.module.css";
 import { bashWords, type CodingWords, editWords, readWords, targetOf, writeWords } from "./coding-words.ts";
 import { CommandDetail } from "./command-detail.tsx";

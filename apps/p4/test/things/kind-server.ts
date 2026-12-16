@@ -3,11 +3,11 @@
 // (`kindServerOn`), a person's principal, a refusal's message key, and the session's objects a shaping part gets on
 // this tier.
 
-import { isChordError } from "@earendil-works/p4/v1";
+import { isChordError } from "@smart-bot/p4/v1";
 import { messageKey } from "../../src/api/v1/testing/kind-server.ts";
 
 /** A person's principal. */
-export type { PagePerson as Person } from "@earendil-works/p4/v1/testing";
+export type { PagePerson as Person } from "@smart-bot/p4/v1/testing";
 export { BY, editorIn, kindServerOn, workerObjects } from "../../src/api/v1/testing/kind-server.ts";
 
 /** A refusal's message key (`forbidden` only), else what failed: for a case naming its rule's assertion. */

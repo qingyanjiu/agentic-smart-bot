@@ -6,8 +6,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, PluginError, type ThingId } from "@earendil-works/p4/v1";
-import { SECRET_KEY_BYTES, type VaultBackend } from "@earendil-works/p4/v1/server/secrets";
+import { BACKGROUND_CONTEXT as context, PluginError, type ThingId } from "@smart-bot/p4/v1";
+import { SECRET_KEY_BYTES, type VaultBackend } from "@smart-bot/p4/v1/server/secrets";
 
 /** A backend under test, with two vaults of its kind nothing provisioned yet. */
 export type VaultUnderTest = {

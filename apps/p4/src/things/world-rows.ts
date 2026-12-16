@@ -16,7 +16,7 @@ import {
 	sortedSplices,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { Caller } from "./contract.ts";
 import { addTo, removeFrom } from "./keyed-sets.ts";
 

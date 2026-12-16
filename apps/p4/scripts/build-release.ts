@@ -80,7 +80,7 @@ export async function buildRelease(dist: string = join(P4, "dist")): Promise<Bui
 	await writeFile(join(dist, "p4.js"), LAUNCHER);
 	await chmod(join(dist, "p4.js"), 0o755);
 	// The API modules and the page's entry, compiled against the workspace's sources: their declarations name Chord's
-	// types through the package (`import("@earendil-works/chord")`), as an install resolves them.
+	// types through the package (`import("@smart-bot/chord")`), as an install resolves them.
 	const tsc = join(REPOSITORY, "node_modules", "typescript", "bin", "tsc");
 	execFileSync(process.execPath, [tsc, "-p", join(P4, "tsconfig.build.json"), "--outDir", dist], { stdio: "inherit" });
 	await copyImportedStyles(dist);

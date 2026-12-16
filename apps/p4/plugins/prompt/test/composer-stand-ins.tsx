@@ -6,8 +6,8 @@
 // the start screen's in Team. The case serves the lists the completions hold (`TemplatesList`, `SkillsList`, answering
 // by the location asked: `WORK`, else This device's home), and turns the kinds' switches (`switches`).
 
-import { allow, type Context, constant, ordered } from "@earendil-works/p4/v1";
-import { type MachineId, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
+import { allow, type Context, constant, ordered } from "@smart-bot/p4/v1";
+import { type MachineId, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
 import {
 	AgentKind,
 	ConversationInfo,
@@ -15,10 +15,10 @@ import {
 	FIRST_DEFAULTS,
 	type SendPart,
 	SessionDefaultsKind,
-} from "@earendil-works/p4/v1/sessions";
-import { ids, type Viewport } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, standIn, standInRows, standInValue } from "@earendil-works/p4/v1/testing/page";
-import { Composer } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/sessions";
+import { ids, type Viewport } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, standIn, standInRows, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { Composer } from "@smart-bot/p4/v1/web/transcript";
 import { mentionsStandIns, SESSION, SESSION_PLACE, TEAM } from "../../../test/mentions-stand-ins.ts";
 import { SkillsKind, TemplatesKind } from "../contract.ts";
 import { HOME_FOLDER } from "../listed-location.ts";

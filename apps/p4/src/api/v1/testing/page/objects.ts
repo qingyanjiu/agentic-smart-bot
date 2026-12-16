@@ -10,7 +10,7 @@
 // `MyPreferences.set`) changes the model, so the page sees it as it would its server's; `SelectionList.more` loads the
 // list's next page; every other is answered by the test.
 
-import { LocaleChoice } from "@earendil-works/chord";
+import { LocaleChoice } from "@smart-bot/chord";
 import {
 	type AdmitSelf,
 	type AnyKind,
@@ -24,14 +24,14 @@ import {
 	obj,
 	oneOf,
 	type P4Principal,
-	PI_WORKSPACE,
+	SMART_BOT_WORKSPACE,
 	str,
 	ThingId,
 	type TickName,
 	WorkspaceId,
 	type WorkspaceKind,
-} from "@earendil-works/p4/v1";
-import { MyPreferences } from "@earendil-works/p4/v1/preferences";
+} from "@smart-bot/p4/v1";
+import { MyPreferences } from "@smart-bot/p4/v1/preferences";
 import { DENIED } from "../../../../things/admission.ts";
 import { DefaultApp } from "../../../../things/default-app.ts";
 import { ThingKindsView } from "../../../../things/kinds-view.ts";
@@ -128,7 +128,7 @@ type AdmitAt = (
 
 /**
  * An admission of a person standing at the object's place (`workspace`) as `admits` says, live, as the things layer's
- * admissions follow it; `PI_WORKSPACE` stands for Pi, as the things layer's standing resolves it.
+ * admissions follow it; `SMART_BOT_WORKSPACE` stands for Pi, as the things layer's standing resolves it.
  */
 export function admitAt(model: StandInModel, admits: (grant: PlaceGrant) => boolean): AdmitAt {
 	return ({ workspace }, _principal, self) => admitStanding(model.resolved(workspace), admits, self);
@@ -136,14 +136,14 @@ export function admitAt(model: StandInModel, admits: (grant: PlaceGrant) => bool
 
 /**
  * `admitAt` for an object whose real admission looks its place up among the places' grants by the id as given:
- * `PI_WORKSPACE` names no place there, so it is refused.
+ * `SMART_BOT_WORKSPACE` names no place there, so it is refused.
  */
 export function admitAtId(admits: (grant: PlaceGrant) => boolean): AdmitAt {
 	return ({ workspace }, _principal, self) =>
-		workspace === PI_WORKSPACE ? constant(DENIED) : admitStanding(workspace, admits, self);
+		workspace === SMART_BOT_WORKSPACE ? constant(DENIED) : admitStanding(workspace, admits, self);
 }
 
-/** The admission of a person standing at `workspace` (an id the model has, not `PI_WORKSPACE`) as `admits` says, live. */
+/** The admission of a person standing at `workspace` (an id the model has, not `SMART_BOT_WORKSPACE`) as `admits` says, live. */
 function admitStanding(workspace: WorkspaceId, admits: (grant: PlaceGrant) => boolean, self: AdmitSelf) {
 	return self.derive([self.get(PlaceGrants, { workspace }).grant], ([grant]) =>
 		// The grant's ticks are the Workspace's (`StandInModel.grant`).

@@ -19,13 +19,13 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { type ApplyResult, OneThing, WebSocket } from "@earendil-works/p4/v1/server";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, owner, person, type TestServer, testServer, thingsStore, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { type ApplyResult, OneThing, WebSocket } from "@smart-bot/p4/v1/server";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, owner, person, type TestServer, testServer, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { BY, type Person } from "../../../test/things/kind-server.ts";
 import { type TerminalPlace, Terminals, TerminalTools } from "../own.ts";
 import { closeTerminalTest } from "./kept-terminals.ts";

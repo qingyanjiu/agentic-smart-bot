@@ -13,18 +13,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type WorkspaceId } from "@earendil-works/p4/v1";
-import type { ModelChoice } from "@earendil-works/p4/v1/harness";
-import { SessionDefaultsKind } from "@earendil-works/p4/v1/sessions";
-import {
-	BROWSER_SKIP,
-	type Browser,
-	DESKTOP,
-	owner,
-	PHONE,
-	Place,
-	testModelProvider,
-} from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type WorkspaceId } from "@smart-bot/p4/v1";
+import type { ModelChoice } from "@smart-bot/p4/v1/harness";
+import { SessionDefaultsKind } from "@smart-bot/p4/v1/sessions";
+import { BROWSER_SKIP, type Browser, DESKTOP, owner, PHONE, Place, testModelProvider } from "@smart-bot/p4/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { gatedFrames, gateFrames, heldFrames, pathTo, recordFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";

@@ -1,8 +1,8 @@
 // The Terminals pane's piece of the address (`~side/pi.terminals.pane/<terminal>`): the terminal shown, so a reload
 // lands on it and Back returns to the one shown before. No piece: the session's newest running terminal.
 
-import { checkValue } from "@earendil-works/p4/v1";
-import type { RouteShape } from "@earendil-works/p4/v1/web";
+import { checkValue } from "@smart-bot/p4/v1";
+import type { RouteShape } from "@smart-bot/p4/v1/web";
 import { TerminalId } from "./contract.ts";
 
 /** The pane's route shape: a terminal's id, or none. */

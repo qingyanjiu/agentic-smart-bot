@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { EntryRecord } from "@earendil-works/p4/v1/web";
+import type { EntryRecord } from "@smart-bot/p4/v1/web";
 import { openedTexts, Reveals } from "../reveals.ts";
 import { answerKey, type Row, thoughtId } from "../rows.ts";
 

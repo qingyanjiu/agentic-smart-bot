@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { insertText } from "@earendil-works/p4/v1/testing/page";
+import { insertText } from "@smart-bot/p4/v1/testing/page";
 
 /** The events `element` got, as `type:inputType:data`. */
 function recorded(element: HTMLElement): string[] {

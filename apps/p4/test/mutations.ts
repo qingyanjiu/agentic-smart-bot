@@ -1857,9 +1857,9 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: 'shows("Anna (owner) | Anna rename | Anna,Leo")',
 	},
 	{
-		rule: "page stand-ins: Share's lists and the pickers take PI_WORKSPACE as no place (ERNDL-1738 review)",
+		rule: "page stand-ins: Share's lists and the pickers take SMART_BOT_WORKSPACE as no place (ERNDL-1738 review)",
 		file: "src/api/v1/testing/page/objects.ts",
-		find: "workspace === PI_WORKSPACE ? constant(DENIED)",
+		find: "workspace === SMART_BOT_WORKSPACE ? constant(DENIED)",
 		replace: "false ? constant(DENIED)",
 		tests: [PEOPLE],
 		fails: 'shows("unavailable,unavailable,unavailable,unavailable | ready,ready")',
@@ -1909,7 +1909,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: 'shows("people Leo | unavailable | group Crew | unavailable")',
 	},
 	{
-		rule: "page stand-ins: Locate takes its workspace as given, PI_WORKSPACE locating nothing (ERNDL-1768 base review 3)",
+		rule: "page stand-ins: Locate takes its workspace as given, SMART_BOT_WORKSPACE locating nothing (ERNDL-1768 base review 3)",
 		file: "src/api/v1/testing/page/model.ts",
 		find: "\t\tconst { thing, person, group, under } = target;\n\t\treturn this.#value(`located:",
 		replace:

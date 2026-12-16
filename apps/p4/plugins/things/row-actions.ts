@@ -2,9 +2,9 @@
 // The one rule the sheet draws its rows by and a place's rows ask before giving a ⋯, so no ⋯ opens a sheet empty of
 // actions (a seeded thing only agents are let in on, at its place: no Open, no Rename, fixed).
 
-import { type KindView, type ManagedRow, mayMake, type WorkspaceId } from "@earendil-works/p4/v1";
-import { useRegistry, useWatch, useWorkspace } from "@earendil-works/p4/v1/web";
-import { ThingPages } from "@earendil-works/p4/v1/web/kit";
+import { type KindView, type ManagedRow, mayMake, type WorkspaceId } from "@smart-bot/p4/v1";
+import { useRegistry, useWatch, useWorkspace } from "@smart-bot/p4/v1/web";
+import { ThingPages } from "@smart-bot/p4/v1/web/kit";
 import { useCallback } from "react";
 import { useKindsData } from "./kinds-data.ts";
 

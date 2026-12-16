@@ -2,8 +2,8 @@
 // The routes are public (whoever signs in is no one yet) and read from the registry at each request, so a provider's
 // routes come and go with it. A removed provider's sign-ins stay until revoked.
 
-import { contribute, type FacetHost, keyedEntries, type P4Principal } from "@earendil-works/p4/v1";
-import { Http, type HttpRoute } from "@earendil-works/p4/v1/server";
+import { contribute, type FacetHost, keyedEntries, type P4Principal } from "@smart-bot/p4/v1";
+import { Http, type HttpRoute } from "@smart-bot/p4/v1/server";
 import { SIGN_IN_PREFIX, SignInProviders } from "./contract.server.ts";
 import { signInPlugin } from "./plugin.ts";
 

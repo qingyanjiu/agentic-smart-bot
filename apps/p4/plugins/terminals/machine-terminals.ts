@@ -23,16 +23,16 @@ import {
 	sortedSplices,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { MachineId, MachineV1 } from "@earendil-works/p4/v1/environments";
-import { callerKey, callerOfPrincipal, givesTo, type KeptTerminal, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { MachineId, MachineV1 } from "@smart-bot/p4/v1/environments";
+import { callerKey, callerOfPrincipal, givesTo, type KeptTerminal, Things } from "@smart-bot/p4/v1/server";
 import {
 	type KeptTerminals,
 	MachineConnections,
 	type MachineKeep,
 	machineDenial,
 	reachMachine,
-} from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1/server/environments";
 import {
 	codeOf,
 	killRefused,

@@ -18,18 +18,10 @@ import {
 	sessionOf,
 	type ThingId,
 	until,
-} from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import {
-	BROWSER_SKIP,
-	ids,
-	type PageWorld,
-	pageWorld,
-	SHOTS,
-	thingsStore,
-	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { BROWSER_SKIP, ids, type PageWorld, pageWorld, SHOTS, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { LOOKS, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

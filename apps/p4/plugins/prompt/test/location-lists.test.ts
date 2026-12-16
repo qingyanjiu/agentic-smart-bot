@@ -12,9 +12,9 @@ import {
 	type NativeWatchable,
 	type Writable,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import type { MachineHost, MachineKeep } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import type { MachineHost, MachineKeep } from "@smart-bot/p4/v1/server/environments";
 import { eventually } from "../../../test/until.ts";
 import { followLocation, type Looked } from "../location-lists.ts";
 

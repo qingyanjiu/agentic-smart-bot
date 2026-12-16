@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId } from "@earendil-works/p4/v1";
-import type { MentionWhere } from "@earendil-works/p4/v1/mentions";
-import { DESKTOP, ids } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns } from "@earendil-works/p4/v1/testing/page";
-import type { ChipTooltipProps } from "@earendil-works/p4/v1/web/mentions";
+import { BACKGROUND_CONTEXT as context, type SessionId } from "@smart-bot/p4/v1";
+import type { MentionWhere } from "@smart-bot/p4/v1/mentions";
+import { DESKTOP, ids } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns } from "@smart-bot/p4/v1/testing/page";
+import type { ChipTooltipProps } from "@smart-bot/p4/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { cloneElement } from "react";
 import { SESSION, SESSION_PLACE } from "../../../test/mentions-stand-ins.ts";

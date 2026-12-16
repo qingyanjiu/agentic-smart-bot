@@ -26,10 +26,10 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	type Writable,
-} from "@earendil-works/p4/v1";
-import { type MachineId, MachineV1 } from "@earendil-works/p4/v1/environments";
-import { callerOfPrincipal, type ExecutionEnv, givesTo } from "@earendil-works/p4/v1/server";
-import { type MachineHost, type MachineKeep, machineDenial } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import { type MachineId, MachineV1 } from "@smart-bot/p4/v1/environments";
+import { callerOfPrincipal, type ExecutionEnv, givesTo } from "@smart-bot/p4/v1/server";
+import { type MachineHost, type MachineKeep, machineDenial } from "@smart-bot/p4/v1/server/environments";
 import { HOME_FOLDER } from "./listed-location.ts";
 import type { LookStatus } from "./look-status.ts";
 import { promptPlugin } from "./plugin.ts";

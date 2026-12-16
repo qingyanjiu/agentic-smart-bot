@@ -26,11 +26,11 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import { AgentConversation, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { AgentConversation, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -46,8 +46,8 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import type { ConversationView } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import type { ConversationView } from "@smart-bot/p4/v1/worker";
 import { address } from "../../../test/coding-area.ts";
 import { pathTo } from "../../../test/page-tools.ts";
 import { dragFile, PNG, pasteFiles, plainFile, pngFile, uploadsIn } from "../../../test/page-uploads.ts";
@@ -160,7 +160,7 @@ async function uploaded(
 	w: AttachWorld,
 	workspace: WorkspaceId = w.session,
 ): Promise<{ readonly folder: string; readonly names: readonly string[] }> {
-	const folder = join(await realpath(w.page.server.home), ".pi", "p4", "uploads", workspace);
+	const folder = join(await realpath(w.page.server.home), ".smart-bot", "p4", "uploads", workspace);
 	const names = await readdir(folder).catch(() => []);
 	return { folder, names: names.sort() };
 }

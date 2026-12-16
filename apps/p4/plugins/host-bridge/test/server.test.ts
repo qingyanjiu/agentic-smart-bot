@@ -5,9 +5,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@earendil-works/p4/v1";
-import { SignedOutPageScripts } from "@earendil-works/p4/v1/server";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
+import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@smart-bot/p4/v1";
+import { SignedOutPageScripts } from "@smart-bot/p4/v1/server";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -16,7 +16,7 @@ import {
 	type TestServer,
 	testPlugin,
 	testServer,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { SIGNED_OUT_SCRIPT } from "../signed-out.generated.ts";
 import { appBrowser } from "./fixture-pages.ts";
 

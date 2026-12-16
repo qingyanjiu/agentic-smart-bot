@@ -2,8 +2,8 @@
 // board, if any), a new one by sheet, Invite and the team's Settings (a move through the view host: the face of the
 // place, Back returns); the grid's columns follow the pane's width (a container query).
 import { ButtonLink, IconButton, Stack, Text } from "@earendil-works/elanor-react";
-import { compareNames, type ThingListRow } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
+import { compareNames, type ThingListRow } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
 import {
 	ErrorLine,
 	SettingsIcon,
@@ -12,7 +12,7 @@ import {
 	useNarrowViewport,
 	useThings,
 	type WorkspaceViewProps,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { memo, useMemo } from "react";
 import { InviteButton } from "./invite-button.tsx";
 import { messages } from "./messages.ts";

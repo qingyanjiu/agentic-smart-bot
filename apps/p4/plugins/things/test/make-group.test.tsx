@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type GroupId } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInCall } from "@earendil-works/p4/v1/testing/page";
-import { useAction, useWorkspace } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, type GroupId } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInCall } from "@smart-bot/p4/v1/testing/page";
+import { useAction, useWorkspace } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { MakeGroup } from "../make-group.tsx";
@@ -47,7 +47,7 @@ function Opened() {
 function opened(answers: (call: StandInCall) => unknown): Promise<PageStandIns> {
 	return pageStandIns(
 		{
-			tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root", ticks: ["share"] },
+			tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root", ticks: ["share"] },
 			builtIns: ["things"],
 			answers,
 		},

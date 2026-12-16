@@ -18,7 +18,7 @@
 // document). The divider, the preview and the ghost's placement are design tokens over plain elements (not in Elanor).
 
 import { Chip } from "@earendil-works/elanor-react";
-import { createPortal, useMessages } from "@earendil-works/p4/v1/web";
+import { createPortal, useMessages } from "@smart-bot/p4/v1/web";
 import {
 	Fragment,
 	type PointerEvent as ReactPointerEvent,

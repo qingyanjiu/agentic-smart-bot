@@ -13,8 +13,8 @@ import {
 	type SessionId,
 	type Source,
 	sessionOf,
-} from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -26,7 +26,7 @@ import {
 	TEST_MODEL_PROVIDER,
 	testModelProvider,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";
 import { asAgents } from "../../../test/sessions-server.ts";
 import { beforeLoad, frames } from "../../../test/transcript-page.ts";

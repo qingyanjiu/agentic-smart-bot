@@ -11,10 +11,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionDefaultsKind } from "@earendil-works/p4/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, type PageWorld, PHONE, pageWorld } from "@earendil-works/p4/v1/testing";
-import { CodingToolsKind } from "@earendil-works/p4/v1/tools";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { SessionDefaultsKind } from "@smart-bot/p4/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, type PageWorld, PHONE, pageWorld } from "@smart-bot/p4/v1/testing";
+import { CodingToolsKind } from "@smart-bot/p4/v1/tools";
 import {
 	gatedFrames,
 	gateFrames,

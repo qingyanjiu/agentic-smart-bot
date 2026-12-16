@@ -3,9 +3,9 @@
 // within bounds (`SEARCH_BOUNDS`: entries and one deadline for the whole listing); a cut says so (`partial`). Both
 // searches score on the same scale (`orderedScores`), so the page can order the finds of several places together.
 
-import { awaitWithContext, BACKGROUND_CONTEXT, type Context, withCancel } from "@earendil-works/p4/v1";
-import { rankLabel } from "@earendil-works/p4/v1/mentions";
-import type { MachineHost } from "@earendil-works/p4/v1/server/environments";
+import { awaitWithContext, BACKGROUND_CONTEXT, type Context, withCancel } from "@smart-bot/p4/v1";
+import { rankLabel } from "@smart-bot/p4/v1/mentions";
+import type { MachineHost } from "@smart-bot/p4/v1/server/environments";
 import type { FilesFound } from "./contract.ts";
 import { dotted } from "./dotted.ts";
 import { joined, must } from "./places.ts";

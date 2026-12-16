@@ -23,16 +23,10 @@ import {
 	ThingId,
 	union,
 	unknown,
-} from "@earendil-works/p4/v1";
-import { createMcpResultSchema } from "@earendil-works/p4/v1/worker";
-import type {
-	CodeModeReply,
-	CodeModeTool,
-	DirectTool,
-	HarnessPart,
-	KindTool,
-} from "@earendil-works/p4/v1/worker/harness";
-import { answered, defineTool } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import { createMcpResultSchema } from "@smart-bot/p4/v1/worker";
+import type { CodeModeReply, CodeModeTool, DirectTool, HarnessPart, KindTool } from "@smart-bot/p4/v1/worker/harness";
+import { answered, defineTool } from "@smart-bot/p4/v1/worker/harness";
 
 /** A tool's answer for the cases. */
 const answer = async (text: string) => ({ output: [{ type: "text" as const, text }], structuredOutput: text });

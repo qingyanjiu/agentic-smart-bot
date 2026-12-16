@@ -1,6 +1,6 @@
 // The image processors Durable's image tests run against, each through its Node entry: Photon and pi-images.
-import { createNodePhotonImages } from "@earendil-works/pi-durable/images/node";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
+import { createNodePhotonImages } from "@smart-bot/pi-durable/images/node";
+import { createNodePiImages } from "@smart-bot/pi-durable/images/pi-images/node";
 import type { ImageProcessor } from "../src/tools/image-processor.ts";
 
 /** A processor's Node entry, by its name in test titles. */

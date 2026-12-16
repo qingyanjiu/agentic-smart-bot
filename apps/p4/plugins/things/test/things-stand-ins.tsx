@@ -3,11 +3,11 @@
 // beside the things plugin's real page facet (and the built-ins a case names), on a tree the case seeds: Pi > Team by
 // default, the reader Anna with the ticks the case gives each place and thing.
 
-import { BACKGROUND_CONTEXT, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ids, Place, type Viewport } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, type PageStandInsOptions, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { useRegistry } from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ids, Place, type Viewport } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, type PageStandInsOptions, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { useRegistry } from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import type { ReactNode } from "react";
 import probeWeb from "../../../test/plugins/things-probe/web.tsx";
 

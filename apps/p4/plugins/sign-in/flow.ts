@@ -3,8 +3,8 @@
 // A sign-in is revoked again if a removal took the person meanwhile: a removal ends the sign-ins it sees after its
 // commit and the flow checks after issuing, so none outlives both.
 
-import { type Ctx, type FacetHost, type P4Principal, PersonId, type SignInId, str } from "@earendil-works/p4/v1";
-import { People } from "@earendil-works/p4/v1/server";
+import { type Ctx, type FacetHost, type P4Principal, PersonId, type SignInId, str } from "@smart-bot/p4/v1";
+import { People } from "@smart-bot/p4/v1/server";
 import { SignInFlow, SignIns } from "./contract.server.ts";
 import { signInPlugin } from "./plugin.ts";
 

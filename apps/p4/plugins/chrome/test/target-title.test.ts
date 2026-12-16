@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, PHONE } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, PHONE } from "@smart-bot/p4/v1/testing";
 import { CardKind } from "../../../test/plugins/chrome-kinds/contract.ts";
 import { at, chromePage, pathTo, personOf } from "./chrome-page.ts";
 

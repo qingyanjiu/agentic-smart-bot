@@ -16,8 +16,8 @@ import {
 	type P4Principal,
 	SessionId,
 	type Watchable,
-} from "@earendil-works/p4/v1";
-import { callerKey, Gives, SessionAccess, WorkspaceKindOf } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey, Gives, SessionAccess, WorkspaceKindOf } from "@smart-bot/p4/v1/server";
 import { AgentKind, AgentThingId, SessionWorkspace } from "./contract.ts";
 import { sessionsPlugin } from "./plugin.ts";
 import { AgentStore } from "./store.ts";

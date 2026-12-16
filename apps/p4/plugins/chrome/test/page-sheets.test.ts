@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, PHONE } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, PHONE } from "@smart-bot/p4/v1/testing";
 import { setTitlebarArea, titlebarAreas } from "../../../test/titlebar-area.ts";
 import { eventually } from "../../../test/until.ts";
 import { at, chromePage, clickElsewhere, openPages, pathTo } from "./chrome-page.ts";

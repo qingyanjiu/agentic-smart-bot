@@ -4,8 +4,8 @@
 // goes): a sheet hidden while open would keep its history entry for Back to spend.
 
 import { Tooltip } from "@earendil-works/elanor-react";
-import type { PersonId, SessionId, WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionHere as Here, type PresentPerson, SessionPresence } from "@earendil-works/p4/v1/sessions";
+import type { PersonId, SessionId, WorkspaceId } from "@smart-bot/p4/v1";
+import { SessionHere as Here, type PresentPerson, SessionPresence } from "@smart-bot/p4/v1/sessions";
 import {
 	ErrorLine,
 	GroupIcon,
@@ -16,8 +16,8 @@ import {
 	useMessages,
 	useNarrowViewport,
 	useSheet,
-} from "@earendil-works/p4/v1/web";
-import { PersonInitial } from "@earendil-works/p4/v1/web/chrome";
+} from "@smart-bot/p4/v1/web";
+import { PersonInitial } from "@smart-bot/p4/v1/web/chrome";
 import { useMemo } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

@@ -7,18 +7,18 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PathRow, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { navigate, type RouteShape, type Sheet, useHostedRoute, type ViewRoute } from "@earendil-works/p4/v1/web";
-import { useDialog, usePageStep } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT as context, type PathRow, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { navigate, type RouteShape, type Sheet, useHostedRoute, type ViewRoute } from "@smart-bot/p4/v1/web";
+import { useDialog, usePageStep } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { startTransition, use, useEffect, useLayoutEffect, useState } from "react";
 
 const NEVER = new Promise<never>(() => {});
 
 /** The kind of the test's places (any registered or not: the address names only their ids). */
-const PI_KIND = ids.kind("pi.things.pi");
+const SMART_BOT_KIND = ids.kind("pi.things.smart-bot");
 
 /** What a test's abandoned render tells: that it reached the part that suspends. */
 type Abandoned = { reached: boolean };
@@ -185,8 +185,8 @@ describe("a host kept mounted from one target to the next", () => {
 		const pi = ids.workspace("pi");
 		function Host({ at }: { readonly at: WorkspaceId }) {
 			const path: readonly PathRow[] = [
-				{ workspace: pi, kind: PI_KIND, name: "Pi", present: true, opensWith: null },
-				{ workspace: at, kind: PI_KIND, name: at, present: true, opensWith: null },
+				{ workspace: pi, kind: SMART_BOT_KIND, name: "Pi", present: true, opensWith: null },
+				{ workspace: at, kind: SMART_BOT_KIND, name: at, present: true, opensWith: null },
 			];
 			const onPiece = usePageStep(
 				{

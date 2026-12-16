@@ -10,8 +10,8 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { testServer } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { testServer } from "@smart-bot/p4/v1/testing";
 import { eventually } from "../until.ts";
 
 const SECRETS = "pi.things.store:pi.things.secrets";

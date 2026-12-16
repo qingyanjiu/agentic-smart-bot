@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type KindName, type WorkspaceId } from "@earendil-works/p4/v1";
-import { DESKTOP, ids, PHONE } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, type KindName, type WorkspaceId } from "@smart-bot/p4/v1";
+import { DESKTOP, ids, PHONE } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { BadgeKind, Bare, Crew } from "../../../test/plugins/fixed-probe/contract.ts";
 import fixedProbe from "../../../test/plugins/fixed-probe/web.tsx";
@@ -69,7 +69,7 @@ async function probe(
 		w,
 		tree: {
 			workspace: PI,
-			kind: ids.kind("pi.things.pi"),
+			kind: ids.kind("pi.things.smart-bot"),
 			name: "Root",
 			children: [made(crew, Crew.name, "Crew", crewBadge), made(bare, Bare.name, "Bare", bareBadge)],
 		},

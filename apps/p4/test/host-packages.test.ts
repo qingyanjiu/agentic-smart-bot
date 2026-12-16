@@ -17,9 +17,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { buildFacet, discoverPlugins } from "@earendil-works/chord/plugins";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@earendil-works/p4/v1/testing";
+import { buildFacet, discoverPlugins } from "@smart-bot/chord/plugins";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@smart-bot/p4/v1/testing";
 import { API, KINDS } from "../src/app.ts";
 import { PLUGIN_API } from "../src/install.ts";
 import { eventually } from "./until.ts";
@@ -40,9 +40,9 @@ const IMPORTED = [
 	"@earendil-works/elanor-markdown/core",
 	"@earendil-works/elanor-markdown/react",
 	"@earendil-works/elanor-react",
-	"@earendil-works/p4/v1",
-	"@earendil-works/p4/v1/web",
-	"@earendil-works/p4/v1/web/kit",
+	"@smart-bot/p4/v1",
+	"@smart-bot/p4/v1/web",
+	"@smart-bot/p4/v1/web/kit",
 	"marked",
 	"react-dom",
 	"react-dom/client",
@@ -79,7 +79,7 @@ describe("the page's host packages", () => {
 		const root = await mkdtemp(join(tmpdir(), "p4-kit-"));
 		t.after(() => rm(root, { recursive: true, force: true }));
 		await mkdir(join(root, "kit-reader"));
-		const reads = 'import { PageRoot } from "@earendil-works/p4/v1/web/kit";\nexport default PageRoot;\n';
+		const reads = 'import { PageRoot } from "@smart-bot/p4/v1/web/kit";\nexport default PageRoot;\n';
 		for (const kind of ["server", "worker"] as const) await writeFile(join(root, "kit-reader", `${kind}.ts`), reads);
 		const { plugins } = await discoverPlugins(
 			[{ path: root, required: true }],

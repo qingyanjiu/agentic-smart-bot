@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context, defineFacet, withAbortSignal } from "@earendil-works/p4/v1";
-import type { SendPart } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { insertText, type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { type Context, BACKGROUND_CONTEXT as context, defineFacet, withAbortSignal } from "@smart-bot/p4/v1";
+import type { SendPart } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { insertText, type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { createRef, useEffect } from "react";
 import { MessageComposer } from "../composer.tsx";
@@ -98,7 +98,7 @@ describe("a composer outside a session holding files", () => {
 		host = (files, ctx) => files.upload({ workspace: target, session: target, conversation: MAIN }, ctx);
 		page = await pageStandIns(
 			{
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				as: { person: anna, name: "Anna" },
 				builtIns: ["things", "preferences", "transcript"],
 				facets: [{ name: "attach-probe", facet: PROBE }],

@@ -4,8 +4,8 @@
 // before.
 
 import { Button, ImageViewer, type ImageViewerItem, Text } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/p4/v1";
-import type { AgentConversation } from "@earendil-works/p4/v1/sessions";
+import type { SessionId } from "@smart-bot/p4/v1";
+import type { AgentConversation } from "@smart-bot/p4/v1/sessions";
 import {
 	type AssistantMessage,
 	type EntryRecord,
@@ -14,8 +14,8 @@ import {
 	useAction,
 	useMessages,
 	useRegistry,
-} from "@earendil-works/p4/v1/web";
-import { usePreference } from "@earendil-works/p4/v1/web/preferences";
+} from "@smart-bot/p4/v1/web";
+import { usePreference } from "@smart-bot/p4/v1/web/preferences";
 import {
 	memo,
 	type RefObject,

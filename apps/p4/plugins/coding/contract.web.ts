@@ -1,19 +1,11 @@
-// The coding app's own registries and view tokens (`@earendil-works/p4/v1/web/coding`, target §19, §20).
+// The coding app's own registries and view tokens (`@smart-bot/p4/v1/web/coding`, target §19, §20).
 // Page-only: entries carry components. The rail's look is two component tokens that only render a headless model
 // (`rail-model.ts`), so every rule lives in the model; a plugin replaces one through `Components`, the first in plugin
 // order winning. The start composer and the session frame are tokens too, so another app starts and shows sessions
 // the way the coding app does.
 
-import type {
-	ChildPresence,
-	Context,
-	KindName,
-	MessageData,
-	SessionId,
-	ThingId,
-	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type Links, plugin } from "@earendil-works/p4/v1/web";
+import type { ChildPresence, Context, KindName, MessageData, SessionId, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
+import { type Links, plugin } from "@smart-bot/p4/v1/web";
 import type { ComponentType } from "react";
 import { codingPlugin } from "./plugin.ts";
 import type { RailModel } from "./rail-model.ts";

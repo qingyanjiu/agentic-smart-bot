@@ -1,8 +1,8 @@
 // How a place's things group by kind (target §18, §20): each kind its own group, or one per interface heading.
 // Pure over plain data, so a place's Settings face and the coding rail's headless model group alike.
 
-import type { KindName, MessageData } from "@earendil-works/p4/v1";
-import { useHeld } from "@earendil-works/p4/v1/web";
+import type { KindName, MessageData } from "@smart-bot/p4/v1";
+import { useHeld } from "@smart-bot/p4/v1/web";
 import { type ComponentType, useMemo } from "react";
 import { type KindView, ThingKindsView } from "./kinds-view.ts";
 import { useKindIcon, useNames } from "./names.ts";

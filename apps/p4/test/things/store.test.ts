@@ -24,9 +24,9 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { OneThing, thingInterface, thingServer } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { OneThing, thingInterface, thingServer } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { KindHooks, ThingsStore } from "../../src/things/contract.server.ts";
 import { OneSeeding } from "../../src/things/one.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

@@ -37,9 +37,9 @@ import {
 	str,
 	type ThingId,
 	union,
-} from "@earendil-works/p4/v1";
-import { createModels, ModelsError } from "@earendil-works/p4/v1/server";
-import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1";
+import { createModels, ModelsError } from "@smart-bot/p4/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
 import type { CredentialRow, StoredCredential } from "./contract.server.ts";
 import { ModelId, type RequestAuth, SignInMethod } from "./contract.ts";
 import { messages } from "./messages.ts";

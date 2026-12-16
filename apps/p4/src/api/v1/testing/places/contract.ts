@@ -1,7 +1,7 @@
 // A place (`/v1/testing`'s `Place`): the workspace kind tests make where they need a workspace that holds things,
 // people and workspaces (p4 has no generic one: target §8, "The built-in workspace kinds").
 
-import { bool, editor, obj, opt } from "@earendil-works/p4/v1";
+import { bool, editor, obj, opt } from "@smart-bot/p4/v1";
 import { placesPlugin } from "./plugin.ts";
 
 /** A place: holds things, people and workspaces; `private`: people from above never see it. */

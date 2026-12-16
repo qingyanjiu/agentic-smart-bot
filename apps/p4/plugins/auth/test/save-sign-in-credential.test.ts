@@ -9,10 +9,10 @@ import {
 	type P4Principal,
 	type ThingId,
 	until,
-} from "@earendil-works/p4/v1";
-import { ThingRecords } from "@earendil-works/p4/v1/server";
-import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@earendil-works/p4/v1/server/secrets";
-import { builtInPlugin, ids, pluginFacet, refused, thingsStore, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ThingRecords } from "@smart-bot/p4/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
+import { builtInPlugin, ids, pluginFacet, refused, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { Badge, Board } from "../../../test/things/kinds.ts";
 import { type VaultWorld, vaultRoot, vaultWorld } from "../../../test/vault-world.ts";

@@ -21,8 +21,8 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { chord } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { chord } from "@smart-bot/p4/v1/worker";
 import { noPlace } from "./agent-make.ts";
 import { unlessNotGiven } from "./get-thing.ts";
 import { answered, defineTool } from "./harness-part.ts";

@@ -1,8 +1,8 @@
-// The prompt plugin's kinds (`@earendil-works/p4/v1/prompt`): what reaches the agent's prompt besides the harness's.
+// The prompt plugin's kinds (`@smart-bot/p4/v1/prompt`): what reaches the agent's prompt besides the harness's.
 // Instructions (target §18): Edit and making one are a person's at Editor, the agents' only at Admin, since it changes
 // what agents do: a setup agent writes them, a session's own agents (Editors of their session) don't.
 
-import { admin, bool, editor, type IdOf, method, obj, opt, type Static, str, viewer } from "@earendil-works/p4/v1";
+import { admin, bool, editor, type IdOf, method, obj, opt, type Static, str, viewer } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { promptPlugin } from "./plugin.ts";
 
@@ -93,9 +93,9 @@ export const AgentsFilesId = str<AgentsFilesId>();
 
 /** A skills thing's switches, each saying whether its skills reach the agents' prompt. */
 const SKILLS_SWITCHES = {
-	/** The user's skills on the session's machine: `~/.pi/p4/skills` and `~/.agents/skills`. */
+	/** The user's skills on the session's machine: `~/.smart-bot/p4/skills` and `~/.agents/skills`. */
 	user: bool(),
-	/** The project's skills: the working folder's `.pi/skills`, `.agents/skills` from it up to the git root. */
+	/** The project's skills: the working folder's `.smart-bot/skills`, `.agents/skills` from it up to the git root. */
 	project: bool(),
 };
 
@@ -138,9 +138,9 @@ export const SkillsId = str<SkillsId>();
 
 /** A prompt templates thing's switches, each saying whether its templates are offered. */
 const TEMPLATES_SWITCHES = {
-	/** The user's templates on the session's machine: `~/.pi/p4/prompts`. */
+	/** The user's templates on the session's machine: `~/.smart-bot/p4/prompts`. */
 	user: bool(),
-	/** The project's templates: the working folder's `.pi/prompts`. */
+	/** The project's templates: the working folder's `.smart-bot/prompts`. */
 	project: bool(),
 };
 

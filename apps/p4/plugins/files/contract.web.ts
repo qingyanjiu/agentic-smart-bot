@@ -1,4 +1,4 @@
-// The files plugin's web contract (`@earendil-works/p4/v1/web/files`, target §18): what it offers other plugins' pages.
+// The files plugin's web contract (`@smart-bot/p4/v1/web/files`, target §18): what it offers other plugins' pages.
 // Tokens only: their implementations come with its web facet (`Components`).
 
 import {
@@ -9,9 +9,9 @@ import {
 	type SessionId,
 	type TableItem,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { plugin } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { plugin } from "@smart-bot/p4/v1/web";
 import type { ComponentType } from "react";
 import type { DownloadLasts } from "./contract.ts";
 import { filesPlugin } from "./plugin.ts";

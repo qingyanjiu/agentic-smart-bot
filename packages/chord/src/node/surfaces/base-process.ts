@@ -82,6 +82,6 @@ export function failureOf(answer: Extract<BaseAnswer, { readonly kind: "failed" 
  * file (p3's release), while the installed package still has it.
  */
 function childEntry(): string {
-	const surfaces = fileURLToPath(import.meta.resolve("@earendil-works/chord/surfaces"));
+	const surfaces = fileURLToPath(import.meta.resolve("@smart-bot/chord/surfaces"));
 	return join(dirname(surfaces), `base-child${extname(surfaces)}`);
 }

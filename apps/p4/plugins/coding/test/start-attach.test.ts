@@ -13,8 +13,8 @@ import assert from "node:assert/strict";
 import { readFile, realpath } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import type { SessionId } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/p4/v1/testing";
+import type { SessionId } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@smart-bot/p4/v1/testing";
 import { dragFile, PNG, pasteFiles, plainFile, pngFile, uploadsIn } from "../../../test/page-uploads.ts";
 import { eventually } from "../../../test/until.ts";
 import {

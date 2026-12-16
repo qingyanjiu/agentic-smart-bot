@@ -15,7 +15,7 @@ import {
 	str,
 	ThingId,
 	union,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { secretsPlugin } from "./plugin.ts";
 
 export { SECRET_KEY_BYTES, secretError, type VaultBackend, VaultBackends } from "./vault-backends.ts";

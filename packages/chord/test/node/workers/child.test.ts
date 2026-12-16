@@ -1,4 +1,4 @@
-// Tests of the worker's side as its own entry point (`@earendil-works/chord/workers/child`): importing it loads no
+// Tests of the worker's side as its own entry point (`@smart-bot/chord/workers/child`): importing it loads no
 // esbuild, so a forked worker does not pay for the server's worker base build; the crossing of reports and errors it
 // exports, for an app's own runner, crosses them as the workers component does.
 

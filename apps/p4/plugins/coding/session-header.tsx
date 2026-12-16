@@ -4,11 +4,11 @@
 // composer's pickers are the one place to see and set the model.
 
 import { IconButton, Tooltip } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { ChatBubbleIcon, useMessages, useMessageText, useWorkspace } from "@earendil-works/p4/v1/web";
-import { markOf, type RowStatus, reasonOf, SessionLocation, SessionMark } from "@earendil-works/p4/v1/web/sessions";
-import { SubagentTitle } from "@earendil-works/p4/v1/web/subagents";
+import type { SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { ChatBubbleIcon, useMessages, useMessageText, useWorkspace } from "@smart-bot/p4/v1/web";
+import { markOf, type RowStatus, reasonOf, SessionLocation, SessionMark } from "@smart-bot/p4/v1/web/sessions";
+import { SubagentTitle } from "@smart-bot/p4/v1/web/subagents";
 import { type ReactNode, useMemo } from "react";
 import styles from "./coding.module.css";
 import { HeaderItem, MainHeader } from "./main-header.tsx";

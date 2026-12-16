@@ -21,9 +21,9 @@ import {
 	until,
 	untilAborted,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { createMcpToolName, type ToolNamespace } from "@earendil-works/p4/v1/worker";
-import { MachineProcesses } from "@earendil-works/p4/v1/worker/environments";
+} from "@smart-bot/p4/v1";
+import { createMcpToolName, type ToolNamespace } from "@smart-bot/p4/v1/worker";
+import { MachineProcesses } from "@smart-bot/p4/v1/worker/environments";
 import {
 	againWhen,
 	type CodeModeTool,
@@ -33,7 +33,7 @@ import {
 	type OpenHarness,
 	SessionHarness,
 	thingHarness,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import { answerOf, hashedPart, isObject, namePart, namespaceOf, toolShape } from "./code-mode-tools.ts";
 import { McpServerKind, type McpTool } from "./contract.ts";
 import { serveFileReport } from "./file-report.ts";

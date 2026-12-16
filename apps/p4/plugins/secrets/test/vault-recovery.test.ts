@@ -8,8 +8,8 @@
 import assert from "node:assert/strict";
 import { dirname } from "node:path";
 import { afterEach, describe, it } from "node:test";
-import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal, type Reference } from "@earendil-works/p4/v1";
-import { ids, owner as machineOwner, refused } from "@earendil-works/p4/v1/testing";
+import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal, type Reference } from "@smart-bot/p4/v1";
+import { ids, owner as machineOwner, refused } from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { VaultRecovery } from "../contract.ts";
 import { EncryptedValueStore } from "../encrypted-value-store.ts";

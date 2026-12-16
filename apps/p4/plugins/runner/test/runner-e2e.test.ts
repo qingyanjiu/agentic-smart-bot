@@ -19,9 +19,9 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { afterEach, describe, it, mock } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/p4/v1";
-import { type PluginScript, processLock, ServerRuntime, WorkerRunners } from "@earendil-works/p4/v1/server";
-import { ids, type TestServer, testServer, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@smart-bot/p4/v1";
+import { type PluginScript, processLock, ServerRuntime, WorkerRunners } from "@smart-bot/p4/v1/server";
+import { ids, type TestServer, testServer, within } from "@smart-bot/p4/v1/testing";
 import { Probe } from "../../../test/plugins/probe/contract.ts";
 import {
 	AGENTS_PROBE,

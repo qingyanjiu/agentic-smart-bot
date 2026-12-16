@@ -5,7 +5,7 @@
 // keeps room.
 
 import { Meter, Popover, Skeleton } from "@earendil-works/elanor-react";
-import { useMessages, usePopup } from "@earendil-works/p4/v1/web";
+import { useMessages, usePopup } from "@smart-bot/p4/v1/web";
 import { type ReactNode, useMemo, useSyncExternalStore } from "react";
 import { cacheHitRate, promptOf, spentOf, transcriptFigures, type Usage } from "./conversation-figures.ts";
 import type { ConversationModel } from "./conversation-model.ts";

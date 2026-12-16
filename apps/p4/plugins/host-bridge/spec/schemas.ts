@@ -1,20 +1,7 @@
 // The wire format's schemas (`README.md`, "Messages" and "Values"), one source for both sides: the page reads the
 // host's messages with `readHostMessage`, and a host follows `readPageMessage` (the reference host runs it).
 
-import {
-	arr,
-	checkValue,
-	int,
-	lit,
-	nul,
-	num,
-	obj,
-	opt,
-	type Schema,
-	type Static,
-	str,
-	union,
-} from "@earendil-works/p4/v1";
+import { arr, checkValue, int, lit, nul, num, obj, opt, type Schema, type Static, str, union } from "@smart-bot/p4/v1";
 import { CAPABILITIES_MAX, CAPABILITY_NAME_MAX, codePointsEnd, inThisVersion, VERSION } from "./wire.ts";
 
 /** Any length or position: bounded, so a value no window has (and `Infinity`) is malformed. */

@@ -1,14 +1,7 @@
 // The prompt plugin's web facet: its kinds' page entries and Settings parts, the skill `@` source, the `/` completion.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import {
-	BuildIcon,
-	DescriptionIcon,
-	DraftIcon,
-	EditSquareIcon,
-	pluginTitle,
-	thingPage,
-} from "@earendil-works/p4/v1/web";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { BuildIcon, DescriptionIcon, DraftIcon, EditSquareIcon, pluginTitle, thingPage } from "@smart-bot/p4/v1/web";
 import { AgentsFilesMake, AgentsFilesSettings, FILE_SWITCHES } from "./agents-files-form.tsx";
 import { AgentsFilesKind, InstructionsKind, SkillsKind, TemplatesKind } from "./contract.ts";
 import { InstructionsSettings } from "./instructions-settings.tsx";

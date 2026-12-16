@@ -1,7 +1,7 @@
 import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
-import { ModelsError } from "@earendil-works/pi-ai";
+import { ModelsError } from "@smart-bot/pi-ai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ENV_AGENT_DIR, PACKAGE_NAME, VERSION } from "../src/config.ts";
 import { ModelRuntime } from "../src/core/model-runtime.ts";
@@ -96,7 +96,7 @@ process.exit(${exitCode});
 
 		originalCwd = process.cwd();
 		originalAgentDir = process.env[ENV_AGENT_DIR];
-		originalPiPackageDir = process.env.PI_PACKAGE_DIR;
+		originalPiPackageDir = process.env.SMART_BOT_PACKAGE_DIR;
 		originalPath = process.env.PATH;
 		originalExitCode = process.exitCode;
 		originalExecPath = process.execPath;
@@ -125,9 +125,9 @@ process.exit(${exitCode});
 			process.env[ENV_AGENT_DIR] = originalAgentDir;
 		}
 		if (originalPiPackageDir === undefined) {
-			delete process.env.PI_PACKAGE_DIR;
+			delete process.env.SMART_BOT_PACKAGE_DIR;
 		} else {
-			process.env.PI_PACKAGE_DIR = originalPiPackageDir;
+			process.env.SMART_BOT_PACKAGE_DIR = originalPiPackageDir;
 		}
 		if (originalPath === undefined) {
 			delete process.env.PATH;
@@ -166,8 +166,11 @@ process.exit(${exitCode});
 	});
 
 	it("skips untrusted project package settings", async () => {
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
-		writeFileSync(join(projectDir, ".pi", "settings.json"), JSON.stringify({ packages: ["npm:@project/pkg"] }));
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
+		writeFileSync(
+			join(projectDir, ".smart-bot", "settings.json"),
+			JSON.stringify({ packages: ["npm:@project/pkg"] }),
+		);
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
 		try {
@@ -182,8 +185,11 @@ process.exit(${exitCode});
 	});
 
 	it("uses remembered project trust for list", async () => {
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
-		writeFileSync(join(projectDir, ".pi", "settings.json"), JSON.stringify({ packages: ["npm:@project/pkg"] }));
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
+		writeFileSync(
+			join(projectDir, ".smart-bot", "settings.json"),
+			JSON.stringify({ packages: ["npm:@project/pkg"] }),
+		);
 		new ProjectTrustStore(agentDir).set(projectDir, true);
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
@@ -201,8 +207,11 @@ process.exit(${exitCode});
 	});
 
 	it("overrides remembered trust for list with --no-approve", async () => {
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
-		writeFileSync(join(projectDir, ".pi", "settings.json"), JSON.stringify({ packages: ["npm:@project/pkg"] }));
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
+		writeFileSync(
+			join(projectDir, ".smart-bot", "settings.json"),
+			JSON.stringify({ packages: ["npm:@project/pkg"] }),
+		);
 		new ProjectTrustStore(agentDir).set(projectDir, true);
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
@@ -219,8 +228,11 @@ process.exit(${exitCode});
 	});
 
 	it("approves project trust for list with --approve", async () => {
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
-		writeFileSync(join(projectDir, ".pi", "settings.json"), JSON.stringify({ packages: ["npm:@project/pkg"] }));
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
+		writeFileSync(
+			join(projectDir, ".smart-bot", "settings.json"),
+			JSON.stringify({ packages: ["npm:@project/pkg"] }),
+		);
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
 		try {
@@ -237,9 +249,12 @@ process.exit(${exitCode});
 	});
 
 	it("uses default project trust for list", async () => {
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
 		writeFileSync(join(agentDir, "settings.json"), JSON.stringify({ defaultProjectTrust: "always" }));
-		writeFileSync(join(projectDir, ".pi", "settings.json"), JSON.stringify({ packages: ["npm:@project/pkg"] }));
+		writeFileSync(
+			join(projectDir, ".smart-bot", "settings.json"),
+			JSON.stringify({ packages: ["npm:@project/pkg"] }),
+		);
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
 		try {
@@ -256,8 +271,11 @@ process.exit(${exitCode});
 	});
 
 	it("uses project_trust extensions for package commands", async () => {
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
-		writeFileSync(join(projectDir, ".pi", "settings.json"), JSON.stringify({ packages: ["npm:@project/pkg"] }));
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
+		writeFileSync(
+			join(projectDir, ".smart-bot", "settings.json"),
+			JSON.stringify({ packages: ["npm:@project/pkg"] }),
+		);
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
 		try {
@@ -282,7 +300,7 @@ process.exit(${exitCode});
 	});
 
 	it("does not prompt or ask extensions for project trust during update", async () => {
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
 		writeFileSync(join(agentDir, "settings.json"), JSON.stringify({ defaultProjectTrust: "always" }));
 		const fakeNpmPath = join(tempDir, "fake-project-npm.cjs");
 		const recordPath = join(tempDir, "project-update.json");
@@ -291,7 +309,7 @@ process.exit(${exitCode});
 			`const fs=require("node:fs");fs.writeFileSync(${JSON.stringify(recordPath)},JSON.stringify(process.argv.slice(2)));`,
 		);
 		writeFileSync(
-			join(projectDir, ".pi", "settings.json"),
+			join(projectDir, ".smart-bot", "settings.json"),
 			JSON.stringify({ packages: ["npm:fake-package"], npmCommand: [originalExecPath, fakeNpmPath] }),
 		);
 		let projectTrustCalled = false;
@@ -355,8 +373,8 @@ process.exit(${exitCode});
 
 	it("does not report packages as up to date in offline mode", async () => {
 		prepareStaleNpmPackage("1.2.0", "1.3.0");
-		// main() writes PI_OFFLINE in offline mode; stubbing it lets afterEach restore it.
-		vi.stubEnv("PI_OFFLINE", "1");
+		// main() writes SMART_BOT_OFFLINE in offline mode; stubbing it lets afterEach restore it.
+		vi.stubEnv("SMART_BOT_OFFLINE", "1");
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
 		await expect(main(["update", "--extensions"])).resolves.toBeUndefined();
@@ -367,7 +385,7 @@ process.exit(${exitCode});
 	});
 
 	it("uses saved project trust during update", async () => {
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
 		const fakeNpmPath = join(tempDir, "fake-trusted-project-npm.cjs");
 		const recordPath = join(tempDir, "trusted-project-update.json");
 		writeFileSync(
@@ -375,7 +393,7 @@ process.exit(${exitCode});
 			`const fs=require("node:fs");fs.writeFileSync(${JSON.stringify(recordPath)},JSON.stringify(process.argv.slice(2)));`,
 		);
 		writeFileSync(
-			join(projectDir, ".pi", "settings.json"),
+			join(projectDir, ".smart-bot", "settings.json"),
 			JSON.stringify({ packages: ["npm:fake-package"], npmCommand: [originalExecPath, fakeNpmPath] }),
 		);
 		new ProjectTrustStore(agentDir).set(projectDir, true);
@@ -392,9 +410,12 @@ process.exit(${exitCode});
 	});
 
 	it("lets trust.json override default project trust", async () => {
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
 		writeFileSync(join(agentDir, "settings.json"), JSON.stringify({ defaultProjectTrust: "always" }));
-		writeFileSync(join(projectDir, ".pi", "settings.json"), JSON.stringify({ packages: ["npm:@project/pkg"] }));
+		writeFileSync(
+			join(projectDir, ".smart-bot", "settings.json"),
+			JSON.stringify({ packages: ["npm:@project/pkg"] }),
+		);
 		new ProjectTrustStore(agentDir).set(projectDir, false);
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
@@ -411,8 +432,8 @@ process.exit(${exitCode});
 	});
 
 	it("blocks local package changes when project is untrusted", async () => {
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
-		writeFileSync(join(projectDir, ".pi", "settings.json"), "{}");
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
+		writeFileSync(join(projectDir, ".smart-bot", "settings.json"), "{}");
 		const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
 		try {
@@ -429,11 +450,11 @@ process.exit(${exitCode});
 	it("allows local package install to initialize fresh project settings", async () => {
 		await main(["install", "-l", packageDir]);
 
-		const settingsPath = join(projectDir, ".pi", "settings.json");
+		const settingsPath = join(projectDir, ".smart-bot", "settings.json");
 		const settings = JSON.parse(readFileSync(settingsPath, "utf-8")) as { packages?: string[] };
 		expect(settings.packages?.length).toBe(1);
 		const stored = settings.packages?.[0] ?? "";
-		expect(realpathSync(join(projectDir, ".pi", stored))).toBe(realpathSync(packageDir));
+		expect(realpathSync(join(projectDir, ".smart-bot", stored))).toBe(realpathSync(packageDir));
 		expect(process.exitCode).toBeUndefined();
 	});
 
@@ -660,7 +681,7 @@ process.exit(${exitCode});
 		}
 	});
 
-	it("runs PI_SELF_UPDATE_COMMAND instead of the selfUpdateCommand setting", async () => {
+	it("runs SMART_BOT_SELF_UPDATE_COMMAND instead of the selfUpdateCommand setting", async () => {
 		const targetVersion = getNewerPatchVersion();
 		const { scriptPath, recordPath } = prepareSelfUpdateCommand(targetVersion);
 		const settingRecordPath = join(tempDir, "setting-record.json");
@@ -668,7 +689,7 @@ process.exit(${exitCode});
 			join(agentDir, "settings.json"),
 			JSON.stringify({ selfUpdateCommand: [originalExecPath, scriptPath, settingRecordPath] }),
 		);
-		vi.stubEnv("PI_SELF_UPDATE_COMMAND", "pi-wrapper upgrade {installSpec} --name={packageName}");
+		vi.stubEnv("SMART_BOT_SELF_UPDATE_COMMAND", "pi-wrapper upgrade {installSpec} --name={packageName}");
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 		const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
@@ -695,12 +716,12 @@ process.exit(${exitCode});
 			join(agentDir, "settings.json"),
 			JSON.stringify({ selfUpdateCommand: [originalExecPath, scriptPath, "{packageName}"] }),
 		);
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
 		writeFileSync(
-			join(projectDir, ".pi", "settings.json"),
+			join(projectDir, ".smart-bot", "settings.json"),
 			JSON.stringify({ selfUpdateCommand: [originalExecPath, scriptPath, projectRecordPath] }),
 		);
-		vi.stubEnv("PI_SELF_UPDATE_COMMAND", "");
+		vi.stubEnv("SMART_BOT_SELF_UPDATE_COMMAND", "");
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 		const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
@@ -717,7 +738,7 @@ process.exit(${exitCode});
 
 	it("reports the running version when the pi on PATH is still the same one", async () => {
 		prepareSelfUpdateCommand(VERSION);
-		vi.stubEnv("PI_SELF_UPDATE_COMMAND", "pi-wrapper upgrade");
+		vi.stubEnv("SMART_BOT_SELF_UPDATE_COMMAND", "pi-wrapper upgrade");
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
 		await expect(runPackageCommandDirectly(["update", "--self"])).resolves.toBeUndefined();
@@ -730,7 +751,7 @@ process.exit(${exitCode});
 
 	it("fails when the configured self-update command fails", async () => {
 		prepareSelfUpdateCommand(VERSION, 23);
-		vi.stubEnv("PI_SELF_UPDATE_COMMAND", "pi-wrapper upgrade");
+		vi.stubEnv("SMART_BOT_SELF_UPDATE_COMMAND", "pi-wrapper upgrade");
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 		const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
@@ -750,7 +771,7 @@ process.exit(${exitCode});
 		const fakeNpmPath = join(tempDir, "fake-npm.cjs");
 		const recordPath = join(tempDir, "self-update.json");
 		mkdirSync(selfPackageDir, { recursive: true });
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
 		writeFileSync(
 			fakeNpmPath,
 			`const fs=require("node:fs"),path=require("node:path"),args=process.argv.slice(2),prefix=args[args.indexOf("--prefix")+1];
@@ -763,10 +784,10 @@ else fs.writeFileSync(${JSON.stringify(recordPath)},JSON.stringify(args));
 			JSON.stringify({ npmCommand: [originalExecPath, fakeNpmPath, "--prefix", globalPrefix] }, null, 2),
 		);
 		writeFileSync(
-			join(projectDir, ".pi", "settings.json"),
+			join(projectDir, ".smart-bot", "settings.json"),
 			JSON.stringify({ npmCommand: [originalExecPath, fakeNpmPath, "--prefix", projectPrefix] }, null, 2),
 		);
-		process.env.PI_PACKAGE_DIR = selfPackageDir;
+		process.env.SMART_BOT_PACKAGE_DIR = selfPackageDir;
 		Object.defineProperty(process, "execPath", {
 			value: join(selfPackageDir, "dist", "cli.js"),
 			configurable: true,
@@ -827,7 +848,7 @@ ln '${cachedLauncherPath}' '${launcherPath}'
 		writeFileSync(piScriptPath, `console.log(${JSON.stringify(targetVersion)});\n`);
 		writeNodeShim(fakeBinDir, "pi", piScriptPath);
 		process.env.PATH = `${fakeBinDir}${delimiter}${process.env.PATH ?? ""}`;
-		process.env.PI_PACKAGE_DIR = selfPackageDir;
+		process.env.SMART_BOT_PACKAGE_DIR = selfPackageDir;
 		Object.defineProperty(process, "execPath", { value: join(selfPackageDir, "node"), configurable: true });
 
 		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
@@ -866,7 +887,7 @@ ln '${cachedLauncherPath}' '${launcherPath}'
 		writeFileSync(fakePnpmPath, fakePnpmScript);
 		chmodSync(fakePnpmPath, 0o755);
 		process.env.PATH = `${fakeBinDir}${process.env.PATH ? `${delimiter}${process.env.PATH}` : ""}`;
-		process.env.PI_PACKAGE_DIR = selfPackageDir;
+		process.env.SMART_BOT_PACKAGE_DIR = selfPackageDir;
 		Object.defineProperty(process, "execPath", {
 			value: join(tempDir, "pnpm", "bin", "node"),
 			configurable: true,

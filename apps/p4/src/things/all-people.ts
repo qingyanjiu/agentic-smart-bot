@@ -5,7 +5,7 @@
 // (persons made, renamed or gone) or workspaces (`world.ts`). Read from the caches: one pass over the persons and keyed
 // reads of each one's rows, no walk of anything else. One person's every row (`PersonRoles`, an owner's sheet of
 // them): the same rows, keyed by where each is set; their groups are `Person.groups`.
-import type { PersonId, ThingOrWorkspaceId } from "@earendil-works/p4/v1";
+import type { PersonId, ThingOrWorkspaceId } from "@smart-bot/p4/v1";
 import { asThing, asWorkspace, type Caller, partyKey } from "./contract.ts";
 import { comparePersonRoles } from "./fold.ts";
 import type { ListReads } from "./list-rows.ts";

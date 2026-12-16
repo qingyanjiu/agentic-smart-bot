@@ -1,7 +1,7 @@
 // The lists probe's server facet: its Selections and its workspace kinds registered (`views.ts`).
 
-import { defineFacet } from "@earendil-works/p4/v1";
-import { serveSelections, workspaceServer } from "@earendil-works/p4/v1/server";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { serveSelections, workspaceServer } from "@smart-bot/p4/v1/server";
 import { Alpha, Beta, ByPlace, Here, ProbeSession, Recent } from "./views.ts";
 
 export default defineFacet((host) => {

@@ -25,8 +25,8 @@ import {
 	type ThingListRow,
 	viewer,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { WORKSPACE_KIND } from "../../src/things/contract.ts";
 import { type ListReads, managedList, type ThingsFilter, thingsList } from "../../src/things/list-rows.ts";
 import { locatedOf } from "../../src/things/located.ts";

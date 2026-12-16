@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FollowObserver } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context, type FollowObserver } from "@smart-bot/p4/v1";
 import { attachPulsed } from "../../src/things/pulse-reads.ts";
 
 /** A read the case settles, and every read started so far. */

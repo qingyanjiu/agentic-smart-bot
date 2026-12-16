@@ -1,4 +1,4 @@
-// The notes kind (`pi.notes.notes`, `@earendil-works/p4/v1/notes`, target §24): notebooks.
+// The notes kind (`pi.notes.notes`, `@smart-bot/p4/v1/notes`, target §24): notebooks.
 // Data only: every facet imports it.
 
 import {
@@ -20,7 +20,7 @@ import {
 	str,
 	union,
 	viewer,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { notesPlugin } from "./plugin.ts";
 

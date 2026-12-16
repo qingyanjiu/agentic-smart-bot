@@ -7,17 +7,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type Reference, sessionOf } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import {
-	BROWSER_SKIP,
-	DESKTOP,
-	ids,
-	type PageWorld,
-	PHONE,
-	pageWorld,
-	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type Reference, sessionOf } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, type PageWorld, PHONE, pageWorld, type Viewport } from "@smart-bot/p4/v1/testing";
 import { gateFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";
 

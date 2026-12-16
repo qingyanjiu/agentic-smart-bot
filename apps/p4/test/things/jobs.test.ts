@@ -35,7 +35,7 @@ import {
 	untilAborted,
 	type WorkspaceId,
 	withCancel,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	Gives,
 	PersonsRemoved,
@@ -44,8 +44,8 @@ import {
 	ThingRecords,
 	thingServer,
 	workspaceServer,
-} from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { CLEANUP_RERUNS, type RunningCalls, ThingCalls } from "../../src/things/calls.ts";
 import { KindHooks, ThingsStore } from "../../src/things/contract.server.ts";
 import type { CleanupSource } from "../../src/things/contract.ts";

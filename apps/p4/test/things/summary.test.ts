@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineSummary, int, obj, opt, plugin, str } from "@earendil-works/p4/v1";
+import { defineSummary, int, obj, opt, plugin, str } from "@smart-bot/p4/v1";
 
 const testNames = plugin("test");
 

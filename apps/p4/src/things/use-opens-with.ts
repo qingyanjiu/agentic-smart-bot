@@ -1,8 +1,8 @@
 // Which app the page host would draw a workspace with while its own Opens with is Default (target §21).
 // Asked of the base (the host's own `pickApp`, the workspace's Opens with cleared): a page never recomputes the rule.
 
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { useRegistry } from "@earendil-works/p4/v1/web";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { useRegistry } from "@smart-bot/p4/v1/web";
 import { pickApp } from "./app-order.ts";
 import { Apps, type RegisteredApp } from "./apps.ts";
 import { useLocate } from "./lists-page.ts";

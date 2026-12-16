@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PersonId, SessionId, ThingId } from "@earendil-works/p4/v1";
-import type { ArrivedCall, SessionSide } from "@earendil-works/p4/v1/web/transcript";
+import type { PersonId, SessionId, ThingId } from "@smart-bot/p4/v1";
+import type { ArrivedCall, SessionSide } from "@smart-bot/p4/v1/web/transcript";
 import { OPEN_TOOL, openForAsker } from "../open-shown.ts";
 
 const ANNA = "p-anna" as PersonId;

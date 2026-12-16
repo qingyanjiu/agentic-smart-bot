@@ -1,4 +1,4 @@
-// The widget kind (`pi.html-widgets.widget`, `@earendil-works/p4/v1/html-widgets`): an HTML document the agents make for a
+// The widget kind (`pi.html-widgets.widget`, `@smart-bot/p4/v1/html-widgets`): an HTML document the agents make for a
 // person (a chart, a form, a small tool), run in a sandboxed frame, every version kept. A widget has no state shared
 // between the people who open it: what several people use at once is a plugin's kind with a view of its own. Whoever
 // may write a widget sees its open frames and runs code in one of them; a frame sends a value to the main agent of the
@@ -27,7 +27,7 @@ import {
 	unknown,
 	viewer,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { htmlWidgetsPlugin } from "./plugin.ts";
 

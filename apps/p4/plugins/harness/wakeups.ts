@@ -2,8 +2,8 @@
 // The harness, not Durable, wakes due sleeps while the worker lives. The worker stays up while a deadline is armed,
 // and the reporter hands it to the server for its start pass.
 
-import { epochOf, type Writable } from "@earendil-works/p4/v1";
-import type { Wake } from "@earendil-works/p4/v1/worker";
+import { epochOf, type Writable } from "@smart-bot/p4/v1";
+import type { Wake } from "@smart-bot/p4/v1/worker";
 import type { Deadline } from "./contract.worker.ts";
 
 /** setTimeout's longest delay; a later deadline is armed again when this one fires. */

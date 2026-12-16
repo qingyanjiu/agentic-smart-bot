@@ -12,9 +12,9 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/p4/v1";
-import { MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, until } from "@smart-bot/p4/v1";
+import { MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@smart-bot/p4/v1/server";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -26,7 +26,7 @@ import {
 	SHOTS,
 	type Viewport,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { type HistoryMove, historyMoves, recordHistory } from "../../../test/page-tools.ts";
 import { SessionWorkspace } from "../contract.ts";
 

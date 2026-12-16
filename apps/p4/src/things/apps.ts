@@ -10,8 +10,8 @@ import type {
 	TableItem,
 	ViewId,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { RouteShape, Target, ViewRoute } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import type { RouteShape, Target, ViewRoute } from "@smart-bot/p4/v1/web";
 import { type ComponentType, createContext, createElement } from "react";
 import type { AnyRouteShape, ErasedRoute } from "../api/v1/web/route.ts";
 import { collect, collectedByKey } from "./collect.ts";

@@ -27,8 +27,8 @@ import { connect, createServer, type Server, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
-import { processLock } from "@earendil-works/chord/workers/child";
+import { BACKGROUND_CONTEXT as context, withCancel } from "@smart-bot/chord/context";
+import { processLock } from "@smart-bot/chord/workers/child";
 import { pipeOf } from "../src/local-pipe.ts";
 import {
 	askServer,

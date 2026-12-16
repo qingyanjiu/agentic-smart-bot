@@ -2,16 +2,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	defineFacet,
-	int,
-	isChordError,
-	plugin,
-	str,
-	until,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, defineFacet, int, isChordError, plugin, str, until } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { world } from "../../../test/things/world.ts";
 import { Preferences } from "../contract.server.ts";
 import { MyPreferences, readPreferenceValue } from "../contract.ts";

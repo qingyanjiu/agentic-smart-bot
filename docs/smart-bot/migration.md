@@ -40,10 +40,10 @@
 |---|---|---|---|
 | 1 | 自更新 / 安装器不再访问 pi.dev | 见下方"阶段 2 第 1 项" | 已完成 |
 | 2 | Radius（`radius.pi.dev`） | Slice 1（p4 侧）与 Slice 2（`packages/ai`、`packages/coding-agent`、`packages/evals`）均已完成，见下 | 已完成 |
-| 3 | 品牌改名为 SMART_BOT | `coding-agent/package.json` 的 `piConfig`（`APP_NAME`、`CONFIG_DIR_NAME`）、`packages/*` 的包名 `@earendil-works/*`、`packages/ai` 的 User-Agent 前缀 `pi/` 与 `PI_ATTRIBUTION`、环境变量前缀 `PI_*` | 待做 |
-| 4 | `packages/ai` 的 Google AI Ultra provider 工厂 | `providers/google-ai-ultra.ts`、`providers/all.ts`、`auth/oauth/load.ts` 的 loader、`bun-oauth.ts`、`lazy-oauth.ts`、`types.ts`、相关测试 | 待定（阶段 1 已不注册） |
+| 3 | 品牌改名为 SMART_BOT | 见下方「阶段 2 第 3 项」：`APP_NAME=smart-bot`、配置目录 `.smart-bot`、包名 `@smart-bot/*`、UA `smart-bot/`、`SMART_BOT_*` 前缀、仓库 `.pi/` → `.smart-bot/` | 已完成 |
+| 4 | `packages/ai` 的 Google AI Ultra provider 工厂 | 已删（provider、OAuth、`google-interactions` API、模型数据、loader、类型与测试），见下 | 已完成 |
 | 5 | `apps/` 只留页面端 `apps/p4` | 删 `apps/p2`、`apps/p2-mac`、`apps/p4-mac`、`apps/p4-windows` 与 p4 的命令行安装/发布脚本 | 已完成（阶段 3） |
-| 6 | 文档、注释与 schema 里的 pi.dev / Earendil 引用 | `core/mcp-config-schema.ts` 的注释、`docs/*.md` 的 `$schema` URL、`migrations.ts` 的 docs/CHANGELOG 链接、`README.md`、`AGENTS.md` | 待做 |
+| 6 | 文档、注释与 schema 里的 pi.dev / Earendil 引用 | 已删 `migrations.ts` 的链接、已删 Radius/Google AI Ultra 相关段落；**还剩**：`packages/coding-agent/src/core/mcp-config-schema.ts:2` 与 `packages/mcp/src/oauth/client-settings.ts:57` 的注释、主题 JSON 与 `mcp.json` 的 `$schema` URL（`https://pi.dev/schemas/…`，测试 `config-schemas.test.ts` 也钉着 `https://pi.dev/schemas`）、`README.md`/`AGENTS.md`/docs 里的 "pi" 品牌文案、release/publish 脚本（`preview-packages.mjs`、`release-notes.mjs`、`publish-release-announcement.mjs`）的 Earendil 仓库引用、CHANGELOG 历史条目 | 部分完成 |
 | 7 | 补位功能 | 新代码 | 以后自己写：模型热更新目录、升级/分发、Google AI Ultra 登录（若需要）、自己的归属头 |
 
 #### 阶段 2 第 1 项（已完成）
@@ -111,6 +111,28 @@ p4 尾巴（随 Slice 2 一起清）：
 - `plugins/auth`：`test/pi-ai-sites.ts` 删掉指向已删 `auth/oauth/radius.ts` 的站点（radius 的 `refused` 站点与 OpenRouter 段已有的一条完全相同，直接删除而不是改指），`FLOW_FILES`/`UNREACHED`/`DYNAMIC` 去掉 radius；`pi-ai-texts.ts` 删掉只由 radius 产生的文本（`Sign in to Radius:`、两个选项标签、`Continue in your browser.` 及其粘贴地址句、`Listening for OAuth callback on …`、radius 的三条失败规则与四条失败文本等）；`pi-ai-texts.test.ts` 的「文本改动」用例改指向 openrouter 的回调提示，`thrown()` 删掉只存在于 radius 的 `readOAuthResponseError` 生成器；`test/plugins/redirect-probe/server.ts` 的登录方式选择改用 pi-ai 的 Anthropic 文案。
 - 注释里的 Radius 叙述（`backup/targets.ts`、`backup/contract.server.ts`、`mcp/contract.server.ts`、`mcp/server-settings.tsx`、`providers/{contract,model-list,model-provider-settings,stored-credential}.ts`、`sign-in/sign-ins.ts`、`html-widgets/{frame,server}.ts`、`host-bridge/{frames,transport}.ts`、`files/download.ts`、`src/api/v1/{server,worker,web/links}.ts`、`src/things/contract.server.ts`）改成不再指向已删除的 Radius 产品。
 - 保留不改：`apps/p4/docs/target-api.md`、`apps/p4/docs/names.md`（p4 的设计文档历史段落）、`packages/chord/test/examples/60-session-sync/radius.ts`（只是那个例子里的内存 stand-in 名字）、`packages/chord/src/node/http/README.md` 的 relay 示例名、`packages/coding-agent/CHANGELOG.md` 历史条目、`plugins/providers/contract.ts` 里 v3 历史版本的 `lit("radius")` 字面量（版本迁移需要）。
+
+#### 阶段 2 第 3 项：改名 SMART_BOT（已完成，按用户确认的三个选择）
+
+选择：`APP_NAME=smart-bot`、配置目录 `.smart-bot`；工作区包名改成 `@smart-bot/*`；`PI_*` 全部改成 `SMART_BOT_*` 前缀。
+
+- `packages/coding-agent/package.json`：`name` → `@smart-bot/pi-coding-agent`，`piConfig` → `{ "name": "smart-bot", "configDir": ".smart-bot" }`；`bin` 仍叫 `pi`（改 CLI 命令名会牵动大量脚本与文档，单独处理）。`src/config.ts` 的 `APP_NAME`/`APP_TITLE`/`CONFIG_DIR_NAME` 回退值改成 `smart-bot`/`.smart-bot`；派生环境变量自动变成 `SMART_BOT_CODING_AGENT_DIR`、`SMART_BOT_CODING_AGENT_SESSION_DIR`，日志 `smart-bot-debug.log`。
+- 工作区 13 个包的包名与全仓库 import 的 `@earendil-works/<工作区包>` 改成 `@smart-bot/<工作区包>`（约 3500 个文件）；外部 npm 依赖 `@earendil-works/elanor-*`、`design-tokens`、`pi-images`、`gondolin*` 保持原 scope 不动。`package-lock.json`、`node_modules` 重新链接（`npm install --ignore-scripts`），`packages/coding-agent/install-lock` 重新生成（脚本里 `internalPackagePrefix`、`installPackageName` 同步）。
+- `PI_*` token（含环境变量与 `SMART_BOT_WORKSPACE`、`SMART_BOT_ATTRIBUTION`、`SMART_BOT_AI_VERSION`、`SMART_BOT_BUNDLED_NODE` 等常量）全仓库替换；`scripts/test-suite.sh`、`scripts/check-model-catalog-compat.mjs` 里的 scope 前缀同步；各包 `vitest.config.ts` 里正则字面量中的旧 scope（`@earendil-works\/…`）也已改。
+- 仓库自身的 `.pi/`（项目技能/提示/扩展）重命名为 `.smart-bot/`，文档与 `AGENTS.md` 里的 `.pi/…` 路径同步。
+- `packages/ai/src/utils/identity.ts`：UA 改成 `smart-bot/<version>`（短模式 `smart-bot`）；`SMART_BOT_ATTRIBUTION = { name: "smart-bot", url: "https://smart-bot.example", categories: ["cli-agent"] }`（URL 是占位，以后有站点再换；coding-agent 里归属头仍是 `null`）。`packages/ai/test/identity.test.ts` 的期望同步。
+- 批改造成 biome 换行/排序漂移，已 `biome-check --write` 统一（根 34 文件、p4 149 文件）。
+- `packages/coding-agent/src/migrations.ts`：删掉两个指向 `github.com/earendil-works/pi` 的链接（`MIGRATION_GUIDE_URL`、`EXTENSIONS_DOC_URL`）与 `showDeprecationWarnings()` 里的打印；警告与「把扩展挪到 extensions/ 目录」的提示保留。
+
+#### p4 的 pi.dev 目录依赖与 Pi Roam 开场（已完成）
+
+- `apps/p4/src/api/v1/shared/providers.ts`：删掉 `https://pi.dev` 常量；`modelCatalogOrigin(): string | null` 只在设置了 `P4_MODEL_CATALOG` 时返回校验过的 origin，否则 `null`（不拉取，只用内建模型与已存文件）。`configuredOrigin(variable)` 去掉 fallback 参数；`bin.ts` 的 `configuredCatalog()` 行为不变（坏的变量报错并关掉目录拉取，不停服务器）。拉取机制（`plugins/providers/provider-catalog.ts` 的 `PiDevCatalog`）保留，只有显式设置 `P4_MODEL_CATALOG` 才会用。相关注释（`server.ts`、`test-server.ts`、`provider-catalog.ts`、`catalog-stand-in.ts`、`target-api.md` 几处）改成不再说默认是 pi.dev。
+- 删掉 home 的 Pi Roam 开场动画（pi.dev 的方块 logo 与 "Pi ROAM"）：`plugins/home/intro.tsx`、`intro.module.css`、`intro-blocks.ts`、`test/intro-blocks.test.ts`、`test/intro-stand-ins.test.tsx`；`home-app.tsx` 去掉 `useIntro`/`RoamIntro` 直接渲染 launcher，`home.module.css` 去掉 `.entering`/`rise`；`plugins/home/test/home-app.test.ts`、`apps/p4/test/timings.json`、`apps/p4/README.md`、`docs/target-api.md` 同步。
+
+#### `packages/ai` 的 Google AI Ultra 骨架（已删除）
+
+- 删 `src/providers/google-ai-ultra.ts`、`google-ai-ultra.models.ts`、`src/auth/oauth/google-ai-ultra.ts`、`catalog/providers/google-ai-ultra.ts`、`src/api/google-interactions*.ts`（api、lazy、errors；没有别的使用者）及 4 个对应测试；`src/providers/all.ts`、`auth/oauth/load.ts`、`bun-oauth.ts`、`lazy-oauth.ts`、`compat.ts`、`index.ts`、`types.ts`（`KnownProvider`、`KnownApi`、`ApiOptionsMap`）、`api/google-shared.ts`、`utils/retry.ts`（AI Ultra 额度相关的 3 条非重试规则）、`catalog/providers/index.ts` 同步；`packages/coding-agent/src/core/model-resolver.ts` 去掉 `google-ai-ultra` 默认模型；`scripts/build-coding-agent-bundle.mjs` 去掉该懒入口；根 `README.md`、`packages/ai/README.md`、`packages/coding-agent/README.md`、`docs/subscriptions.md` 删掉相关段落。
+- `npm run generate-models` 重新生成：`models.generated.ts` 只少 7 行 `google-ai-ultra`，`google-ai-ultra.models.ts` 与 gitignored 的 `data/google-ai-ultra.json` 不再生成。
 ## 决策与说明
 
 - 为什么删壳：壳（原生窗口、host bridge、启动 p4、Sparkle 更新、签名公证）只服务原生应用与分发，页面本身不依赖它（是壳反向连页面）；内部使用直接浏览器打开 p4 的页面即可，以后用我们自己的框架套壳。签名只在对外分发时要处理（Gatekeeper / SmartScreen）。
@@ -163,6 +185,14 @@ p4 尾巴（随 Slice 2 一起清）：
     - `apps/p4` 定向（fixer 运行，带 Node 22 的 `getTestContext` 垫片）：`plugins/auth/test/pi-ai-texts.test.ts` 226/226 通过，`oauth-returns` 10/10、`redirect-catcher` 7/7，`plugins/backup/test/backup-settings.test.tsx` 6/6、`restore-card.stand-ins.test.tsx` 10/10、`callback-route` 8/8。
     - 未跑：依赖 Node ≥26 的 p4 测试（`test/command.test.ts`、`test/radius-provider` 已删、浏览器用例需 `CHROMIUM_BIN`）；p4 完整 `npm test`。
     - `npm run build`（根）：通过（coding-agent 的 bundle 91 files / 9.7 MiB）；`cd apps/p4 && npm run build`：通过（dist 1625 files / 11710 KiB）。
+  - 阶段 2 第 3/4 项与 p4 pi.dev 清理（改名 SMART_BOT、删 Google AI Ultra、p4 目录默认源与 Pi Roam 开场）：
+    - 改名：`npm install --ignore-scripts` 重新链接工作区（`node_modules/@smart-bot/*`），`package-lock.json` 刷新（95 行改动），`node scripts/generate-coding-agent-install-lock.mjs` 重新生成并 `--check` 通过（install-lock 126 行改动）；`npm run generate-models`（`models.generated.ts` 再少 7 行 `google-ai-ultra`，属第 4 项）。
+    - `npm run check`（根）：通过（biome 2919 files、pinned-deps、runtime-deps、ts-imports、entry-graphs、install-lock `--check`、`tsc --noEmit`、examples tsc、browser-smoke）；`cd apps/p4 && npm run check`：通过。
+    - `npm run build`（根）与 `cd apps/p4 && npm run build`：通过（coding-agent bundle 89 files / 9.7 MiB；p4 dist 1622 files）。
+    - `packages/ai` 全量 vitest：170 文件通过 / 4 失败（200 文件、2998 用例：2097 通过、899 跳过、2 失败）；4 个失败均与本改无关：`context-overflow` 与 `stream` 的 Ollama 本地模型 hook 超时（本机没有 ollama）、`oauth-callback-server` 的 socket 竞态（`UND_ERR_SOCKET other side closed`）、`streaming-json` 性能门槛（6958 ms > 5000 ms）。改名相关的 `identity.test.ts`、`providers.test.ts` 42/42 通过。
+    - `packages/coding-agent` 定向 vitest（改名敏感的 12 个文件：config、paths、config-schemas、sdk-client-identity、session-share、settings-manager、settings-selector、args、mcp-extension、mcp-oauth-refresh、config-selector-keybindings、preferred-providers）：281 通过 / 1 跳过，全部通过。
+    - `apps/p4` 可在本机跑的测试：`plugins/auth/test/pi-ai-texts.test.ts`、`test/test-changes.test.ts`、`test/test-plan.test.ts` 247 通过；`plugins/auth/test/{oauth-returns,redirect-catcher}.test.ts` 等 5 文件一轮 262/264（2 个失败是改名遗漏的 `test-changes.ts` 旧 scope 正则，已修，重跑 247/247 通过）。
+    - 未跑：`./test.sh` 不能完整跑（本机 cargo 太旧，`packages/env/daemon` 的 edition 2024 无法构建，vitest 全局 setup 失败退出；pi-tui 另有 2 个计时/终端图像用例失败，与改名无关）；依赖 Node ≥26 或 `CHROMIUM_BIN` 的 p4 测试仍跑不了。
 
 ## 进度日志
 
@@ -172,3 +202,5 @@ p4 尾巴（随 Slice 2 一起清）：
 
 - 2026-12-15：完成阶段 2 第 2 项 Slice 1（p4 侧 Radius 与端口转发删除）：删 `plugins/radius`、`plugins/ports`、home/backup/bin 的 Radius 分支、相关测试与 timings 条目；p4 check 与可在本机跑的单测通过；`packages/ai` 与 `packages/coding-agent` 的 Radius 留作 Slice 2。
 - 2026-12-16：完成阶段 2 第 2 项 Slice 2（`packages/ai`、`packages/coding-agent`、`packages/evals/lab` 与 p4 尾巴的 Radius 删除）：根 check、p4 check、ai/coding-agent/p4 定向测试通过；Radius 相关代码与文档引用已清空，剩余仅为设计文档历史段落与版本迁移字面量。
+
+- 2026-12-16：完成阶段 2 第 3 项（改名 SMART_BOT：`smart-bot`/`.smart-bot`/`@smart-bot/*`/`SMART_BOT_*`）、第 4 项（删 Google AI Ultra 骨架并重生成模型数据）、p4 的 pi.dev 目录默认源与 Pi Roam 开场删除、`migrations.ts` 的 Earendil 链接删除；根 check、p4 check、双 build 通过；ai 全量 vitest 仅 4 个环境/性能类失败，coding-agent 与 p4 定向测试通过。

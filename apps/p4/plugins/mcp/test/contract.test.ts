@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { ids } from "@smart-bot/p4/v1/testing";
 import type { McpTransport } from "../contract.ts";
 import { sameTransport, statusProblem } from "../own.ts";
 

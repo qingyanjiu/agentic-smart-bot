@@ -6,8 +6,8 @@
 // never counts against the window: a screen with colored scrollback can be larger than it, and counting it would mark
 // the viewer behind at once, every catch-up sending it again.
 
-import { checkValue } from "@earendil-works/p4/v1";
-import type { WebSocketHandle } from "@earendil-works/p4/v1/server";
+import { checkValue } from "@smart-bot/p4/v1";
+import type { WebSocketHandle } from "@smart-bot/p4/v1/server";
 import type { RunningTerminal, ViewerSink } from "./running.ts";
 import {
 	CLOSE_ENDED,

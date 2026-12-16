@@ -4,10 +4,10 @@
 // goes) and its `SessionHarness` (the open harness, none here: the `where` section reads what may be made from its
 // objects). Loaded beside the things plugin's worker facet.
 
-import { defineFacet, type Host, type P4Principal, type PluginFacet } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { WorkerRuntime } from "@earendil-works/p4/v1/worker";
-import { HarnessPlugins, SessionHarness } from "@earendil-works/p4/v1/worker/harness";
+import { defineFacet, type Host, type P4Principal, type PluginFacet } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { WorkerRuntime } from "@smart-bot/p4/v1/worker";
+import { HarnessPlugins, SessionHarness } from "@smart-bot/p4/v1/worker/harness";
 
 /** The base's and the harness's stand-ins for session `s0` on the host `host` answers. */
 export function workerBase(host: () => Host<P4Principal>): readonly PluginFacet<P4Principal>[] {

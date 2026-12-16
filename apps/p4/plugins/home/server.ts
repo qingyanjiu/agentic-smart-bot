@@ -2,8 +2,8 @@
 // Only while none is set (`Things.offerDefaultApp`: one write that checks and sets). A default once set never goes back
 // to none, so an owner's choice is never replaced and the check is the record: no store of its own.
 
-import { contribute, defineFacet } from "@earendil-works/p4/v1";
-import { Things } from "@earendil-works/p4/v1/server";
+import { contribute, defineFacet } from "@smart-bot/p4/v1";
+import { Things } from "@smart-bot/p4/v1/server";
 import { HomeApp } from "./contract.ts";
 import { homePlugin } from "./plugin.ts";
 

@@ -4,8 +4,8 @@
 // small PNG for a picture a call returns.
 
 import { deflateSync } from "node:zlib";
-import { BACKGROUND_CONTEXT as context, type JsonObject, type JsonValue } from "@earendil-works/p4/v1";
-import type { OpenedPage } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type JsonObject, type JsonValue } from "@smart-bot/p4/v1";
+import type { OpenedPage } from "@smart-bot/p4/v1/testing";
 import type { CodingWorld } from "./coding-world.ts";
 import { TranscriptAnswer } from "./plugins/transcript-answer/contract.ts";
 

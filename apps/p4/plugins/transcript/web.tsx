@@ -2,10 +2,10 @@
 // What its parts share for the page's life lives here, in the facet (a reload of the plugin starts it over): the
 // models of the held conversations, the measured heights of the 8 conversations shown last, the rows' estimator.
 
-import { collectedByKey, defineFacet, Translations } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { Components, componentOf, ForumIcon, pluginTitle, StepsIcon, workspaceView } from "@earendil-works/p4/v1/web";
-import { preferenceView } from "@earendil-works/p4/v1/web/preferences";
+import { collectedByKey, defineFacet, Translations } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { Components, componentOf, ForumIcon, pluginTitle, StepsIcon, workspaceView } from "@smart-bot/p4/v1/web";
+import { preferenceView } from "@smart-bot/p4/v1/web/preferences";
 import { PathChipPart } from "./answer-chips.tsx";
 import { AttachDropZone } from "./attach-drop.tsx";
 import { CODEMODE_TOOL } from "./cards.ts";

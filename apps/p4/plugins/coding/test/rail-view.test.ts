@@ -15,10 +15,10 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, epochNow, epochPlus } from "@earendil-works/p4/v1";
-import { setRowFacts, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, Place, SHOTS } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, epochNow, epochPlus } from "@smart-bot/p4/v1";
+import { setRowFacts, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, Place, SHOTS } from "@smart-bot/p4/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { homeFolder } from "../../../test/home-folder.ts";
 import { pathTo, recordFrames, sentHolds } from "../../../test/page-tools.ts";

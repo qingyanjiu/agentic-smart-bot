@@ -17,7 +17,7 @@ import {
 	str,
 	union,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { Caches, WorkspaceLine } from "./caches.ts";
 import { OpensWith, type RowSummary } from "./contract.ts";
 import { addTo, removeFrom } from "./keyed-sets.ts";

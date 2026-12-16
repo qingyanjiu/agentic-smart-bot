@@ -7,7 +7,7 @@
 // Stored summaries are never migrated by a job: a row is read in the shape in use, `migrate` applied once per record
 // and declaration (memos let go with them), and stored in that shape when its summary is next written.
 
-import { type CachedRead, type Context, type KindName, reportError } from "@earendil-works/p4/v1";
+import { type CachedRead, type Context, type KindName, reportError } from "@smart-bot/p4/v1";
 import type { KindForm } from "./kind-forms.ts";
 import { migrationOf } from "./row-facts.ts";
 import { nextSummaryRefusal, type SummaryDeclaration, type SummaryForm, summaryForm } from "./summary.ts";

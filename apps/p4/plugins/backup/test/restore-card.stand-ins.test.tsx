@@ -18,12 +18,12 @@ import {
 	formatTime,
 	Translations,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { pageStandIns, standIn, standInValue } from "@earendil-works/p4/v1/testing/page";
-import { componentOf } from "@earendil-works/p4/v1/web";
-import { LocationPicker, type LocationPickerProps } from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { pageStandIns, standIn, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { componentOf } from "@smart-bot/p4/v1/web";
+import { LocationPicker, type LocationPickerProps } from "@smart-bot/p4/v1/web/sessions";
 import { waitFor } from "@testing-library/dom";
 import { BackupKind, type PiBackup, type RestoreProgress } from "../contract.ts";
 import { messages } from "../messages.ts";
@@ -74,7 +74,7 @@ async function choicesOn(t: TestContext, backups: readonly PiBackup[], restores:
 			as: { person: ids.person("anna"), name: "Anna", owner: true },
 			tree: {
 				workspace: ids.workspace("pi"),
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [
 					{ thing: ids.thing("backup", BackupKind), kind: BackupKind.name, name: "Backup", ticks: ["manage"] },
@@ -199,7 +199,7 @@ it("says why when the backup thing's hold fails, instead of drawing no card", as
 			as: { person: ids.person("anna"), name: "Anna", owner: true },
 			tree: {
 				workspace: ids.workspace("pi"),
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [
 					{ thing: ids.thing("backup", BackupKind), kind: BackupKind.name, name: "Backup", ticks: ["manage"] },
@@ -230,7 +230,7 @@ it("shows how far a restore is with Cancel, and a cancelled one says so above th
 			as: { person: ids.person("anna"), name: "Anna", owner: true },
 			tree: {
 				workspace: ids.workspace("pi"),
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [
 					{ thing: ids.thing("backup", BackupKind), kind: BackupKind.name, name: "Backup", ticks: ["manage"] },
@@ -289,7 +289,7 @@ it("says a stuck restore holds the Pi, with no steps to try again", async (t) =>
 			as: { person: ids.person("anna"), name: "Anna", owner: true },
 			tree: {
 				workspace: ids.workspace("pi"),
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [
 					{ thing: ids.thing("backup", BackupKind), kind: BackupKind.name, name: "Backup", ticks: ["manage"] },
@@ -351,7 +351,7 @@ it("looks in a second folder picked while the first one's look is out, and offer
 			as: { person: ids.person("anna"), name: "Anna", owner: true },
 			tree: {
 				workspace: ids.workspace("pi"),
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [
 					{ thing: ids.thing("backup", BackupKind), kind: BackupKind.name, name: "Backup", ticks: ["manage"] },
@@ -430,7 +430,7 @@ for (const earlier of ["new", "refused"] as const)
 				as: { person: ids.person("anna"), name: "Anna", owner: true },
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Pi",
 					things: [{ thing, kind: BackupKind.name, name: "Backup", ticks: ["manage"] }],
 				},

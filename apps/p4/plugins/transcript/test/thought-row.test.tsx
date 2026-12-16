@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type EpochMs } from "@earendil-works/p4/v1";
-import { pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import type { EntryRecord } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, type EpochMs } from "@smart-bot/p4/v1";
+import { pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import type { EntryRecord } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { RowView } from "../rows/row-view.tsx";
 import type { Row } from "../rows.ts";

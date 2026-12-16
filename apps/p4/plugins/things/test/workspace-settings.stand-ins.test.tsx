@@ -22,15 +22,10 @@ import {
 	Translations,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import {
-	type PageStandIns,
-	pageStandIns,
-	type StandInPlace,
-	type StandInThing,
-} from "@earendil-works/p4/v1/testing/page";
-import { appView, HereRows, RowList, Settings, useAction, useHeld, useManagedThings } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace, type StandInThing } from "@smart-bot/p4/v1/testing/page";
+import { appView, HereRows, RowList, Settings, useAction, useHeld, useManagedThings } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { heldProbe } from "../../../test/held-probe.ts";
@@ -50,7 +45,7 @@ const LAMP = ids.kind("p4-test.lamp");
 /** Pi > Team, holding two bells and a lamp. */
 const TREE: StandInPlace = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [
 		{
@@ -69,7 +64,7 @@ const TREE: StandInPlace = {
 /** Pi > Team: Team holding a lamp and a fixed badge, Pi a beacon, none of them let in on. */
 const UNREAD: StandInPlace = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	things: [{ thing: beacon, kind: ids.kind("p4-test.beacon"), name: "Beacon", ticks: [] }],
 	children: [
@@ -257,7 +252,7 @@ describe("Settings' things", () => {
 	beforeEach(async () => {
 		page = await pageStandIns(
 			{
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root", things: [thing(plan, "Plan")] },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root", things: [thing(plan, "Plan")] },
 				builtIns: ["things"],
 			},
 			context,
@@ -328,7 +323,7 @@ describe("Pi's Start app", () => {
 		page = await pageStandIns(
 			{
 				as: { person: ids.person("anna"), name: "Anna", owner: true },
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				builtIns: ["things"],
 				facets: [{ name: "p4-test-hooks-probe", facet: apps }],
 				// The first pick waits for the test; later ones answer at once.
@@ -381,7 +376,7 @@ describe("a place's Archive, a row's Hide here", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					things: [thing(plan, "Plan")],
 					children: [{ workspace: team, kind: ids.kind("p4-test.place"), name: "Team" }],

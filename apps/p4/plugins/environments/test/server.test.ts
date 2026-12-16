@@ -25,16 +25,9 @@ import {
 	until,
 	Workspace,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { callerKey, OneThing, Things, thingAs } from "@earendil-works/p4/v1/server";
-import {
-	ids,
-	type KindServer,
-	kindServer,
-	owner as machineOwner,
-	refused,
-	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { callerKey, OneThing, Things, thingAs } from "@smart-bot/p4/v1/server";
+import { ids, type KindServer, kindServer, owner as machineOwner, refused, within } from "@smart-bot/p4/v1/testing";
 import { BOXES, TestBox } from "../../../test/test-machine.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { world } from "../../../test/things/world.ts";

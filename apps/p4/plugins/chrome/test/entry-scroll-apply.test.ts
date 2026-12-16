@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -18,7 +18,7 @@ import {
 	owner,
 	thingsStore,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { pathTo } from "./chrome-page.ts";
 import { MAIN, PLUGINS } from "./tall-page.ts";
 

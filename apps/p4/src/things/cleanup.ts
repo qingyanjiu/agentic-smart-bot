@@ -22,7 +22,7 @@ import {
 	type ThingId,
 	type Tx,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type CleanupSource,
 	INVITE_KEY_PREFIX,

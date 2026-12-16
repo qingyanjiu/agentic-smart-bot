@@ -5,7 +5,7 @@ import { cp, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { TelemetryContext } from "@earendil-works/pi-telemetry";
+import type { TelemetryContext } from "@smart-bot/pi-telemetry";
 import { afterEach } from "vitest";
 import { type Context, BACKGROUND_CONTEXT as context } from "../../../src/context/index.ts";
 import { remote, str } from "../../../src/contracts/index.ts";
@@ -105,7 +105,7 @@ export async function fleet(
 	const starts: string[] = [];
 	const behaviours = new Map<string, WorkerBehaviour>();
 	const output: string[] = [];
-	const modules = { "@earendil-works/chord": chord };
+	const modules = { "@smart-bot/chord": chord };
 	const plugins = createPlugins(
 		{ roots: [root], kinds: { worker: { platform: "node", hostPackages: Object.keys(modules) } }, onError: () => {} },
 		context,

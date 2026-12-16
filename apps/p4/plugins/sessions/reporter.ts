@@ -28,9 +28,9 @@ import {
 	type RegistryValue,
 	reportError,
 	untilAborted,
-} from "@earendil-works/p4/v1";
-import { type ConversationKey, conversationId, type ModelChoice } from "@earendil-works/p4/v1/harness";
-import type { ModelId, ProviderId } from "@earendil-works/p4/v1/providers";
+} from "@smart-bot/p4/v1";
+import { type ConversationKey, conversationId, type ModelChoice } from "@smart-bot/p4/v1/harness";
+import type { ModelId, ProviderId } from "@smart-bot/p4/v1/providers";
 import {
 	type ConversationView,
 	LiveDoc,
@@ -38,13 +38,13 @@ import {
 	type Message,
 	type WatchCall,
 	WorkerRuntime,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import {
 	type OpenHarness,
 	SessionHarness,
 	SessionSettings,
 	type SessionSettings as Settings,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import type { ConversationInfo, LocationOrNull, ModelChoiceOrNull, RunState } from "./contract.ts";
 import { MAIN_NAME, OwnAgent, type Report } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";

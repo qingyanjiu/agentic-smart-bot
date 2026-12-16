@@ -1,7 +1,7 @@
 // What an app with `frame: "app"` said about the chrome (`useChrome`), passed from the hook to the chrome's frame.
 // The chrome plugin's own, not part of its contract, which offers `useChrome` alone.
 
-import { namedContext } from "@earendil-works/p4/v1/web";
+import { namedContext } from "@smart-bot/p4/v1/web";
 import { chromePlugin } from "./plugin.ts";
 
 /**

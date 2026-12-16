@@ -13,13 +13,13 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal, until } from "@earendil-works/p4/v1";
-import { flowOf } from "@earendil-works/p4/v1/auth";
-import { BUILT_IN_MODEL_PROVIDERS, BUILT_IN_PROVIDERS } from "@earendil-works/p4/v1/providers";
-import { FileVaultKind } from "@earendil-works/p4/v1/secrets";
-import { makeThing, OneThing, Things } from "@earendil-works/p4/v1/server";
-import { CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { ids, owner, person, refused, type TestServer, testServer, within } from "@earendil-works/p4/v1/testing";
+import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal, until } from "@smart-bot/p4/v1";
+import { flowOf } from "@smart-bot/p4/v1/auth";
+import { BUILT_IN_MODEL_PROVIDERS, BUILT_IN_PROVIDERS } from "@smart-bot/p4/v1/providers";
+import { FileVaultKind } from "@smart-bot/p4/v1/secrets";
+import { makeThing, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { ids, owner, person, refused, type TestServer, testServer, within } from "@smart-bot/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { LoginImport } from "../own.ts";
 import { standIn } from "./environment.ts";
@@ -42,9 +42,9 @@ let theOwner: Extract<P4Principal, { kind: "person" }>;
 beforeEach(async () => {
 	dir = await mkdtemp(join(tmpdir(), "p4-login-import-server-"));
 	home = join(dir, "home");
-	await mkdir(join(home, ".pi", "agent"), { recursive: true });
+	await mkdir(join(home, ".smart-bot", "agent"), { recursive: true });
 	await writeFile(
-		join(home, ".pi", "agent", "auth.json"),
+		join(home, ".smart-bot", "agent", "auth.json"),
 		JSON.stringify({ openai: { type: "api_key", key: "sk-openai-5678" }, anthropic: SUBSCRIPTION }),
 	);
 	// The login shell's startup file: Anthropic's key, in no environment of the server's own.

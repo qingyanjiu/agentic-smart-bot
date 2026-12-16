@@ -1,8 +1,8 @@
 // Renders committed transcript entries as bounded quotes, never as replayed model messages.
 
-import { described, obj, oneOf, opt, type Static, str } from "@earendil-works/p4/v1";
-import { inputAuthor, saidParts } from "@earendil-works/p4/v1/harness";
-import type { EntryId, EntryRecord, UserMessage } from "@earendil-works/p4/v1/worker";
+import { described, obj, oneOf, opt, type Static, str } from "@smart-bot/p4/v1";
+import { inputAuthor, saidParts } from "@smart-bot/p4/v1/harness";
+import type { EntryId, EntryRecord, UserMessage } from "@smart-bot/p4/v1/worker";
 import { HistoryEntryId } from "./own.ts";
 
 /** An excerpt has only the displayed role, author and words, never the entry's raw model or data. */

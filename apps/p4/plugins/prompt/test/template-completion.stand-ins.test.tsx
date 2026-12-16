@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { insertText, type PageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { insertText, type PageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import type { FoundTemplates } from "../templates-list.ts";
 import { byLocation, type PromptWorld, promptComposer, WORK } from "./composer-stand-ins.tsx";
@@ -20,7 +20,7 @@ import { byLocation, type PromptWorld, promptComposer, WORK } from "./composer-s
 const REVISE = {
 	name: "revise",
 	description: "Revise the last answer.",
-	path: "/home/anna/.pi/p4/prompts/revise.md",
+	path: "/home/anna/.smart-bot/p4/prompts/revise.md",
 	source: "user",
 } as const;
 
@@ -33,7 +33,7 @@ const TEMPLATES = byLocation<FoundTemplates>(
 				name: "review",
 				description: "Review the staged changes.",
 				argumentHint: "[focus]",
-				path: `${WORK}/.pi/prompts/review.md`,
+				path: `${WORK}/.smart-bot/prompts/review.md`,
 				source: "project",
 			},
 			REVISE,

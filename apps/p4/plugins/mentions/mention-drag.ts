@@ -7,7 +7,7 @@
 // The data is read only at the drop, a trust boundary: checked against its schema, each subject later against its type
 // where it is used, as a draft's chips are.
 
-import { arr, checkValue, obj, str, WorkspaceId } from "@earendil-works/p4/v1";
+import { arr, checkValue, obj, str, WorkspaceId } from "@smart-bot/p4/v1";
 import { MENTIONS_MAX, MentionPart, type MentionTypeName } from "./contract.ts";
 
 /** A drag's mentions: those it carries, and the workspace it started in (where a mention's bytes are read). */

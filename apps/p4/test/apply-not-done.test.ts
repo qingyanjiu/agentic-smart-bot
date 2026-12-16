@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { epochOf } from "@earendil-works/p4/v1";
+import { epochOf } from "@smart-bot/p4/v1";
 import { applyNotDone } from "../src/local-socket.ts";
 
 const SINCE = Date.UTC(2026, 11, 8, 12, 52);

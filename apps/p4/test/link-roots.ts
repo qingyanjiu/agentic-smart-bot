@@ -4,8 +4,8 @@
 
 import { readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { testServer } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { testServer } from "@smart-bot/p4/v1/testing";
 import { PROBE } from "./support.ts";
 
 await (await testServer({ plugins: [PROBE], leaveOut: ["notes"] }, context)).close(context);

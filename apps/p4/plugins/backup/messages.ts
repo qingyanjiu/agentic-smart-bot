@@ -1,6 +1,6 @@
 // The backup plugin's texts people see.
 
-import { formatTime, type MessageData } from "@earendil-works/p4/v1";
+import { formatTime, type MessageData } from "@smart-bot/p4/v1";
 import { backupPlugin } from "./plugin.ts";
 
 /** How a time shows (a state's start, a backup's last one): one options object, so one formatter per language. */

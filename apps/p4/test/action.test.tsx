@@ -20,10 +20,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPlace, standIn } from "@earendil-works/p4/v1/testing/page";
-import { type Action, type Held, type Result, useAction, useThing } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, type ThingId } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace, standIn } from "@smart-bot/p4/v1/testing/page";
+import { type Action, type Held, type Result, useAction, useThing } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import {
 	type ReactNode,
@@ -49,7 +49,7 @@ const other = ids.thing("other-bell", BellKind);
 /** Pi > webshop, with two bells the person may pull. */
 const TREE: StandInPlace = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [
 		{

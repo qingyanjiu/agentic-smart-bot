@@ -18,11 +18,11 @@ import {
 	type Reference,
 	type Watchable,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type MachineId, MachineV1 } from "@earendil-works/p4/v1/environments";
-import { callerOfPrincipal, givesTo, Things } from "@earendil-works/p4/v1/server";
-import { MachineConnections, type MachineHost, machineDenial } from "@earendil-works/p4/v1/server/environments";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
+} from "@smart-bot/p4/v1";
+import { type MachineId, MachineV1 } from "@smart-bot/p4/v1/environments";
+import { callerOfPrincipal, givesTo, Things } from "@smart-bot/p4/v1/server";
+import { MachineConnections, type MachineHost, machineDenial } from "@smart-bot/p4/v1/server/environments";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
 import { attachTarget } from "./attachments.ts";
 import { completeIn } from "./complete.ts";
 import {

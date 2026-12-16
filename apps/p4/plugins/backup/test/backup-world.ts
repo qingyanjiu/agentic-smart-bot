@@ -25,9 +25,9 @@ import {
 	type WithTicks,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing, ServerRuntime } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing, ServerRuntime } from "@smart-bot/p4/v1/server";
 import {
 	builtInPlugin,
 	ids,
@@ -36,7 +36,7 @@ import {
 	testPlugin,
 	thingsStore,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { agentThingOf } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type BackupId, BackupKind, type ChosenTarget, type TargetChoice } from "../contract.ts";

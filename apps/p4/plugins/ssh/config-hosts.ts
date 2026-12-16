@@ -5,8 +5,8 @@ import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import type { FacetHost, P4Principal } from "@earendil-works/p4/v1";
-import { admitOwner } from "@earendil-works/p4/v1/server";
+import type { FacetHost, P4Principal } from "@smart-bot/p4/v1";
+import { admitOwner } from "@smart-bot/p4/v1/server";
 import { SshConfigHosts } from "./own.ts";
 
 /** An alias with its port and user. */

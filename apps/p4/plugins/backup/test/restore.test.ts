@@ -21,7 +21,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
+import { encodeSnapshot } from "@smart-bot/chord/sync";
 import {
 	BACKGROUND_CONTEXT as context,
 	type P4Principal,
@@ -29,8 +29,8 @@ import {
 	sessionOf,
 	type WithTicks,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
+} from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
 import {
 	FileSystemSyncRemote,
 	makeWorkspace,
@@ -39,9 +39,9 @@ import {
 	ServerRuntime,
 	type SessionSyncStore,
 	Things,
-} from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, owner as machineOwner, type TestServer, testServer, thingsStore } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, owner as machineOwner, type TestServer, testServer, thingsStore } from "@smart-bot/p4/v1/testing";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";

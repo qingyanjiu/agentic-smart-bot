@@ -12,9 +12,9 @@ import {
 	type P4Principal,
 	Server,
 	until,
-} from "@earendil-works/p4/v1";
-import { callerKey, Gives } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { callerKey, Gives } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { DEVICES, Device, Local } from "../../../test/things/devices.ts";
 import { serveAgentThings } from "../agent-things.ts";
 import { AgentKind } from "../contract.ts";

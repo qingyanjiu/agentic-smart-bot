@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PersonId } from "@earendil-works/p4/v1";
-import { ServerCommands } from "@earendil-works/p4/v1/server";
-import { ids, owner as machineOwner, thingsStore } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PersonId } from "@smart-bot/p4/v1";
+import { ServerCommands } from "@smart-bot/p4/v1/server";
+import { ids, owner as machineOwner, thingsStore } from "@smart-bot/p4/v1/testing";
 import { SignIns } from "../contract.server.ts";
 import { OWNER_PATH } from "../owner.ts";
 import { request, type SignInWorld, signInWorld } from "./support.ts";

@@ -1,6 +1,6 @@
 // A deliberately partial catalog: the language picker discovers another language and other messages fall back.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Translations, [

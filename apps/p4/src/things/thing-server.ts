@@ -20,7 +20,7 @@ import {
 	type Self,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { admitThing, type ThingAdmitted, thingName } from "./admission.ts";
 import { type RunningCalls, ThingCalls } from "./calls.ts";
 import { KindHooks, type RegisteredKind, ThingKinds, WorkspaceKinds } from "./contract.server.ts";

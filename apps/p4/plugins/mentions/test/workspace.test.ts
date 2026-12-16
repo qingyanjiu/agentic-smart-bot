@@ -18,11 +18,11 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { INPUT_ENTRY, inputMentions } from "@earendil-works/p4/v1/harness";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { INPUT_ENTRY, inputMentions } from "@smart-bot/p4/v1/harness";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	ids,
 	owner,
@@ -32,8 +32,8 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/p4/v1/testing";
-import { type EntryRecord, fauxAssistantMessage } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { type EntryRecord, fauxAssistantMessage } from "@smart-bot/p4/v1/worker";
 import { Mentions, WorkspaceMention } from "../contract.ts";
 import { Expansion } from "../contract.worker.ts";
 

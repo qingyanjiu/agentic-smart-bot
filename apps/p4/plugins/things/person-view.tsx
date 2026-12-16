@@ -3,7 +3,7 @@
 // reads too. A person `Locate` denies never reaches this view: its host shows "Not available".
 
 import { Heading } from "@earendil-works/elanor-react";
-import type { GroupId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { GroupId, WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	PersonDetails,
 	PersonIcon,
@@ -16,8 +16,8 @@ import {
 	useMessages,
 	useNames,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { PersonName } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { PersonName } from "@smart-bot/p4/v1/web/kit";
 import type { ReactNode } from "react";
 import { FromLine, useFromWords } from "./from-label.tsx";
 import { page } from "./page-messages.ts";

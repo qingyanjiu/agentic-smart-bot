@@ -24,11 +24,11 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { type ConversationKey, ToolsAllowlist } from "@earendil-works/p4/v1/harness";
-import type { ProviderId } from "@earendil-works/p4/v1/providers";
-import type { EntryId } from "@earendil-works/pi-durable";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { type ConversationKey, ToolsAllowlist } from "@smart-bot/p4/v1/harness";
+import type { ProviderId } from "@smart-bot/p4/v1/providers";
+import type { EntryId } from "@smart-bot/pi-durable";
 import {
 	AgentThingId,
 	CompactionOrNull,

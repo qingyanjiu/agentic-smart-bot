@@ -10,7 +10,7 @@
 // is told from a removal by what the old holding does with its references, never by a registry value seen in between.
 // A watch's end counts as a change: a released reference ends its watch.
 
-import type { Context, NativeWatchable } from "@earendil-works/p4/v1";
+import type { Context, NativeWatchable } from "@smart-bot/p4/v1";
 import type { Holding } from "./contract.worker.ts";
 import { follow } from "./follow.ts";
 

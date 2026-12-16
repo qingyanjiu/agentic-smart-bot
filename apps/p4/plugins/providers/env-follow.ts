@@ -10,8 +10,8 @@
 // stops its tries, so following it again waits for a fresh read. A variable no longer set leaves the logins' keys as
 // they are, said once in the log. Values stay in this object's memory and the store, never logged.
 
-import { type Context, contribute, type FacetHost, type P4Principal, reportError, sleep } from "@earendil-works/p4/v1";
-import { ShellVariableFollowers } from "@earendil-works/p4/v1/server/shell-env";
+import { type Context, contribute, type FacetHost, type P4Principal, reportError, sleep } from "@smart-bot/p4/v1";
+import { ShellVariableFollowers } from "@smart-bot/p4/v1/server/shell-env";
 import { ModelProviderStore } from "./own.server.ts";
 import { providersPlugin } from "./plugin.ts";
 

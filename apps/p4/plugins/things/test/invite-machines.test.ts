@@ -5,8 +5,8 @@
 // `invite-sheet.test.ts`. Skipped without `P4_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@earendil-works/p4/v1/testing";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@smart-bot/p4/v1/testing";
 import { holder, openInvite, pick } from "./share-page.ts";
 
 for (const [form, viewport] of [

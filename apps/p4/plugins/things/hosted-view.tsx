@@ -4,10 +4,10 @@
 // the page's main area only. Each view is keyed by its target, so a draft, a selection or an error of one target never
 // shows for the next.
 
-import type { OnPiece, Target } from "@earendil-works/p4/v1/web";
+import type { OnPiece, Target } from "@smart-bot/p4/v1/web";
 // Through `/v1/web`, not by path: the page's one context, which the title bar's items read.
-import { Settings, useHostedRoute } from "@earendil-works/p4/v1/web";
-import { type HostedViewProps, InHostedView, type Shown, targetKey, useViewOrder } from "@earendil-works/p4/v1/web/kit";
+import { Settings, useHostedRoute } from "@smart-bot/p4/v1/web";
+import { type HostedViewProps, InHostedView, type Shown, targetKey, useViewOrder } from "@smart-bot/p4/v1/web/kit";
 import { ErrorLine } from "./error-line.tsx";
 import { NotAvailable, NoView } from "./not-available.tsx";
 

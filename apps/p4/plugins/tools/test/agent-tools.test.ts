@@ -33,8 +33,8 @@ import {
 	ThingsList,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { makeThing, makeWorkspace, Things } from "@smart-bot/p4/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -46,9 +46,9 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@earendil-works/p4/v1/worker";
-import type { GivenAnswer, SessionObjects } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@smart-bot/p4/v1/worker";
+import type { GivenAnswer, SessionObjects } from "@smart-bot/p4/v1/worker/harness";
 import { eventually } from "../../../test/until.ts";
 import { AGENT_TOOLS } from "../agent-tools.ts";
 import { CodingToolsKind } from "../contract.ts";

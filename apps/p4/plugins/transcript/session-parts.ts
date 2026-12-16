@@ -1,7 +1,7 @@
 // The value of `SessionParts` (target §18): every contribution's parts in plugin order, one array.
 // A `part` already taken is reported and left out, so a side entry's segment in the address names one entry.
 
-import type { ComposeContext, RegistryTable } from "@earendil-works/p4/v1";
+import type { ComposeContext, RegistryTable } from "@smart-bot/p4/v1";
 import type { SessionPart } from "./contract.web.ts";
 
 /** Every plugin's session parts in plugin order, each `part` once (the first kept, a second reported). */

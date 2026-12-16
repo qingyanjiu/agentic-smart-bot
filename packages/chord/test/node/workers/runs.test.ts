@@ -11,7 +11,7 @@ import type { Runs } from "../../../src/node/workers/control.ts";
 import { runsAll, sameStart, startSetOf } from "../../../src/node/workers/runs.ts";
 import { tempRoot, writePlugin } from "../plugins/support.ts";
 
-const KINDS = { worker: { platform: "node", hostPackages: ["@earendil-works/chord"] } } as const;
+const KINDS = { worker: { platform: "node", hostPackages: ["@smart-bot/chord"] } } as const;
 
 /** Worker plugins by directory, each its worker facet's source. */
 type Fixture = Readonly<Record<string, string>>;

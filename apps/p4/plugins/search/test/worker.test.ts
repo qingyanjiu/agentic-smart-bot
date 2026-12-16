@@ -14,11 +14,11 @@ import {
 	until,
 	uuidv7,
 	Workspace,
-} from "@earendil-works/p4/v1";
-import { conversationId, conversationKey, inputDraft } from "@earendil-works/p4/v1/harness";
-import { WorkspaceMention } from "@earendil-works/p4/v1/mentions";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
-import { AgentConversation, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { conversationId, conversationKey, inputDraft } from "@smart-bot/p4/v1/harness";
+import { WorkspaceMention } from "@smart-bot/p4/v1/mentions";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
+import { AgentConversation, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	ids,
 	owner,
@@ -30,7 +30,7 @@ import {
 	testModelProvider,
 	testServer,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import {
 	type Conversation,
 	type EntryId,
@@ -41,8 +41,8 @@ import {
 	ROOT_CONVERSATION_ID,
 	StoreStorage,
 	WorkerBusy,
-} from "@earendil-works/p4/v1/worker";
-import { SessionSettings } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker";
+import { SessionSettings } from "@smart-bot/p4/v1/worker/harness";
 import { eventually } from "../../../test/until.ts";
 import { SearchIndex } from "../own.server.ts";
 import { BATCH_SIZE, type FeedBatch, SearchFeed } from "../own.ts";

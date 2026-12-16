@@ -1,7 +1,7 @@
 // German catalog for pi.providers.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/p4/v1";
-import type { messages } from "@earendil-works/p4/v1/providers";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@smart-bot/p4/v1";
+import type { messages } from "@smart-bot/p4/v1/providers";
 
 /** How `refreshedAt` shows the time. */
 const REFRESHED: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };

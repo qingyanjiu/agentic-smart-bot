@@ -8,8 +8,8 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, sessionOf, type WorkspaceId } from "@earendil-works/p4/v1";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, sessionOf, type WorkspaceId } from "@smart-bot/p4/v1";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -21,8 +21,8 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/p4/v1/worker";
 
 /** The coding plugin's folder: its worker facet is the session's. */
 const CODING = fileURLToPath(new URL("../", import.meta.url));

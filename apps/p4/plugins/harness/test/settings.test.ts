@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
+import { ids, ROOT_CONVERSATION } from "@smart-bot/p4/v1/testing";
 import {
 	AgentDoc,
 	type ConversationId,
@@ -21,9 +21,9 @@ import {
 	fauxProvider,
 	type Models,
 	ROOT_CONVERSATION_ID,
-} from "@earendil-works/p4/v1/worker";
-import { defineExtension, defineTask, defineTool, Harness, MemoryStorage } from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@smart-bot/p4/v1/worker";
+import { defineExtension, defineTask, defineTool, Harness, MemoryStorage } from "@smart-bot/pi-durable";
+import { obj } from "@smart-bot/pi-schema";
 import { conversationKey, type ModelChoice } from "../contract.ts";
 import type { KnownSettings } from "../contract.worker.ts";
 import { ConversationSettings, locationsOf } from "../settings.ts";

@@ -2,8 +2,8 @@
 // reloads the layout in place; the tree it shows is its host's (kept in the host's own page slot), so its arrangement
 // stays across the reload.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { Components, componentOf, DockToRightIcon, pluginTitle } from "@earendil-works/p4/v1/web";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { Components, componentOf, DockToRightIcon, pluginTitle } from "@smart-bot/p4/v1/web";
 import { PaneLayout } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import { PaneLayout as PaneLayoutImpl } from "./pane-layout.tsx";

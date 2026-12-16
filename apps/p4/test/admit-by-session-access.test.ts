@@ -21,11 +21,11 @@ import {
 	Session,
 	until,
 	type Writable,
-} from "@earendil-works/p4/v1";
-import { callerKey, SessionAccess } from "@earendil-works/p4/v1/server";
-import { AgentKind, type AgentThingId } from "@earendil-works/p4/v1/sessions";
-import { ids, within } from "@earendil-works/p4/v1/testing";
-import { admitBySessionAccess, WorkerRuntime } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { callerKey, SessionAccess } from "@smart-bot/p4/v1/server";
+import { AgentKind, type AgentThingId } from "@smart-bot/p4/v1/sessions";
+import { ids, within } from "@smart-bot/p4/v1/testing";
+import { admitBySessionAccess, WorkerRuntime } from "@smart-bot/p4/v1/worker";
 
 const testNames = plugin("test");
 

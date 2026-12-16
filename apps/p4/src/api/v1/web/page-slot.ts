@@ -16,7 +16,7 @@
 // in page state alone. Records are scanned only on a quota failure. The person (`Me`) answers after the first paint:
 // a part met before then reads its record once it does. Browser only, exported from `/v1/web`.
 
-import { useHost } from "@earendil-works/chord/react";
+import { useHost } from "@smart-bot/chord/react";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { Me, type MeValue } from "../../../things/me.ts";
 import {

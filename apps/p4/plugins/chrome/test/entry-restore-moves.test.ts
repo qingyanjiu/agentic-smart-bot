@@ -5,7 +5,7 @@
 // `P4_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP } from "@smart-bot/p4/v1/testing";
 import { chromePage } from "./chrome-page.ts";
 import { backTo, MAIN, PLUGINS } from "./tall-page.ts";
 

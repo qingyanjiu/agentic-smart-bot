@@ -1,16 +1,16 @@
-// p4's API, version 1, for every host kind (`@earendil-works/p4/v1`): the base's own names and the package roots it
+// p4's API, version 1, for every host kind (`@smart-bot/p4/v1`): the base's own names and the package roots it
 // pins, one instance per process (a plugin's build leaves this module out and each process passes its own in). Chord's
 // root less its definers of names, `plugin()` (the one way a plugin makes a name: target §2, "Names"), pi-schema's root
 // whole, pi-ai's types of providers, `defineFacet` typed with p4's principals, p4's host kinds and ids, the helpers for
 // plugins (`withTicks`, `checkValue`, `described`, `contribute`, `until`, `reportError`, `reportWarning`), the page's
 // sign-in constants and the base's own addresses (`SIGN_OUT_PATH`, `INVITE_PATH`), and the things layer's shared names
 // (target §3-§11: kinds, interfaces, workspaces, roles and ticks, marks, selections, the lists and objects it serves).
-// A built-in plugin's API is its contract files, `@earendil-works/p4/v1/<plugin>` and `/v1/<facet>/<plugin>`
+// A built-in plugin's API is its contract files, `@smart-bot/p4/v1/<plugin>` and `/v1/<facet>/<plugin>`
 // (`package.json`'s patterns), never this module. Browser-safe: no Node module. The things layer's modules import this
 // one in turn: what they use of it at their top level is Chord's (a re-export, evaluated first) or `plugin()`, never
 // another name this module defines itself.
 
-import type { TableDefinition } from "@earendil-works/chord";
+import type { TableDefinition } from "@smart-bot/chord";
 import {
 	defineFacet as chordFacet,
 	type FacetHost,
@@ -20,9 +20,9 @@ import {
 	local,
 	PluginError,
 	type StoreSelf,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { NativeWatchable } from "@earendil-works/chord/watch";
+} from "@smart-bot/chord";
+import type { Context } from "@smart-bot/chord/context";
+import type { NativeWatchable } from "@smart-bot/chord/watch";
 import type { P4Principal } from "../../app.ts";
 import { SessionId } from "./shared/ids.ts";
 
@@ -449,7 +449,7 @@ export {
 	when,
 	whileFollowed,
 	writeContent,
-} from "@earendil-works/chord";
+} from "@smart-bot/chord";
 export {
 	/** Waits for `promise` until it settles or `context` aborts (the abort rejects this wait only; the work goes on). */
 	awaitWithContext,
@@ -459,10 +459,10 @@ export {
 	withAbortSignal,
 	/** A child of a context with its own `cancel(reason)`. */
 	withCancel,
-} from "@earendil-works/chord/context";
-export type { JsonValue } from "@earendil-works/chord/json";
+} from "@smart-bot/chord/context";
+export type { JsonValue } from "@smart-bot/chord/json";
 /** What `until` follows: a reference's state, a member, any watchable. */
-export type { NativeWatchable } from "@earendil-works/chord/watch";
+export type { NativeWatchable } from "@smart-bot/chord/watch";
 // pi-ai's types of providers and their auth, for every kind's facets (types only: nothing loads).
 export type {
 	Api,
@@ -479,7 +479,7 @@ export type {
 	OAuthAuth,
 	Provider,
 	ProviderAuth,
-} from "@earendil-works/pi-ai";
+} from "@smart-bot/pi-ai";
 // Durable's typed entry kinds, for every host: a plugin declares its own in its contract (`plugin(...).entry<D>(name)`,
 // the transcript draws it with `entryRenderer`), and the built-in kinds are the transcript's own rows.
 export {
@@ -490,14 +490,14 @@ export {
 	SystemEntry,
 	ToolResultEntry,
 	UserEntry,
-} from "@earendil-works/pi-durable";
+} from "@smart-bot/pi-durable";
 // Chord's root, less its definers of names (`local`, `remote`, `defineRegistry`, `defineTable`, `defineDocument`,
 // `defineJob`, `defineMessages`, `defineColumns`, `hostKind`): a plugin names what it declares through `plugin()`
 // ("Names", target §2); the base declares its own `pi.` names with Chord's definers directly. `defineFacet` is this
 // module's own.
 // pi-schema's root whole, tied to the version p4 pins (Chord's schema language is built on it; Chord's own names,
 // listed below, win where both have one).
-export * from "@earendil-works/pi-schema";
+export * from "@smart-bot/pi-schema";
 export {
 	forgetSignIn,
 	INVITE_PATH,
@@ -691,12 +691,12 @@ export {
 	NO_TIME,
 	PartyKey,
 	PersonId,
-	PI_WORKSPACE,
 	PluginName,
 	PluginPath,
 	SelectionRowKey,
 	SessionId,
 	SignInId,
+	SMART_BOT_WORKSPACE,
 	SourceKey,
 	ThingId,
 	ThingOrWorkspaceId,

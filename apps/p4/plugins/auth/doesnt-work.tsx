@@ -1,15 +1,7 @@
 // "Doesn't work?" under a sign-in waiting in the browser: a button opening a sheet with the ways out the flow leaves.
 
 import { Button } from "@earendil-works/elanor-react";
-import {
-	ActionRow,
-	ErrorLine,
-	type Result,
-	RowList,
-	SheetFrame,
-	useMessages,
-	useSheet,
-} from "@earendil-works/p4/v1/web";
+import { ActionRow, ErrorLine, type Result, RowList, SheetFrame, useMessages, useSheet } from "@smart-bot/p4/v1/web";
 import { useRef, useState } from "react";
 import { PromptField, saidText } from "./attempt-steps.tsx";
 import type { Chose, Prompt, PromptId } from "./contract.ts";

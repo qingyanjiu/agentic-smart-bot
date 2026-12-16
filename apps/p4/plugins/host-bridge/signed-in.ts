@@ -1,7 +1,7 @@
 // The signed-in page's bridge (`spec/README.md`). Apart from `web.tsx` so the shared stand-in (`spec/fixture/`) runs it
 // with shims of `/v1` alone.
 
-import { reportError } from "@earendil-works/p4/v1";
+import { reportError } from "@smart-bot/p4/v1";
 import { TitlebarControls } from "./controls.ts";
 import { FileDrag, type OfferedFile } from "./file-drag.ts";
 import { Handshake } from "./handshake.ts";

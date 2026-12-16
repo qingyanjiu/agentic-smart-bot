@@ -31,9 +31,9 @@ import {
 	Translations,
 	translationsFacet,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { NotesKind, NotesView } from "@earendil-works/p4/v1/notes";
-import { BROWSER_SKIP, ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { NotesKind, NotesView } from "@smart-bot/p4/v1/notes";
+import { BROWSER_SKIP, ids } from "@smart-bot/p4/v1/testing";
 import {
 	type AppProps,
 	Apps,
@@ -55,8 +55,8 @@ import {
 	type WorkspaceViewProps,
 	workspacePage,
 	workspaceView,
-} from "@earendil-works/p4/v1/web";
-import { headingOf, InterfaceHeadings, PluginTitles, ThingPages, WorkspacePages } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { headingOf, InterfaceHeadings, PluginTitles, ThingPages, WorkspacePages } from "@smart-bot/p4/v1/web/kit";
 import { servePageRegistries } from "../../src/things/page-registries.ts";
 import { GroupViews, PersonViews, WorkspaceViews } from "../../src/things/views.ts";
 import { closeChecked, type HooksWorld, hooksWorld } from "../hooks-world.ts";
@@ -462,7 +462,7 @@ describe("the things plugin's web facet", () => {
 			"a plugin's title by its folder",
 		);
 		const workspaceKinds = (await page.registry(WorkspacePages, context)).value;
-		assert.deepEqual([...workspaceKinds.keys()].sort(), ["pi.things.pi"]);
+		assert.deepEqual([...workspaceKinds.keys()].sort(), ["pi.things.smart-bot"]);
 		const catalogs = (await page.registry(Translations, context)).value.catalogs;
 		assert.ok(catalogs.get("pi.things")?.get("en") !== undefined);
 	});
@@ -485,7 +485,7 @@ describe("the things plugin's web facet", () => {
 		const kindsAt = (place: string) =>
 			places.get(ids.kind(place))?.flatMap((entry) => entry.kinds.map(({ name }) => name));
 		assert.deepEqual(kindsAt(TestArea.name), [Board.name, TestLeaf.name]);
-		assert.deepEqual(kindsAt("pi.things.pi"), [Defaults.name]);
+		assert.deepEqual(kindsAt("pi.things.smart-bot"), [Defaults.name]);
 	});
 });
 

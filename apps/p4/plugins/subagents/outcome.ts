@@ -1,8 +1,8 @@
 // What a message to a subagent came to (target §9, "Subagents"), from its settled submission, read in a commit.
 // A tool's error never ends a run, so it is never an outcome.
 
-import { AssistantEntry, type JsonValue } from "@earendil-works/p4/v1";
-import { conversationKey, type InputAuthor } from "@earendil-works/p4/v1/harness";
+import { AssistantEntry, type JsonValue } from "@smart-bot/p4/v1";
+import { conversationKey, type InputAuthor } from "@smart-bot/p4/v1/harness";
 import {
 	type ConversationId,
 	type EntryId,
@@ -10,7 +10,7 @@ import {
 	type Message,
 	type SettledSubmissionRecord,
 	type Tx,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import { REPLY_TOOL } from "./names.ts";
 
 /** How a message to a subagent ended: answered (its text, and a reply when it gave one), failed, or stopped. */

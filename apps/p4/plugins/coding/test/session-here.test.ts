@@ -20,9 +20,9 @@ import {
 	type P4Principal,
 	type SessionId,
 	until,
-} from "@earendil-works/p4/v1";
-import { SessionPresence } from "@earendil-works/p4/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS, type Viewport, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { SessionPresence } from "@smart-bot/p4/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS, type Viewport, within } from "@smart-bot/p4/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 

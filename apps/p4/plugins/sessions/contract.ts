@@ -1,4 +1,4 @@
-// The sessions plugin's contract (`@earendil-works/p4/v1/sessions`, target §9, §20): the agent thing and session kind.
+// The sessions plugin's contract (`@smart-bot/p4/v1/sessions`, target §9, §20): the agent thing and session kind.
 // The objects between a session's worker and the server and a person's recent folders are the plugin's own (`own.ts`).
 
 import {
@@ -31,11 +31,11 @@ import {
 	unknown,
 	ViewId,
 	viewer,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { ConversationKey, Location, LocationInput, ModelChoice, ToolsAllowlist } from "@earendil-works/p4/v1/harness";
-import { MentionPart } from "@earendil-works/p4/v1/mentions";
-import type { EntryId } from "@earendil-works/pi-durable";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { ConversationKey, Location, LocationInput, ModelChoice, ToolsAllowlist } from "@smart-bot/p4/v1/harness";
+import { MentionPart } from "@smart-bot/p4/v1/mentions";
+import type { EntryId } from "@smart-bot/pi-durable";
 import { messages } from "./messages.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

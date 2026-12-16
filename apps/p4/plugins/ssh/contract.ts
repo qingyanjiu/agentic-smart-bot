@@ -1,4 +1,4 @@
-// The SSH host's contract (`@earendil-works/p4/v1/ssh`, target §7): the kind `pi.ssh.host`, a machine reached over SSH.
+// The SSH host's contract (`@smart-bot/p4/v1/ssh`, target §7): the kind `pi.ssh.host`, a machine reached over SSH.
 // A make hands over a secret (a password, a key, a passphrase) only as the one-time handle the plugin's draft staged it
 // under (`SecretHandle`), never itself. Signing in with the server machine's own SSH setup is an owner's to hand out.
 // Version 1's holders are refused: it never shipped.
@@ -19,8 +19,8 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
+} from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
 import { messages } from "./messages.ts";
 import { sshPlugin } from "./plugin.ts";
 

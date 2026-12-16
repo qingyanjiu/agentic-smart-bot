@@ -7,20 +7,13 @@
 // the group at its home), "Not available" elsewhere and a failed `Locate`'s words, the page's or mounted from their
 // registries as a host mounts them (the stand-in model places no person and no group: the drawn cases, `located` given,
 // are the browser's, `plugins/things/test/person-view.test.ts` and `plugins/things/test/group-view.test.ts`). Run with
-// `node --import @earendil-works/p4/v1/testing/page`.
+// `node --import @smart-bot/p4/v1/testing/page`.
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import {
-	compareNames,
-	BACKGROUND_CONTEXT as context,
-	defineFacet,
-	Locate,
-	plugin,
-	Workspace,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { compareNames, BACKGROUND_CONTEXT as context, defineFacet, Locate, plugin, Workspace } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import {
 	type GroupViewProps,
 	groupView,
@@ -33,7 +26,7 @@ import {
 	useRegistry,
 	type WorkspaceViewProps,
 	workspaceView,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { GroupViews, PersonViews } from "../../src/things/views.ts";
 
@@ -96,7 +89,7 @@ function open(address: string): Promise<PageStandIns> {
 		{
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				children: [
 					{

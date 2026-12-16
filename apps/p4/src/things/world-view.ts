@@ -42,7 +42,7 @@ import {
 	type ThingId,
 	type ThingOrWorkspaceId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { Caches, PlaceLine, ThingLine, WorkspaceLine } from "./caches.ts";
 import type { Attention, RowSummary } from "./contract.ts";
 import { foldName } from "./fold.ts";

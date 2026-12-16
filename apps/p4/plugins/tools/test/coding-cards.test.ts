@@ -11,7 +11,7 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, type OpenedPage, PHONE, SHOTS } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP, type OpenedPage, PHONE, SHOTS } from "@smart-bot/p4/v1/testing";
 import { areaWorld, moved, noErrors } from "../../../test/coding-area.ts";
 import { historyMoves } from "../../../test/page-tools.ts";
 import { openStep, showSteps, step, write } from "../../../test/steps-page.ts";

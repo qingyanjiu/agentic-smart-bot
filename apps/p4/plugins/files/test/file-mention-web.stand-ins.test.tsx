@@ -11,11 +11,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type JsonValue } from "@earendil-works/p4/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { insertText, type PageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { useRegistry } from "@earendil-works/p4/v1/web";
-import { MentionTypes, type PathRead } from "@earendil-works/p4/v1/web/mentions";
+import { BACKGROUND_CONTEXT as context, type JsonValue } from "@smart-bot/p4/v1";
+import { DESKTOP, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { insertText, type PageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { useRegistry } from "@smart-bot/p4/v1/web";
+import { MentionTypes, type PathRead } from "@smart-bot/p4/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { useMemo } from "react";
 import { SESSION, SESSION_PLACE } from "../../../test/mentions-stand-ins.ts";

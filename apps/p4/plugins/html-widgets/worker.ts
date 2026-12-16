@@ -20,9 +20,9 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import type { PromptSection } from "@earendil-works/p4/v1/worker";
-import { chord } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import type { PromptSection } from "@smart-bot/p4/v1/worker";
+import { chord } from "@smart-bot/p4/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -34,8 +34,8 @@ import {
 	thingHarness,
 	thingTools,
 	WORKSPACE_FROM,
-} from "@earendil-works/p4/v1/worker/harness";
-import { type Budget, thingMention } from "@earendil-works/p4/v1/worker/mentions";
+} from "@smart-bot/p4/v1/worker/harness";
+import { type Budget, thingMention } from "@smart-bot/p4/v1/worker/mentions";
 import {
 	type ErrorKind,
 	FrameRow,

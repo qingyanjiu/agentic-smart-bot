@@ -19,11 +19,11 @@ import {
 	SessionId,
 	sortedSplices,
 	type Watchable,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { callerOfPrincipal, givesTo, Things } from "@earendil-works/p4/v1/server";
-import { checkMachine, machineAnswer } from "@earendil-works/p4/v1/server/environments";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { callerOfPrincipal, givesTo, Things } from "@smart-bot/p4/v1/server";
+import { checkMachine, machineAnswer } from "@smart-bot/p4/v1/server/environments";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
 import type { TerminalId } from "./contract.ts";
 import { liveHost, type RunningTerminals, RunningTerminalsRegistry, type TerminalHost } from "./host.ts";
 import { messages } from "./messages.ts";

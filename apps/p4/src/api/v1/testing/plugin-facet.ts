@@ -4,9 +4,9 @@
 import { mkdtemp, realpath, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { buildFacet, discoverPlugins, evaluateFacet, type Plugin } from "@earendil-works/chord/plugins";
-import type { P4Principal, PluginFacet } from "@earendil-works/p4/v1";
+import type { Context } from "@smart-bot/chord/context";
+import { buildFacet, discoverPlugins, evaluateFacet, type Plugin } from "@smart-bot/chord/plugins";
+import type { P4Principal, PluginFacet } from "@smart-bot/p4/v1";
 import { KINDS } from "../../../app.ts";
 import { PLUGIN_API, PLUGINS } from "../../../install.ts";
 import { SERVER_MODULES } from "../../../server.ts";

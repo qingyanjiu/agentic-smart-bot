@@ -3,8 +3,8 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { arr, bool, checkValue, obj, oneOf, opt, type Static, str, unknown } from "@earendil-works/p4/v1";
-import { Sealed } from "@earendil-works/p4/v1/server/secrets";
+import { arr, bool, checkValue, obj, oneOf, opt, type Static, str, unknown } from "@smart-bot/p4/v1";
+import { Sealed } from "@smart-bot/p4/v1/server/secrets";
 
 /** The carry-over file's name, in the staging folder and then in the data directory (the contract re-exports it). */
 export const CARRY_OVER_FILE = "restore-carry-over.json";

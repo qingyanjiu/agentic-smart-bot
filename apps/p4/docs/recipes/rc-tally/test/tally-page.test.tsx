@@ -1,13 +1,13 @@
 // The tally's page parts on page stand-ins: the goal's field follows the goal another person sets once nothing typed is
 // unsent, writes nothing on a focus and blur alone, and writes a value typed back to the goal while the write before is
 // out; the seen mark's hook hands back a refused write's words. Run
-// with `node --conditions=source --import @earendil-works/p4/v1/testing/page --test ./test/tally-page.test.tsx`.
+// with `node --conditions=source --import @smart-bot/p4/v1/testing/page --test ./test/tally-page.test.tsx`.
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, standIn, standInValue } from "@earendil-works/p4/v1/testing/page";
-import { useThing } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { useThing } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { ReactNode } from "react";
 import { TallyKind } from "../contract.ts";
@@ -35,7 +35,7 @@ async function opened(
 			builtIns: ["things"],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [{ thing: tally, kind: TallyKind.name, name: "Visits", ticks: ["read", "edit"] }],
 			},

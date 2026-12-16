@@ -2,10 +2,10 @@
 // The home is `Files`' followed `home` (one reference per page, shared by every caller); until it is known, or for a
 // reader the machine rule keeps out, the folder reads from its root.
 
-import { type FolderPath, fromHome, pathBelow, pathParts, type Static, type WorkspaceId } from "@earendil-works/p4/v1";
-import type { MachineId, MachineRow } from "@earendil-works/p4/v1/environments";
-import { Files } from "@earendil-works/p4/v1/files";
-import { useHeld, useMessages } from "@earendil-works/p4/v1/web";
+import { type FolderPath, fromHome, pathBelow, pathParts, type Static, type WorkspaceId } from "@smart-bot/p4/v1";
+import type { MachineId, MachineRow } from "@smart-bot/p4/v1/environments";
+import { Files } from "@smart-bot/p4/v1/files";
+import { useHeld, useMessages } from "@smart-bot/p4/v1/web";
 import { messages } from "./messages.ts";
 import type { TerminalPlace } from "./own.ts";
 

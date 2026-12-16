@@ -3,7 +3,7 @@
 // its own), another kind without views, and a kind whose workspaces open with a second app, `p4-test-app.nested`.
 // Data only: both facets import it.
 
-import { obj } from "@earendil-works/p4/v1";
+import { obj } from "@smart-bot/p4/v1";
 import { testAppPlugin } from "./plugin.ts";
 
 /** The app `p4-test-app.app`, which `TestApp` workspaces open with. */

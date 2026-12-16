@@ -2,10 +2,10 @@
 // The script comes in the request's environment, as `authorize` gives it; the next answer is picked by the number of
 // answers the conversation has, the last one repeating.
 
-import { defineFacet, type JsonObject, type Provider } from "@earendil-works/p4/v1";
-import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/p4/v1/worker";
-import { thingHarness } from "@earendil-works/p4/v1/worker/harness";
-import { ModelProviderCode } from "@earendil-works/p4/v1/worker/providers";
+import { defineFacet, type JsonObject, type Provider } from "@smart-bot/p4/v1";
+import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@smart-bot/p4/v1/worker";
+import { thingHarness } from "@smart-bot/p4/v1/worker/harness";
+import { ModelProviderCode } from "@smart-bot/p4/v1/worker/providers";
 import { CALL_PREFIX, CALLS_PREFIX, FAUX_PROVIDER, FauxModelProvider, SCRIPT_ENV } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

@@ -4,8 +4,8 @@
 // an element the choices replaced at that press (a step's row) is inside, not outside: the popover stays.
 
 import { Popover } from "@earendil-works/elanor-react";
-import { SheetFrame, useNarrowViewport, usePopup, useSheet } from "@earendil-works/p4/v1/web";
-import type { PickerShellProps } from "@earendil-works/p4/v1/web/kit";
+import { SheetFrame, useNarrowViewport, usePopup, useSheet } from "@smart-bot/p4/v1/web";
+import type { PickerShellProps } from "@smart-bot/p4/v1/web/kit";
 import { cloneElement, useState } from "react";
 import styles from "./picker-shell.module.css";
 

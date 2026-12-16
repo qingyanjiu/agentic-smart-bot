@@ -1,6 +1,6 @@
 // The tally kind on the server: its store, its shared counting, its mark, and what a tally is for one caller.
-import { defineFacet } from "@earendil-works/p4/v1";
-import { serveMarks, thingServer } from "@earendil-works/p4/v1/server";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { serveMarks, thingServer } from "@smart-bot/p4/v1/server";
 import { SeenAt, TallyKind } from "./contract.ts";
 import { serveCounting, TallyCounting } from "./counting.ts";
 import { serveStore, TallyStore } from "./store.ts";

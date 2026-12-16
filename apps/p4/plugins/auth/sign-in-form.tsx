@@ -5,7 +5,7 @@
 // cancels it. The credential is never in the page.
 
 import { Button, Text } from "@earendil-works/elanor-react";
-import type { Context } from "@earendil-works/p4/v1";
+import type { Context } from "@smart-bot/p4/v1";
 import {
 	ActionRow,
 	CheckIcon,
@@ -17,7 +17,7 @@ import {
 	useHeld,
 	useMessages,
 	useMessageText,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { AttemptSteps } from "./attempt-steps.tsx";
 import { pastedReturn, reachesReturn } from "./browser-return.ts";

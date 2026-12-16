@@ -6,10 +6,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { AgentsFilesKind } from "@earendil-works/p4/v1/prompt";
-import { ids, PHONE } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInThing } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { AgentsFilesKind } from "@smart-bot/p4/v1/prompt";
+import { ids, PHONE } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInThing } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { FACE } from "./share-page.ts";
 import { PI, PLACE, TEAM, thingsProbe } from "./things-stand-ins.tsx";
@@ -46,7 +46,7 @@ describe("a workspace's Settings rows on stand-ins (phone)", () => {
 				w: project,
 				tree: {
 					workspace: PI,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [
 						{

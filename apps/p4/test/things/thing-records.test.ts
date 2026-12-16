@@ -9,9 +9,9 @@ import {
 	type PluginFacet,
 	plugin,
 	type ThingId,
-} from "@earendil-works/p4/v1";
-import { ThingRecords, thingServer } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ThingRecords, thingServer } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { PendingMakesRun } from "../../src/things/pending-makes.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

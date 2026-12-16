@@ -31,7 +31,7 @@ import {
 	type ViewId,
 	WorkspaceId,
 	WorkspacePath,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { Item, type OpensWith, Party, Source as SourceSchema, TickFor } from "./contract.ts";
 import type { RetireArgs } from "./lifecycle.ts";
 import type { PeopleTables } from "./people.ts";

@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@smart-bot/p4/v1/testing";
 import { setTitlebarArea, titlebarAreas, token } from "../../../test/titlebar-area.ts";
 import { chromePage, ERROR_TEXT, failSignOut, restoreSignOut, SIGN_OUT_FAILED } from "./chrome-page.ts";
 

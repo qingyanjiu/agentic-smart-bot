@@ -10,9 +10,9 @@
 // folder's says so with its last slash (the chip spec); a typed Windows path may use `\` too.
 // Page only (`/v1/web`'s and the mentions plugin's page types).
 
-import { appendedPath, isFullPath, lastSeparator, pathBelow, pathParts, resolvedPath } from "@earendil-works/p4/v1";
-import type { MentionScope, MentionWhere } from "@earendil-works/p4/v1/mentions";
-import type { OpenAt } from "@earendil-works/p4/v1/web/mentions";
+import { appendedPath, isFullPath, lastSeparator, pathBelow, pathParts, resolvedPath } from "@smart-bot/p4/v1";
+import type { MentionScope, MentionWhere } from "@smart-bot/p4/v1/mentions";
+import type { OpenAt } from "@smart-bot/p4/v1/web/mentions";
 import { FilePane, FilesPane } from "./contract.web.ts";
 import type { FileSubject } from "./file-mention.ts";
 

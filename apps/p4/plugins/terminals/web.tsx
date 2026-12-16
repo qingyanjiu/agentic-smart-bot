@@ -1,9 +1,9 @@
 // The terminals plugin's web facet: the Terminals pane, a machine's terminals in its Settings, the tools' cards.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { TerminalIcon } from "@earendil-works/p4/v1/web";
-import { MachineSettingsParts } from "@earendil-works/p4/v1/web/environments";
-import { SessionParts, sidePart } from "@earendil-works/p4/v1/web/transcript";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { TerminalIcon } from "@smart-bot/p4/v1/web";
+import { MachineSettingsParts } from "@smart-bot/p4/v1/web/environments";
+import { SessionParts, sidePart } from "@smart-bot/p4/v1/web/transcript";
 import { TerminalsPane } from "./contract.web.ts";
 import { MachineTerminalsPart } from "./machine-terminals-part.tsx";
 import { messages } from "./messages.ts";

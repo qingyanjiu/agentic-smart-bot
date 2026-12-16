@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { dragData } from "../../../test/drag-data.ts";
 import { type MentionPart, mentionPart, PartyMention, thingMentionType, WorkspaceMention } from "../contract.ts";
 import { carriesMentions, dragMentions, droppedMentions } from "../mention-drag.ts";

@@ -8,8 +8,8 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withTicks } from "@earendil-works/p4/v1";
-import { ids, refused } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, withTicks } from "@smart-bot/p4/v1";
+import { ids, refused } from "@smart-bot/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { CodingToolsStore } from "../server.ts";
 import { seeded, stored, switchOff, type ToolsWorld, toolsWorld } from "./tools-world.ts";

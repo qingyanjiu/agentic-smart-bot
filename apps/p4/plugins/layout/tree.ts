@@ -9,7 +9,7 @@
 // left with one node becomes that node, a split inside a split of its direction merges into it, and shares always add
 // up to 1.
 
-import type { Brand } from "@earendil-works/p4/v1";
+import type { Brand } from "@smart-bot/p4/v1";
 
 /** A split: `children` side by side (`row`) or stacked (`column`), each with its share of the size in `sizes`. */
 export type PaneSplit = {

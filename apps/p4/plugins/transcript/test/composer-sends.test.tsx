@@ -4,10 +4,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import type { SendPart } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { insertText, type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import type { SendPart } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { insertText, type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { MessageComposer } from "../composer.tsx";
 
@@ -25,7 +25,10 @@ describe("the composer's sends", () => {
 
 	beforeEach(async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" }, as: { person: anna, name: "Anna" } },
+			{
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
+				as: { person: anna, name: "Anna" },
+			},
 			context,
 		);
 		// jsdom has no animations; the composer's scroller asks for them.

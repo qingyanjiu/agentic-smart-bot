@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Party } from "@earendil-works/p4/v1";
-import { BACKGROUND_CONTEXT as context, partyKey } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { BROWSER_SKIP, ids, owner as machineOwner, PHONE, Place, pageWorld } from "@earendil-works/p4/v1/testing";
+import type { Party } from "@smart-bot/p4/v1";
+import { BACKGROUND_CONTEXT as context, partyKey } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { BROWSER_SKIP, ids, owner as machineOwner, PHONE, Place, pageWorld } from "@smart-bot/p4/v1/testing";
 import { press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { choose, fits, holder, openParty, person, pick, reads, rowOf, rows, sheetOf, why } from "./share-page.ts";
 

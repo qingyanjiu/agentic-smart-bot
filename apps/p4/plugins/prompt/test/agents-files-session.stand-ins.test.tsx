@@ -8,11 +8,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, type StandInThing, standIn, standInValue } from "@earendil-works/p4/v1/testing/page";
-import { useThing } from "@earendil-works/p4/v1/web";
+import { allow, constant, BACKGROUND_CONTEXT as context, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { DESKTOP, ids, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, type StandInThing, standIn, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { useThing } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { AgentsFilesSettings, FILE_SWITCHES } from "../agents-files-form.tsx";
 import { AgentsFilesList, FileOrder, type FoundFiles } from "../agents-files-list.ts";
@@ -27,7 +27,7 @@ const files = ids.thing("agents-files", AgentsFilesKind);
 const NO_ROUTE = { value: undefined, inner: [], go: () => {}, replace: () => {} };
 
 /** The global file on the server's machine, and the working folder's. */
-const GLOBAL = "/home/anna/.pi/p4/AGENTS.md";
+const GLOBAL = "/home/anna/.smart-bot/p4/AGENTS.md";
 const WORK_FILE = `${WORK}/AGENTS.md`;
 
 /** Pi's AGENTS.md files' part as a place's Settings face draws it at `place` (read only below Pi). */

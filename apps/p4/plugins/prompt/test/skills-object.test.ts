@@ -20,12 +20,12 @@ import {
 	until,
 	viewer,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, owner, person, type TestServer, testServer, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, owner, person, type TestServer, testServer, within } from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { HOME_FOLDER } from "../listed-location.ts";
@@ -87,8 +87,13 @@ afterEach(async () => {
 	}
 });
 
-/** Writes a skill `name` with `description` at `folder`'s skills folder `skills` (`.pi/skills`), answering its path. */
-async function putSkill(folder: string, name: string, description = `The ${name} skill.`, skills = ".pi/skills") {
+/** Writes a skill `name` with `description` at `folder`'s skills folder `skills` (`.smart-bot/skills`), answering its path. */
+async function putSkill(
+	folder: string,
+	name: string,
+	description = `The ${name} skill.`,
+	skills = ".smart-bot/skills",
+) {
 	const path = join(folder, skills, name, "SKILL.md");
 	await mkdir(dirname(path), { recursive: true });
 	await writeFile(path, `---\ndescription: ${description}\n---\nDo it.\n`);
@@ -128,7 +133,7 @@ const names = (found: FoundSkills) => found.skills.map(({ name }) => name);
 describe("the skills a location gives", () => {
 	it("lists project and user skills, each with its source and its file's full path", async () => {
 		const project = await putSkill(w!.work, "review");
-		const user = await putSkill(w!.t.home, "commit", "Writes commits.", ".pi/p4/skills");
+		const user = await putSkill(w!.t.home, "commit", "Writes commits.", ".smart-bot/p4/skills");
 		const found = await listed(held(), (value) => value.skills.length === 2, "both skills");
 		assert.deepEqual(found.skills, [
 			{
@@ -144,7 +149,7 @@ describe("the skills a location gives", () => {
 	});
 
 	it("lists a skill file left out with why", async () => {
-		const bare = join(w!.work, ".pi/skills/bare/SKILL.md");
+		const bare = join(w!.work, ".smart-bot/skills/bare/SKILL.md");
 		await mkdir(dirname(bare), { recursive: true });
 		await writeFile(bare, "# No frontmatter\n");
 		const found = await listed(held(), (value) => value.skipped.length > 0, "the file left out");
@@ -163,7 +168,7 @@ describe("the skills a location gives", () => {
 		await putSkill(w!.work, "review");
 		const ref = held();
 		await listed(ref, (value) => names(value).includes("review"), "the first look");
-		await rm(join(w!.work, ".pi/skills/review"), { recursive: true });
+		await rm(join(w!.work, ".smart-bot/skills/review"), { recursive: true });
 		await listed(ref, (value) => value.skills.length === 0, "the skill gone");
 		assert.deepEqual(w!.t.errors, []);
 	});

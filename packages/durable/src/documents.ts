@@ -1,5 +1,5 @@
-import type { Op } from "@earendil-works/chord/delta";
-import { copyJson, type JsonValue } from "@earendil-works/chord/json";
+import type { Op } from "@smart-bot/chord/delta";
+import { copyJson, type JsonValue } from "@smart-bot/chord/json";
 import { checkIdentity, idFromNumber } from "./ids.ts";
 import type {
 	CheckpointInfo,

@@ -3,7 +3,7 @@
 // While a send waits on its files, an active information notice says so with how far they went.
 
 import { Notice } from "@earendil-works/elanor-react";
-import { useMessages } from "@earendil-works/p4/v1/web";
+import { useMessages } from "@smart-bot/p4/v1/web";
 import { useSyncExternalStore } from "react";
 import { messages } from "./messages.ts";
 import { ATTACH_MAX, type DraftUploads } from "./uploads.ts";

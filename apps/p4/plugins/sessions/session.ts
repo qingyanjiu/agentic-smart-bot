@@ -5,8 +5,8 @@
 // writes no data of its own (its agent thing's `making` does, and its `made` its maker's recent folder), so it has no
 // `deleted` or `made`.
 
-import type { FacetHost, P4Principal } from "@earendil-works/p4/v1";
-import { workspaceServer } from "@earendil-works/p4/v1/server";
+import type { FacetHost, P4Principal } from "@smart-bot/p4/v1";
+import { workspaceServer } from "@smart-bot/p4/v1/server";
 import { modelOfferedCheck } from "./choice-checks.ts";
 import { AgentKind, SessionWorkspace } from "./contract.ts";
 import { nearestDefaults } from "./defaults.ts";

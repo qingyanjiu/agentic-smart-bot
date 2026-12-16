@@ -1,8 +1,8 @@
 // The mcp plugin's own names, which its facets share: not its public API (its contract files), so no other plugin
 // imports them.
 
-import type { Problem } from "@earendil-works/p4/v1";
-import { flowOf } from "@earendil-works/p4/v1/auth";
+import type { Problem } from "@smart-bot/p4/v1";
+import { flowOf } from "@smart-bot/p4/v1/auth";
 import { McpServerKind, type McpStatus, type McpTransportInput } from "./contract.ts";
 
 /** The problem `status` holds: none while connected, or while connecting the first time. */

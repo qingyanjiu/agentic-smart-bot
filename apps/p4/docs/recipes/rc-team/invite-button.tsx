@@ -1,8 +1,8 @@
 // Invite: an Editor link for whoever holds Share here (Admins); nothing for anyone else. One link per press, none while
 // one is being made; a refusal says why.
 import { Button, CopyButton, Stack } from "@earendil-works/elanor-react";
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { ErrorLine, useAction, useMessages, useWorkspace } from "@earendil-works/p4/v1/web";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { ErrorLine, useAction, useMessages, useWorkspace } from "@smart-bot/p4/v1/web";
 import { useState } from "react";
 import { messages } from "./messages.ts";
 

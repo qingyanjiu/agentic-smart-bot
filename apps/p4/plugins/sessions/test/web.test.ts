@@ -10,9 +10,9 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type IdOf, SIGN_IN_STORAGE, until } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, type IdOf, SIGN_IN_STORAGE, until } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing } from "@smart-bot/p4/v1/server";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -23,7 +23,7 @@ import {
 	pageWorld,
 	SHOTS,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { gatedFrames, gateFrames, LOOKS, releaseFrames, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
 import { type SessionDefaultsId, SessionDefaultsKind } from "../contract.ts";

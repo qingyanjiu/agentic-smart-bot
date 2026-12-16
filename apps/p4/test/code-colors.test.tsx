@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { type CodeColors, CodeLines, CodeText, type ShownLines, useCodeColors } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { type CodeColors, CodeLines, CodeText, type ShownLines, useCodeColors } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { type CodeTokenizer, CodeTokenizerContext, type Tokenize } from "../src/api/v1/web/code-colors.ts";

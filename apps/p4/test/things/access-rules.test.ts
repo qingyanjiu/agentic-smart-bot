@@ -14,9 +14,9 @@ import {
 	type Source,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ThingKinds } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ThingKinds } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import type { World as TheWorld } from "../../src/things/world.ts";

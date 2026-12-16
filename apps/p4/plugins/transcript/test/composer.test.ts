@@ -30,10 +30,10 @@ import {
 	sessionOf,
 	until,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import type { ModelChoice } from "@earendil-works/p4/v1/harness";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
-import { AgentConversation, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import type { ModelChoice } from "@smart-bot/p4/v1/harness";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
+import { AgentConversation, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -45,8 +45,8 @@ import {
 	TEST_MODEL_PROVIDER,
 	testModelProvider,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
-import type { ConversationView } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import type { ConversationView } from "@smart-bot/p4/v1/worker";
 import { gatedFrames, gateFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { ProbeProvider, TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";
 import { agentThingOf, asAgents } from "../../../test/sessions-server.ts";

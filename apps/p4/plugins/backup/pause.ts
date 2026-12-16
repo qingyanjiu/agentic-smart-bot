@@ -7,8 +7,8 @@
 
 // machine-paths: this worker's own data folder, on the server's machine (never a machine's path).
 import { join } from "node:path";
-import { type ChordStore, type Context, type EpochMs, epochNow } from "@earendil-works/p4/v1";
-import type { SyncFileSystem } from "@earendil-works/p4/v1/worker";
+import { type ChordStore, type Context, type EpochMs, epochNow } from "@smart-bot/p4/v1";
+import type { SyncFileSystem } from "@smart-bot/p4/v1/worker";
 
 /** How long uploads may stay stopped before a store's pending commits are dropped. */
 export const MAX_PAUSE_MS = 30 * 24 * 60 * 60 * 1000;

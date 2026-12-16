@@ -8,8 +8,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, INVITE_PATH, SIGN_IN_STORAGE, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ServerCommands } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, INVITE_PATH, SIGN_IN_STORAGE, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ServerCommands } from "@smart-bot/p4/v1/server";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -22,7 +22,7 @@ import {
 	type TestServer,
 	testServer,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { SignIns } from "../contract.server.ts";
 import { signInOf } from "../contract.ts";
 

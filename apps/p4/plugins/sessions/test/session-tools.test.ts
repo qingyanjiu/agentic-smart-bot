@@ -29,9 +29,9 @@ import {
 	type ViewId,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -46,9 +46,9 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@earendil-works/p4/v1/worker";
-import type { SessionObjects } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@smart-bot/p4/v1/worker";
+import type { SessionObjects } from "@smart-bot/p4/v1/worker/harness";
 import { sessionToolsOf } from "../session-tools.ts";
 import { AgentStore } from "../store.ts";
 

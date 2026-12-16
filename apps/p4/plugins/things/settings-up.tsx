@@ -3,8 +3,8 @@
 // nothing. One step up, no path: the app's rail and the address stay the map.
 
 import { ButtonLink } from "@earendil-works/elanor-react";
-import type { PathRow } from "@earendil-works/p4/v1";
-import { ChevronLeftIcon, useLinks, useMessages, useNames } from "@earendil-works/p4/v1/web";
+import type { PathRow } from "@smart-bot/p4/v1";
+import { ChevronLeftIcon, useLinks, useMessages, useNames } from "@smart-bot/p4/v1/web";
 import { page } from "./page-messages.ts";
 import styles from "./thing-settings.module.css";
 

@@ -3,7 +3,7 @@
 // A union-valued tick (chosen at runtime) guarantees only what every tick it may be gives. Browser-safe: the API module
 // exports it.
 
-import type { Contract, CurrentTicks, Reference, TickName } from "@earendil-works/chord";
+import type { Contract, CurrentTicks, Reference, TickName } from "@smart-bot/chord";
 import type { ThingInterface } from "../../../things/interface.ts";
 import type { InterfaceRef } from "../../../things/interface-ref.ts";
 

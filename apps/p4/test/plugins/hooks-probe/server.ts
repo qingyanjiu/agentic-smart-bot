@@ -2,9 +2,9 @@
 // binding counts its own rings; `ring` counts one more, fires `rang` with the count and answers it, or refuses with the
 // probe's `tooLoud` message when asked to.
 
-import { defineFacet, invalid } from "@earendil-works/p4/v1";
-import { serveSelections, thingServer } from "@earendil-works/p4/v1/server";
-import { Preferences } from "@earendil-works/p4/v1/server/preferences";
+import { defineFacet, invalid } from "@smart-bot/p4/v1";
+import { serveSelections, thingServer } from "@smart-bot/p4/v1/server";
+import { Preferences } from "@smart-bot/p4/v1/server/preferences";
 import { BellKind, Flag, messages, Places } from "./contract.ts";
 
 export default defineFacet((host, facet) => {

@@ -12,7 +12,7 @@
 import { createHash } from "node:crypto";
 import { readFile, realpath } from "node:fs/promises";
 import { extname, sep } from "node:path";
-import { type BaseInputs, esbuildBuild } from "@earendil-works/chord/plugins";
+import { type BaseInputs, esbuildBuild } from "@smart-bot/chord/plugins";
 import type { Loader } from "esbuild";
 
 /** A file's bytes' hash and its code's hash. */

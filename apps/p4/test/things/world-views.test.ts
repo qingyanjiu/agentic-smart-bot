@@ -33,8 +33,8 @@ import {
 	type ThingId,
 	type Tx,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { managedByKey, partyKey, sourceKey } from "../../src/things/contract.ts";
 import { type Condition, SelectionRowOrder, type ViewSpec } from "../../src/things/selection-spec.ts";
 import { WorkspaceContractKind } from "../../src/things/workspace.ts";

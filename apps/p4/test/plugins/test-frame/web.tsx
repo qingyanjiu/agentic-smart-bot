@@ -6,9 +6,9 @@
 // counts the page's registry reads by registry name (`window.registryReads`), for the cases that pin what a component
 // subscribes to.
 
-import { defineFacet, type Registry } from "@earendil-works/p4/v1";
-import { PageView, useHost, usePageView, useRegistry } from "@earendil-works/p4/v1/web";
-import { PageHolds, PageRoot, useDrawnPage } from "@earendil-works/p4/v1/web/kit";
+import { defineFacet, type Registry } from "@smart-bot/p4/v1";
+import { PageView, useHost, usePageView, useRegistry } from "@smart-bot/p4/v1/web";
+import { PageHolds, PageRoot, useDrawnPage } from "@smart-bot/p4/v1/web/kit";
 
 export default defineFacet((_host, self) => {
 	self.contribute(PageRoot, Frame);

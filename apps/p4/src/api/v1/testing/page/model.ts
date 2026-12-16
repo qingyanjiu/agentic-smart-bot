@@ -31,7 +31,6 @@ import {
 	type PathRow,
 	type PersonGroup,
 	type PersonId,
-	PI_WORKSPACE,
 	type PickerRow,
 	type PiGroupRow,
 	type PiLinkRow,
@@ -45,6 +44,7 @@ import {
 	type SelectionRow,
 	type SessionId,
 	type ShareRow,
+	SMART_BOT_WORKSPACE,
 	type Static,
 	type ThingId,
 	type ThingListRow,
@@ -53,7 +53,7 @@ import {
 	ticksOf,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { NO_KIND, type RowMarks, type RowSummary } from "../../../../things/contract.ts";
 import type { GroupInfo } from "../../../../things/group.ts";
 import {
@@ -338,9 +338,9 @@ export class StandInModel {
 		return (this.person(this.#as.person) ?? this.#as).owner;
 	}
 
-	/** The id a param names: Pi's for `PI_WORKSPACE`. */
+	/** The id a param names: Pi's for `SMART_BOT_WORKSPACE`. */
 	resolved(workspace: WorkspaceId): WorkspaceId {
-		return workspace === PI_WORKSPACE ? this.#pi : workspace;
+		return workspace === SMART_BOT_WORKSPACE ? this.#pi : workspace;
 	}
 
 	/** How the person stands at `workspace` now (`none` for a place the model doesn't have). */
@@ -487,7 +487,7 @@ export class StandInModel {
 	 * lists it (`people`, as seeded; `through` none), a group at its home (its managing place, else Pi) with no such row
 	 * as itself (`group`), or the workspace's own row; denied else (no World rules: a person present only through a
 	 * group, a group's page for a reader not present at its home, are a browser's). Workspace `id` is taken as given, as
-	 * the things layer's `Locate` takes it: `PI_WORKSPACE` is no place, so nothing is located there.
+	 * the things layer's `Locate` takes it: `SMART_BOT_WORKSPACE` is no place, so nothing is located there.
 	 */
 	located(
 		id: WorkspaceId,

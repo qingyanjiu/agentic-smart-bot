@@ -2,9 +2,9 @@
 // written into it on its worker (the test plugin `transcript-answer`) and registered on A, their archive, the hosts a
 // case runs in (the session's own view, the coding app's frame) and a visibility check.
 
-import { BACKGROUND_CONTEXT as context, type SessionId, until } from "@earendil-works/p4/v1";
-import type { ConversationKey, InputAuthor } from "@earendil-works/p4/v1/harness";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type SessionId, until } from "@smart-bot/p4/v1";
+import type { ConversationKey, InputAuthor } from "@smart-bot/p4/v1/harness";
+import { ids, ROOT_CONVERSATION } from "@smart-bot/p4/v1/testing";
 import type { CodingWorld } from "../../../test/coding-world.ts";
 import { pathTo } from "../../../test/page-tools.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";

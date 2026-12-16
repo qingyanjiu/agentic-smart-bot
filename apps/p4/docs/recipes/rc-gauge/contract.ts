@@ -1,7 +1,7 @@
 // The meter interface (`acme.gauge.meter`: a level from 0 to 100 everyone let in reads, Read for its
 // readers) and the gauge plugin's own kind implementing it: a manual meter people set by hand (its Set tick, its own
 // store).
-import { editor, type IdOf, int, method, obj, participant, str, viewer } from "@earendil-works/p4/v1";
+import { editor, type IdOf, int, method, obj, participant, str, viewer } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { gaugePlugin } from "./plugin.ts";
 

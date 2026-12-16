@@ -10,11 +10,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { HostProvider } from "@earendil-works/chord/react";
-import { BACKGROUND_CONTEXT as context, TargetNames, type ThingId, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { type TargetNamesAnswer, useTargetNames } from "@earendil-works/p4/v1/web";
+import { HostProvider } from "@smart-bot/chord/react";
+import { BACKGROUND_CONTEXT as context, TargetNames, type ThingId, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { type TargetNamesAnswer, useTargetNames } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { Suspense, startTransition, use, useLayoutEffect } from "react";
 import { heldStoreOf, paramsKey } from "../src/api/v1/web/held-store.ts";
@@ -89,7 +89,7 @@ describe("useTargetNames", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Pi",
 					ticks: "inert",
 					children: [
@@ -130,7 +130,7 @@ describe("useTargetNames", () => {
 
 	it("hands over a filled chunk on a More, 120 → 170: no old name absent at any render, the full chunks untouched", async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Pi", children: places(170) } },
+			{ tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Pi", children: places(170) } },
 			context,
 		);
 		const taken = countedTakes(page);
@@ -152,7 +152,7 @@ describe("useTargetNames", () => {
 
 	it("hands over the chunk an id leaves: its other names never absent, the other chunks untouched", async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Pi", children: places(150) } },
+			{ tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Pi", children: places(150) } },
 			context,
 		);
 		const taken = countedTakes(page);
@@ -174,7 +174,7 @@ describe("useTargetNames", () => {
 
 	it("builds nothing for a reorder, answers the same object over a new array of the same ids, gives back every hold at the unmount", async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Pi", children: places(120) } },
+			{ tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Pi", children: places(120) } },
 			context,
 		);
 		const taken = countedTakes(page);
@@ -205,7 +205,7 @@ describe("useTargetNames", () => {
 		// 48 ids of 37 characters fit a chunk's text, 49 don't: the filled chunk is refused by the params' check.
 		page = await pageStandIns(
 			{
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Pi", children: places(49, true) },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Pi", children: places(49, true) },
 				allowWarnings: "the refused chunk is reported",
 			},
 			context,
@@ -263,7 +263,7 @@ describe("useTargetNames, as committed", () => {
 		it(`answers one object through ${what} and its release, every name shown throughout`, async () => {
 			commits = [];
 			page = await pageStandIns(
-				{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Pi", children: places(200) } },
+				{ tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Pi", children: places(200) } },
 				context,
 			);
 			const store = heldStoreOf(page.host);
@@ -289,7 +289,7 @@ describe("useTargetNames, as committed", () => {
 	// nothing of its ids behind (no hold of them taken, none kept retiring for the next commit).
 	it("takes no hold for the ids of a render React abandons", async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Pi", children: places(2) } },
+			{ tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Pi", children: places(2) } },
 			context,
 		);
 		const taken = countedTakes(page);
@@ -338,7 +338,7 @@ describe("useTargetNames, as committed", () => {
 				{
 					tree: {
 						workspace: pi,
-						kind: ids.kind("pi.things.pi"),
+						kind: ids.kind("pi.things.smart-bot"),
 						name: "Pi",
 						children: [{ workspace, kind, name: workspace }],
 					},

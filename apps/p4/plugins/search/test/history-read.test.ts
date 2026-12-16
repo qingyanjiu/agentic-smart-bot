@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
 import {
 	type Conversation,
 	createModels,
@@ -10,7 +10,7 @@ import {
 	type EntryId,
 	Harness,
 	MemoryStorage,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import { rangeCursor, readEntries } from "../history-read.ts";
 
 let durable: Harness;

@@ -1,5 +1,5 @@
 // Tests for `ConversationTranscript`, the client-side layer that merges view windows into one transcript (#11327).
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@smart-bot/chord/context";
 import {
 	type Conversation,
 	ConversationTranscript,
@@ -12,7 +12,7 @@ import {
 	MemoryStorage,
 	type TranscriptItem,
 	type TranscriptView,
-} from "@earendil-works/pi-durable";
+} from "@smart-bot/pi-durable";
 import { describe, expect, it } from "vitest";
 import { allEntries, chatSetup, openChat } from "./chat-support.ts";
 import { context, onValue } from "./session-support.ts";

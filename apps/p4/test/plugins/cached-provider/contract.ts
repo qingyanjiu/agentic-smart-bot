@@ -5,14 +5,14 @@
 // `cached-slow` (5 minutes); `OldProvider` stops at version 3, a kind too old for a session's worker. The worker's
 // probe lists the requests its models got.
 
-import { arr, editor, int, method, obj, opt, Session, SessionId, type Static, str } from "@earendil-works/p4/v1";
+import { arr, editor, int, method, obj, opt, Session, SessionId, type Static, str } from "@smart-bot/p4/v1";
 import {
 	type ModelId,
 	ModelProviderV2,
 	ModelProviderV3,
 	ModelProviderV4,
 	type ProviderTypeId,
-} from "@earendil-works/p4/v1/providers";
+} from "@smart-bot/p4/v1/providers";
 import { cachedProviderPlugin } from "./plugin.ts";
 
 /** A model provider kind implementing `ModelProviderV4` from its first version (no older history). */

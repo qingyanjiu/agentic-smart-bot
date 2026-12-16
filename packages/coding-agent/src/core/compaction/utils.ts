@@ -2,8 +2,8 @@
  * Shared utilities for compaction and branch summarization.
  */
 
-import type { AgentMessage } from "@earendil-works/pi-agent-core";
-import { contentText, type Message } from "@earendil-works/pi-ai";
+import type { AgentMessage } from "@smart-bot/pi-agent-core";
+import { contentText, type Message } from "@smart-bot/pi-ai";
 import { sliceHead } from "../tools/truncate.ts";
 
 // ============================================================================

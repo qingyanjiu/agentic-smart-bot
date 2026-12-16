@@ -4,7 +4,7 @@
 
 import { readFileSync, realpathSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import type { AppApi } from "@earendil-works/chord/plugins";
+import type { AppApi } from "@smart-bot/chord/plugins";
 import { API } from "./app.ts";
 
 /** p4's files. */
@@ -110,7 +110,7 @@ export const SUPERVISOR = FILES.supervisor;
 
 /**
  * p4's API as plugin builds take it: `API` with the files it publishes, the built-in plugins' contracts
- * (`@earendil-works/p4/v1/<plugin>`, `/v1/<facet>/<plugin>`: `package.json` patterns onto each plugin's `contract.ts`
+ * (`@smart-bot/p4/v1/<plugin>`, `/v1/<facet>/<plugin>`: `package.json` patterns onto each plugin's `contract.ts`
  * and `contract.<facet>.ts`). A plugin importing one gets a copy of the running p4's file, resolved under `source`
  * (the contracts ship as source in both layouts) and tracked, so an edit of a contract reloads every plugin that
  * copied it. The API's own modules are never copied.

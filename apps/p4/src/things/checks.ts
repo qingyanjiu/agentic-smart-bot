@@ -17,7 +17,7 @@ import {
 	type ThingOrWorkspaceId,
 	type Tx,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { AccessRules, type Asks, stepAccess, stepRoles } from "./access-rules.ts";
 import { type Caches, readsOf } from "./caches.ts";
 import { type Caller, type Party, partyKey } from "./contract.ts";

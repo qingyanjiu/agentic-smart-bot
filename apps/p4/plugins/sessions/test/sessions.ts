@@ -1,7 +1,7 @@
 // The sessions plugin's tests' server: the shared sessions server (`test/sessions-server.ts`) on this plugin's own server
 // facet, loaded as a module of its files (a case may reach into them), with the agent thing's store (`AgentStore`).
 
-import type { Context, P4Principal, PluginFacet, Reference } from "@earendil-works/p4/v1";
+import type { Context, P4Principal, PluginFacet, Reference } from "@smart-bot/p4/v1";
 import { type SessionsServer as Shared, sessionsServer as shared } from "../../../test/sessions-server.ts";
 import type { Recording } from "../../../test/things/world.ts";
 import sessionsFacet from "../server.ts";

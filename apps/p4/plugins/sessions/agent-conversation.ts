@@ -3,27 +3,19 @@
 // across the harnesses the worker opens (a reload of the harness plugin replaces the harness and the view continues),
 // and maps it once to images as references. A send's author is the call's caller. A queued send is taken back only by
 // its sender, never by a Stop holder: a Stop withdraws everyone's at once, this one message alone is its sender's.
-import {
-	type Context,
-	type FacetHost,
-	forbidden,
-	invalid,
-	type P4Principal,
-	unknown,
-	until,
-} from "@earendil-works/p4/v1";
+import { type Context, type FacetHost, forbidden, invalid, type P4Principal, unknown, until } from "@smart-bot/p4/v1";
 import {
 	ConversationKey,
 	conversationId,
 	type InputAuthor,
 	inputAuthor,
 	type PlacedMention,
-} from "@earendil-works/p4/v1/harness";
-import { MENTIONS_MAX, type MentionPart } from "@earendil-works/p4/v1/mentions";
-import { admitBySessionAccess, type Conversation, type ConversationView } from "@earendil-works/p4/v1/worker";
-import { type OpenHarness, SessionHarness } from "@earendil-works/p4/v1/worker/harness";
-import { Expansion } from "@earendil-works/p4/v1/worker/mentions";
-import type { InboxItem, InboxState, SubmissionId } from "@earendil-works/pi-durable";
+} from "@smart-bot/p4/v1/harness";
+import { MENTIONS_MAX, type MentionPart } from "@smart-bot/p4/v1/mentions";
+import { admitBySessionAccess, type Conversation, type ConversationView } from "@smart-bot/p4/v1/worker";
+import { type OpenHarness, SessionHarness } from "@smart-bot/p4/v1/worker/harness";
+import { Expansion } from "@smart-bot/p4/v1/worker/mentions";
+import type { InboxItem, InboxState, SubmissionId } from "@smart-bot/pi-durable";
 import { AgentConversation, type EntriesQuery, type ImageRef, SAID_MAX, type SendPart } from "./contract.ts";
 import { entryContent, imageBytes, shownEntry, viewMapper } from "./image-references.ts";
 import { messages } from "./messages.ts";

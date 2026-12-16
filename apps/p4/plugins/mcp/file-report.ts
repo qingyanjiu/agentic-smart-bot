@@ -11,9 +11,9 @@ import {
 	type P4Principal,
 	reportError,
 	untilAborted,
-} from "@earendil-works/p4/v1";
-import { WorkerRuntime } from "@earendil-works/p4/v1/worker";
-import { HeldThings, type Holding } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import { WorkerRuntime } from "@smart-bot/p4/v1/worker";
+import { HeldThings, type Holding } from "@smart-bot/p4/v1/worker/harness";
 import type { FileServers, PlaceState as ServersPlaceState } from "./file-servers.ts";
 import { type FileStatus, McpFileReport, type PlaceStatus } from "./file-status.ts";
 import { type McpFilesId, McpFilesKind } from "./files-kind.ts";

@@ -3,7 +3,7 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createModels } from "@earendil-works/pi-ai";
+import { createModels } from "@smart-bot/pi-ai";
 import {
 	createRegistry,
 	defineTool,
@@ -12,8 +12,8 @@ import {
 	NestedCallDoc,
 	type TaskId,
 	ToolTask,
-} from "@earendil-works/pi-durable";
-import { obj, opt, str, unknown } from "@earendil-works/pi-schema";
+} from "@smart-bot/pi-durable";
+import { obj, opt, str, unknown } from "@smart-bot/pi-schema";
 import { describe, expect, it } from "vitest";
 import { CodemodeJournalDoc, type CodemodeToolDetails } from "../src/codemode/codemode.ts";
 import { CodemodeDeadlineTask, disarmDeadline } from "../src/codemode/deadline.ts";

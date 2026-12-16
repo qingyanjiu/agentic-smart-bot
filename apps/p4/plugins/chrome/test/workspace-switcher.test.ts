@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, type OpenedPage, openPage, owner, thingsStore } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, type OpenedPage, openPage, owner, thingsStore } from "@smart-bot/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { at, chromePage, clickElsewhere, openPages, pathTo } from "./chrome-page.ts";
 

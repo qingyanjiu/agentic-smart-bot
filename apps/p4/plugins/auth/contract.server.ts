@@ -1,4 +1,4 @@
-// Auth's server contract (`@earendil-works/p4/v1/server/auth`): sign-in flows, per-person attempts, the handoff to the
+// Auth's server contract (`@smart-bot/p4/v1/server/auth`): sign-in flows, per-person attempts, the handoff to the
 // vault and browser returns.
 
 import {
@@ -21,8 +21,8 @@ import {
 	ThingId,
 	union,
 	unknown,
-} from "@earendil-works/p4/v1";
-import { MAX_SECRET_VALUE_BYTES, Secrets } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1";
+import { MAX_SECRET_VALUE_BYTES, Secrets } from "@smart-bot/p4/v1/server/secrets";
 import { Attempt, AttemptId, FlowName, LoginSource, PromptId, SignInWay } from "./contract.ts";
 import { authPlugin } from "./plugin.ts";
 

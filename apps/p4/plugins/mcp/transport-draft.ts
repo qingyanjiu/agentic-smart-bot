@@ -1,6 +1,6 @@
 // How an MCP server is reached as a person types it (`TransportDraft`) and as the kind takes it (`McpTransport`).
 
-import { isFullPath, lastName } from "@earendil-works/p4/v1";
+import { isFullPath, lastName } from "@smart-bot/p4/v1";
 import { formatCommandLine, parseCommandLine } from "./command-line.ts";
 import type { McpTransport, McpTransportInput } from "./contract.ts";
 

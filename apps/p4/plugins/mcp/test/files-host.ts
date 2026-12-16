@@ -5,12 +5,12 @@
 // every server there is connected, and runs until it is killed. Building that facet and its test worker first costs
 // its start about a quarter of a second. Run by `node --conditions=source` with this file.
 
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
-import { conversationKey, type Location } from "@earendil-works/p4/v1/harness";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { ROOT_CONVERSATION_ID } from "@earendil-works/p4/v1/worker";
-import type { OpenHarness } from "@earendil-works/p4/v1/worker/harness";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
+import { conversationKey, type Location } from "@smart-bot/p4/v1/harness";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { ROOT_CONVERSATION_ID } from "@smart-bot/p4/v1/worker";
+import type { OpenHarness } from "@smart-bot/p4/v1/worker/harness";
 import { thisDevicePrograms } from "../../../test/this-device.ts";
 import { FileServers } from "../file-servers.ts";
 

@@ -2,15 +2,8 @@
 // `bench.start` starts the worker of a new session by holding its `BenchWorker` as the server (held until this object
 // ends), and `bench.versions` answers the version each held worker shows now.
 
-import {
-	BACKGROUND_CONTEXT,
-	contribute,
-	defineFacet,
-	type Reference,
-	type SessionId,
-	until,
-} from "@earendil-works/p4/v1";
-import { ServerCommands, ServerRuntime } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT, contribute, defineFacet, type Reference, type SessionId, until } from "@smart-bot/p4/v1";
+import { ServerCommands, ServerRuntime } from "@smart-bot/p4/v1/server";
 import { BenchWorker } from "./contract.ts";
 
 export default defineFacet((host) => {

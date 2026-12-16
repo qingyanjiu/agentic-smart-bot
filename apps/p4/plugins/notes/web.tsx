@@ -1,8 +1,8 @@
 // The notes plugin's web facet (target §5): the kind's page entry, its notebooks as mentions and its texts.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { DescriptionIcon, pluginTitle, thingPage } from "@earendil-works/p4/v1/web";
-import { thingMention } from "@earendil-works/p4/v1/web/mentions";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { DescriptionIcon, pluginTitle, thingPage } from "@smart-bot/p4/v1/web";
+import { thingMention } from "@smart-bot/p4/v1/web/mentions";
 import { NotesKind, NotesView } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { NotesSettings } from "./notes-settings.tsx";

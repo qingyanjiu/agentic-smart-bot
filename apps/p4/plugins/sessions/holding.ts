@@ -32,8 +32,8 @@ import {
 	untilAborted,
 	Workspace,
 	type Writable,
-} from "@earendil-works/p4/v1";
-import { WorkerRuntime } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { WorkerRuntime } from "@smart-bot/p4/v1/worker";
 import {
 	type HeldThing,
 	HeldThings,
@@ -43,7 +43,7 @@ import {
 	interfaceSlot,
 	type ThingHarness,
 	ThingHarnessParts,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import { AgentKind } from "./contract.ts";
 import { AgentThings, type GivenRow } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";

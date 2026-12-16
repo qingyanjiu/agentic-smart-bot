@@ -4,10 +4,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import type { MakeState } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import type { MakeState } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { McpServerInput } from "../contract.ts";
 import { McpServerMake } from "../server-make.tsx";

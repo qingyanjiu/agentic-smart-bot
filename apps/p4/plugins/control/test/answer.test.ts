@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ApplyRecord } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import type { ApplyRecord } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { applyAnswer } from "../answer.ts";
 
 /** A record with `fields` over one that rolled out nothing and needs nothing. */

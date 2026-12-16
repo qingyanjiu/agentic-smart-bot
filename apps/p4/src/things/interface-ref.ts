@@ -1,7 +1,7 @@
 // A thing held through an interface (`InterfaceRef<I>`, target §7): its own kind's reference, typed by `I`'s members.
 // Its `granted` iterates truthfully: a kind tick like Edit may be granted. Types only: every host's holder uses it.
 
-import type { GrantedName, Reference } from "@earendil-works/p4/v1";
+import type { GrantedName, Reference } from "@smart-bot/p4/v1";
 import type { ThingInterface } from "./interface.ts";
 
 /** What a caller of interface `I` was granted: every name, its `has` typed by the interface's. */

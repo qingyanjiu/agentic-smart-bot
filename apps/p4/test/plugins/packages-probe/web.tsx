@@ -15,7 +15,7 @@ import { Tooltip } from "@base-ui/react/tooltip";
 import { parse } from "@earendil-works/elanor-markdown/core";
 import { Markdown } from "@earendil-works/elanor-markdown/react";
 import { Collapsible as ElanorCollapsible, mergeProps, useRender } from "@earendil-works/elanor-react";
-import { checkValue, defineFacet, int, obj } from "@earendil-works/p4/v1";
+import { checkValue, defineFacet, int, obj } from "@smart-bot/p4/v1";
 import {
 	ArrowDownwardIcon,
 	ArrowUpwardIcon,
@@ -36,8 +36,8 @@ import {
 	StopCircleIcon,
 	UploadFileIcon,
 	createPortal as webPortal,
-} from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import { lexer } from "marked";
 import type { ReactElement } from "react";
 import { createPortal } from "react-dom";

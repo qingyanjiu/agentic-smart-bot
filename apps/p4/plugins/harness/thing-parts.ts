@@ -1,13 +1,7 @@
 // The registries the kinds' plugins give the harness their parts and tools in (`thingHarness`, `thingTools`).
 // The harness's worker facet serves them; a test serves them alone with this file's facet.
 
-import {
-	collectedByKey,
-	collectedByPlugin,
-	defineFacet,
-	type FacetHost,
-	type P4Principal,
-} from "@earendil-works/p4/v1";
+import { collectedByKey, collectedByPlugin, defineFacet, type FacetHost, type P4Principal } from "@smart-bot/p4/v1";
 import { InterfaceHarnessParts, ThingHarnessParts } from "./thing-harness.ts";
 import { KindTools } from "./thing-tools.ts";
 

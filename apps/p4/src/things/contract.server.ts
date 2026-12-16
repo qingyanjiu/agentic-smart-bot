@@ -38,12 +38,12 @@ import {
 	type P4Principal,
 	PartyKey,
 	PersonId,
-	PI_WORKSPACE,
 	PluginName,
 	Problem,
 	queries,
 	type RefState,
 	type Self,
+	SMART_BOT_WORKSPACE,
 	SourceKey,
 	type Static,
 	str,
@@ -57,7 +57,7 @@ import {
 	type Watchable,
 	WorkspaceId,
 	WorkspacePath,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { ArchivedSource } from "./archived-lists.ts";
 import type { Asker } from "./callers.ts";
 import {
@@ -857,11 +857,11 @@ export const OnPath = thingsPlugin.local("on-path", {
 export const PiWorkspace = thingsPlugin.local("pi-workspace", { version: 1, params: {}, members: { pi: WorkspaceId } });
 
 /**
- * The id an object held for `workspace` (`Workspace`, `SelectionList`) is about: itself, or Pi's for `PI_WORKSPACE`
- * (`useWorkspace(PI_WORKSPACE)`).
+ * The id an object held for `workspace` (`Workspace`, `SelectionList`) is about: itself, or Pi's for `SMART_BOT_WORKSPACE`
+ * (`useWorkspace(SMART_BOT_WORKSPACE)`).
  */
 export function heldIdOf(workspace: WorkspaceId, self: Pick<AdmitSelf, "get">): Watchable<WorkspaceId> {
-	return workspace === PI_WORKSPACE ? self.get(PiWorkspace, {}).pi : constant(workspace);
+	return workspace === SMART_BOT_WORKSPACE ? self.get(PiWorkspace, {}).pi : constant(workspace);
 }
 
 /**

@@ -3,9 +3,9 @@
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 
-/** Builds ../daemon with cargo (about two seconds when it is up to date), unless `PI_ENV_DAEMON` names a built one. */
+/** Builds ../daemon with cargo (about two seconds when it is up to date), unless `SMART_BOT_ENV_DAEMON` names a built one. */
 export default function setup(): void {
-	if (process.env.PI_ENV_DAEMON !== undefined) return;
+	if (process.env.SMART_BOT_ENV_DAEMON !== undefined) return;
 	const manifest = resolve(import.meta.dirname, "../daemon/Cargo.toml");
 	try {
 		execFileSync("cargo", ["build", "--manifest-path", manifest, "--locked"], { stdio: "inherit" });

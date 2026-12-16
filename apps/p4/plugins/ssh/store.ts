@@ -16,7 +16,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { SshHostId } from "./contract.ts";
 import { sshPlugin } from "./plugin.ts";
 

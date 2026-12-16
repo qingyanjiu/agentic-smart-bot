@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { insertText, type PageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { insertText, type PageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import type { FoundSkills } from "../skills-list.ts";
 import { byLocation, promptComposer, WORK } from "./composer-stand-ins.tsx";
@@ -17,7 +17,7 @@ import { byLocation, promptComposer, WORK } from "./composer-stand-ins.tsx";
 const REVIEW = {
 	name: "review",
 	description: "Reviews code.",
-	path: `${WORK}/.pi/skills/review/SKILL.md`,
+	path: `${WORK}/.smart-bot/skills/review/SKILL.md`,
 	source: "project",
 	disableModelInvocation: false,
 } as const;

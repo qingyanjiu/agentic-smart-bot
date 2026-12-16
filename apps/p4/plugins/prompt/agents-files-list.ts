@@ -2,18 +2,7 @@
 // Live, admitted by the machine rule (a person with Use on the machine at `workspace`). Every file each switch could
 // give is listed with its switch; the holder keeps those its switches turn on.
 
-import {
-	int,
-	KindName,
-	listOf,
-	obj,
-	oneOf,
-	ordered,
-	Server,
-	type Static,
-	str,
-	WorkspaceId,
-} from "@earendil-works/p4/v1";
+import { int, KindName, listOf, obj, oneOf, ordered, Server, type Static, str, WorkspaceId } from "@smart-bot/p4/v1";
 import { ListedFolder, ListedMachine } from "./listed-location.ts";
 import { LookStatus } from "./look-status.ts";
 import { promptPlugin } from "./plugin.ts";

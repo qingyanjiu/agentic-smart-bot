@@ -3,10 +3,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, ordered, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ListedProvider, SessionModels } from "@earendil-works/p4/v1/providers";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@earendil-works/p4/v1/testing/page";
+import { allow, constant, BACKGROUND_CONTEXT as context, ordered, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ListedProvider, SessionModels } from "@smart-bot/p4/v1/providers";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { FirstLogin } from "../first-login.tsx";
@@ -60,7 +60,7 @@ describe("the first-login ask", () => {
 				builtIns: ["things"],
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Pi",
 					children: [
 						{ workspace: a, kind: ids.kind("pi.things.folder"), name: "A" },

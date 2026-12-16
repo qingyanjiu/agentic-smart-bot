@@ -12,10 +12,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { THINKING_LEVELS } from "@earendil-works/p4/v1/harness";
-import { BROWSER_SKIP, ids, testModelProvider } from "@earendil-works/p4/v1/testing";
-import { byRank } from "@earendil-works/p4/v1/web/mentions";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { THINKING_LEVELS } from "@smart-bot/p4/v1/harness";
+import { BROWSER_SKIP, ids, testModelProvider } from "@smart-bot/p4/v1/testing";
+import { byRank } from "@smart-bot/p4/v1/web/mentions";
 import { closing, MENTION_LOOKS, type MentionsWorld, mentionsWorld, pick } from "../../../test/mentions-world.ts";
 import { PlanMention } from "../../../test/plugins/mention-probe/contract.ts";
 import type { ModelInfo, ProviderRows } from "../contract.ts";

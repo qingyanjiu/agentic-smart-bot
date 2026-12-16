@@ -1,7 +1,7 @@
 // The chrome's own end items in a desktop's title bar (target §21 "The chrome").
 // The bar names only the app and what the page puts in it: where the page is, the app's own rail says.
 
-import type { PluginsStatus } from "@earendil-works/p4/v1/control";
+import type { PluginsStatus } from "@smart-bot/p4/v1/control";
 import { AccountMenu } from "./account-menu.tsx";
 import { ConnectionStatus } from "./connection.tsx";
 import { PluginsChip } from "./plugins-chip.tsx";

@@ -3,7 +3,7 @@
 // alike.
 
 import { Stack } from "@earendil-works/elanor-react";
-import type { ThingId } from "@earendil-works/p4/v1";
+import type { ThingId } from "@smart-bot/p4/v1";
 import {
 	ErrorLine,
 	type MakeProps,
@@ -17,7 +17,7 @@ import {
 	useMessages,
 	useOverriddenStart,
 	useWatch,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useState } from "react";
 import { CODING_TOOLS, type CodingTool, CodingToolsKind } from "./contract.ts";
 import { messages } from "./messages.ts";

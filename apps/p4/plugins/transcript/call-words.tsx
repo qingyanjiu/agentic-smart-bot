@@ -2,7 +2,7 @@
 // The words are the tool card's (`callLabel`): the transcript knows no tool by name.
 
 import { InlineCode } from "@earendil-works/elanor-react";
-import type { MessageData } from "@earendil-works/p4/v1";
+import type { MessageData } from "@smart-bot/p4/v1";
 import {
 	AutoAwesomeIcon,
 	BuildIcon,
@@ -15,7 +15,7 @@ import {
 	TerminalIcon,
 	useMessages,
 	useMessageText,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import type { ComponentType } from "react";
 import { callLabel, shortArgument } from "./cards.ts";
 import type { CallStatus, CardCall, Label, ToolCard } from "./contract.web.ts";

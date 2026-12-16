@@ -7,10 +7,10 @@
 // main agent, its answer and its report to main written, one clock stamping them, and the worker's report of the two
 // on A.
 
-import { BACKGROUND_CONTEXT, type Context, sessionOf } from "@earendil-works/p4/v1";
-import type { ConversationKey, InputAuthor } from "@earendil-works/p4/v1/harness";
-import { ROOT_CONVERSATION, type Viewport } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInAnswers } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT, type Context, sessionOf } from "@smart-bot/p4/v1";
+import type { ConversationKey, InputAuthor } from "@smart-bot/p4/v1/harness";
+import { ROOT_CONVERSATION, type Viewport } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInAnswers } from "@smart-bot/p4/v1/testing/page";
 import { type AgentLists, agentsStandIn, reportedRow } from "../../../test/agent-stand-in.ts";
 import { codingStandIns, DEPLOY_FIX, LOOSE, P3, PI, sessionModels } from "../../../test/coding-stand-ins.tsx";
 import { type ConversationStandIn, conversationStandIn } from "../../../test/conversation-stand-in.ts";

@@ -11,17 +11,17 @@
 //
 // Prompt templates: an empty part, so that the agents hold its things (no section: only a person uses a template).
 
-import { compareNames, contribute, defineFacet, untilAborted, withTicks } from "@earendil-works/p4/v1";
-import type { ConversationKey, Location } from "@earendil-works/p4/v1/harness";
-import { NodeExecutionEnv, type PromptSection } from "@earendil-works/p4/v1/worker";
+import { compareNames, contribute, defineFacet, untilAborted, withTicks } from "@smart-bot/p4/v1";
+import type { ConversationKey, Location } from "@smart-bot/p4/v1/harness";
+import { NodeExecutionEnv, type PromptSection } from "@smart-bot/p4/v1/worker";
 import {
 	type HeldThing,
 	HeldThings,
 	type OpenHarness,
 	SessionHarness,
 	thingHarness,
-} from "@earendil-works/p4/v1/worker/harness";
-import { SlashRewrites } from "@earendil-works/p4/v1/worker/mentions";
+} from "@smart-bot/p4/v1/worker/harness";
+import { SlashRewrites } from "@smart-bot/p4/v1/worker/mentions";
 import { AgentsFilesKind, InstructionsKind, SkillsKind, TemplatesKind } from "./contract.ts";
 import { AgentsLoads } from "./loads.ts";
 import { promptPlugin } from "./plugin.ts";

@@ -6,10 +6,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import type { AttemptId } from "@earendil-works/p4/v1/auth";
-import { CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { BROWSER_SKIP, DESKTOP, type PageWorld, PHONE, pageWorld } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import type { AttemptId } from "@smart-bot/p4/v1/auth";
+import { CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { BROWSER_SKIP, DESKTOP, type PageWorld, PHONE, pageWorld } from "@smart-bot/p4/v1/testing";
 import { LOGIN_FLOW, PROBE_CODE } from "../../../test/plugins/redirect-probe/own.ts";
 import { loginForm, PROBE, press } from "./form-page.ts";
 

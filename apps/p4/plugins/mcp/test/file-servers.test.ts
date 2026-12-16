@@ -22,12 +22,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
-import type { ConversationKey, Location } from "@earendil-works/p4/v1/harness";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/p4/v1/testing";
-import { type ExecutionEnv, NodeExecutionEnv } from "@earendil-works/p4/v1/worker";
-import type { OpenHarness } from "@earendil-works/p4/v1/worker/harness";
+import { type Context, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
+import type { ConversationKey, Location } from "@smart-bot/p4/v1/harness";
+import { ids, ROOT_CONVERSATION } from "@smart-bot/p4/v1/testing";
+import { type ExecutionEnv, NodeExecutionEnv } from "@smart-bot/p4/v1/worker";
+import type { OpenHarness } from "@smart-bot/p4/v1/worker/harness";
 import { type ThisDevicePrograms, thisDevicePrograms } from "../../../test/this-device.ts";
 import { eventually } from "../../../test/until.ts";
 import type { FileServerRun } from "../file-server.ts";
@@ -62,7 +62,7 @@ beforeEach(async () => {
 	process.env.HOME = join(folder, "home");
 	pids = join(folder, "pids");
 	await mkdir(pids);
-	await mkdir(join(folder, "home/.pi/p4"), { recursive: true });
+	await mkdir(join(folder, "home/.smart-bot/p4"), { recursive: true });
 	work = await workIn("work");
 	locations = { [ROOT_CONVERSATION]: work };
 	withdrawn = false;
@@ -123,13 +123,13 @@ function fake(more: readonly string[] = [], extra: object = {}): object {
 
 /** Writes the machine's file with `servers`. */
 async function machineFile(servers: Record<string, object>): Promise<void> {
-	await writeFile(join(folder, "home/.pi/p4/mcp.json"), JSON.stringify({ mcpServers: servers }));
+	await writeFile(join(folder, "home/.smart-bot/p4/mcp.json"), JSON.stringify({ mcpServers: servers }));
 }
 
 /** Writes the project's file at `location` with `servers`. */
 async function projectFile(location: Location, servers: Record<string, object>): Promise<void> {
-	await mkdir(join(location.folder, ".pi"), { recursive: true });
-	await writeFile(join(location.folder, ".pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
+	await mkdir(join(location.folder, ".smart-bot"), { recursive: true });
+	await writeFile(join(location.folder, ".smart-bot/mcp.json"), JSON.stringify({ mcpServers: servers }));
 }
 
 /** The process ids of the fake servers started so far. */
@@ -253,7 +253,7 @@ describe("a server of the machine's mcp.json", () => {
 		assert.deepEqual(files.runsAt(work), []);
 		await machineFile({ fake: fake() });
 		await connected("fake");
-		await rm(join(folder, "home/.pi/p4/mcp.json"));
+		await rm(join(folder, "home/.smart-bot/p4/mcp.json"));
 		await running(0);
 		assert.deepEqual(files.runsAt(work), []);
 	});
@@ -271,7 +271,7 @@ describe("a server of the machine's mcp.json", () => {
 			["web"],
 		);
 		assert.match(read?.problems[0]?.reason ?? "", /aren't loaded from mcp.json yet; add https:\/\/example.com\/mcp/);
-		await writeFile(join(folder, "home/.pi/p4/mcp.json"), "{ not json");
+		await writeFile(join(folder, "home/.smart-bot/p4/mcp.json"), "{ not json");
 		const broken = await placeState(
 			work,
 			(now) => now.kind === "read" && now.files[0]?.problems[0]?.reason.startsWith("not JSON") === true,

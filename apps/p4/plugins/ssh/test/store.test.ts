@@ -21,9 +21,9 @@ import {
 	Server,
 	type Static,
 	sqliteBackend,
-} from "@earendil-works/p4/v1";
-import { callerKey, openNodeSqliteDatabase } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { callerKey, openNodeSqliteDatabase } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { SshHost, SshHostId } from "../contract.ts";
 import { sshPlugin } from "../plugin.ts";
 import { SshStore, StoredV1, serveStore } from "../store.ts";

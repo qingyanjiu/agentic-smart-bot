@@ -2,8 +2,8 @@
 // The target reads each chunk before the next is sent, so the server holds at most one; an upload the worker stops
 // sending to is dropped, failing the target's read so nothing is written.
 
-import type { SessionId } from "@earendil-works/p4/v1";
-import type { PutBatchResult, SyncBody } from "@earendil-works/p4/v1/server";
+import type { SessionId } from "@smart-bot/p4/v1";
+import type { PutBatchResult, SyncBody } from "@smart-bot/p4/v1/server";
 
 /** An upload whose worker sends nothing for this long is dropped (its body was abandoned). */
 const UPLOAD_IDLE_MS = 60_000;

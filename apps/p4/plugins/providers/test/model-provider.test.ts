@@ -21,12 +21,12 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { flowOf } from "@earendil-works/p4/v1/auth";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { Secrets, withSecret } from "@earendil-works/p4/v1/server/secrets";
-import { ids, refused, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { flowOf } from "@smart-bot/p4/v1/auth";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
+import { ids, refused, within } from "@smart-bot/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { BUILT_IN_MODEL_PROVIDERS, ModelProviderV2, type ModelProviderV4, type ProviderId } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";

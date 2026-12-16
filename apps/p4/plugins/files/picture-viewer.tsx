@@ -1,8 +1,8 @@
 // The picture viewer: a picture as an image, its bytes fetched once through a single-use download address.
 // They show from a blob URL released when the viewer leaves; the page CSP's `img-src blob:` lets it show.
 
-import type { Context } from "@earendil-works/p4/v1";
-import { useMessages } from "@earendil-works/p4/v1/web";
+import type { Context } from "@smart-bot/p4/v1";
+import { useMessages } from "@smart-bot/p4/v1/web";
 import { useEffect } from "react";
 import type { FileViewer, FileViewerProps, ViewedFile } from "./contract.web.ts";
 import { mediaExtensions } from "./file-type.ts";

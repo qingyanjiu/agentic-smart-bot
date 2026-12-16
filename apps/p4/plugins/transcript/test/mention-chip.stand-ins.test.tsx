@@ -7,11 +7,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { PartyMention, thingMentionType } from "@earendil-works/p4/v1/mentions";
-import type { SendPart } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { insertText, type StandInAnswers } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { PartyMention, thingMentionType } from "@smart-bot/p4/v1/mentions";
+import type { SendPart } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { insertText, type StandInAnswers } from "@smart-bot/p4/v1/testing/page";
 import { waitFor, within } from "@testing-library/dom";
 import { CardKind } from "../../../test/plugins/mention-kind/contract.ts";
 import mentionKind from "../../../test/plugins/mention-kind/web.tsx";

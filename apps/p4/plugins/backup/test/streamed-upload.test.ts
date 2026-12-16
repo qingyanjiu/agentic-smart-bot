@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { PutBatchResult, SyncBody } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+import type { PutBatchResult, SyncBody } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { StreamedUpload } from "../streamed-upload.ts";
 
 /** A remote that reads the whole body, then answers `created` with what it read. */

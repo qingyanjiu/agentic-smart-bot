@@ -8,9 +8,9 @@
 // (the act's name and its first argument). The fixture's level source answers its levels, so nothing is held. Test
 // code: plain elements around the components.
 
-import { defineFacet } from "@earendil-works/p4/v1";
-import { useRegistry } from "@earendil-works/p4/v1/web";
-import { PageRoot, useRoute } from "@earendil-works/p4/v1/web/kit";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { useRegistry } from "@smart-bot/p4/v1/web";
+import { PageRoot, useRoute } from "@smart-bot/p4/v1/web/kit";
 import { useMemo } from "react";
 import { CodingRailRows, CodingRailSections, RailView } from "../contract.web.ts";
 import { type RailFixture, railFixtures } from "../fixtures/rail.ts";

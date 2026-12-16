@@ -13,7 +13,7 @@ import {
 	type Self,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { selectBinding } from "./binding.ts";
 import { callerOfPrincipal, SERVER } from "./callers.ts";
 import { type RegisteredKind, ThingInterfaces, ThingKinds, Things, ThingsStore } from "./contract.server.ts";

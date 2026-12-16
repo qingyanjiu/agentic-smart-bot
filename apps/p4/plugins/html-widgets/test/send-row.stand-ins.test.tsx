@@ -1,12 +1,12 @@
 // A widget's send in the transcript (`send-row.tsx`) on widget stand-ins: the widget named by its mention (its words outside a
-// transcript, where no chip opens anything), the version its frame showed, and the value laid out as JSON. Run with `node --conditions=source --import @earendil-works/p4/v1/testing/page --test
+// transcript, where no chip opens anything), the version its frame showed, and the value laid out as JSON. Run with `node --conditions=source --import @smart-bot/p4/v1/testing/page --test
 // plugins/html-widgets/test/send-row.stand-ins.test.tsx`.
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { WidgetKind, WidgetSend } from "../contract.ts";
 import { WidgetSendBody } from "../send-row.tsx";

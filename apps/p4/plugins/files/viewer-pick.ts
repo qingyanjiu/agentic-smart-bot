@@ -1,7 +1,7 @@
 // Which viewers a file shows by (`FileViewers`), read from its name only.
 // The text viewer comes after the listed ones unless one of them holds bytes: a picture's text means nothing.
 
-import type { TableItem } from "@earendil-works/p4/v1";
+import type { TableItem } from "@smart-bot/p4/v1";
 import type { FileViewer } from "./contract.web.ts";
 import { extensionOf } from "./file-type.ts";
 

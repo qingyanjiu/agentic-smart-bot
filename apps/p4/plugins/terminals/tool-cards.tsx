@@ -3,8 +3,8 @@
 // arguments, so its calls show their line alone.
 
 import { Button, CodeSnippet, Text } from "@earendil-works/elanor-react";
-import type { FacetSelf } from "@earendil-works/p4/v1";
-import { useMessages } from "@earendil-works/p4/v1/web";
+import type { FacetSelf } from "@smart-bot/p4/v1";
+import { useMessages } from "@smart-bot/p4/v1/web";
 import {
 	type CardCall,
 	type Label,
@@ -13,7 +13,7 @@ import {
 	type ToolCard,
 	toolCard,
 	useSessionSide,
-} from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web/transcript";
 import { CALL_LINES, callLine, type LineOf, type UsedTerminal, usedTerminal } from "./call-line.ts";
 import { TerminalsPane } from "./contract.web.ts";
 import { messages } from "./messages.ts";

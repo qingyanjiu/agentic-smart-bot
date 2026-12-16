@@ -17,16 +17,16 @@ import {
 	ordered,
 	PreviewedThing,
 	type ThingId,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { DESKTOP, ids, PHONE } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { DESKTOP, ids, PHONE } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	type StandIn,
 	type StandInPlace,
 	type StandInThing,
 	standInRows,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { KitKind } from "../../../test/plugins/agent-kit/contract.ts";
 import agentKitWeb from "../../../test/plugins/agent-kit/web.tsx";
@@ -59,7 +59,7 @@ const note = (thing: ThingId, name: string): StandInThing => ({
 function tree(things: readonly StandInThing[], inPi: readonly StandInThing[] = []): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		things: inPi,
 		children: [

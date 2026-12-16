@@ -23,8 +23,8 @@ import {
 	type ThingId,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, type TestThings, thingsStore } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, type TestThings, thingsStore } from "@smart-bot/p4/v1/testing";
 import {
 	Board,
 	Defaults,

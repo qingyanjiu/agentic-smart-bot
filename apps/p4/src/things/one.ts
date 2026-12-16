@@ -13,7 +13,7 @@ import {
 	type TableItem,
 	type ThingId,
 	type Tx,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { OneThing, ThingKinds, ThingsStore } from "./contract.server.ts";
 import { pluginOfName, type Source, sourceKey } from "./contract.ts";
 import type { KindInfo } from "./kind.ts";

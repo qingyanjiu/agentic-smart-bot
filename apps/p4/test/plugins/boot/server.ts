@@ -5,9 +5,9 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { contribute, defineFacet, type PluginName, plugin, type WorkspaceId } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { makeThing, ServerCommands, ServerRuntime, Things } from "@earendil-works/p4/v1/server";
+import { contribute, defineFacet, type PluginName, plugin, type WorkspaceId } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { makeThing, ServerCommands, ServerRuntime, Things } from "@smart-bot/p4/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("p4-test-boot").id("notebook"), (self) => {

@@ -14,7 +14,7 @@ import {
 	type ThingId,
 	type ThingOrWorkspaceId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { asThing, asWorkspace, type Item } from "../../../things/contract.ts";
 import { DESKTOP, type Viewport } from "./browser.ts";
 import { recordFrames, type SentHold, sentHolds } from "./frames.ts";

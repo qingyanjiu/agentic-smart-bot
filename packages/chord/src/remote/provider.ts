@@ -8,7 +8,7 @@
 // window drops a flush's events) and a FIFO of tickets naming each message's sender. A served call's method runs under
 // the call's carrier (slice 9).
 
-import type { TelemetryContext } from "@earendil-works/pi-telemetry";
+import type { TelemetryContext } from "@smart-bot/pi-telemetry";
 import { type Context, type ContextKey, withAbortSignal } from "../context/index.ts";
 import { ChordError, type FailureCause, isChordError, type Principal } from "../data/index.ts";
 import { asChordError, stackless } from "../data/internal.ts";

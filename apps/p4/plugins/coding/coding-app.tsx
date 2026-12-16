@@ -1,8 +1,8 @@
 // The coding app (`pi.coding.app`, target §20): a global app drawing the rail beside the main area, which follows the
 // focus. Its frame keeps the rail's state for its whole life.
 
-import { type PathRow, PI_WORKSPACE, Pi, sessionOf, type WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { type PathRow, Pi, SMART_BOT_WORKSPACE, sessionOf, type WorkspaceId } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	type AppProps,
 	ErrorLine,
@@ -12,10 +12,10 @@ import {
 	type Target,
 	useWorkspace,
 	type ViewRoute,
-} from "@earendil-works/p4/v1/web";
-import type { ChromeVariant } from "@earendil-works/p4/v1/web/chrome";
-import { useViewOrder, type ViewPick } from "@earendil-works/p4/v1/web/kit";
-import { SettingsNavigation, ThingTitleScope, useThingTitleScope } from "@earendil-works/p4/v1/web/things";
+} from "@smart-bot/p4/v1/web";
+import type { ChromeVariant } from "@smart-bot/p4/v1/web/chrome";
+import { useViewOrder, type ViewPick } from "@smart-bot/p4/v1/web/kit";
+import { SettingsNavigation, ThingTitleScope, useThingTitleScope } from "@smart-bot/p4/v1/web/things";
 import { type ReactNode, useCallback, useEffect, useMemo } from "react";
 import { AppFrame } from "./app-frame.tsx";
 import { type CodingRoute, MAIN, SETTINGS } from "./app-route.ts";
@@ -37,7 +37,7 @@ export function CodingAppView({ root, path, focus, route }: AppProps<CodingRoute
 	// Pi's id, for an app named at home (no path): Pi is held by the page's chrome anyway, so no wave of its own; its
 	// info is read only there (it changes with Pi's activity).
 	const home = root === null && path.length === 0;
-	const pi = useWorkspace(home ? PI_WORKSPACE : undefined, INFO);
+	const pi = useWorkspace(home ? SMART_BOT_WORKSPACE : undefined, INFO);
 	const piId = pi.kind === "ready" ? pi.held.data.info.workspace : undefined;
 	const railRoot = root ?? path[0]?.workspace ?? piId;
 	// Going up to Global can change the rail's root. The return from Settings belongs to the app, not the rail.

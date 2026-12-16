@@ -16,9 +16,9 @@ import type {
 	ThingInterface,
 	Workspace,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { AgentKind } from "@earendil-works/p4/v1/sessions";
-import type { Agent, ConversationId, ExecutionEnv, Extension, PromptSection } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import type { AgentKind } from "@smart-bot/p4/v1/sessions";
+import type { Agent, ConversationId, ExecutionEnv, Extension, PromptSection } from "@smart-bot/p4/v1/worker";
 import type {
 	Harness,
 	Submission,
@@ -27,7 +27,7 @@ import type {
 	ToolExecutionResult,
 	ToolPark,
 	ToolRegistration,
-} from "@earendil-works/pi-durable";
+} from "@smart-bot/pi-durable";
 
 /**
  * Where a thing is in the list its kind's part was given, once that give is installed: the nearest (`"last"`: in

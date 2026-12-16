@@ -2,7 +2,7 @@
 // with a fixed badge whose page words its fixed things' line, and a bare one made with a fixed badge whose page words
 // none (the things layer's generic line).
 
-import { obj } from "@earendil-works/p4/v1";
+import { obj } from "@smart-bot/p4/v1";
 import { fixedProbePlugin } from "./plugin.ts";
 
 /** A message of the fixtures. */

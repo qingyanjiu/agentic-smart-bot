@@ -1,16 +1,16 @@
-// p4's API v1 for worker facets (`@earendil-works/p4/v1/worker`): the base's names for a session's worker and the
+// p4's API v1 for worker facets (`@smart-bot/p4/v1/worker`): the base's names for a session's worker and the
 // packages it pins. One instance per worker, a plugin inlines none of them: the harness must share the worker's one
 // Durable.
 
-import { type ChordStore, defineRegistry, type Host } from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { ImageProcessor } from "@earendil-works/pi-durable/tools";
+import { type ChordStore, defineRegistry, type Host } from "@smart-bot/chord";
+import type { Context } from "@smart-bot/chord/context";
+import type { ImageProcessor } from "@smart-bot/pi-durable/tools";
 import type { P4Principal } from "../../app.ts";
 import type { SessionId } from "./shared/ids.ts";
 
 // Chord's `uuidv7`, `/v1`'s: it takes the place of pi-ai's (its root is re-exported whole below), so every `/v1*` entry
 // gives the same function, one generator for the ids p4 and its plugins mint (pi-ai and Durable keep their own).
-export { uuidv7 } from "@earendil-works/chord";
+export { uuidv7 } from "@smart-bot/chord";
 // Chord's sync layer, for the backup plugin's worker facet: uploads from a store's outbox.
 export {
 	FileSyncStateStore,
@@ -21,21 +21,21 @@ export {
 	type SyncFileSystem,
 	type UploadResult,
 	uploadSession,
-} from "@earendil-works/chord/sync";
+} from "@smart-bot/chord/sync";
 // Both roots name a JSON object type: pi-ai's (the same shape as Durable's).
-export type { JsonObject } from "@earendil-works/pi-ai";
+export type { JsonObject } from "@smart-bot/pi-ai";
 // Durable's and pi-ai's roots whole, tied to the versions p4 pins.
-export * from "@earendil-works/pi-ai";
-export { CodemodeSandbox, type CodemodeSandboxBase, toCodemodeIdentifier } from "@earendil-works/pi-codemode";
-export * from "@earendil-works/pi-durable";
+export * from "@smart-bot/pi-ai";
+export { CodemodeSandbox, type CodemodeSandboxBase, toCodemodeIdentifier } from "@smart-bot/pi-codemode";
+export * from "@smart-bot/pi-durable";
 // `namespacesOf`: the namespace of each tool an agent's extensions bring, what `api()` lists a tool under (the
 // harness's lookup says which kinds have tools in the calling conversation).
-export { CODEMODE_TOOL_NAME, createCodemodeExtension, namespacesOf } from "@earendil-works/pi-durable/codemode";
-export type { ExecutionEnv } from "@earendil-works/pi-durable/env";
-export { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
-export { createFitImagesExtension, fitImages } from "@earendil-works/pi-durable/images/fit";
-export { StoreStorage } from "@earendil-works/pi-durable/storage/store";
-export { createCodingTools, type ImageProcessor, imageLimits } from "@earendil-works/pi-durable/tools";
+export { CODEMODE_TOOL_NAME, createCodemodeExtension, namespacesOf } from "@smart-bot/pi-durable/codemode";
+export type { ExecutionEnv } from "@smart-bot/pi-durable/env";
+export { NodeExecutionEnv } from "@smart-bot/pi-durable/env/node";
+export { createFitImagesExtension, fitImages } from "@smart-bot/pi-durable/images/fit";
+export { StoreStorage } from "@smart-bot/pi-durable/storage/store";
+export { createCodingTools, type ImageProcessor, imageLimits } from "@smart-bot/pi-durable/tools";
 // pi-env's client, for machine kinds' environments (This device through its daemon, remote machines: an SSH host's
 // connection) and programs started there with plain pipes
 // (`openProcess`); the daemons it starts are found by `piEnvDaemons` (exported below).
@@ -49,7 +49,7 @@ export {
 	sshConnection,
 	type Transport,
 	type TransportEvents,
-} from "@earendil-works/pi-env";
+} from "@smart-bot/pi-env";
 // pi-mcp's tool helpers, for the MCP servers' tools in code mode (the mcp plugin's part): a tool's name as pi names it,
 // a server's one-line summary, a tool's input schema as a tool declares it, its result's schema, and its result as
 // model content. Its client over a program's pipes, for the stdio servers of `mcp.json` files the worker starts where
@@ -74,7 +74,7 @@ export {
 	STATELESS_PROTOCOL_VERSION,
 	toMcpModelContent,
 	validateMcpServerConfig,
-} from "@earendil-works/pi-mcp";
+} from "@smart-bot/pi-mcp";
 export { type PiEnvDaemons, piEnvDaemons } from "../../daemons.ts";
 // The one placing of a typed folder by its machine's environment (the server's too: one mint), for a worker's make
 // whose input takes a placed folder (session defaults' location, through the agents' environment there).

@@ -3,8 +3,8 @@
 
 import { spawn } from "node:child_process";
 import { constants, type NodeGCPerformanceDetail, type PerformanceEntry, PerformanceObserver } from "node:perf_hooks";
-import { constant, contribute, defineFacet, type Writable } from "@earendil-works/p4/v1";
-import { CodemodeSandbox, createModels, loadProvider, WorkerBusy, WorkerRuntime } from "@earendil-works/p4/v1/worker";
+import { constant, contribute, defineFacet, type Writable } from "@smart-bot/p4/v1";
+import { CodemodeSandbox, createModels, loadProvider, WorkerBusy, WorkerRuntime } from "@smart-bot/p4/v1/worker";
 import { Probe } from "./contract.ts";
 import { bedrockPayload, oauthAsks } from "./late-loads.ts";
 import { probePlugin } from "./plugin.ts";

@@ -25,7 +25,7 @@ import {
 	union,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type Attempt,
 	AttemptId,
@@ -33,10 +33,10 @@ import {
 	type FlowName,
 	flowOf,
 	type LoginSource,
-} from "@earendil-works/p4/v1/auth";
-import { CredentialFlows, CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { builtInPlugin, ids, pluginFacet, type TestThings, thingsStore } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/auth";
+import { CredentialFlows, CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { builtInPlugin, ids, pluginFacet, type TestThings, thingsStore } from "@smart-bot/p4/v1/testing";
 import { agentThingOf } from "../../../test/sessions-server.ts";
 import { BY, editorIn } from "../../../test/things/kind-server.ts";
 import { Board } from "../../../test/things/kinds.ts";

@@ -23,7 +23,7 @@ import {
 	type SessionId,
 	sessionOf,
 	withCancel,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	ServerRuntime,
 	Things,
@@ -31,7 +31,7 @@ import {
 	WorkerRunners,
 	type WorkerRunnerWrap,
 	WorkerRunnerWraps,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import { SessionStart } from "./contract.ts";
 import { pages } from "./pages.ts";
 import { sessionsPlugin } from "./plugin.ts";

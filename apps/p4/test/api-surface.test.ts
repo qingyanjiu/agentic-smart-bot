@@ -1,6 +1,6 @@
 // p4's public API holds its boundaries (target §2, "Entry points"): the base's entry points (`/v1`, `/v1/server`,
 // `/v1/worker`, `/v1/web`) export the base's own names and packages, never a plugin's file; a built-in plugin's
-// production code reaches another plugin and the base only through `@earendil-works/p4/v1*` (another plugin's API is
+// production code reaches another plugin and the base only through `@smart-bot/p4/v1*` (another plugin's API is
 // its contract files, `/v1/<plugin>` and `/v1/<facet>/<plugin>`), never by a relative path out of its own folder; the
 // base's code imports no plugin and no plugin file is in its static graph (the files only `/v1/testing` and
 // `/v1/testing/page` reach excepted: tests never reload); `package.json` maps the four contract patterns and no
@@ -36,7 +36,7 @@ const PRODUCTION = [
 ];
 
 /** p4's package name: its own imports by it resolve through `package.json`'s exports. */
-const PACKAGE = "@earendil-works/p4";
+const PACKAGE = "@smart-bot/p4";
 
 /** `package.json`'s exports, each subpath (or pattern) to its source file. */
 const EXPORTS = JSON.parse(readFileSync(join(APP, "package.json"), "utf8")).exports as Readonly<
@@ -196,7 +196,7 @@ function relativeTargets(file: string): string[] {
 		.map((spec) => relative(APP, resolve(APP, dirname(file), spec)));
 }
 
-/** The source file an import of p4's own package names (`@earendil-works/p4/v1/notes`), else `undefined`. */
+/** The source file an import of p4's own package names (`@smart-bot/p4/v1/notes`), else `undefined`. */
 function ownPackageTarget(spec: string): string | undefined {
 	if (spec !== PACKAGE && !spec.startsWith(`${PACKAGE}/`)) return undefined;
 	const subpath = `.${spec.slice(PACKAGE.length)}`;
@@ -520,15 +520,14 @@ describe("p4's public API", () => {
 			"plugins/fx/web.tsx": 'import { Pane } from "./pane.tsx";\nexport const web = Pane;',
 			"plugins/fx/pane.tsx": 'import { load } from "./load.ts";\nexport const Pane = () => load();',
 			"plugins/fx/load.ts":
-				'import { BACKGROUND_CONTEXT } from "@earendil-works/p4/v1";\nexport const load = () => BACKGROUND_CONTEXT;',
+				'import { BACKGROUND_CONTEXT } from "@smart-bot/p4/v1";\nexport const load = () => BACKGROUND_CONTEXT;',
 			"plugins/fx/contract.web.ts": "// BACKGROUND_CONTEXT in a comment names nothing\nexport const token = 1;",
 			"plugins/fx/server.ts":
-				'import { BACKGROUND_CONTEXT } from "@earendil-works/p4/v1";\nexport const ctx = BACKGROUND_CONTEXT;',
-			"plugins/fx/test/web.test.tsx": 'import { BACKGROUND_CONTEXT } from "@earendil-works/p4/v1";',
+				'import { BACKGROUND_CONTEXT } from "@smart-bot/p4/v1";\nexport const ctx = BACKGROUND_CONTEXT;',
+			"plugins/fx/test/web.test.tsx": 'import { BACKGROUND_CONTEXT } from "@smart-bot/p4/v1";',
 			"plugins/fy/web.tsx": 'import { ctx } from "./server.ts";\nexport const web = ctx;',
-			"plugins/fy/server.ts":
-				'import * as v1 from "@earendil-works/p4/v1";\nexport const ctx = v1.BACKGROUND_CONTEXT;',
-			"plugins/fz/server.ts": 'import { BACKGROUND_CONTEXT } from "@earendil-works/p4/v1";',
+			"plugins/fy/server.ts": 'import * as v1 from "@smart-bot/p4/v1";\nexport const ctx = v1.BACKGROUND_CONTEXT;',
+			"plugins/fz/server.ts": 'import { BACKGROUND_CONTEXT } from "@smart-bot/p4/v1";',
 		};
 		const read = (file: string) => files[file];
 		assert.deepEqual(pagesNamingBackground("plugins/fx", read), ["plugins/fx/load.ts"]);

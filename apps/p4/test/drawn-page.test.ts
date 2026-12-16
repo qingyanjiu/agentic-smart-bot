@@ -15,8 +15,8 @@ import assert from "node:assert/strict";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, PHONE } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, PHONE } from "@smart-bot/p4/v1/testing";
 import {
 	at,
 	gatedFrames,
@@ -48,8 +48,8 @@ async function shown(page: OpenedPage, away: string): Promise<void> {
 /** The app `other.app` as a user plugin (one file in the Pi's plugin root): links to each workspace on its path and to
  * the sibling `SIBLING`, its `useLinks` and `Apps` registry as its first render had them compared with each render's,
  * and its registration's version (`VERSION`) on its root. */
-const OTHER = `import { defineFacet, plugin, Translations } from "@earendil-works/p4/v1";
-import { Apps, appView, useLinks, useRegistry } from "@earendil-works/p4/v1/web";
+const OTHER = `import { defineFacet, plugin, Translations } from "@smart-bot/p4/v1";
+import { Apps, appView, useLinks, useRegistry } from "@smart-bot/p4/v1/web";
 import { useLayoutEffect, useRef } from "react";
 const other = plugin("other");
 const messages = other.messages({ en: { title: "Other" } });
@@ -84,8 +84,8 @@ function Other({ path }) {
  * button pushing its piece `new` (`[data-push]`).
  */
 function reloadable(version: string, own: boolean, route: boolean): string {
-	return `import { defineFacet, plugin, Translations } from "@earendil-works/p4/v1";
-import { appView, useLinks } from "@earendil-works/p4/v1/web";
+	return `import { defineFacet, plugin, Translations } from "@smart-bot/p4/v1";
+import { appView, useLinks } from "@smart-bot/p4/v1/web";
 const other = plugin("other");
 const messages = other.messages({ en: { title: "Other" } });
 export default defineFacet((_host, self) => {
@@ -114,9 +114,9 @@ function Other({ path, route }) {
  * through the app's `route`; a link to A (`[data-go]`) and the chrome's app tiles.
  */
 function hosting(version: string, child: string): string {
-	return `import { defineFacet, plugin, Translations } from "@earendil-works/p4/v1";
-import { appView, HostedView, useLinks } from "@earendil-works/p4/v1/web";
-import { AppTiles } from "@earendil-works/p4/v1/web/chrome";
+	return `import { defineFacet, plugin, Translations } from "@smart-bot/p4/v1";
+import { appView, HostedView, useLinks } from "@smart-bot/p4/v1/web";
+import { AppTiles } from "@smart-bot/p4/v1/web/chrome";
 const other = plugin("other");
 const messages = other.messages({ en: { title: "Other" } });
 export default defineFacet((_host, self) => {
@@ -632,8 +632,8 @@ function linking(link: string, level: "outer" | "nested"): string {
 		else route.go(route.value, piece);
 	};
 	useHostedRoute(undefined, route.inner, onPiece);`;
-	return `import { defineFacet, plugin, Translations } from "@earendil-works/p4/v1";
-import { appView, useHostedRoute } from "@earendil-works/p4/v1/web";
+	return `import { defineFacet, plugin, Translations } from "@smart-bot/p4/v1";
+import { appView, useHostedRoute } from "@smart-bot/p4/v1/web";
 const other = plugin("other");
 const messages = other.messages({ en: { title: "Other" } });
 export default defineFacet((_host, self) => {

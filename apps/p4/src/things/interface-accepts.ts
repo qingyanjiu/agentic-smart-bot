@@ -6,7 +6,7 @@
 // maps the others. A version is served when its table is complete; an old version maps directly to the current one.
 // Pure.
 
-import { type Context, memberNames } from "@earendil-works/p4/v1";
+import { type Context, memberNames } from "@smart-bot/p4/v1";
 import type { ServedBinding } from "./contract.server.ts";
 import {
 	historyOf,

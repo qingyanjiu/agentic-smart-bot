@@ -2,7 +2,7 @@
 // A curated handle over the things layer's own store (no API: its members change with p4's versions), so a plugin's
 // test never holds the store itself. Server code is trusted: no write checks a caller.
 
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@smart-bot/chord/context";
 import type {
 	GroupId,
 	Host,
@@ -16,7 +16,7 @@ import type {
 	ThingId,
 	ThingOrWorkspaceId,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type GroupMemberNamed as GroupMemberNamedSchema,
 	type GroupMemberRow as GroupMemberRowSchema,

@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { KindName, ThingListRow } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { overrideStateOf } from "@earendil-works/p4/v1/web";
+import type { KindName, ThingListRow } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { overrideStateOf } from "@smart-bot/p4/v1/web";
 
 const DEFAULTS = ids.kind("pi.sessions.defaults");
 const NOTES = ids.kind("pi.notes.notes");

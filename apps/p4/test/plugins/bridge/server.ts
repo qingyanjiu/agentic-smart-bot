@@ -4,8 +4,8 @@
 // close listener). It keeps the start's `refused`, called on the runner's own `StartedWorker`, as the wrap's contract
 // asks.
 
-import { defineFacet, memoryLinkPair } from "@earendil-works/p4/v1";
-import { type StartedWorker, WorkerRunnerWraps } from "@earendil-works/p4/v1/server";
+import { defineFacet, memoryLinkPair } from "@smart-bot/p4/v1";
+import { type StartedWorker, WorkerRunnerWraps } from "@smart-bot/p4/v1/server";
 
 export default defineFacet((_host, self) =>
 	self.contribute(WorkerRunnerWraps, (inner) => ({

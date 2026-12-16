@@ -18,8 +18,8 @@
 import { spawn } from "node:child_process";
 import { connect, type Socket } from "node:net";
 import { join } from "node:path";
-import type { PluginScript } from "@earendil-works/p4/v1/server";
-import { type FromWorker, type Runs, type ToWorker, workerControl, workerMessage } from "@earendil-works/p4/v1/server";
+import type { PluginScript } from "@smart-bot/p4/v1/server";
+import { type FromWorker, type Runs, type ToWorker, workerControl, workerMessage } from "@smart-bot/p4/v1/server";
 
 /** A set of worker scripts: the stand-in reads only each plugin's name and directory and its script's digest. */
 type Scripts = readonly PluginScript[];

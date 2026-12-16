@@ -8,8 +8,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { HOSTS, type SubagentsWorld, subagentsStandIns } from "./subagents-stand-ins.tsx";
 

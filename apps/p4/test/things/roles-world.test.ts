@@ -27,8 +27,8 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { WORLD_ROLE_WALKS } from "../../src/things/access-rules.ts";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { managedByKey, sourceKey } from "../../src/things/contract.ts";

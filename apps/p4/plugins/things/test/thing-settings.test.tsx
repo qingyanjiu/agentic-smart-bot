@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { Settings, useAction, useWorkspace } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { Settings, useAction, useWorkspace } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 
@@ -32,7 +32,7 @@ describe("a thing's Settings face", () => {
 
 	beforeEach(async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" }, builtIns: ["things"] },
+			{ tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" }, builtIns: ["things"] },
 			context,
 		);
 	});
@@ -90,7 +90,7 @@ describe("a thing's Delete", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					things: [{ thing: plan, kind: PLAIN, name: "Plan", ticks: ["read"] }],
 				},

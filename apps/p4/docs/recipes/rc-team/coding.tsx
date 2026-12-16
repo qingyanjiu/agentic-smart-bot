@@ -3,8 +3,8 @@
 // kept while the rail stays mounted, also in a phone's closed drawer; refused it says so, failed its words; drawn through
 // `RailRowView`, so each row opens and has the row menu); team rows' look (a group icon, and a line from the row's own
 // facts, holding nothing); and a menu item on team rows opening the team's board.
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { ErrorLine, GroupIcon, useMessages } from "@earendil-works/p4/v1/web";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { ErrorLine, GroupIcon, useMessages } from "@smart-bot/p4/v1/web";
 import {
 	type CodingRailRow,
 	type CodingRailSection,
@@ -12,7 +12,7 @@ import {
 	type RailModel,
 	type RailRow,
 	RailRowView,
-} from "@earendil-works/p4/v1/web/coding";
+} from "@smart-bot/p4/v1/web/coding";
 import { BoardView, Team } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { teamPlugin } from "./plugin.ts";

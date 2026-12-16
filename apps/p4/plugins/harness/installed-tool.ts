@@ -4,8 +4,8 @@
 // caller's conversation. The harness owns `deferred` and `callers` for every tool, so a direct tool given either (one
 // made without `defineTool`) loses it and is offered to the model.
 
-import { forbidden } from "@earendil-works/p4/v1";
-import type { Extension } from "@earendil-works/p4/v1/worker";
+import { forbidden } from "@smart-bot/p4/v1";
+import type { Extension } from "@smart-bot/p4/v1/worker";
 import { topLevel } from "./contract.worker.ts";
 
 /** A tool as Durable's registry takes it. */

@@ -1,7 +1,7 @@
 // Reading a named query whole, page after page: what the store's checks and reads use where a set is read in full
 // (a set that decides something is never cut).
 
-import type { Context, NamedQuery } from "@earendil-works/p4/v1";
+import type { Context, NamedQuery } from "@smart-bot/p4/v1";
 
 /** How many rows one page of a whole read takes. */
 const PAGE = 1000;

@@ -12,17 +12,17 @@ import {
 	defineFacet,
 	type PluginPath,
 	thingsMessages,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	ControlPlugins,
 	FailingOrder,
 	type ListedPlugin,
 	ListedPluginOrder,
 	ProblemOrder,
-} from "@earendil-works/p4/v1/control";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@earendil-works/p4/v1/testing/page";
-import { FolderIcon, pluginTitle } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/control";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@smart-bot/p4/v1/testing/page";
+import { FolderIcon, pluginTitle } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { PluginsPage } from "../plugins-page.tsx";
 
@@ -65,7 +65,7 @@ describe("the owner's Plugins page", () => {
 		page = await pageStandIns(
 			{
 				as: { person: ids.person("anna"), name: "Anna", owner: true },
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				builtIns: ["things"],
 				// A plugin in folder `team/notes` named otherwise: its title is found by its folder.
 				facets: [

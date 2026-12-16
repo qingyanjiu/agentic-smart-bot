@@ -12,8 +12,8 @@ import {
 	type Schema,
 	type SessionId,
 	type TableItem,
-} from "@earendil-works/p4/v1";
-import type { SessionSyncStore } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import type { SessionSyncStore } from "@smart-bot/p4/v1/server";
 import type { TargetChoice } from "./contract.ts";
 import { messages } from "./messages.ts";
 import type { DeviceId } from "./own.ts";

@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
-import { memoryLinkPair } from "@earendil-works/p4/v1";
+import { memoryLinkPair } from "@smart-bot/p4/v1";
 import { ClosingLink } from "../src/closing-link.ts";
 import { collected } from "./until.ts";
 

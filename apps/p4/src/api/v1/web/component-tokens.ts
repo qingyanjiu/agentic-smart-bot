@@ -1,8 +1,8 @@
 // The components plugins offer each other as typed tokens (target §18, "A component's token is a component").
 // Browser only.
 
-import { defineRegistry, type TableItem } from "@earendil-works/chord";
-import { useRegistry } from "@earendil-works/chord/react";
+import { defineRegistry, type TableItem } from "@smart-bot/chord";
+import { useRegistry } from "@smart-bot/chord/react";
 import { type ComponentType, createElement, type FunctionComponent, type ReactNode, useEffect } from "react";
 import { BACKGROUND_CONTEXT, reportError } from "../index.ts";
 

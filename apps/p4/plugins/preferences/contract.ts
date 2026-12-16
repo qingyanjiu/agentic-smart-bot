@@ -1,4 +1,4 @@
-// Preferences' contract (`@earendil-works/p4/v1/preferences`): a declared preference and the person's object for a key.
+// Preferences' contract (`@smart-bot/p4/v1/preferences`): a declared preference and the person's object for a key.
 
 import {
 	checkValue,
@@ -12,7 +12,7 @@ import {
 	str,
 	unknown,
 	VIEW_ID_PATTERN,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { preferencesPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations-de`).

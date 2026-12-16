@@ -2,10 +2,10 @@
 // It is kept while the server's target for the host stays the same, and replaced (the old one closed) when it changed.
 // Closing latches first: a lookup still waiting when the entry's object ends opens nothing afterwards.
 
-import type { Context, WorkspaceId } from "@earendil-works/p4/v1";
-import type { Connection, ExecutionEnv, openProcess, RemoteExecutionEnv } from "@earendil-works/p4/v1/worker";
-import type { MachineProcess, MachineProcessOptions } from "@earendil-works/p4/v1/worker/environments";
-import type { HarnessLocation } from "@earendil-works/p4/v1/worker/harness";
+import type { Context, WorkspaceId } from "@smart-bot/p4/v1";
+import type { Connection, ExecutionEnv, openProcess, RemoteExecutionEnv } from "@smart-bot/p4/v1/worker";
+import type { MachineProcess, MachineProcessOptions } from "@smart-bot/p4/v1/worker/environments";
+import type { HarnessLocation } from "@smart-bot/p4/v1/worker/harness";
 import type { SshHostId } from "./contract.ts";
 import type { SshTarget } from "./own.ts";
 import { connectTo, filesOf, type SshConnecting } from "./ssh-connection.ts";

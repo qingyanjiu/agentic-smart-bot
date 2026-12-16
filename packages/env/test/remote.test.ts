@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT, withAbortSignal } from "@earendil-works/chord/context";
-import { getOrThrow, type ShellOutputInfo } from "@earendil-works/pi-durable/env";
+import { BACKGROUND_CONTEXT, withAbortSignal } from "@smart-bot/chord/context";
+import { getOrThrow, type ShellOutputInfo } from "@smart-bot/pi-durable/env";
 import { afterAll, describe, expect, it } from "vitest";
 import { Connection, nodePlatform } from "../src/connection.ts";
 import { RemoteExecutionEnv } from "../src/remote-env.ts";
@@ -156,7 +156,7 @@ describe("RemoteExecutionEnv", () => {
 		const onOutput = (text: string) => {
 			output += text;
 		};
-		const long = `printf 'START\\n'; # ${"a ".repeat(10_000)}\ntrue\nprintf '%s\\n' "\${PI_BASH_COMMAND-unset}" DONE`;
+		const long = `printf 'START\\n'; # ${"a ".repeat(10_000)}\ntrue\nprintf '%s\\n' "\${SMART_BOT_BASH_COMMAND-unset}" DONE`;
 		expect(getOrThrow(await env.exec(long, { onOutput }, context)).exitCode).toBe(0);
 		expect(output).toBe("START\nunset\nDONE\n");
 		// Split at the newline, `bash -c true` would run with `$0` set to `false` and exit 0.

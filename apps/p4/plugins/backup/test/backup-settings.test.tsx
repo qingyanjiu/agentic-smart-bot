@@ -22,19 +22,13 @@ import {
 	TargetNames,
 	Translations,
 	Workspace,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { ids } from "@earendil-works/p4/v1/testing";
-import {
-	type PageStandIns,
-	pageStandIns,
-	standIn,
-	standInRows,
-	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { componentOf, useThing } from "@earendil-works/p4/v1/web";
-import { RecoveryKeyRow } from "@earendil-works/p4/v1/web/secrets";
-import { LocationPicker, type LocationPickerProps } from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn, standInRows, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { componentOf, useThing } from "@smart-bot/p4/v1/web";
+import { RecoveryKeyRow } from "@smart-bot/p4/v1/web/secrets";
+import { LocationPicker, type LocationPickerProps } from "@smart-bot/p4/v1/web/sessions";
 import { waitFor } from "@testing-library/dom";
 import { BackupSettings, SETTINGS_READ } from "../backup-settings.tsx";
 import { BackupKind, type BackupTargetId, type Counts } from "../contract.ts";
@@ -97,7 +91,7 @@ async function sheetOver(n: number, hidden: readonly number[] = []) {
 			facets: [{ name: "backup-test-texts", facet: TEXTS }],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [{ thing: backup, kind: BackupKind.name, name: "Backup", ticks: ["manage"] }],
 				children: sessionPlaces(n, hidden),
@@ -233,7 +227,7 @@ async function settingsFor(owner: boolean, enabled: boolean, readOnly: boolean):
 			as: { person: ids.person("anna"), name: "Anna", owner },
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [{ thing: backup, kind: BackupKind.name, name: "Backup", ticks: ["manage"] }],
 			},
@@ -319,7 +313,7 @@ describe("the backup thing's Settings part read only", () => {
 				components: [componentOf(LocationPicker, Picker)],
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Pi",
 					things: [{ thing: backup, kind: BackupKind.name, name: "Backup", ticks: ["manage"] }],
 				},
@@ -389,7 +383,7 @@ describe("where backups go", () => {
 				components: [componentOf(LocationPicker, TwoFolders)],
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Pi",
 					things: [{ thing: backup, kind: BackupKind.name, name: "Backup", ticks: ["manage"] }],
 				},

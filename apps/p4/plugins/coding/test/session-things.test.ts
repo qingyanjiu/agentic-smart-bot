@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@earendil-works/p4/v1";
-import type { InputAuthor } from "@earendil-works/p4/v1/harness";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { BROWSER_SKIP, DESKTOP, owner as machineOwner, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@smart-bot/p4/v1";
+import type { InputAuthor } from "@smart-bot/p4/v1/harness";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { BROWSER_SKIP, DESKTOP, owner as machineOwner, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";
 import { BY } from "../../../test/things/kind-server.ts";

@@ -10,10 +10,10 @@
 // (`SenderLine`) of each kind of sender in a message bubble.
 
 import { Message } from "@earendil-works/elanor-react";
-import { defineFacet, type EpochMs, type SessionId, Translations } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import type { WhenBusy } from "@earendil-works/p4/v1/sessions";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+import { defineFacet, type EpochMs, type SessionId, Translations } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import type { WhenBusy } from "@smart-bot/p4/v1/sessions";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import {
 	type CardCall,
 	Composer,
@@ -24,7 +24,7 @@ import {
 	type ToolCall,
 	Transcript,
 	toolCard,
-} from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web/transcript";
 import { useRef, useState } from "react";
 import { ProbeNote } from "./contract.ts";
 import { transcriptProbePlugin } from "./plugin.ts";

@@ -31,13 +31,13 @@ import {
 	STATELESS_PROTOCOL_VERSION,
 	StdioTransport,
 	StreamableHttpTransport,
-} from "@earendil-works/pi-mcp";
+} from "@smart-bot/pi-mcp";
 import {
 	type McpAuthProvider,
 	McpOAuthAuthorizationRequiredError,
 	type McpOAuthSettings,
 	type OAuthChallenge,
-} from "@earendil-works/pi-mcp/oauth";
+} from "@smart-bot/pi-mcp/oauth";
 import { VERSION } from "../../config.ts";
 import { resolveConfigValueOrThrow, resolveHeadersOrThrow } from "../../core/resolve-config-value.ts";
 import { sliceTail } from "../../core/tools/truncate.ts";
@@ -47,7 +47,7 @@ import { createMcpAuthProvider, type McpOAuthCredentialStore } from "./oauth.ts"
 import type { McpResourceServer } from "./resources.ts";
 import type { McpToolCaller } from "./tools.ts";
 
-export { McpSignInCancelledError } from "@earendil-works/pi-mcp/oauth";
+export { McpSignInCancelledError } from "@smart-bot/pi-mcp/oauth";
 export { McpServerLog } from "./log.ts";
 export { McpOAuthCredentialStore, signInMcpServer } from "./oauth.ts";
 

@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { createLanguage, formatBytes, plugin } from "@earendil-works/p4/v1";
+import { createLanguage, formatBytes, plugin } from "@smart-bot/p4/v1";
 
 /** A message giving a size, as the files plugin's `size` and the composer's `fileSize` do. */
 const messages = plugin("p4-test.bytes").messages({ en: { size: (bytes: number) => formatBytes(bytes) } });

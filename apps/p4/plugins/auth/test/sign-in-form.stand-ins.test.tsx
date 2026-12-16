@@ -10,8 +10,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { type PageStandIns, pageStandIns, standInValue } from "@earendil-works/p4/v1/testing/page";
+import { allow, constant, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { type PageStandIns, pageStandIns, standInValue } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { OAUTH_CALLBACK_PATH } from "../contract.server.ts";
 import { type Attempt, type AttemptId, CredentialSignIn, type FlowName, type PromptId } from "../contract.ts";

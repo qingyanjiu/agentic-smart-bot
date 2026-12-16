@@ -12,9 +12,9 @@ import {
 	type P4Principal,
 	type Reference,
 	type ThingKind,
-} from "@earendil-works/p4/v1";
-import { getThing } from "@earendil-works/p4/v1/worker/harness";
-import type { ImageContent, TextContent } from "@earendil-works/pi-ai";
+} from "@smart-bot/p4/v1";
+import { getThing } from "@smart-bot/p4/v1/worker/harness";
+import type { ImageContent, TextContent } from "@smart-bot/pi-ai";
 import { type ThingSubject, thingMentionType } from "./contract.ts";
 import { type Availability, type Budget, mentionExpander } from "./contract.worker.ts";
 

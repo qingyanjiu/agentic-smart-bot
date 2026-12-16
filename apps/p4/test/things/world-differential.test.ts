@@ -37,8 +37,8 @@ import {
 	sessionOf,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { partyOf } from "../../src/things/contract.ts";
 import { inviteLinks } from "../../src/things/invite-links.ts";
@@ -82,7 +82,7 @@ const MAKE_KINDS: MakeKinds = [
 	{ name: Kit.name, agents: true, override: true },
 	{ name: Tools.name, agents: true },
 	{ name: "test.seeded", make: make("editor"), agents: true },
-	{ name: "pi.things.pi", agents: true, workspace: { leaf: false } },
+	{ name: "pi.things.smart-bot", agents: true, workspace: { leaf: false } },
 	{ name: "test.leaf", make: make("editor"), agents: true, workspace: { leaf: true } },
 	{ name: TestArea.name, make: make("editor"), agents: true, workspace: { leaf: false } },
 	{ name: TestSession.name, make: make("editor"), agents: true, workspace: { leaf: true } },

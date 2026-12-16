@@ -6,10 +6,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { insertText, type PageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { Composer } from "@earendil-works/p4/v1/web/transcript";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { insertText, type PageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { Composer } from "@smart-bot/p4/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { mentionsStandIns, SESSION_PLACE, WHERE } from "../../../test/mentions-stand-ins.ts";
 

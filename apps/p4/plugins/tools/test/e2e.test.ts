@@ -20,12 +20,12 @@ import {
 	defineFacet,
 	type JsonObject,
 	type Writable,
-} from "@earendil-works/p4/v1";
-import { MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { builtInPlugin, ids, pluginFacet } from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, ROOT_CONVERSATION_ID } from "@earendil-works/p4/v1/worker";
-import type { OpenHarness } from "@earendil-works/p4/v1/worker/harness";
-import { type HeldThing, interfaceSlot } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import { MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { builtInPlugin, ids, pluginFacet } from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, ROOT_CONVERSATION_ID } from "@smart-bot/p4/v1/worker";
+import type { OpenHarness } from "@smart-bot/p4/v1/worker/harness";
+import { type HeldThing, interfaceSlot } from "@smart-bot/p4/v1/worker/harness";
 import {
 	FAUX,
 	type HarnessWorld,
@@ -99,7 +99,7 @@ function holdTools(world: HarnessWorld, tools: readonly HeldThing[]): void {
 }
 
 /** Pi's coding tools thing, from above. */
-const PI_TOOLS = ids.thing("coding-tools-pi", CodingToolsKind);
+const SMART_BOT_TOOLS = ids.thing("coding-tools-pi", CodingToolsKind);
 
 let world: HarnessWorld | undefined;
 let folder: string | undefined;
@@ -122,7 +122,7 @@ async function codingWorld(): Promise<{ world: HarnessWorld; harness: OpenHarnes
 			{ name: "test.switches", facet: switchesFacet },
 		],
 	});
-	holdTools(world, [toolsHeld(PI_TOOLS, switches[0]!)]);
+	holdTools(world, [toolsHeld(SMART_BOT_TOOLS, switches[0]!)]);
 	return { world, harness: await world.harness(context), folder };
 }
 
@@ -214,13 +214,13 @@ describe("the coding tools in the harness", () => {
 		const { harness, folder, world } = await codingWorld();
 		switches[1]!.set(["write", "edit", "bash"]);
 		holdTools(world, [
-			toolsHeld(PI_TOOLS, switches[0]!),
+			toolsHeld(SMART_BOT_TOOLS, switches[0]!),
 			toolsHeld(ids.thing("coding-tools-session", CodingToolsKind), switches[1]!),
 		]);
 		await turn(harness, [["write", { path: "a.txt", content: "x" }]], "r-own");
 		assert.deepEqual(await offered(harness), ["codemode", "read"], "the nearest thing's tools alone");
 		await assert.rejects(readFile(join(folder, "a.txt")), { code: "ENOENT" });
-		holdTools(world, [toolsHeld(PI_TOOLS, switches[0]!)]);
+		holdTools(world, [toolsHeld(SMART_BOT_TOOLS, switches[0]!)]);
 		await turn(harness, [["write", { path: "a.txt", content: "x" }]], "r-coding");
 		assert.deepEqual(await offered(harness), ["bash", "codemode", "edit", "read", "write"]);
 		assert.equal(await readFile(join(folder, "a.txt"), "utf8"), "x");

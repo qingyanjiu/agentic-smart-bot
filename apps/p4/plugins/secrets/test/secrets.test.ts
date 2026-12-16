@@ -21,7 +21,7 @@ import {
 	type ThingId,
 	until,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	OneThing,
 	type ServerRuntime as Runtime,
@@ -30,8 +30,8 @@ import {
 	Things,
 	thingServer,
 	workspaceServer,
-} from "@earendil-works/p4/v1/server";
-import { ids, owner as machineOwner, thingsStore, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/server";
+import { ids, owner as machineOwner, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { RecordWrites } from "../../../test/things/faults.ts";
 import { Board, HOOKS, TestArea } from "../../../test/things/kinds.ts";
 import { type World, world } from "../../../test/things/world.ts";

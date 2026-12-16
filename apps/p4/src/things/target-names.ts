@@ -11,18 +11,7 @@
 //
 // Import order: `/v1` is the entry (see `contract.ts`).
 
-import {
-	bool,
-	KindName,
-	listOf,
-	obj,
-	ordered,
-	Server,
-	type Static,
-	str,
-	ThingId,
-	WorkspaceId,
-} from "@earendil-works/p4/v1";
+import { bool, KindName, listOf, obj, ordered, Server, type Static, str, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
 import { thingsPlugin } from "./plugin.ts";
 
 /**

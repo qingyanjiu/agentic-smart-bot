@@ -3,7 +3,7 @@
 // part reading `agent` is tested with `testHarness`.
 
 import assert from "node:assert/strict";
-import type { TestedPlugin } from "@earendil-works/chord/plugins";
+import type { TestedPlugin } from "@smart-bot/chord/plugins";
 import {
 	BACKGROUND_CONTEXT,
 	type ChordError,
@@ -30,14 +30,14 @@ import {
 	type Watchable,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { callerKey, Gives } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey, Gives } from "@smart-bot/p4/v1/server";
 import {
 	type HarnessPart,
 	type HeldThing,
 	type SessionObjects,
 	ThingHarnessParts,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import type { PagePerson } from "./open-page.ts";
 import { Place } from "./places/contract.ts";
 import placesServer from "./places/server.ts";

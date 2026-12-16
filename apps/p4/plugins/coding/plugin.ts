@@ -2,7 +2,7 @@
 // It imports nothing of the plugin's, so every file declaring a name imports it without a cycle; the tokens are made
 // beside the maker, never in another module that waits for it, so a file importing this one first finds the maker made.
 
-import { plugin } from "@earendil-works/p4/v1";
+import { plugin } from "@smart-bot/p4/v1";
 
 /** The maker of the plugin's names. */
 export const codingPlugin = plugin("pi.coding");

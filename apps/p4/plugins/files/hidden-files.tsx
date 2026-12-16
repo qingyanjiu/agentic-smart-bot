@@ -5,7 +5,7 @@
 // `HiddenMenu` on a phone, where "Upload here…" is a row, and in the pickers).
 
 import { IconButton, Menu } from "@earendil-works/elanor-react";
-import { bool } from "@earendil-works/p4/v1";
+import { bool } from "@smart-bot/p4/v1";
 import {
 	MoreHorizIcon,
 	useMessages,
@@ -13,7 +13,7 @@ import {
 	usePopup,
 	VisibilityIcon,
 	VisibilityOffIcon,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { messages } from "./messages.ts";
 import { filesWeb } from "./web-plugin.ts";
 

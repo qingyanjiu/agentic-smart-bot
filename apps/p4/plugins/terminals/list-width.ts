@@ -1,8 +1,8 @@
 // The width of the Terminals pane's list as the person drags its border, kept per person on this device.
 // It is stored once a drag ends, not at every move.
 
-import { nullable, num } from "@earendil-works/p4/v1";
-import { usePageSlot } from "@earendil-works/p4/v1/web";
+import { nullable, num } from "@smart-bot/p4/v1";
+import { usePageSlot } from "@smart-bot/p4/v1/web";
 import { type KeyboardEvent, type PointerEvent, useLayoutEffect, useState } from "react";
 import { terminalsWeb } from "./web-plugin.ts";
 

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, sessionOf, Workspace } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context, sessionOf, Workspace } from "@smart-bot/p4/v1";
 import {
 	owner,
 	TEST_MODEL_PROVIDER,
@@ -11,8 +11,8 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/p4/v1/worker";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 

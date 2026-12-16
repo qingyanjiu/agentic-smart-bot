@@ -6,7 +6,7 @@
 // of a place to a person present there (Share's links, the pickers: with Share; the archive and `RolePlaces`: present
 // or inert), the owners' lists to an owner, a person of the Pi's people to themselves (with Rename) and to an owner, a
 // group to anyone while the seed has it (with the ticks it gives), each following the model live (a person or a group
-// gone, an owner unmade). `PI_WORKSPACE` stands for Pi where the things layer resolves it (the archive, `RolePlaces`),
+// gone, an owner unmade). `SMART_BOT_WORKSPACE` stands for Pi where the things layer resolves it (the archive, `RolePlaces`),
 // not where its admission takes the place's id as given (Share's lists, the pickers). Every method is recorded as it is
 // called (`ArchivedList.more` loading the next page) and the others answered by the test.
 
@@ -30,7 +30,7 @@ import {
 	str,
 	ThingId,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { DENIED } from "../../../../things/admission.ts";
 import { GroupInfo } from "../../../../things/group.ts";
 import { PAGE } from "../../../../things/list-objects.ts";

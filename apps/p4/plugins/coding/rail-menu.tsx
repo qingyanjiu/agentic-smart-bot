@@ -27,7 +27,7 @@ import {
 	usePopup,
 	VisibilityIcon,
 	VisibilityOffIcon,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { type ComponentType, Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import type { RailRow } from "./contract.web.ts";
 import { messages } from "./messages.ts";

@@ -3,7 +3,7 @@
 // has handled that close (a link closed before its handshake fails the route's holders; the recover then resolves the
 // address again). Once closed it keeps neither its user's listener nor its owner's callback.
 
-import type { Link } from "@earendil-works/p4/v1";
+import type { Link } from "@smart-bot/p4/v1";
 
 /** `inner`, with `closed` told once, after its user's close listener, whichever side closed it. */
 export class ClosingLink implements Link {

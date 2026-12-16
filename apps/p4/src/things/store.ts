@@ -12,7 +12,7 @@
 // (`thing-records.ts`) and the make path's (`make.ts`, a keyed make's claim and wait `keyed-make.ts`); the tables are
 // `tables.ts`'s.
 
-import { withoutAbortSignal } from "@earendil-works/chord/context";
+import { withoutAbortSignal } from "@smart-bot/chord/context";
 import {
 	and,
 	type Context,
@@ -38,8 +38,8 @@ import {
 	type ThingOrWorkspaceId,
 	type Tx,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { checkValue, ServerRuntime } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { checkValue, ServerRuntime } from "@smart-bot/p4/v1/server";
 import { ArchiveWrites } from "./archive.ts";
 import { archivedRows } from "./archived-lists.ts";
 import { openCaches } from "./caches.ts";

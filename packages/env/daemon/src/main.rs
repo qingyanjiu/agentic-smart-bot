@@ -43,7 +43,7 @@ const FEATURES: &[&str] = &["listFiles", "process", "fsyncdir", "search", "keptP
 #[cfg(not(unix))]
 const FEATURES: &[&str] = &["listFiles", "process", "fsyncdir", "search"];
 /// The npm package version this daemon ships with (build.rs).
-const VERSION: &str = env!("PI_ENV_VERSION");
+const VERSION: &str = env!("SMART_BOT_ENV_VERSION");
 const PING_INTERVAL: Duration = Duration::from_secs(5);
 const SILENCE_LIMIT_MS: u64 = 30_000;
 const SCAN_CHUNK: usize = 64 * 1024;

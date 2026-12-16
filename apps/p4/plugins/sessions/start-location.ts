@@ -3,10 +3,10 @@
 // a maker who lost it meanwhile makes nothing. The home is resolved at the make: a connect that fails refuses the make
 // rather than start a session nowhere.
 
-import type { Caller, Ctx, IdOf, P4Principal, Source, ThingId, WorkspaceId } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import type { Location } from "@earendil-works/p4/v1/harness";
-import { callerOf, OneThing, type Requirement, Things } from "@earendil-works/p4/v1/server";
+import type { Caller, Ctx, IdOf, P4Principal, Source, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import type { Location } from "@smart-bot/p4/v1/harness";
+import { callerOf, OneThing, type Requirement, Things } from "@smart-bot/p4/v1/server";
 import {
 	checkMachine,
 	machineAnswer,
@@ -14,7 +14,7 @@ import {
 	machineHome,
 	machineTick,
 	placedLocation,
-} from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1/server/environments";
 import type { LocationInputOrNull, LocationOrNull, StartLocation } from "./contract.ts";
 
 /** What a session's making asks: its parent, the location the form asked (absent: left out), the preset, its maker. */

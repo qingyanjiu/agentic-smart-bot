@@ -2,10 +2,10 @@
 // The server sends no label only for an agent the reader may not name (the hidden-names rule: "an agent"), so that
 // label, in the reader's language, is the page's.
 
-import type { Party } from "@earendil-works/p4/v1";
-import { thingsMessages as messages } from "@earendil-works/p4/v1";
-import { GroupIcon, PersonIcon, SmartToyIcon, useMessages } from "@earendil-works/p4/v1/web";
-import { PersonInitial } from "@earendil-works/p4/v1/web/chrome";
+import type { Party } from "@smart-bot/p4/v1";
+import { thingsMessages as messages } from "@smart-bot/p4/v1";
+import { GroupIcon, PersonIcon, SmartToyIcon, useMessages } from "@smart-bot/p4/v1/web";
+import { PersonInitial } from "@smart-bot/p4/v1/web/chrome";
 import { type ComponentType, createElement, useCallback, useMemo } from "react";
 
 /** The page's label of a party a row names with `label` (see the file's head). */

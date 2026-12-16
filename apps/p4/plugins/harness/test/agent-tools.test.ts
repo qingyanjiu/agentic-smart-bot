@@ -41,11 +41,11 @@ import {
 	Locate,
 	type P4Principal,
 	type PathRow,
-	PI_WORKSPACE,
 	type Presence,
 	type RolePlaceRow,
 	RolePlaces,
 	type Schema,
+	SMART_BOT_WORKSPACE,
 	sessionOf,
 	type ThingId,
 	type ThingListRow,
@@ -54,10 +54,10 @@ import {
 	type Watchable,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/p4/v1/server";
-import { FIRST_DEFAULTS, SessionDefaultsKind } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { makeThing, makeWorkspace, Things } from "@smart-bot/p4/v1/server";
+import { FIRST_DEFAULTS, SessionDefaultsKind } from "@smart-bot/p4/v1/sessions";
 import {
 	owner as machineOwner,
 	Place,
@@ -69,7 +69,7 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import {
 	type Agent,
 	CODEMODE_TOOL_NAME,
@@ -77,7 +77,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	withChordHost,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import { workerBase } from "../../../test/things/worker-base.ts";
 import {
 	byPath,
@@ -282,7 +282,7 @@ describe("the inert places on the agents' paths", () => {
 		// The session right below Pi; a project W2 in Team, where the agents have no role.
 		const session = ["pi", "s1"];
 		const w2 = ["pi", "team", "w2"];
-		assert.deepEqual(byPath(withInert([place(session), place(w2, "admin")], PI_WORKSPACE)), [
+		assert.deepEqual(byPath(withInert([place(session), place(w2, "admin")], SMART_BOT_WORKSPACE)), [
 			inert(session, "pi"),
 			placed(session),
 			inert(w2, "team"),
@@ -309,7 +309,7 @@ describe("the inert places on the agents' paths", () => {
 			role: "admin" as const,
 			path: counted(Array.from({ length: i + 1 }, (_, j) => `w${j}`)),
 		}));
-		assert.equal(withInert(rows, PI_WORKSPACE).length, 64);
+		assert.equal(withInert(rows, SMART_BOT_WORKSPACE).length, 64);
 		assert.ok(reads <= rows.length, `${reads} step reads for ${rows.length} rows`);
 	});
 
@@ -361,7 +361,7 @@ describe("the where line", () => {
 		opensWith: null,
 	});
 	const session = step("s1", "pi.sessions.session", "Fix deploy");
-	const pi = step("pi", "pi.things.pi", "Pi");
+	const pi = step("pi", "pi.things.smart-bot", "Pi");
 	it("names the session and its parent by their kinds' words, or in no workspace; then what may be made", () => {
 		const where = (path: PathRow[], makeable: readonly string[] = []) =>
 			whereText({ kind: "ready", placement: "workspace", path, row: path.at(-1)! }, makeable);

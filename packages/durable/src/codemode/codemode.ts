@@ -40,22 +40,22 @@
  * (`nested-status.ts`). A wake runs `execute()` again, which replays the script and delivers the calls that ended
  * meanwhile in the order they ended. A script with `timeout_ms` parks beside a deadline task (`deadline.ts`).
  */
-import type { Context } from "@earendil-works/chord/context";
-import { ownedSlice } from "@earendil-works/chord/delta";
-import { copyJson, type JsonValue } from "@earendil-works/chord/json";
-import type { TextContent } from "@earendil-works/pi-ai";
-import { toCodemodeIdentifier } from "@earendil-works/pi-codemode/declarations";
-import { DISCOVERY_GLOBALS, type DiscoveryGlobal, discover } from "@earendil-works/pi-codemode/discovery";
-import { pendingNamespaceOf } from "@earendil-works/pi-codemode/names";
+import type { Context } from "@smart-bot/chord/context";
+import { ownedSlice } from "@smart-bot/chord/delta";
+import { copyJson, type JsonValue } from "@smart-bot/chord/json";
+import type { TextContent } from "@smart-bot/pi-ai";
+import { toCodemodeIdentifier } from "@smart-bot/pi-codemode/declarations";
+import { DISCOVERY_GLOBALS, type DiscoveryGlobal, discover } from "@smart-bot/pi-codemode/discovery";
+import { pendingNamespaceOf } from "@smart-bot/pi-codemode/names";
 import type {
 	CodemodeHostCall,
 	CodemodeOutcome,
 	CodemodeResult,
 	CodemodeRun,
 	CodemodeSandboxBase,
-} from "@earendil-works/pi-codemode/portable";
-import { CODEMODE_SOURCE_GRAMMAR, parseCodemodeSource } from "@earendil-works/pi-codemode/source";
-import { obj, type Static, str } from "@earendil-works/pi-schema";
+} from "@smart-bot/pi-codemode/portable";
+import { CODEMODE_SOURCE_GRAMMAR, parseCodemodeSource } from "@smart-bot/pi-codemode/source";
+import { obj, type Static, str } from "@smart-bot/pi-schema";
 import { defineDoc } from "../documents.ts";
 import type { ExecutionEnv } from "../env/index.ts";
 import { errorMessage } from "../errors.ts";

@@ -21,15 +21,10 @@ import {
 	type WorkspaceId,
 	withAbortSignal,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { ids, refused, toolNames, within } from "@earendil-works/p4/v1/testing";
-import { createCodingTools, NodeExecutionEnv } from "@earendil-works/p4/v1/worker";
-import {
-	type HarnessPart,
-	type HarnessTool,
-	type HeldThing,
-	ThingHarnessParts,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import { ids, refused, toolNames, within } from "@smart-bot/p4/v1/testing";
+import { createCodingTools, NodeExecutionEnv } from "@smart-bot/p4/v1/worker";
+import { type HarnessPart, type HarnessTool, type HeldThing, ThingHarnessParts } from "@smart-bot/p4/v1/worker/harness";
 import { type CodingToolsId, CodingToolsKind } from "../contract.ts";
 import { seeded, stored, switchOff, type ToolsWorld, toolsWorld } from "./tools-world.ts";
 

@@ -2,7 +2,7 @@
 // All on until first written. Never listed, sorted or searched, so a document, not a table. It checks no caller: the
 // things layer admits them.
 
-import { type FacetHost, keyed, method, obj, type P4Principal } from "@earendil-works/p4/v1";
+import { type FacetHost, keyed, method, obj, type P4Principal } from "@smart-bot/p4/v1";
 import { AgentsFilesId, AgentsFilesSwitches, SomeSwitches } from "./contract.ts";
 import { promptPlugin } from "./plugin.ts";
 

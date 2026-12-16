@@ -3,8 +3,8 @@
 // counted before the runner's own close begins, as on a loaded machine where the objects closed before the runner's
 // take longer than a worker's exit.
 
-import { contribute, defineFacet, plugin, until } from "@earendil-works/p4/v1";
-import { WorkerRunners } from "@earendil-works/p4/v1/server";
+import { contribute, defineFacet, plugin, until } from "@smart-bot/p4/v1";
+import { WorkerRunners } from "@smart-bot/p4/v1/server";
 
 const slowClose = plugin("slow-close");
 

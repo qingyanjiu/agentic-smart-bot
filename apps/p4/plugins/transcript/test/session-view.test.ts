@@ -16,14 +16,14 @@ import {
 	BACKGROUND_CONTEXT as context,
 	MyMarks,
 	type P4Principal,
-	PI_WORKSPACE,
 	type SessionId,
+	SMART_BOT_WORKSPACE,
 	type Source,
 	sessionOf,
 	until,
 	Workspace,
-} from "@earendil-works/p4/v1";
-import { ReadAt, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { ReadAt, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -34,7 +34,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { gatedFrames, gateFrames, pathTo, recordFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";
 import { agentThingOf } from "../../../test/sessions-server.ts";
@@ -101,7 +101,7 @@ function revokeSend(page: OpenedPage, session: SessionId): Promise<void> {
 describe("the session's own view", { skip: BROWSER_SKIP }, () => {
 	// The phone's run, the Quote into the composer, is on page stand-ins (`session-view.stand-ins.test.tsx`).
 	it("opens for ?view=pi.transcript.session (desktop)", async () => {
-		let pi = PI_WORKSPACE;
+		let pi = SMART_BOT_WORKSPACE;
 		let session = ids.session("");
 		const page = await openPage(
 			{
@@ -159,7 +159,7 @@ describe("the session's own view", { skip: BROWSER_SKIP }, () => {
 	});
 
 	it("mounts a swapped composer only for a reader who may write, across a live revocation and a reload", async () => {
-		let pi = PI_WORKSPACE;
+		let pi = SMART_BOT_WORKSPACE;
 		let session = ids.session("");
 		const page = await openPage(
 			{
@@ -217,7 +217,7 @@ describe("the session's own view", { skip: BROWSER_SKIP }, () => {
 
 /** The page as Anna, a member of Pi, with sessions of `names` in Pi (in order), and her read marks. */
 async function annaWithSessions(viewport: Viewport, ...names: readonly string[]) {
-	let pi = PI_WORKSPACE;
+	let pi = SMART_BOT_WORKSPACE;
 	const sessions: SessionId[] = [];
 	let anna: Extract<P4Principal, { kind: "person" }> | undefined;
 	const page = await openPage(

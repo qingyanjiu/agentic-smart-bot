@@ -10,8 +10,8 @@
 // `.git` created or removed moves them). Only an absence means "nothing there": any other failure fails the look. Each
 // path is full, as the agent reads the file.
 
-import { appendedPath, type Context, lastName, parentPath, pathBelow } from "@earendil-works/p4/v1";
-import type { ExecutionEnv } from "@earendil-works/p4/v1/server";
+import { appendedPath, type Context, lastName, parentPath, pathBelow } from "@smart-bot/p4/v1";
+import type { ExecutionEnv } from "@smart-bot/p4/v1/server";
 import { answered, entriesOf, fromRoot, present, type Where } from "./machine-paths.ts";
 import type { WatchTarget } from "./project-context.ts";
 import { skillFile } from "./skill-file.ts";
@@ -97,11 +97,11 @@ async function rootsOf({ env, home, folder }: Where, context: Context): Promise<
 		(await upToGitRoot(env, folder, context)).map((above) => join([above, ".agents", "skills"])),
 	);
 	return [
-		{ path: await join([folder, ".pi", "skills"]), source: "project", loose: "top" },
+		{ path: await join([folder, ".smart-bot", "skills"]), source: "project", loose: "top" },
 		...walked
 			.filter((path) => path !== userAgents)
 			.map((path) => ({ path, source: "project", loose: "below" }) as const),
-		{ path: await join([home, ".pi", "p4", "skills"]), source: "user", loose: "top" },
+		{ path: await join([home, ".smart-bot", "p4", "skills"]), source: "user", loose: "top" },
 		{ path: userAgents, source: "user", loose: "below" },
 	];
 }

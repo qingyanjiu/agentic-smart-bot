@@ -1,6 +1,6 @@
 // The transcript plugin's texts people see, in the reader's language.
 
-import { formatBytes, formatNumber, formatTime } from "@earendil-works/p4/v1";
+import { formatBytes, formatNumber, formatTime } from "@smart-bot/p4/v1";
 import { transcriptPlugin } from "./plugin.ts";
 
 // Module constants: `formatTime` caches its formatter per language and options object.

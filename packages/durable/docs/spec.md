@@ -1,13 +1,13 @@
 # Durable specification
 
-`@earendil-works/pi-durable` is a durable, extensible agent harness. This document is normative.
+`@smart-bot/pi-durable` is a durable, extensible agent harness. This document is normative.
 It uses existing package types as follows:
 
 ```ts
-import type { Context } from "@earendil-works/chord/context";
-import type { Draft, Op } from "@earendil-works/chord/delta";
-import type { JsonRepresentation, JsonValue } from "@earendil-works/chord/json";
-import type { WatchCall, WatchEnd, WatchHandle } from "@earendil-works/chord/watch";
+import type { Context } from "@smart-bot/chord/context";
+import type { Draft, Op } from "@smart-bot/chord/delta";
+import type { JsonRepresentation, JsonValue } from "@smart-bot/chord/json";
+import type { WatchCall, WatchEnd, WatchHandle } from "@smart-bot/chord/watch";
 import type {
   AssistantMessage,
   CacheRetention,
@@ -22,8 +22,8 @@ import type {
   ToolResultMessage,
   Transport,
   UserMessage,
-} from "@earendil-works/pi-ai";
-import type { ExecutionEnv } from "@earendil-works/pi-durable/env";
+} from "@smart-bot/pi-ai";
+import type { ExecutionEnv } from "@smart-bot/pi-durable/env";
 
 type JsonObject = { [key: string]: JsonValue };
 type TaskOutcomeError = { message: string; detail?: JsonValue };
@@ -4346,7 +4346,7 @@ tool loads deferred tools with `control.addTools`, which writes their names to
 fork's entry, loaded tools are per branch, and a baseline after a head marker
 declares them, built from the resolved tools. Loaded tools follow the other
 tools in load order, so a load appends declarations to the transcript and the
-cached prefix holds. `@earendil-works/pi-durable/tool-search` provides the
+cached prefix holds. `@smart-bot/pi-durable/tool-search` provides the
 coding agent's `tool_search` (`createToolSearchExtension()`): it ranks
 `Agent.deferred` with the coding agent's tool ranking and loads the matches.
 The ranking is BM25 over the tools' descriptions and parameter names and
@@ -4750,7 +4750,7 @@ diagnostic with one of the codes `tool_unavailable`, `invalid_arguments`,
 and the error text as its message. Their content is the durable partial output,
 if any, and `details` is the tool's last reported value, if any.
 
-`@earendil-works/pi-durable/tools` provides `read`, `write`, `edit`, and `bash`
+`@smart-bot/pi-durable/tools` provides `read`, `write`, `edit`, and `bash`
 factories, ported from the agent harness tools, the `CodingTools` extension
 with all four, and `createCodingTools({ images })`, the same with an image
 processor for `read`. They use only `api.env`; nothing installs them
@@ -4800,7 +4800,7 @@ animated PNG reaches the model as a static PNG of its first frame, without a
 note; JPEG-LS neither decoder reads), and within the limits, and otherwise
 re-encode it at the largest size within the limits as PNG or JPEG at qualities
 80, 70, 55, 40 (JPEG first for JPEG sources), then 3/4 smaller at a time down
-to 1x1, until the base64 fits. `@earendil-works/pi-durable/images` provides
+to 1x1, until the base64 fits. `@smart-bot/pi-durable/images` provides
 `createPhotonImages(wasm)`, on Photon's WebAssembly, given its module or
 bytes: it decodes whole and resizes with Lanczos3, and its memory never
 shrinks. `/images/pi-images` provides `createPiImages(module)`, on
@@ -5040,7 +5040,7 @@ any more (section 2.2).
 
 ### 7.6 Code mode
 
-`@earendil-works/pi-durable/codemode` provides the `codemode` tool (`createCodemodeExtension({ sandbox })`):
+`@smart-bot/pi-durable/codemode` provides the `codemode` tool (`createCodemodeExtension({ sandbox })`):
 `callers: ["model"]`, `replay: "safe"`. Its argument is a script, run with
 pi-codemode's deterministic `sandbox.start()`. The script calls the agent's
 `callable` tools as `tools.<name>(args)`; each call is a nested call with key
@@ -6315,7 +6315,7 @@ aborted directly (section 8.3).
 ### 9.1 Watches
 
 Durable exposes committed state only through watches: Chord's `WatchHandle`
-and its end type `WatchEnd`, exported by `@earendil-works/chord/watch` (Durable
+and its end type `WatchEnd`, exported by `@smart-bot/chord/watch` (Durable
 re-exports both):
 
 ```ts

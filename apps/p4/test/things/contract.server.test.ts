@@ -21,9 +21,9 @@ import {
 	until,
 	WorkspaceId,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { abortWhenLost, givesTo } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { abortWhenLost, givesTo } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { callerOfKey } from "../../src/things/callers.ts";
 import { Answer, abortWhen, ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

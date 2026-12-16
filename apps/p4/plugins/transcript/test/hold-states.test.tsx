@@ -15,13 +15,13 @@ import {
 	deny,
 	type P4Principal,
 	sessionOf,
-} from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandIn } from "@earendil-works/p4/v1/testing/page";
-import { useHeld, type ViewRoute } from "@earendil-works/p4/v1/web";
-import { useSessionAgent } from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { AgentConversation, AgentKind, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn } from "@smart-bot/p4/v1/testing/page";
+import { useHeld, type ViewRoute } from "@smart-bot/p4/v1/web";
+import { useSessionAgent } from "@smart-bot/p4/v1/web/sessions";
 import { waitFor } from "@testing-library/dom";
 import type { StepsSpot } from "../contract.web.ts";
 import { ConversationModels } from "../conversation-model.ts";
@@ -51,7 +51,7 @@ function sessionPage(serve: readonly StandIn[] = [], agentTicks: readonly string
 		{
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				children: [
 					{

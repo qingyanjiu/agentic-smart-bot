@@ -16,12 +16,12 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -33,7 +33,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { recordHistory } from "../../../test/page-tools.ts";
 import { starterOpensWith } from "../../../test/starter-coding.ts";
 import { BY } from "../../../test/things/kind-server.ts";

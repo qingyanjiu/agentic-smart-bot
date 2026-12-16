@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, obj, plugin, untilAborted } from "@earendil-works/p4/v1";
-import { fauxAssistantMessage, fauxText, fauxToolCall, type SubmissionId, section } from "@earendil-works/p4/v1/worker";
-import type { EntryRecord } from "@earendil-works/pi-durable";
+import { BACKGROUND_CONTEXT as context, obj, plugin, untilAborted } from "@smart-bot/p4/v1";
+import { fauxAssistantMessage, fauxText, fauxToolCall, type SubmissionId, section } from "@smart-bot/p4/v1/worker";
+import type { EntryRecord } from "@smart-bot/pi-durable";
 import { INPUT_ENTRY } from "../contract.ts";
 import type { OpenHarness } from "../contract.worker.ts";
 import { defineTool } from "../harness-part.ts";

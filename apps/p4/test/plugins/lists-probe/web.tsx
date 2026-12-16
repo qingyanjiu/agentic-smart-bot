@@ -9,16 +9,8 @@
 // `screen=pi.page`), and go to a new entry with the query `requery=` names (the probe staying mounted), each keeping
 // `w=`. Test code: plain elements.
 
-import {
-	defineFacet,
-	type KindName,
-	obj,
-	str,
-	type ThingId,
-	type ViewId,
-	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
+import { defineFacet, type KindName, obj, str, type ThingId, type ViewId, type WorkspaceId } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
 import {
 	type MakeProps,
 	navigate,
@@ -38,8 +30,8 @@ import {
 	useThings,
 	useWorkspace,
 	type WholeHold,
-} from "@earendil-works/p4/v1/web";
-import { KindMake, type ListKind, PageRoot, useAgentsPicker, usePicker, useRoute } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { KindMake, type ListKind, PageRoot, useAgentsPicker, usePicker, useRoute } from "@smart-bot/p4/v1/web/kit";
 import { useState } from "react";
 import { listsProbePlugin } from "./plugin.ts";
 import { ByPlace, Here, Recent } from "./views.ts";

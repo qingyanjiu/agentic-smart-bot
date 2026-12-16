@@ -22,7 +22,7 @@ import {
 	query,
 	str,
 	type Tx,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	ERROR_MAX,
 	ERRORS_MAX,

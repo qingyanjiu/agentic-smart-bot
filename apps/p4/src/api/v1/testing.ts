@@ -1,8 +1,8 @@
-// p4's API v1 for plugin tests (`@earendil-works/p4/v1/testing`).
+// p4's API v1 for plugin tests (`@smart-bot/p4/v1/testing`).
 // A built-in and a third-party plugin test the same way, in the plugin's own `test/` folder: no plugin test imports
 // p4's base or another plugin's files.
 
-export type { TestedPlugin } from "@earendil-works/chord/plugins";
+export type { TestedPlugin } from "@smart-bot/chord/plugins";
 export type { ServerError } from "../../server.ts";
 export { BROWSER_SKIP, Browser, DESKTOP, PHONE, SHOTS, type Viewport } from "./testing/browser.ts";
 export { callAnswer, callsAnswer } from "./testing/faux-model-provider/contract.ts";

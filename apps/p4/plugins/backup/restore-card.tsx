@@ -13,9 +13,9 @@
 // skipped in the first start's Machines step needs that machine first.
 
 import { Button, Card, Heading, Input, Stack, Text } from "@earendil-works/elanor-react";
-import { idOf, PI_WORKSPACE, type Problem, type WorkspaceId, withAbortSignal } from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
-import type { Location } from "@earendil-works/p4/v1/harness";
+import { idOf, type Problem, SMART_BOT_WORKSPACE, type WorkspaceId, withAbortSignal } from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
+import type { Location } from "@smart-bot/p4/v1/harness";
 import {
 	type Access,
 	AddThing,
@@ -33,9 +33,9 @@ import {
 	useThings,
 	useWorkspace,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { useMachines } from "@earendil-works/p4/v1/web/environments";
-import { LocationPicker } from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1/web";
+import { useMachines } from "@smart-bot/p4/v1/web/environments";
+import { LocationPicker } from "@smart-bot/p4/v1/web/sessions";
 import { useEffect, useRef, useState } from "react";
 import { type BackupId, BackupKind, type PiBackup, type TargetChoice } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -45,7 +45,7 @@ export function RestoreCard() {
 	const me = useMe();
 	const owner = me?.kind === "person" && me.owner;
 	// Held for an owner only: anyone else holds nothing (a hold whose `info` is never read warns).
-	const hold = useWorkspace(owner ? PI_WORKSPACE : undefined, INFO);
+	const hold = useWorkspace(owner ? SMART_BOT_WORKSPACE : undefined, INFO);
 	if (!owner) return null;
 	switch (hold.kind) {
 		case "loading":

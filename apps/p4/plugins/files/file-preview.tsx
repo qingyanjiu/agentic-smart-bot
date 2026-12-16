@@ -4,9 +4,9 @@
 // shows, or Markdown rendered, has its text in the card already. Nothing while it loads, for a path that can't be placed, for a reader without Use on the machine
 // (the card's chip names the file) and for a path that names no file now.
 
-import { lastName, type SessionId, type WorkspaceId } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { useHeld, useRegistry } from "@earendil-works/p4/v1/web";
+import { lastName, type SessionId, type WorkspaceId } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { useHeld, useRegistry } from "@smart-bot/p4/v1/web";
 import { FileShown } from "./contract.ts";
 import { FileViewers } from "./contract.web.ts";
 import { FileView } from "./file-view.tsx";

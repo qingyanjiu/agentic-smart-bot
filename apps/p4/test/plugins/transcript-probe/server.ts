@@ -2,10 +2,10 @@
 // no data of its own; no live catalog, pi's prompt cache settings, fixed) and its model's definition
 // (`ModelDefinitions`).
 
-import { constant, defineFacet, invalid } from "@earendil-works/p4/v1";
-import { DEFAULT_PROMPT_CACHE, type ModelsRefreshedAt } from "@earendil-works/p4/v1/providers";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { ModelDefinitions, ModelRows, modelRows } from "@earendil-works/p4/v1/server/providers";
+import { constant, defineFacet, invalid } from "@smart-bot/p4/v1";
+import { DEFAULT_PROMPT_CACHE, type ModelsRefreshedAt } from "@smart-bot/p4/v1/providers";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { ModelDefinitions, ModelRows, modelRows } from "@smart-bot/p4/v1/server/providers";
 import { PROBE_MODEL, PROBE_PROVIDER, ProbeProvider } from "./contract.ts";
 import { transcriptProbePlugin } from "./plugin.ts";
 

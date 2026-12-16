@@ -2,7 +2,7 @@
 // restart, only while the session's agents hold Work on This device: the power of a shell on the server's machine.
 // Not in the contract: only the control plugin's own worker facet holds it.
 
-import { ApplyRecord, arr, EpochMs, method, obj, Server, SessionId, type Static, str } from "@earendil-works/p4/v1";
+import { ApplyRecord, arr, EpochMs, method, obj, Server, SessionId, type Static, str } from "@smart-bot/p4/v1";
 import { controlPlugin } from "./plugin.ts";
 
 /** An apply's fields as the agents get them (`AgentApplied`; the apply tool's answer adds its kind). */

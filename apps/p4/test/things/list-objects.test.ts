@@ -37,8 +37,8 @@ import {
 	until,
 	type Watchable,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { SERVER } from "../../src/things/callers.ts";
 import { GroupAccess, ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { NO_GROUP, partyKey, sourceKey } from "../../src/things/contract.ts";

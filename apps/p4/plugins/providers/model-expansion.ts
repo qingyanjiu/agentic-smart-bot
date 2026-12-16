@@ -13,13 +13,13 @@ import {
 	until,
 	withCancel,
 	withTicks,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type Availability,
 	type ExpandAt,
 	type MentionTypeWorker,
 	mentionExpander,
-} from "@earendil-works/p4/v1/worker/mentions";
+} from "@smart-bot/p4/v1/worker/mentions";
 import { SessionModels } from "./contract.ts";
 import { ModelMention, type ModelSubject, ThinkingMention, type ThinkingSubject } from "./model-mention.ts";
 import { ModelProviderModels, NOT_OFFERED } from "./own.ts";

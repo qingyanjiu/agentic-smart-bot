@@ -12,7 +12,7 @@
 // and moves the history; the menus close when the page traverses (`usePopup`).
 
 import { Button, ContextMenu, IconButton, Menu, Tabs } from "@earendil-works/elanor-react";
-import { CloseIcon, ExpandMoreIcon, MoreHorizIcon, useMessages, usePopup } from "@earendil-works/p4/v1/web";
+import { CloseIcon, ExpandMoreIcon, MoreHorizIcon, useMessages, usePopup } from "@smart-bot/p4/v1/web";
 import { Fragment, type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from "react";
 import type { Pane } from "./contract.web.ts";
 import { messages } from "./messages.ts";

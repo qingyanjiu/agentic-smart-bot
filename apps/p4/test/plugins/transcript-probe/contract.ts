@@ -3,22 +3,9 @@
 // compaction, a stop), so a page test drives the real feed, rows and list without a model; and an entry kind of its
 // own, drawn by its renderer.
 
-import {
-	arr,
-	bool,
-	EpochMs,
-	editor,
-	int,
-	method,
-	obj,
-	oneOf,
-	opt,
-	Session,
-	SessionId,
-	str,
-} from "@earendil-works/p4/v1";
-import { InputAuthor } from "@earendil-works/p4/v1/harness";
-import { type ModelId, ModelProviderV4, type ProviderTypeId } from "@earendil-works/p4/v1/providers";
+import { arr, bool, EpochMs, editor, int, method, obj, oneOf, opt, Session, SessionId, str } from "@smart-bot/p4/v1";
+import { InputAuthor } from "@smart-bot/p4/v1/harness";
+import { type ModelId, ModelProviderV4, type ProviderTypeId } from "@smart-bot/p4/v1/providers";
 import { transcriptProbePlugin } from "./plugin.ts";
 
 /**

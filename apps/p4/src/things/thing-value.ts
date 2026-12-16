@@ -22,7 +22,7 @@ import {
 	type TableItem,
 	ThingId,
 	type Watchable,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { DocumentDefiner, Local } from "../api/v1/shared/plugin.ts";
 import type { IdOf, ThingKind } from "./kind.ts";
 import type { Deleted } from "./lifecycle.ts";

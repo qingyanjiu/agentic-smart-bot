@@ -1,6 +1,6 @@
 // The chrome's texts: everything that reaches the page is a message.
 
-import { formatTime } from "@earendil-works/p4/v1";
+import { formatTime } from "@smart-bot/p4/v1";
 import { chromePlugin } from "./plugin.ts";
 
 /** How a sign-in's times show: one options object, so Chord keeps one formatter for it per reader's language. */

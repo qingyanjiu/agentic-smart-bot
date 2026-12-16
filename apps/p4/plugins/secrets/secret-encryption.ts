@@ -1,7 +1,7 @@
 // Authenticated Secrets rows: ciphertext is bound to its token, thing and vault.
 
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
-import type { Context, ThingId } from "@earendil-works/p4/v1";
+import type { Context, ThingId } from "@smart-bot/p4/v1";
 import { MAX_SECRET_VALUE_BYTES } from "./contract.server.ts";
 import { secretsPlugin } from "./plugin.ts";
 import {

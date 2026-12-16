@@ -1,9 +1,9 @@
-// The subagents plugin's contract for web facets (`@earendil-works/p4/v1/web/subagents`): tokens a host places.
+// The subagents plugin's contract for web facets (`@smart-bot/p4/v1/web/subagents`): tokens a host places.
 // Tokens only, so the subagents' look stays this plugin's and a host only decides where it goes.
 
-import type { SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { plugin } from "@earendil-works/p4/v1/web";
+import type { SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { plugin } from "@smart-bot/p4/v1/web";
 
 /** The plugin's names on the page: its component tokens. */
 const subagentsWeb = plugin("pi.subagents");

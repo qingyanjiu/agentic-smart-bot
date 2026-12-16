@@ -14,7 +14,7 @@
 // plain elements where Elanor's would add nothing to what is tested.
 
 import { Menu } from "@earendil-works/elanor-react";
-import { defineFacet, type WorkspaceId } from "@earendil-works/p4/v1";
+import { defineFacet, type WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	Components,
 	componentOf,
@@ -30,8 +30,8 @@ import {
 	useSheet,
 	type ViewHost,
 	ViewHostProvider,
-} from "@earendil-works/p4/v1/web";
-import { PageRoot, useRoute } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { PageRoot, useRoute } from "@smart-bot/p4/v1/web/kit";
 import { startTransition, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Counter } from "./contract.ts";

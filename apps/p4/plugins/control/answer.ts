@@ -1,8 +1,8 @@
 // The control plugin's answer to `apply` (`ApplyAnswer`, `/v1/server`): the apply's record and its lines.
 // The lines are a record's one text: what `p4 apply` prints and the agents' apply tool's text.
 
-import type { AppliedHost, ApplyRecord } from "@earendil-works/p4/v1";
-import type { ApplyAnswer } from "@earendil-works/p4/v1/server";
+import type { AppliedHost, ApplyRecord } from "@smart-bot/p4/v1";
+import type { ApplyAnswer } from "@smart-bot/p4/v1/server";
 
 /** `record` with its lines, a restart needed naming `restartBy` as what applies it (`p4 restart`, a tool's name). */
 export function applyAnswer(record: ApplyRecord, restartBy: string): ApplyAnswer {

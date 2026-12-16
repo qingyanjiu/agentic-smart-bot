@@ -12,7 +12,7 @@
 // person), when a role row of a person a link's people show changes anywhere (whether they go), and when a link
 // expires (`world.ts`). A place's links are few.
 
-import type { PartyKey, PersonId, SourceKey, ThingId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { PartyKey, PersonId, SourceKey, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
 import type { InviteLine, PersonLine } from "./caches.ts";
 import { givenByAnother } from "./cleanup.ts";
 import { type Caller, partyKey, sourceKey } from "./contract.ts";

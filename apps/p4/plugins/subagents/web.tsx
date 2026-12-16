@@ -1,8 +1,8 @@
 // The subagents plugin's web facet: the subagent tools' look, its texts and the page's subagents (target §9).
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { Components, componentOf, pluginTitle, SmartToyIcon, thingPage } from "@earendil-works/p4/v1/web";
-import { toolCard } from "@earendil-works/p4/v1/web/transcript";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { Components, componentOf, pluginTitle, SmartToyIcon, thingPage } from "@smart-bot/p4/v1/web";
+import { toolCard } from "@smart-bot/p4/v1/web/transcript";
 import { subagentCard } from "./card.tsx";
 import { SubagentToolsKind } from "./contract.ts";
 import { SubagentsBar, SubagentTitle } from "./contract.web.ts";

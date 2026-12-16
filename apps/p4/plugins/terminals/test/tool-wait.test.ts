@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isChordError } from "@earendil-works/p4/v1";
+import { isChordError } from "@smart-bot/p4/v1";
 import { toolWait } from "../tool-wait.ts";
 
 const QUIET = { until: "quiet", timeoutS: 10 } as const;

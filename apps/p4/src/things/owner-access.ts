@@ -10,8 +10,8 @@ import {
 	type FacetHost,
 	type P4Principal,
 	type Watchable,
-} from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
 import { callerOfKey } from "./callers.ts";
 import { OwnerAccess, ThingsStore } from "./contract.server.ts";
 

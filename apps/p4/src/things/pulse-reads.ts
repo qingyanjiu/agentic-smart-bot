@@ -3,7 +3,7 @@
 // value read again: a value is never a mix of two moments. Few are held at once (an open move dialog, a new Pi's
 // onboarding).
 
-import type { Context, FollowAttachment, FollowObserver, JsonValue } from "@earendil-works/p4/v1";
+import type { Context, FollowAttachment, FollowObserver, JsonValue } from "@smart-bot/p4/v1";
 import { sameValue } from "./world-rows.ts";
 
 /**

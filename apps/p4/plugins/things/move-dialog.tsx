@@ -17,9 +17,9 @@ import {
 	type ChildRow,
 	compareNames,
 	thingsMessages as messages,
-	PI_WORKSPACE,
+	SMART_BOT_WORKSPACE,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	ArrowUpwardIcon,
 	CheckIcon,
@@ -37,7 +37,7 @@ import {
 	useNames,
 	useNarrowViewport,
 	useWorkspace,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import {
 	type Move,
 	type MoveDialogProps,
@@ -46,7 +46,7 @@ import {
 	useDialog,
 	useMove,
 	useMoveRead,
-} from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web/kit";
 import { memo, useCallback, useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import own from "./move-dialog.module.css";
@@ -233,7 +233,7 @@ function Level({
 	const icon = useKindIcon();
 	const names = useNames();
 	// No level yet: Pi's.
-	const held = useWorkspace(at ?? PI_WORKSPACE, LEVEL);
+	const held = useWorkspace(at ?? SMART_BOT_WORKSPACE, LEVEL);
 	const ready = held.kind === "ready" ? held.held : undefined;
 	const info = ready?.data.info;
 	const children = ready?.data.children;

@@ -6,7 +6,7 @@ import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, PHONE, SHOTS } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, PHONE, SHOTS } from "@smart-bot/p4/v1/testing";
 import { address } from "../../../test/coding-area.ts";
 import { filesWorld, holdCall, lists, noErrors, pick, piece, showing } from "./files-world.ts";
 

@@ -2,8 +2,8 @@
 // `useThings`' rows come nearest last (target §14): the nearest is the last row not hidden, as the server's
 // `nearestDefaults` reads it.
 
-import { idOf, type WorkspaceId } from "@earendil-works/p4/v1";
-import { useThing, useThings } from "@earendil-works/p4/v1/web";
+import { idOf, type WorkspaceId } from "@smart-bot/p4/v1";
+import { useThing, useThings } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { type SessionDefaults, SessionDefaultsKind } from "./contract.ts";
 

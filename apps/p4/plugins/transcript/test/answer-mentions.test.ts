@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { INPUT_ENTRY, type SentMention } from "@earendil-works/p4/v1/harness";
-import { type MentionTypeName, PartyMention } from "@earendil-works/p4/v1/mentions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import type { TranscriptItem } from "@earendil-works/p4/v1/web";
+import { INPUT_ENTRY, type SentMention } from "@smart-bot/p4/v1/harness";
+import { type MentionTypeName, PartyMention } from "@smart-bot/p4/v1/mentions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import type { TranscriptItem } from "@smart-bot/p4/v1/web";
 import {
 	codeMention,
 	type Known,

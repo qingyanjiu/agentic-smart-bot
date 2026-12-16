@@ -16,7 +16,7 @@ import {
 	useNarrowViewport,
 	usePopup,
 	useRegistry,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useEffect, useState } from "react";
 import type { FileEntry } from "./contract.ts";
 import { FileTypes } from "./contract.ts";

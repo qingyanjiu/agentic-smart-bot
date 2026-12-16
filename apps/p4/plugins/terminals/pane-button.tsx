@@ -2,7 +2,7 @@
 // its label, which its tooltip shows too (a pointer resting on it); on a phone a full touch target around the icon.
 
 import { IconButton, type IconButtonProps, Tooltip } from "@earendil-works/elanor-react";
-import { useNarrowViewport } from "@earendil-works/p4/v1/web";
+import { useNarrowViewport } from "@smart-bot/p4/v1/web";
 import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
 import styles from "./pane.module.css";
 

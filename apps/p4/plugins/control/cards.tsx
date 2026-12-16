@@ -2,9 +2,9 @@
 // Both `standalone`: an apply or a restart is something people should see without opening the script that made it.
 
 import { Text } from "@earendil-works/elanor-react";
-import type { MessageData } from "@earendil-works/p4/v1";
-import { useMessageText } from "@earendil-works/p4/v1/web";
-import type { CardCall, NestedCall, ToolCard } from "@earendil-works/p4/v1/web/transcript";
+import type { MessageData } from "@smart-bot/p4/v1";
+import { useMessageText } from "@smart-bot/p4/v1/web";
+import type { CardCall, NestedCall, ToolCard } from "@smart-bot/p4/v1/web/transcript";
 import { messages } from "./messages.ts";
 
 /** The apply's card: applying, applied, or failed with what failed. */

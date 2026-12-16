@@ -7,9 +7,9 @@
 // marks as they were, and the next ask asks about every chip (a recheck cut short is owed).
 
 import { Composer } from "@earendil-works/elanor-react";
-import { withAbortSignal } from "@earendil-works/p4/v1";
-import { MENTIONS_MAX, type MentionAvailability } from "@earendil-works/p4/v1/mentions";
-import type { Action } from "@earendil-works/p4/v1/web";
+import { withAbortSignal } from "@smart-bot/p4/v1";
+import { MENTIONS_MAX, type MentionAvailability } from "@smart-bot/p4/v1/mentions";
+import type { Action } from "@smart-bot/p4/v1/web";
 import type { Message, MessageChip } from "./chips.tsx";
 import type { ComposerProps } from "./contract.web.ts";
 

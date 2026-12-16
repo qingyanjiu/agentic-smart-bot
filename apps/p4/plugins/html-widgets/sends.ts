@@ -15,10 +15,10 @@ import {
 	until,
 	type Watchable,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { SessionInputs } from "@earendil-works/p4/v1/harness";
-import { callerKey, SessionAccess } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { SessionInputs } from "@smart-bot/p4/v1/harness";
+import { callerKey, SessionAccess } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import { type WidgetId, WidgetSend, type WidgetSendData } from "./contract.ts";
 import { tag } from "./own.ts";
 

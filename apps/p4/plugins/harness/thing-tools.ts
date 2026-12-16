@@ -4,9 +4,9 @@
 // the session's objects are live, whether or not a thing of the kind is in the session: they open what they act on for
 // one call.
 
-import type { FacetSelf, KindName, TableItem } from "@earendil-works/p4/v1";
-import { type AnyKind, collect, type WorkspaceKind } from "@earendil-works/p4/v1";
-import type { Extension } from "@earendil-works/p4/v1/worker";
+import type { FacetSelf, KindName, TableItem } from "@smart-bot/p4/v1";
+import { type AnyKind, collect, type WorkspaceKind } from "@smart-bot/p4/v1";
+import type { Extension } from "@smart-bot/p4/v1/worker";
 import type { CodeModeTool, SessionObjects } from "./harness-part.ts";
 import { harnessPlugin } from "./plugin.ts";
 

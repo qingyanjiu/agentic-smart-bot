@@ -12,9 +12,9 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { describe, it, mock, type TestContext } from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
-import { createHost, type HostError, type Link, memoryLinkPair } from "@earendil-works/chord";
-import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
-import { contribute, defineFacet, type P4Principal, Session, until, WebScripts } from "@earendil-works/p4/v1";
+import { createHost, type HostError, type Link, memoryLinkPair } from "@smart-bot/chord";
+import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@smart-bot/chord/context";
+import { contribute, defineFacet, type P4Principal, Session, until, WebScripts } from "@smart-bot/p4/v1";
 import {
 	type HttpRequest,
 	LinkOpened,
@@ -25,8 +25,8 @@ import {
 	type WorkerRunner,
 	WorkerRunners,
 	WorkerRunnerWraps,
-} from "@earendil-works/p4/v1/server";
-import { ids, testServer, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/server";
+import { ids, testServer, within } from "@smart-bot/p4/v1/testing";
 import { PLUGINS } from "../src/install.ts";
 import { exchange, serverSocket } from "../src/local-socket.ts";
 import { type RunningServer, serverCoreFacet, startWorker, usedRunner } from "../src/server.ts";
@@ -319,7 +319,7 @@ describe("the server", () => {
 	it("reports a plugin of a root that is not required that fails at the start, and starts without it", async (t) => {
 		const { errors } = await server(t, [], {
 			"broken.server.ts":
-				'import { defineFacet } from "@earendil-works/p4/v1";\nexport default defineFacet(() => { throw new Error("broken setup"); });\n',
+				'import { defineFacet } from "@smart-bot/p4/v1";\nexport default defineFacet(() => { throw new Error("broken setup"); });\n',
 			"syntax.server.ts": "export default ((\n",
 		});
 		const failed = errors.flatMap((error) => (error.kind === "plugin_failed" ? [error.error.plugin] : []));

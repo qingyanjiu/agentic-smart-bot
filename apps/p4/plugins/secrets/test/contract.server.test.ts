@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type Reference } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type Reference } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { type Secrets, secretError, valueDamaged, valueUnavailable, withSecret } from "../contract.server.ts";
 
 describe("withSecret", () => {

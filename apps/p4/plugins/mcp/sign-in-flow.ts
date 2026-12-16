@@ -11,7 +11,7 @@ import {
 	type JsonValue,
 	type P4Principal,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	completeMcpSignIn,
 	listenForLoopbackSignIn,
@@ -22,16 +22,16 @@ import {
 	OAuthError,
 	startMcpSignIn,
 	waitForLoopbackSignIn,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import {
 	type CredentialFlow,
 	type CredentialInteraction,
 	OAUTH_CALLBACK_PATH,
 	type OAuthReturnHandler,
-} from "@earendil-works/p4/v1/server/auth";
+} from "@smart-bot/p4/v1/server/auth";
 import { type Challenge, McpConnection } from "./connection.ts";
 import type { McpServerId } from "./contract.ts";
-import { type McpCredential, PI_CLIENT } from "./credential.ts";
+import { type McpCredential, SMART_BOT_CLIENT } from "./credential.ts";
 import { messages } from "./messages.ts";
 import { MCP_FLOW, OAUTH, OAUTH_LOOPBACK } from "./own.ts";
 import { McpStore } from "./store.ts";
@@ -111,7 +111,7 @@ async function signIn(
 	https: { readonly returns: () => OAuthReturnHandler | undefined; readonly redirectUrl: string } | undefined,
 ) {
 	const store = memoryStore();
-	const client = { serverUrl: url, store, settings: {}, ...PI_CLIENT };
+	const client = { serverUrl: url, store, settings: {}, ...SMART_BOT_CLIENT };
 	const target = https ?? (await listenForLoopbackSignIn(client));
 	try {
 		const options = { ...client, challenge, redirectUrl: target.redirectUrl, signal: interaction.signal };

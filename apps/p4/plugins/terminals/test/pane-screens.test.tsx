@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type EpochMs } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, type EpochMs } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import type { TerminalId } from "../contract.ts";
 import type { TerminalScreen } from "../own.ts";
@@ -45,7 +45,10 @@ describe("the Terminals pane's titles", () => {
 
 	beforeEach(async () => {
 		maps = [];
-		page = await pageStandIns({ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" } }, context);
+		page = await pageStandIns(
+			{ tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" } },
+			context,
+		);
 	});
 
 	afterEach(async () => {

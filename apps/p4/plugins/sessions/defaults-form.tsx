@@ -2,7 +2,7 @@
 // In Settings each row writes only its own field (`setFields`), so another editor's change to a field they left alone
 // stays, also one saved at the same moment. One column, desktop and phone alike.
 
-import type { ThingId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { ThingId, WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	ErrorLine,
 	type MakeProps,
@@ -16,8 +16,8 @@ import {
 	useMessages,
 	useOverriddenStart,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { ModelPicker, useSessionModels } from "@earendil-works/p4/v1/web/providers";
+} from "@smart-bot/p4/v1/web";
+import { ModelPicker, useSessionModels } from "@smart-bot/p4/v1/web/providers";
 import { useState } from "react";
 import { FIRST_DEFAULTS, type SessionDefaults, SessionDefaultsKind } from "./contract.ts";
 import { LocationPickerView } from "./location-picker.tsx";

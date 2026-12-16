@@ -5,10 +5,10 @@
 // back; placed, nothing. Whoever pressed Stop, in this tab, another or as another person, the sender gets theirs back,
 // while a page of theirs shows the conversation. A drawn input (a widget's send) has no words to put back.
 
-import type { PersonId } from "@earendil-works/p4/v1";
-import { drawnInput, inputAuthor } from "@earendil-works/p4/v1/harness";
-import type { AgentConversation } from "@earendil-works/p4/v1/sessions";
-import { type Access, useAction } from "@earendil-works/p4/v1/web";
+import type { PersonId } from "@smart-bot/p4/v1";
+import { drawnInput, inputAuthor } from "@smart-bot/p4/v1/harness";
+import type { AgentConversation } from "@smart-bot/p4/v1/sessions";
+import { type Access, useAction } from "@smart-bot/p4/v1/web";
 import { useEffect, useEffectEvent } from "react";
 import type { Message } from "./chips.tsx";
 import { saidValue } from "./chips.tsx";

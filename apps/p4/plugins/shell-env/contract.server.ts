@@ -1,4 +1,4 @@
-// The shell environment plugin's contract for server code (`@earendil-works/p4/v1/server/shell-env`).
+// The shell environment plugin's contract for server code (`@smart-bot/p4/v1/server/shell-env`).
 // The variables are the login shell's on the server's machine (what a terminal the owner opens has), not the server's
 // own `process.env`, which nothing here writes. Values reach only the server code that asked: never a page, a worker,
 // a log or a trace.
@@ -13,7 +13,7 @@ import {
 	type P4Principal,
 	str,
 	type TableItem,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { shellEnvPlugin } from "./plugin.ts";
 
 /**

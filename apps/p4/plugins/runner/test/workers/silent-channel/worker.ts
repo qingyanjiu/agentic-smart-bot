@@ -2,7 +2,7 @@
 // does nothing, so the worker gets no `disconnect` after its own host closed its link, as when a stalled server left a
 // message half written (Node disconnects a channel only once the message it began to read arrived whole).
 
-import { defineFacet } from "@earendil-works/p4/v1";
+import { defineFacet } from "@smart-bot/p4/v1";
 
 export default defineFacet(() => {
 	process.disconnect = () => {};

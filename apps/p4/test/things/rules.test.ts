@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { itemKey } from "../../src/things/contract.ts";
 import { NO_ROLE, type RoleAnswer } from "../../src/things/role-at.ts";
 import {

@@ -17,8 +17,8 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { Things } from "@smart-bot/p4/v1/server";
 import { CodingApp, codingPlugin } from "./plugin.ts";
 
 /** The record that Pi's Opens with was decided (set to the coding app, or kept): one row per Pi. */

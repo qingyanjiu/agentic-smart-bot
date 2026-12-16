@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type Reference, until, withTicks } from "@earendil-works/p4/v1";
-import { thingsStore, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type Reference, until, withTicks } from "@smart-bot/p4/v1";
+import { thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { type KindE2E, kindE2E, restarted } from "../../../test/things/kind-e2e.ts";
 import { NotesKind } from "../contract.ts";
 

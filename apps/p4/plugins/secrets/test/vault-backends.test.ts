@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { PluginError } from "@earendil-works/p4/v1";
+import { PluginError } from "@smart-bot/p4/v1";
 import { messages } from "../messages.ts";
 import { secretsPlugin } from "../plugin.ts";
 import { sanitizeVaultError, secretError } from "../vault-backends.ts";

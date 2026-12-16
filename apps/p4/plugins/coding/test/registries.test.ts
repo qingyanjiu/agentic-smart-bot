@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { RegistryConflict } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import type { RegistryConflict } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import type { CodingRailRow, CodingRailSection, RailAction } from "../contract.web.ts";
 import { messages } from "../messages.ts";
 import { composeActions, composeRows, composeSections } from "../registries.ts";

@@ -3,8 +3,8 @@
 // reach the host's page, never the bare Pi origin. A plain click on an own link moves the page in place, never a load;
 // every other click stays the browser's. Browser only, but `ownAddress` is pure.
 
-import { defineRegistry } from "@earendil-works/chord";
-import { useRegistry } from "@earendil-works/chord/react";
+import { defineRegistry } from "@smart-bot/chord";
+import { useRegistry } from "@smart-bot/chord/react";
 import { useCallback } from "react";
 import { navigate, routeOf } from "./route.ts";
 

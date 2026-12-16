@@ -13,7 +13,7 @@ import {
 	useAction,
 	useHeld,
 	useMessages,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { memo } from "react";
 import { TemplatesKind, type TemplatesSwitches } from "./contract.ts";
 import { messages } from "./messages.ts";

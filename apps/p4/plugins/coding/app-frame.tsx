@@ -6,9 +6,9 @@
 // control on a desktop), and the chrome's statuses (`ChromeMenu`) show at the bar's end.
 
 import { Drawer, IconButton, Sidebar } from "@earendil-works/elanor-react";
-import { bool } from "@earendil-works/p4/v1";
-import { MenuIcon, useMessages, useNarrowViewport, usePageSlot, useSheet } from "@earendil-works/p4/v1/web";
-import { AppSwitcher, ChromeMenu, type ChromeVariant, TitleBarItem } from "@earendil-works/p4/v1/web/chrome";
+import { bool } from "@smart-bot/p4/v1";
+import { MenuIcon, useMessages, useNarrowViewport, usePageSlot, useSheet } from "@smart-bot/p4/v1/web";
+import { AppSwitcher, ChromeMenu, type ChromeVariant, TitleBarItem } from "@smart-bot/p4/v1/web/chrome";
 import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

@@ -3,9 +3,9 @@
 // credential in Pi's vault without opening it): importing it twice makes a second login.
 
 import { Button, Card, Checkbox, Heading, SelectionControlAndLabel, Stack, Text } from "@earendil-works/elanor-react";
-import { PI_WORKSPACE } from "@earendil-works/p4/v1";
-import { BUILT_IN_MODEL_PROVIDERS, BUILT_IN_PROVIDERS } from "@earendil-works/p4/v1/providers";
-import { useAction, useHeld, useMakeIn, useMe, useMessages } from "@earendil-works/p4/v1/web";
+import { SMART_BOT_WORKSPACE } from "@smart-bot/p4/v1";
+import { BUILT_IN_MODEL_PROVIDERS, BUILT_IN_PROVIDERS } from "@smart-bot/p4/v1/providers";
+import { useAction, useHeld, useMakeIn, useMe, useMessages } from "@smart-bot/p4/v1/web";
 import { memo, useCallback, useState } from "react";
 import styles from "./import-logins.module.css";
 import { messages } from "./messages.ts";
@@ -63,7 +63,7 @@ function ImportCard() {
 				if (result.kind === "refused" || row === undefined || provider === undefined) continue;
 				const name = loginName(row, provider.name, picked, place);
 				// Pi by its own id: the server resolves `""` to Pi.
-				await makeIn(PI_WORKSPACE, provider.kind, { name, input: { attempt: result.attempt } }, ctx);
+				await makeIn(SMART_BOT_WORKSPACE, provider.kind, { name, input: { attempt: result.attempt } }, ctx);
 				made += 1;
 			}
 			setFound(undefined);

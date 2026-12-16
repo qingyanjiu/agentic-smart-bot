@@ -3,19 +3,12 @@
 // is archived are its own conversation's (`ConversationChoice`), so another conversation's activity renders it not.
 
 import { IconButton } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { ConversationChoice } from "@earendil-works/p4/v1/sessions";
-import {
-	ChevronLeftIcon,
-	ChevronRightIcon,
-	useAction,
-	useHeld,
-	useMessages,
-	useWorkspace,
-} from "@earendil-works/p4/v1/web";
-import { useMainConversation, useSessionAgent } from "@earendil-works/p4/v1/web/sessions";
-import { useOpenConversation } from "@earendil-works/p4/v1/web/transcript";
+import type { SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { ConversationChoice } from "@smart-bot/p4/v1/sessions";
+import { ChevronLeftIcon, ChevronRightIcon, useAction, useHeld, useMessages, useWorkspace } from "@smart-bot/p4/v1/web";
+import { useMainConversation, useSessionAgent } from "@smart-bot/p4/v1/web/sessions";
+import { useOpenConversation } from "@smart-bot/p4/v1/web/transcript";
 import { memo, useMemo } from "react";
 import { ArchiveMenu } from "./agent-list.tsx";
 import { messages } from "./messages.ts";

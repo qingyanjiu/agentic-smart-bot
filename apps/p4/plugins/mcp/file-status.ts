@@ -16,7 +16,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { McpStatus, McpTool } from "./contract.ts";
 import { McpFilesId } from "./files-kind.ts";
 import { mcpPlugin } from "./plugin.ts";

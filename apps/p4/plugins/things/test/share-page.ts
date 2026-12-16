@@ -3,8 +3,8 @@
 // row's words, its Why line), a `PickRow`'s pick, a workspace's Settings face and a rename in place, and whether the
 // page fits a phone's width.
 
-import type { Party, PersonId, ThingOrWorkspaceId } from "@earendil-works/p4/v1";
-import type { PageWorld } from "@earendil-works/p4/v1/testing";
+import type { Party, PersonId, ThingOrWorkspaceId } from "@smart-bot/p4/v1";
+import type { PageWorld } from "@smart-bot/p4/v1/testing";
 import type { Paged } from "../../../test/page-tools.ts";
 import { press } from "../../../test/page-tools.ts";
 /** `party`'s role rows, each as `<where> <role>` (`team`, `pi`, `thing`, else the id). */

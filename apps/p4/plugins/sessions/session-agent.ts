@@ -3,9 +3,9 @@
 // `conversations`) renders it not. A failed or refused list, and a session without an agent thing of its own, answer
 // failed and unavailable, never loading for good.
 
-import { idOf, type SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { type Held, type Hold, type Read, useThing, useThings } from "@earendil-works/p4/v1/web";
+import { idOf, type SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { type Held, type Hold, type Read, useThing, useThings } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { AgentKind } from "./contract.ts";
 

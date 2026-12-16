@@ -18,7 +18,7 @@ import {
 	type PartyKey,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { allOf, permitted, shareCheck } from "./checks.ts";
 import { type Caller, partyOf } from "./contract.ts";
 import { inviteRefusal, makeCheck } from "./invites.ts";

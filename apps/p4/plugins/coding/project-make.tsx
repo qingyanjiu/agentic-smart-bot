@@ -3,7 +3,7 @@
 // nearest defaults, which may be ones the person can't read. A pick is kept as made, also when its machine's row goes
 // from the live list: the make, checking the machine rule, refuses it, never a silent switch to this device.
 
-import type { Location, ModelChoice } from "@earendil-works/p4/v1/harness";
+import type { Location, ModelChoice } from "@smart-bot/p4/v1/harness";
 import {
 	ErrorLine,
 	type MakeProps,
@@ -12,9 +12,9 @@ import {
 	useMakeState,
 	useMessages,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { ModelPicker, useSessionModels } from "@earendil-works/p4/v1/web/providers";
-import { LocationPicker, useNearestDefaults } from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1/web";
+import { ModelPicker, useSessionModels } from "@smart-bot/p4/v1/web/providers";
+import { LocationPicker, useNearestDefaults } from "@smart-bot/p4/v1/web/sessions";
 import { useState } from "react";
 import type { ProjectInput } from "./contract.ts";
 import { messages } from "./messages.ts";

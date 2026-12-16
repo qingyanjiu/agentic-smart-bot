@@ -13,8 +13,8 @@
 import { createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { oauthErrorHtml, oauthSuccessHtml } from "@earendil-works/pi-ai/utils/oauth-page";
-import { mcpNamespace } from "@earendil-works/pi-mcp";
+import { oauthErrorHtml, oauthSuccessHtml } from "@smart-bot/pi-ai/utils/oauth-page";
+import { mcpNamespace } from "@smart-bot/pi-mcp";
 import {
 	completeMcpSignIn,
 	createMcpAuthProvider as createAuthProvider,
@@ -28,7 +28,7 @@ import {
 	type OAuthChallenge,
 	startMcpSignIn,
 	waitForLoopbackSignIn,
-} from "@earendil-works/pi-mcp/oauth";
+} from "@smart-bot/pi-mcp/oauth";
 import lockfile from "proper-lockfile";
 import { APP_NAME, getAgentDir } from "../../config.ts";
 import { type AuthStorageBackend, FileAuthStorageBackend } from "../../core/auth-storage.ts";
@@ -155,7 +155,7 @@ export class McpOAuthCredentialStore {
 }
 
 /** SMART_BOT's client identity for sign-in and refresh: no Client ID Metadata Documents. */
-const PI_CLIENT = { clientName: APP_NAME };
+const SMART_BOT_CLIENT = { clientName: APP_NAME };
 
 /** `settings` for pi-mcp: this build has no Client ID Metadata Documents, so `auto` registers dynamically. */
 function piSettings(settings: McpOAuthSettings): McpOAuthSettings {
@@ -170,7 +170,7 @@ export function createMcpAuthProvider(options: {
 	settings: () => McpOAuthSettings;
 	onChallenge: (challenge: OAuthChallenge) => void;
 }): McpAuthProvider {
-	return createAuthProvider({ ...options, ...PI_CLIENT, settings: () => piSettings(options.settings()) });
+	return createAuthProvider({ ...options, ...SMART_BOT_CLIENT, settings: () => piSettings(options.settings()) });
 }
 
 export interface McpSignInPrompt {
@@ -213,7 +213,7 @@ export async function signInMcpServer(options: {
 		renderPage: renderCallbackPage,
 	});
 	try {
-		const signIn = { serverUrl, store, settings, redirectUrl, challenge, signal, ...PI_CLIENT };
+		const signIn = { serverUrl, store, settings, redirectUrl, challenge, signal, ...SMART_BOT_CLIENT };
 		const authorization = await startMcpSignIn(signIn);
 		if (authorization.kind === "authorized") return;
 		prompt.showAuthorizationUrl(new URL(authorization.authorizationUrl));

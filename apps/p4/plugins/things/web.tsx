@@ -9,7 +9,7 @@ import {
 	type ThingId,
 	Translations,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	ActionRow,
 	AddThing,
@@ -49,8 +49,8 @@ import {
 	TitleRow,
 	ValueRow,
 	WorkspaceTitle,
-} from "@earendil-works/p4/v1/web";
-import { FromLabel, PersonName } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { FromLabel, PersonName } from "@smart-bot/p4/v1/web/kit";
 import { AddThing as AddThingView } from "./add-thing.tsx";
 import { AppCannotShowView } from "./app-cannot-show.tsx";
 import { ErrorLine as ErrorLineView } from "./error-line.tsx";

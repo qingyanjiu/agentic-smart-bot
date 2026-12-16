@@ -19,8 +19,8 @@ import {
 	type SessionId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { builtInPlugin, ids, pluginFacet, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { builtInPlugin, ids, pluginFacet, within } from "@smart-bot/p4/v1/testing";
 import { type SessionsServer, sessionsServer, withMachines } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { bySession } from "../file-board.ts";

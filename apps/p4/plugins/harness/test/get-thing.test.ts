@@ -28,9 +28,9 @@ import {
 	type ThingId,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { ids, type TestThings, thingsStore } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { ids, type TestThings, thingsStore } from "@smart-bot/p4/v1/testing";
 import { BOARD_PATH, Board, boardFacet, Login, TestArea } from "../../../test/things/kinds.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import { getThing, getThingWith } from "../get-thing.ts";

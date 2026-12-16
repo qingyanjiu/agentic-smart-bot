@@ -12,11 +12,11 @@ import { randomBytes } from "node:crypto";
 import { chmod, lstat, mkdir, open, readdir, readFile, realpath, rename, rm, stat, unlink } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join, parse, posix, resolve, win32 } from "node:path";
-import { type ChordStore, openStore, type StoreOptions, sqliteBackend } from "@earendil-works/chord";
-import { flushDir } from "@earendil-works/chord/app/files";
-import type { Context } from "@earendil-works/chord/context";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { piFoldersOn } from "@earendil-works/pi-env";
+import { type ChordStore, openStore, type StoreOptions, sqliteBackend } from "@smart-bot/chord";
+import { flushDir } from "@smart-bot/chord/app/files";
+import type { Context } from "@smart-bot/chord/context";
+import { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
+import { piFoldersOn } from "@smart-bot/pi-env";
 import { checkSocketPaths } from "./local-socket.ts";
 
 /** Which Pi a command line names: `--pi <name>`, `--dir <path>`, or neither (the default Pi). */

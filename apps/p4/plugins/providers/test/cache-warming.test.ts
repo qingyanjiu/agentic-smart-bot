@@ -15,7 +15,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { type Api, BACKGROUND_CONTEXT as context, type Model } from "@earendil-works/p4/v1";
+import { type Api, BACKGROUND_CONTEXT as context, type Model } from "@smart-bot/p4/v1";
 import {
 	type AssistantMessage,
 	type AssistantMessageEventStream,
@@ -34,8 +34,8 @@ import {
 	type SimpleStreamOptions,
 	type Usage,
 	type UsageState,
-} from "@earendil-works/p4/v1/worker";
-import type { InterfaceHeld } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker";
+import type { InterfaceHeld } from "@smart-bot/p4/v1/worker/harness";
 import { CacheWarming, type SentRequest } from "../cache-warming.ts";
 import type { ModelProviderV4, ProviderId } from "../contract.ts";
 import { heldProvider } from "../held-provider.ts";

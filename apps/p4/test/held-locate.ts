@@ -5,7 +5,7 @@
 // these.
 
 import { mock } from "node:test";
-import type { GroupId, PersonId, ThingId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { GroupId, PersonId, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
 import { World } from "../src/things/world.ts";
 
 /** A `Locate`'s source as the World attaches it: where, and which target (`""`: not asked). */

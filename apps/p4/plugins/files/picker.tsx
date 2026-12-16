@@ -10,8 +10,8 @@
 // and a link's lookup to the person's latest pick.
 
 import { Button, Input, Stack, Text } from "@earendil-works/elanor-react";
-import { fromHome, isFullPath, matchesWords, type WorkspaceId, withAbortSignal } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
+import { fromHome, isFullPath, matchesWords, type WorkspaceId, withAbortSignal } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
 import {
 	CheckIcon,
 	ChevronRightIcon,
@@ -23,7 +23,7 @@ import {
 	SheetFrame,
 	useAction,
 	useMessages,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Unavailable } from "./answer.tsx";
 import type { FileEntry, FolderEntry } from "./contract.ts";

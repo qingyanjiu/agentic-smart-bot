@@ -3,8 +3,8 @@
 // the composer's own place: a place a chip added finds nothing. A refused list is nothing found.
 
 import { Mention } from "@earendil-works/elanor-react";
-import type { FacetSelf, WorkspaceId } from "@earendil-works/p4/v1";
-import { PersonIcon, SmartToyIcon, useErrorText, useMessages, usePeople } from "@earendil-works/p4/v1/web";
+import type { FacetSelf, WorkspaceId } from "@smart-bot/p4/v1";
+import { PersonIcon, SmartToyIcon, useErrorText, useMessages, usePeople } from "@smart-bot/p4/v1/web";
 import { createElement, useEffect } from "react";
 import { PartyMention, type PartySubject } from "./contract.ts";
 import type { ChipProps, SourceItem, SourceProps } from "./contract.web.ts";

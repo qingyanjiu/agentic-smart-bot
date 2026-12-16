@@ -7,11 +7,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, invalid } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPlace, standIn } from "@earendil-works/p4/v1/testing/page";
-import { useRegistry } from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT as context, invalid } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace, standIn } from "@smart-bot/p4/v1/testing/page";
+import { useRegistry } from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { BellKind, messages } from "../../../test/plugins/hooks-probe/contract.ts";
 import hooksWeb from "../../../test/plugins/hooks-probe/web.tsx";
@@ -23,7 +23,7 @@ const bell = ids.thing("bell", BellKind);
 /** Pi > webshop, with a bell the person may pull. */
 const TREE: StandInPlace = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [
 		{

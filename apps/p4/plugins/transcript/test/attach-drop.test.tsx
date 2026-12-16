@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import type { MentionPart, MentionTypeName } from "@earendil-works/p4/v1/mentions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { dragMentions } from "@earendil-works/p4/v1/web/mentions";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import type { MentionPart, MentionTypeName } from "@smart-bot/p4/v1/mentions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { dragMentions } from "@smart-bot/p4/v1/web/mentions";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { type DragData, dragData } from "../../../test/drag-data.ts";
 import { AttachDropZone } from "../attach-drop.tsx";

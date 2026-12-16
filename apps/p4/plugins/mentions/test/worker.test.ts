@@ -38,9 +38,9 @@ import {
 	until,
 	uuidv7,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { INPUT_ENTRY, inputMentions } from "@earendil-works/p4/v1/harness";
-import { AgentConversation, type SendPart } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { INPUT_ENTRY, inputMentions } from "@smart-bot/p4/v1/harness";
+import { AgentConversation, type SendPart } from "@smart-bot/p4/v1/sessions";
 import {
 	builtInPlugin,
 	ids,
@@ -48,15 +48,10 @@ import {
 	ROOT_CONVERSATION,
 	testModelProvider,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import { type EntryRecord, type ExecutionEnv, fauxAssistantMessage, fauxProvider } from "@earendil-works/p4/v1/worker";
-import {
-	type OpenHarness,
-	type SessionObjects,
-	SessionSettings,
-	thingHarness,
-} from "@earendil-works/p4/v1/worker/harness";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@smart-bot/p4/v1/testing";
+import { type EntryRecord, type ExecutionEnv, fauxAssistantMessage, fauxProvider } from "@smart-bot/p4/v1/worker";
+import { type OpenHarness, type SessionObjects, SessionSettings, thingHarness } from "@smart-bot/p4/v1/worker/harness";
+import { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { FAUX_MODELS, FauxModelProvider } from "../../../test/faux-model-provider.ts";
 import { type HarnessWorld, harnessWorld } from "../../../test/harness-world.ts";
 import { type SessionsServer, sessionsServer, withModels } from "../../../test/sessions-server.ts";

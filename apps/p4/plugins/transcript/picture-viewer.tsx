@@ -4,7 +4,7 @@
 // blob URL, and a new window is no download (the Mac app opens none).
 
 import { IconButton, ImageViewer, type ImageViewerHandle, type ImageViewerItem } from "@earendil-works/elanor-react";
-import { DownloadIcon, useMessages, useSheet } from "@earendil-works/p4/v1/web";
+import { DownloadIcon, useMessages, useSheet } from "@smart-bot/p4/v1/web";
 import { useEffect } from "react";
 import { messages } from "./messages.ts";
 import type { PictureUrls } from "./picture-urls.ts";

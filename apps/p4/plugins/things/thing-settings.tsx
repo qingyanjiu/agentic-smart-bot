@@ -7,14 +7,7 @@
 // most `DRAW_WAIT_MS`, so it never arrives in stages.
 
 import { Button, ButtonLink, Switch, Text } from "@earendil-works/elanor-react";
-import {
-	type Context,
-	type ManagedRow,
-	mayMake,
-	type PathRow,
-	type ThingId,
-	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+import { type Context, type ManagedRow, mayMake, type PathRow, type ThingId, type WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	ActionRow,
 	AddThing,
@@ -37,8 +30,8 @@ import {
 	useRegistry,
 	useWatch,
 	useWorkspace,
-} from "@earendil-works/p4/v1/web";
-import { type ThingFaceShown, ThingPages, useThingFaces } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { type ThingFaceShown, ThingPages, useThingFaces } from "@smart-bot/p4/v1/web/kit";
 import { type RefObject, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SettingsNavigation, ThingTitleScope, useThingTitleScope } from "./contract.web.ts";
 import { ErrorLine } from "./error-line.tsx";

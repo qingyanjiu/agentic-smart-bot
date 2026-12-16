@@ -9,7 +9,7 @@ import {
 	type FollowAttach,
 	type FollowObserver,
 	type PersonId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { PersonSignIns } from "./contract.ts";
 
 /** A sign-in as the count reads it: its person and its last use. */

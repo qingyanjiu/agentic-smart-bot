@@ -3,7 +3,7 @@
 // is the layer's, so a new name here is checked against the layer's first.
 // It imports nothing of the plugin's, so every file declaring a name imports it without a cycle.
 
-import { plugin } from "@earendil-works/p4/v1";
+import { plugin } from "@smart-bot/p4/v1";
 
 /** The things plugin's names: `pi.things.<short>`. */
 export const thingsPlugin = plugin("pi.things");

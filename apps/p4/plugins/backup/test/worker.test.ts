@@ -28,11 +28,11 @@ import {
 	plugin,
 	Server,
 	union,
-} from "@earendil-works/p4/v1";
-import { INPUT_ENTRY } from "@earendil-works/p4/v1/harness";
-import { ids, testPlugin } from "@earendil-works/p4/v1/testing";
-import { WorkerBusy, WorkerRuntime } from "@earendil-works/p4/v1/worker";
-import { type OpenHarness, SessionHarness } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import { INPUT_ENTRY } from "@smart-bot/p4/v1/harness";
+import { ids, testPlugin } from "@smart-bot/p4/v1/testing";
+import { WorkerBusy, WorkerRuntime } from "@smart-bot/p4/v1/worker";
+import { type OpenHarness, SessionHarness } from "@smart-bot/p4/v1/worker/harness";
 import { eventually } from "../../../test/until.ts";
 import { BackupStatus, BackupTargetId } from "../contract.ts";
 import { type DeviceId, SessionBackup } from "../own.ts";

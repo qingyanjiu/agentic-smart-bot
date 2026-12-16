@@ -1,6 +1,6 @@
 // The notes plugin's texts people see: labels, headings and the refusals a person can cause.
 
-import { formatTime } from "@earendil-works/p4/v1";
+import { formatTime } from "@smart-bot/p4/v1";
 import { notesPlugin } from "./plugin.ts";
 
 /** How `written` shows a note's time: one options object, so Chord keeps one formatter for it per reader's language. */

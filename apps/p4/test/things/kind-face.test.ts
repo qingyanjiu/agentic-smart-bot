@@ -8,11 +8,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { KindName, KindView } from "@earendil-works/p4/v1";
-import { NotesKind, NotesView } from "@earendil-works/p4/v1/notes";
-import { CodingToolsKind } from "@earendil-works/p4/v1/tools";
-import { groupRows, type InterfaceHeading, kindGrouping } from "@earendil-works/p4/v1/web";
-import { isConfiguration, thingFaceOf, workspaceFaceOf } from "@earendil-works/p4/v1/web/kit";
+import type { KindName, KindView } from "@smart-bot/p4/v1";
+import { NotesKind, NotesView } from "@smart-bot/p4/v1/notes";
+import { CodingToolsKind } from "@smart-bot/p4/v1/tools";
+import { groupRows, type InterfaceHeading, kindGrouping } from "@smart-bot/p4/v1/web";
+import { isConfiguration, thingFaceOf, workspaceFaceOf } from "@smart-bot/p4/v1/web/kit";
 import type { HostedThingProps, ThingPage, WorkspacePage } from "../../src/things/thing-page.ts";
 import type { HostedEntry } from "../../src/things/views.ts";
 

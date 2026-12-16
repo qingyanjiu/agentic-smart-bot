@@ -1,4 +1,4 @@
-// The mentions plugin's worker contract (`@earendil-works/p4/v1/worker/mentions`): how mentions expand for the agents.
+// The mentions plugin's worker contract (`@smart-bot/p4/v1/worker/mentions`): how mentions expand for the agents.
 // Expanders run as the session's agents, never as the person who sent it, each in a call scope of the session's worker
 // of its own (its references released when the call settles); `available` reads no content. The first by plugin name
 // wins a type name; a second is reported. The slash rewrite runs as the agents too, before the mentions expand.
@@ -16,17 +16,17 @@ import {
 	type P4Principal,
 	str,
 	type TableItem,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	ConversationKey,
 	ExpandedInput,
 	type Location,
 	type LocationInput,
 	PlacedMention,
-} from "@earendil-works/p4/v1/harness";
-import type { ExecutionEnv } from "@earendil-works/p4/v1/worker";
-import type { SessionObjects } from "@earendil-works/p4/v1/worker/harness";
-import type { ImageContent, TextContent } from "@earendil-works/pi-ai";
+} from "@smart-bot/p4/v1/harness";
+import type { ExecutionEnv } from "@smart-bot/p4/v1/worker";
+import type { SessionObjects } from "@smart-bot/p4/v1/worker/harness";
+import type { ImageContent, TextContent } from "@smart-bot/pi-ai";
 import { MENTIONS_MAX, type MentionType } from "./contract.ts";
 import { mentionsPlugin } from "./plugin.ts";
 

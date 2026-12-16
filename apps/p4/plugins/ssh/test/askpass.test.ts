@@ -8,7 +8,7 @@ import { mkdir, mkdtemp, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import "@earendil-works/p4/v1";
+import "@smart-bot/p4/v1";
 import { AskpassBroker, type AskpassEnv } from "../askpass.ts";
 
 let dir: string;

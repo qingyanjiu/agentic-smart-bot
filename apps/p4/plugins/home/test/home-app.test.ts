@@ -5,13 +5,17 @@
 // providers list and never a provider's models; the Coding tile opens the coding app picked (`?app=`) and Back
 // returns home; Sign in opens the add dialog over the model provider kinds at Pi; at home the switcher marks home's
 // app as the one drawing; a member present in Pi who may make no model provider there (a Viewer) gets the tiles and a
-// line that the owner signs in, and no owner's action (Sign in). On a new Pi the Pi Roam intro (`intro.tsx`) plays
-// first, home waiting, a key fading it out; none once a provider is in Pi. Desktop and phone. Skipped without
+// line that the owner signs in, and no owner's action (Sign in). Desktop and phone. Skipped without
 // `P4_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type P4Principal, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/p4/v1";
+import {
+	BACKGROUND_CONTEXT as context,
+	type P4Principal,
+	SMART_BOT_WORKSPACE,
+	type WorkspaceId,
+} from "@smart-bot/p4/v1";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -24,7 +28,7 @@ import {
 	testModelProvider,
 	thingsStore,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { recordFrames, sentHolds } from "../../../test/page-tools.ts";
 import { starterOpensWith } from "../../../test/starter-coding.ts";
 import { BY } from "../../../test/things/kind-server.ts";
@@ -41,7 +45,7 @@ async function freshPi(
 	who: "owner" | "member",
 	leaveOut: readonly string[] = [],
 ): Promise<{ readonly page: OpenedPage; readonly pi: WorkspaceId }> {
-	let pi = PI_WORKSPACE;
+	let pi = SMART_BOT_WORKSPACE;
 	const page = await openPage(
 		{
 			plugins: [TEST_MODEL_PROVIDER],
@@ -78,28 +82,6 @@ function present(selector: string): string {
 describe("the home app", { skip: BROWSER_SKIP }, () => {
 	for (const viewport of [DESKTOP, PHONE]) {
 		const form = viewport.phone ? "phone" : "desktop";
-
-		it(`plays the Pi Roam intro on a new Pi, then draws home; a key skips it; none once a provider is in Pi (${form})`, async () => {
-			const { page, pi } = await freshPi(viewport, "owner");
-			try {
-				const { browser } = page;
-				await page.open("/");
-				await browser.wait(present("[data-home-intro] canvas"));
-				assert.equal(await browser.evaluate(present("[data-sessions-first-login]")), false, "home waits");
-				await browser.evaluate(`dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))`);
-				await browser.wait(present("[data-home-intro][data-leaving]"));
-				await browser.wait(`!${present("[data-home-intro]")} && ${present("[data-sessions-first-login]")}`);
-				await testModelProvider(page.server, { workspace: pi, by: page.as as Person }, context);
-				await browser.wait(`!${present("[data-sessions-first-login]")}`);
-				await browser.reload();
-				await browser.wait(present(CODING_TILE));
-				assert.equal(await browser.evaluate(present("[data-home-intro]")), false, "no intro once set up");
-				assert.deepEqual(browser.errors, []);
-				assert.deepEqual(page.server.errors, []);
-			} finally {
-				await page.close(context);
-			}
-		});
 
 		it(`shows the owner the Coding tile and the sign-in card, gone once a provider is in Pi (${form})`, async () => {
 			const { page, pi } = await freshPi(viewport, "owner");

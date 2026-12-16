@@ -8,18 +8,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import {
-	allow,
-	type Context,
-	constant,
-	BACKGROUND_CONTEXT as context,
-	type EpochMs,
-	ordered,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@earendil-works/p4/v1/testing/page";
-import type { ViewRoute } from "@earendil-works/p4/v1/web";
+import { allow, type Context, constant, BACKGROUND_CONTEXT as context, type EpochMs, ordered } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@smart-bot/p4/v1/testing/page";
+import type { ViewRoute } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { TerminalId } from "../contract.ts";
 import { TerminalRow, type TerminalScreen, TerminalScreenOrder, Terminals } from "../own.ts";
@@ -158,7 +151,10 @@ describe("the Terminals pane's renders", () => {
 				),
 		};
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" }, serve: [rows, screens, served] },
+			{
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
+				serve: [rows, screens, served],
+			},
 			context,
 		);
 	});

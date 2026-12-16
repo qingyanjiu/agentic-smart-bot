@@ -1,10 +1,10 @@
-// The sessions plugin's page contract (`@earendil-works/p4/v1/web/sessions`, target §20): its components' tokens.
+// The sessions plugin's page contract (`@smart-bot/p4/v1/web/sessions`, target §20): its components' tokens.
 // The status mark's component is the web facet's, so a live apply changes it on every open page. A list draws the
 // mark's token per row: each reads the components' registry the page has, in its first render.
 
-import type { MessageData, SessionId, WorkspaceId } from "@earendil-works/p4/v1";
-import type { ConversationKey, Location } from "@earendil-works/p4/v1/harness";
-import { plugin } from "@earendil-works/p4/v1/web";
+import type { MessageData, SessionId, WorkspaceId } from "@smart-bot/p4/v1";
+import type { ConversationKey, Location } from "@smart-bot/p4/v1/harness";
+import { plugin } from "@smart-bot/p4/v1/web";
 import type { ReactNode } from "react";
 import type { SessionStatus } from "./status.ts";
 

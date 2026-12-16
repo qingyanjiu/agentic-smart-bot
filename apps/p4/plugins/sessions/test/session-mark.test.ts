@@ -8,8 +8,8 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { type Attention, type SessionId, sessionOf } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, ids, type PageWorld, pageWorld, SHOTS } from "@earendil-works/p4/v1/testing";
+import { type Attention, type SessionId, sessionOf } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, ids, type PageWorld, pageWorld, SHOTS } from "@smart-bot/p4/v1/testing";
 import { LOOKS } from "../../../test/page-tools.ts";
 import type { SessionSummary } from "../contract.ts";
 import { ReadAt, SessionWorkspace } from "../contract.ts";

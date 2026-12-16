@@ -3,7 +3,7 @@
 // derived values go to a memoized line, so a model computed again for another row's change renders this row's line
 // only for its own.
 import { IconButton, SideNavigation, Tooltip } from "@earendil-works/elanor-react";
-import type { MessageData, WorkspaceId } from "@earendil-works/p4/v1";
+import type { MessageData, WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	AddIcon,
 	AddThing,
@@ -13,7 +13,7 @@ import {
 	useMessages,
 	useMessageText,
 	useNarrowViewport,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { type ComponentType, memo, useMemo, useState } from "react";
 import type { RailRow } from "./contract.web.ts";
 import { messages } from "./messages.ts";

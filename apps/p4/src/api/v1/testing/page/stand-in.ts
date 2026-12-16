@@ -26,7 +26,7 @@ import {
 	type TickName,
 	type WholeList,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { DENIED } from "../../../../things/admission.ts";
 import { callerOfPrincipal } from "../../../../things/callers.ts";
 import type { StandInCall } from "./calls.ts";

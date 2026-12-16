@@ -5,8 +5,8 @@ import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, epochOf, until } from "@earendil-works/p4/v1";
-import { ids, testServer, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, epochOf, until } from "@smart-bot/p4/v1";
+import { ids, testServer, within } from "@smart-bot/p4/v1/testing";
 import { SearchIndex } from "../own.server.ts";
 
 const TRANSCRIPT = { session: ids.session("first"), conversation: ids.conversation("2") };

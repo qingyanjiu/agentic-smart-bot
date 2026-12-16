@@ -28,8 +28,8 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/p4/v1";
-import { callerKey, SessionAccess } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey, SessionAccess } from "@smart-bot/p4/v1/server";
 import { FileStatus, McpFileReport, McpFileStatus } from "./file-status.ts";
 import { mcpPlugin } from "./plugin.ts";
 

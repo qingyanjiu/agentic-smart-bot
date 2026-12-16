@@ -14,8 +14,8 @@ import {
 	type RegistryValue,
 	reportError,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { conversationKey, INPUT_ENTRY, saidParts } from "@earendil-works/p4/v1/harness";
+} from "@smart-bot/p4/v1";
+import { conversationKey, INPUT_ENTRY, saidParts } from "@smart-bot/p4/v1/harness";
 import {
 	type ConversationId,
 	type ConversationRecord,
@@ -25,14 +25,14 @@ import {
 	type Harness,
 	WorkerBusy,
 	WorkerRuntime,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import {
 	HarnessPlugins,
 	type KnownSettings,
 	type OpenHarness,
 	SessionHarness,
 	SessionSettings,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import { historyTools } from "./history-tools.ts";
 import { BATCH_SIZE, type Bookmark, type FeedBatch, SearchFeed } from "./own.ts";
 import { searchPlugin } from "./plugin.ts";

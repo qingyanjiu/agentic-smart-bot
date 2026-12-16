@@ -1,8 +1,8 @@
 // Pi opening with the coding app (`starter.ts`), as the tests wait for it: the coding plugin's starter pass sets Pi's
 // Opens with at its own start, asynchronous to the test's.
 
-import type { Context, OpensWith, WorkspaceId } from "@earendil-works/p4/v1";
-import type { TestThings } from "@earendil-works/p4/v1/testing";
+import type { Context, OpensWith, WorkspaceId } from "@smart-bot/p4/v1";
+import type { TestThings } from "@smart-bot/p4/v1/testing";
 import { eventually } from "./until.ts";
 
 /** Pi's Opens with, as the store has it. */

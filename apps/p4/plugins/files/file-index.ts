@@ -11,9 +11,9 @@
 // the first query in a repository sees it whole, and a folder too large for that (a home folder) answers what was found
 // so far.
 
-import { awaitWithContext, BACKGROUND_CONTEXT, type Context } from "@earendil-works/p4/v1";
-import type { ExecutionEnv, FileError, Result } from "@earendil-works/p4/v1/server";
-import type { MachineHost } from "@earendil-works/p4/v1/server/environments";
+import { awaitWithContext, BACKGROUND_CONTEXT, type Context } from "@smart-bot/p4/v1";
+import type { ExecutionEnv, FileError, Result } from "@smart-bot/p4/v1/server";
+import type { MachineHost } from "@smart-bot/p4/v1/server/environments";
 import type { FilesFound } from "./contract.ts";
 import { dotted } from "./dotted.ts";
 import { must } from "./places.ts";

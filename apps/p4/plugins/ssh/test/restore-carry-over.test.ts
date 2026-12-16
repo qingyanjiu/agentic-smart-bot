@@ -23,11 +23,11 @@ import {
 	type P4Principal,
 	type PluginFacet,
 	until,
-} from "@earendil-works/p4/v1";
-import { FileVaultKind } from "@earendil-works/p4/v1/secrets";
-import { callerKey, Gives, OneThing, ServerRuntime, ThingRecords, Things } from "@earendil-works/p4/v1/server";
-import { type RestoreCarryOver, RestoreCarryOvers } from "@earendil-works/p4/v1/server/backup";
-import { Secrets } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1";
+import { FileVaultKind } from "@smart-bot/p4/v1/secrets";
+import { callerKey, Gives, OneThing, ServerRuntime, ThingRecords, Things } from "@smart-bot/p4/v1/server";
+import { type RestoreCarryOver, RestoreCarryOvers } from "@smart-bot/p4/v1/server/backup";
+import { Secrets } from "@smart-bot/p4/v1/server/secrets";
 import {
 	builtInPlugin,
 	ids,
@@ -36,7 +36,7 @@ import {
 	owner as machineOwner,
 	pluginFacet,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { type CarriedSignIn, hostKeyAlias, SshAccess } from "../access.ts";
 import { type SignInChoice, type SshAddress, SshHost, type SshHostId } from "../contract.ts";
 import { SshDraft } from "../own.ts";

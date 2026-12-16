@@ -15,7 +15,7 @@ import {
 	reportError,
 	type TableItem,
 	untilAborted,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { ShellEnv, type ShellVariableFollower, ShellVariableFollowers } from "./contract.server.ts";
 import { EnvWatch, systemWatchDeps, type WatchDeps } from "./env-watch.ts";
 import { type ShellSetup, shellValues, systemShellSetup } from "./login-shell-env.ts";

@@ -2,7 +2,7 @@
 // Terminals that outlived their session are found here, so none runs unseen.
 
 import { Button, Link } from "@earendil-works/elanor-react";
-import { type FolderPath, formatTime, type SessionId } from "@earendil-works/p4/v1";
+import { type FolderPath, formatTime, type SessionId } from "@smart-bot/p4/v1";
 import {
 	ConfirmSheet,
 	ErrorLine,
@@ -15,8 +15,8 @@ import {
 	useNarrowViewport,
 	useTargetNames,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import type { MachineSettingsPartProps } from "@earendil-works/p4/v1/web/environments";
+} from "@smart-bot/p4/v1/web";
+import type { MachineSettingsPartProps } from "@smart-bot/p4/v1/web/environments";
 import { memo, useMemo, useState } from "react";
 import { folderWords, useHome } from "./location-words.ts";
 import styles from "./machine-terminals.module.css";

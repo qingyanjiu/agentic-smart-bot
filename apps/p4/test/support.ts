@@ -17,7 +17,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/chord/context";
 import {
 	type Context,
 	contribute,
@@ -28,9 +28,9 @@ import {
 	Session,
 	SessionId,
 	str,
-} from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
-import { ids, type ServerError } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
+import { ids, type ServerError } from "@smart-bot/p4/v1/testing";
 import {
 	DEFAULT_PI,
 	type FileKind,
@@ -328,7 +328,7 @@ export function constantPlugin(name: string, value: string): string {
 	Session,
 	SessionId,
 	str,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 const Constant = plugin(${JSON.stringify(name)}).remote(${JSON.stringify(name)}, {
 	version: 1,
 	params: { session: SessionId },
@@ -343,8 +343,8 @@ export default defineFacet((host) => {
 
 /** The plugin `name` of the user's root, which contributes `source` as a script of a page with no sign-in. */
 export function scriptPlugin(name: string, source: string): string {
-	return `import { contribute, defineFacet } from "@earendil-works/p4/v1";
-import { SignedOutPageScripts } from "@earendil-works/p4/v1/server";
+	return `import { contribute, defineFacet } from "@smart-bot/p4/v1";
+import { SignedOutPageScripts } from "@smart-bot/p4/v1/server";
 export default defineFacet((host) => {
 	contribute(host, "${name}.script", (self) => self.contribute(SignedOutPageScripts, { source: ${JSON.stringify(source)} }));
 });

@@ -3,8 +3,8 @@
 // (`pi__x__y__a-b` would alias `pi__x__y__a_b`). A part's namespace of its own is the one exception names.md makes, so
 // it is an MCP server's, `mcp__<server>`. A tool that fails is left out of its extension, reported once.
 
-import { agentTool, toolOfAgent } from "@earendil-works/p4/v1";
-import { toCodemodeIdentifier } from "@earendil-works/p4/v1/worker";
+import { agentTool, toolOfAgent } from "@smart-bot/p4/v1";
+import { toCodemodeIdentifier } from "@smart-bot/p4/v1/worker";
 
 /** Whom a tool's name is checked for: a direct or always-installed tool, a part's tool behind code mode under `name`. */
 export type ToolNaming = { readonly kind: "free" } | { readonly kind: "under"; readonly name: string };

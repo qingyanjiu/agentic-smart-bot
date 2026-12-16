@@ -29,8 +29,8 @@ import {
 	type Self,
 	type Static,
 	type Writable,
-} from "@earendil-works/p4/v1";
-import { type FileError, placedFolder, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { type FileError, placedFolder, Things } from "@smart-bot/p4/v1/server";
 import {
 	type MachineConnection,
 	MachineConnections,

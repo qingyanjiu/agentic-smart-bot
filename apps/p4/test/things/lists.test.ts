@@ -17,8 +17,8 @@ import {
 	ThingListRow as ThingListRowSchema,
 	ThingsList,
 	Workspace,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { serveLists } from "../../src/things/list-objects.ts";

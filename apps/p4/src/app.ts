@@ -2,7 +2,7 @@
 // A principal is who someone is, never what they may do: that (being the owner among it) is data of apps and plugins,
 // read live by admissions. The API's modules ship this file.
 
-import { lit, obj, opt, type Static, str, union } from "@earendil-works/chord";
+import { lit, obj, opt, type Static, str, union } from "@smart-bot/chord";
 import { type CallerKey, PersonId, SessionId, SignInId } from "./api/v1/shared/ids.ts";
 
 /**
@@ -20,7 +20,7 @@ export const P4Principal = union([
 export type P4Principal = Static<typeof P4Principal>;
 
 /** p4's API: its package and its versions (newest first). */
-export const API = { name: "@earendil-works/p4", versions: ["v1"] } as const;
+export const API = { name: "@smart-bot/p4", versions: ["v1"] } as const;
 
 /**
  * The facet kinds a plugin may have: one file per kind (`server.ts`, `worker.ts`, `web.tsx`), each with its host
@@ -36,14 +36,14 @@ export const API = { name: "@earendil-works/p4", versions: ["v1"] } as const;
  * base change.
  */
 export const KINDS = {
-	server: { platform: "node", hostPackages: ["@earendil-works/p4/v1", "@earendil-works/p4/v1/server"] },
-	worker: { platform: "node", hostPackages: ["@earendil-works/p4/v1", "@earendil-works/p4/v1/worker"] },
+	server: { platform: "node", hostPackages: ["@smart-bot/p4/v1", "@smart-bot/p4/v1/server"] },
+	worker: { platform: "node", hostPackages: ["@smart-bot/p4/v1", "@smart-bot/p4/v1/worker"] },
 	web: {
 		platform: "browser",
 		hostPackages: [
-			"@earendil-works/p4/v1",
-			"@earendil-works/p4/v1/web",
-			"@earendil-works/p4/v1/web/kit",
+			"@smart-bot/p4/v1",
+			"@smart-bot/p4/v1/web",
+			"@smart-bot/p4/v1/web/kit",
 			"react",
 			"react/jsx-runtime",
 			"react-dom",

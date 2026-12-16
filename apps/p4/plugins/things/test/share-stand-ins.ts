@@ -15,8 +15,8 @@ import {
 	type ShareRow,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type StandIn, type StandInShareRow, standInRows } from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1";
+import { type StandIn, type StandInShareRow, standInRows } from "@smart-bot/p4/v1/testing/page";
 
 /**
  * Party `party`'s row named `name`: rung `role`, set at `from` (`null`: here, its own row here), by the place's maker (by

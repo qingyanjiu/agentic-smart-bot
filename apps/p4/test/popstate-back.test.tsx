@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { navigate, type Sheet, usePopup, useSheet } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { navigate, type Sheet, usePopup, useSheet } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { useAddress } from "../src/api/v1/web/route.ts";

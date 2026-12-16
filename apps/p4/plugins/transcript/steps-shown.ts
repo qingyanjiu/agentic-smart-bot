@@ -3,9 +3,9 @@
 // away when it stops, also when a plugin reload unmounts it. A line re-renders only when its look changes; a line
 // outside an area is never marked (it opens no view).
 
-import type { SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { slotOf, useHost } from "@earendil-works/p4/v1/web";
+import type { SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { slotOf, useHost } from "@smart-bot/p4/v1/web";
 import { useEffect, useId, useSyncExternalStore } from "react";
 import { useSessionSide } from "./contract.web.ts";
 import { transcriptWeb } from "./web-plugin.ts";

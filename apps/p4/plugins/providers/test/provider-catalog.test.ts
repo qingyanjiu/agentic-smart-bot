@@ -27,10 +27,10 @@ import {
 	type Provider,
 	type Reference,
 	until,
-} from "@earendil-works/p4/v1";
-import { getBuiltinModelDataGeneratedAt, PI_AI_VERSION } from "@earendil-works/p4/v1/server";
-import { refused, within } from "@earendil-works/p4/v1/testing";
-import { fauxProvider } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { getBuiltinModelDataGeneratedAt, SMART_BOT_AI_VERSION } from "@smart-bot/p4/v1/server";
+import { refused, within } from "@smart-bot/p4/v1/testing";
+import { fauxProvider } from "@smart-bot/p4/v1/worker";
 import { ModelProviderTypes } from "../contract.server.ts";
 import { BUILT_IN_MODEL_PROVIDERS, type ProviderId } from "../contract.ts";
 import {
@@ -162,7 +162,7 @@ describe("the catalog", () => {
 		const [request] = stand.requests;
 		assert.equal(request?.url.pathname, "/api/models/providers/anthropic");
 		assert.equal(request?.url.searchParams.get("types"), "chat,image,classifier");
-		assert.equal(request?.url.searchParams.get("pi-version"), PI_AI_VERSION);
+		assert.equal(request?.url.searchParams.get("pi-version"), SMART_BOT_AI_VERSION);
 		assert.match(String(request?.headers["user-agent"]), /^pi\//u);
 	});
 

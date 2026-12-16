@@ -25,8 +25,8 @@ export const isBunBinary =
 export const isBunRuntime = !!process.versions.bun;
 
 /** Detect the esbuild-bundled Node.js distribution. */
-declare const PI_BUNDLED_NODE: boolean;
-export const isBundledNode = typeof PI_BUNDLED_NODE !== "undefined" && PI_BUNDLED_NODE;
+declare const SMART_BOT_BUNDLED_NODE: boolean;
+export const isBundledNode = typeof SMART_BOT_BUNDLED_NODE !== "undefined" && SMART_BOT_BUNDLED_NODE;
 
 // =============================================================================
 // Install Method Detection
@@ -334,11 +334,11 @@ export function getSelfUpdateCommand(
 }
 
 /**
- * The self-update command configured by the user: `PI_SELF_UPDATE_COMMAND` (whitespace-separated
+ * The self-update command configured by the user: `SMART_BOT_SELF_UPDATE_COMMAND` (whitespace-separated
  * argv, no quoting), else the global `selfUpdateCommand` setting. Overrides install-method detection.
  */
 export function getConfiguredSelfUpdateArgv(setting: string[] | undefined): string[] | undefined {
-	const fromEnv = process.env.PI_SELF_UPDATE_COMMAND?.trim().split(/\s+/).filter(Boolean);
+	const fromEnv = process.env.SMART_BOT_SELF_UPDATE_COMMAND?.trim().split(/\s+/).filter(Boolean);
 	if (fromEnv?.length) return fromEnv;
 	return setting?.length ? setting : undefined;
 }
@@ -415,7 +415,7 @@ export function findNodePackageDir(startDir: string): string {
 
 export function getPackageDir(): string {
 	// Allow override via environment variable (useful for Nix/Guix where store paths tokenize poorly)
-	const envDir = process.env.PI_PACKAGE_DIR;
+	const envDir = process.env.SMART_BOT_PACKAGE_DIR;
 	if (envDir) {
 		return normalizePath(envDir);
 	}
@@ -598,13 +598,13 @@ try {
 }
 
 const piConfigName: string | undefined = pkg.piConfig?.name;
-export const PACKAGE_NAME: string = pkg.name || "@earendil-works/pi-coding-agent";
-export const APP_NAME: string = piConfigName || "pi";
-export const APP_TITLE: string = piConfigName ? APP_NAME : "π";
-export const CONFIG_DIR_NAME: string = pkg.piConfig?.configDir || ".pi";
+export const PACKAGE_NAME: string = pkg.name || "@smart-bot/pi-coding-agent";
+export const APP_NAME: string = piConfigName || "smart-bot";
+export const APP_TITLE: string = piConfigName ? APP_NAME : "smart-bot";
+export const CONFIG_DIR_NAME: string = pkg.piConfig?.configDir || ".smart-bot";
 export const VERSION: string = pkg.version || "0.0.0";
 
-// e.g., PI_CODING_AGENT_DIR or TAU_CODING_AGENT_DIR
+// e.g., SMART_BOT_CODING_AGENT_DIR or TAU_CODING_AGENT_DIR
 export const ENV_AGENT_DIR = `${APP_NAME.toUpperCase()}_CODING_AGENT_DIR`;
 export const ENV_SESSION_DIR = `${APP_NAME.toUpperCase()}_CODING_AGENT_SESSION_DIR`;
 
@@ -613,15 +613,15 @@ export function expandTildePath(path: string): string {
 }
 
 // =============================================================================
-// User Config Paths (~/.pi/agent/*)
+// User Config Paths (~/.smart-bot/agent/*)
 // Read these when needed, never into a module-level constant. main() applies --agent-dir by setting
-// PI_CODING_AGENT_DIR after every module has loaded, so a value cached at load silently keeps ~/.pi/agent with the
+// SMART_BOT_CODING_AGENT_DIR after every module has loaded, so a value cached at load silently keeps ~/.smart-bot/agent with the
 // flag, and pi mixes two profiles (for example credentials from the wrong auth.json). With the variable set before
 // pi starts it works, so tests that only set the variable do not catch it.
 // =============================================================================
 
 /**
- * Get the agent config directory (e.g., ~/.pi/agent/). `--agent-dir` sets PI_CODING_AGENT_DIR at startup, so this
+ * Get the agent config directory (e.g., ~/.smart-bot/agent/). `--agent-dir` sets SMART_BOT_CODING_AGENT_DIR at startup, so this
  * reads both. Do not cache the result at module load (see above).
  */
 export function getAgentDir(): string {
@@ -632,7 +632,7 @@ export function getAgentDir(): string {
 	return getHomeAgentDir();
 }
 
-/** True unless `--agent-dir` or PI_CODING_AGENT_DIR moved the agent config directory away from ~/.pi/agent/ */
+/** True unless `--agent-dir` or SMART_BOT_CODING_AGENT_DIR moved the agent config directory away from ~/.smart-bot/agent/ */
 export function usesDefaultAgentDir(): boolean {
 	return pathsEqual(getAgentDir(), getHomeAgentDir());
 }

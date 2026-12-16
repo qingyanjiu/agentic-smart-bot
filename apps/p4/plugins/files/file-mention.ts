@@ -3,9 +3,9 @@
 // its path absolute with no `.`, `..` or empty names), so the pane's piece is the subject's own, never one the
 // address's normalization moves to another machine or folder.
 
-import { obj, PLACED_PATH_PATTERN, type Static, str } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { defineMentionType } from "@earendil-works/p4/v1/mentions";
+import { obj, PLACED_PATH_PATTERN, type Static, str } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { defineMentionType } from "@smart-bot/p4/v1/mentions";
 import { filesPlugin } from "./plugin.ts";
 
 /**

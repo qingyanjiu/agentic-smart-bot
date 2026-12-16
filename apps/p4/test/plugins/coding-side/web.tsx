@@ -8,15 +8,9 @@
 // controls that open with the focus (`go`, a card's open) are buttons, so a press on one in a pane not focused is that
 // open alone, as for any control inside a pane.
 
-import { defineFacet, type SessionId, type ThingId, Translations } from "@earendil-works/p4/v1";
-import { DescriptionIcon, plugin, type RouteShape } from "@earendil-works/p4/v1/web";
-import {
-	SessionParts,
-	type SidePartProps,
-	sidePart,
-	toolCard,
-	useSessionSide,
-} from "@earendil-works/p4/v1/web/transcript";
+import { defineFacet, type SessionId, type ThingId, Translations } from "@smart-bot/p4/v1";
+import { DescriptionIcon, plugin, type RouteShape } from "@smart-bot/p4/v1/web";
+import { SessionParts, type SidePartProps, sidePart, toolCard, useSessionSide } from "@smart-bot/p4/v1/web/transcript";
 import { useEffect } from "react";
 import { codingSidePlugin } from "./plugin.ts";
 

@@ -1,7 +1,7 @@
-import * as durable from "@earendil-works/pi-durable";
-import * as environment from "@earendil-works/pi-durable/env";
-import * as jsonl from "@earendil-works/pi-durable/storage/jsonl";
-import * as sqlite from "@earendil-works/pi-durable/storage/sqlite";
+import * as durable from "@smart-bot/pi-durable";
+import * as environment from "@smart-bot/pi-durable/env";
+import * as jsonl from "@smart-bot/pi-durable/storage/jsonl";
+import * as sqlite from "@smart-bot/pi-durable/storage/sqlite";
 
 // Keep runtime-neutral public entry points live so the browser smoke build
 // catches accidental imports of Node-only adapters or built-ins.

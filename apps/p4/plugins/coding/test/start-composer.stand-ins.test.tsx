@@ -8,13 +8,13 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/p4/v1";
-import type { ModelChoice } from "@earendil-works/p4/v1/harness";
-import type { MentionPart, MentionTypeName } from "@earendil-works/p4/v1/mentions";
-import { SessionDefaultsKind, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { insertText, type PageStandIns, standIn } from "@earendil-works/p4/v1/testing/page";
-import { dragMentions } from "@earendil-works/p4/v1/web/mentions";
+import { constant, BACKGROUND_CONTEXT as context, sessionOf } from "@smart-bot/p4/v1";
+import type { ModelChoice } from "@smart-bot/p4/v1/harness";
+import type { MentionPart, MentionTypeName } from "@smart-bot/p4/v1/mentions";
+import { SessionDefaultsKind, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { DESKTOP, ids, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { insertText, type PageStandIns, standIn } from "@smart-bot/p4/v1/testing/page";
+import { dragMentions } from "@smart-bot/p4/v1/web/mentions";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { codingStandIns, P3, PI, sessionModels, sessionPlace } from "../../../test/coding-stand-ins.tsx";
 import { type ConversationStandIn, conversationStandIn } from "../../../test/conversation-stand-in.ts";

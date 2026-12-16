@@ -2,8 +2,8 @@
 // Every path p4 stores or compares goes through it first, so two spellings of one folder never meet and equality is
 // `===`; a path is never `.normalize()`d here or anywhere: the machine's spelling is the only one.
 
-import type { Context } from "@earendil-works/chord/context";
-import { type ExecutionEnv, FileError, type Result } from "@earendil-works/pi-durable/env";
+import type { Context } from "@smart-bot/chord/context";
+import { type ExecutionEnv, FileError, type Result } from "@smart-bot/pi-durable/env";
 import { isFullPath } from "./api/v1/shared/full-paths.ts";
 import { type FolderPath, mintedFolder } from "./api/v1/shared/ids.ts";
 

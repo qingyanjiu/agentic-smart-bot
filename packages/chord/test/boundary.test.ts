@@ -10,7 +10,7 @@ const IMPORT_SPECIFIER = /(?:import|export)\s+(?:type\s+)?(?:[^;]*?\sfrom\s*)?["
 describe("package boundary", () => {
 	// The allowed Pi packages are leaves without dependencies: pi-telemetry for Context.telemetry, pi-schema for schemas
 	// (decision "A schema package beneath pi-ai and Chord").
-	const ALLOWED = new Set(["@earendil-works/pi-telemetry", "@earendil-works/pi-schema"]);
+	const ALLOWED = new Set(["@smart-bot/pi-telemetry", "@smart-bot/pi-schema"]);
 
 	test("does not depend on Pi packages other than pi-telemetry and pi-schema, or on files outside Chord", async () => {
 		const manifest = JSON.parse(await readFile(resolve(packageDirectory, "package.json"), "utf8")) as {

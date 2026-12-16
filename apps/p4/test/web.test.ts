@@ -13,8 +13,8 @@ import assert from "node:assert/strict";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@smart-bot/p4/v1/testing";
 import { closeChecked, type HooksWorld, hooksWorld } from "./hooks-world.ts";
 
 describe("component tokens", { skip: BROWSER_SKIP }, () => {
@@ -132,8 +132,8 @@ const KEEP_REPORTS = `window.reports = []; (() => {
 
 /** The owner's single-file plugin overriding the probe's `placed` token, its text suffixed by `name`. */
 function override(name: string): string {
-	return `import { defineFacet } from "@earendil-works/p4/v1";
-import { Components, componentOf, plugin } from "@earendil-works/p4/v1/web";
+	return `import { defineFacet } from "@smart-bot/p4/v1";
+import { Components, componentOf, plugin } from "@smart-bot/p4/v1/web";
 const Placed = plugin("p4-test-base-probe").component<{ readonly label: string }>("placed");
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(Placed, ({ label }) => <p data-placed="${name}">{label} ${name}</p>, { replaces: true })]);

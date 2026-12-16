@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type WorkspaceId } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { ids } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInPlace, StandInThing } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, type WorkspaceId } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { ids } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInPlace, StandInThing } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { CardKind, TagKind } from "../../../test/plugins/chrome-kinds/contract.ts";
 import chromeKinds from "../../../test/plugins/chrome-kinds/web.tsx";
@@ -59,7 +59,7 @@ const absent = (selector: string) => document.querySelector(selector) === null;
 function tree(inTeam: readonly StandInThing[], inPi: readonly StandInThing[], showsThings: boolean): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		things: inPi,
 		children: [{ workspace: TEAM, kind: PLACE, name: "Team", things: inTeam, showsThings }],

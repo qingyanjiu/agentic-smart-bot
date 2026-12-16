@@ -28,7 +28,7 @@ import {
 	type WorkspaceId,
 	type WorkspaceKind,
 	type WorkspaceKindView,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { unlessNotGiven } from "./get-thing.ts";
 
 /** The sentence every make tool's description ends with. */

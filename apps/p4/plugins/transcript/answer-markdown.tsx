@@ -18,7 +18,7 @@ import {
 	useMarkdownBlocks,
 } from "@earendil-works/elanor-markdown/react";
 import { Heading, InlineCode } from "@earendil-works/elanor-react";
-import { useLinkHref } from "@earendil-works/p4/v1/web";
+import { useLinkHref } from "@smart-bot/p4/v1/web";
 import {
 	type ComponentType,
 	cloneElement,

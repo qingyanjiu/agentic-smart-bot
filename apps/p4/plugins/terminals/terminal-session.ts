@@ -2,8 +2,8 @@
 // Each socket starts with a snapshot, which makes the terminal anew. Its size in cells and the page's colours are told
 // to the server. The page's terminal never answers the program: the server's own terminal does.
 
-import type { ConnectionState, Context } from "@earendil-works/p4/v1";
-import type { Action } from "@earendil-works/p4/v1/web";
+import type { ConnectionState, Context } from "@smart-bot/p4/v1";
+import type { Action } from "@smart-bot/p4/v1/web";
 import { AttachSocket } from "./attach-socket.ts";
 import type { Colors, Ghostty, KeyInput, VtTerminal } from "./ghostty.ts";
 import { ghosttyOf } from "./ghostty-module.ts";

@@ -4,8 +4,8 @@
 // namespace it serves is named. `null` clears the filter (everything the main agent has).
 // `subagent` is never counted: every subagent keeps it, so it can always message the main agent and its siblings.
 
-import { CODEMODE_TOOL_NAME, type Extension, namespacesOf } from "@earendil-works/p4/v1/worker";
-import type { RegistrySnapshot } from "@earendil-works/pi-durable";
+import { CODEMODE_TOOL_NAME, type Extension, namespacesOf } from "@smart-bot/p4/v1/worker";
+import type { RegistrySnapshot } from "@smart-bot/pi-durable";
 import type { ToolsAllowlist } from "./contract.ts";
 import { REPLY_TOOL } from "./reply.ts";
 

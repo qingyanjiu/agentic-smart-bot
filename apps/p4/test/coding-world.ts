@@ -11,9 +11,9 @@ import {
 	type SessionId,
 	sessionOf,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -24,7 +24,7 @@ import {
 	type TestThings,
 	thingsStore,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { homeFolder } from "./home-folder.ts";
 import { pathTo } from "./page-tools.ts";
 import { starterOpensWith } from "./starter-coding.ts";

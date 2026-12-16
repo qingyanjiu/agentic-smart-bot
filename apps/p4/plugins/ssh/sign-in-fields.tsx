@@ -15,8 +15,8 @@ import {
 	Text,
 	TextArea,
 } from "@earendil-works/elanor-react";
-import type { Context } from "@earendil-works/p4/v1";
-import { type PlainAccess, useMe, useMessages } from "@earendil-works/p4/v1/web";
+import type { Context } from "@smart-bot/p4/v1";
+import { type PlainAccess, useMe, useMessages } from "@smart-bot/p4/v1/web";
 import type { SignInChoice } from "./contract.ts";
 import { messages } from "./messages.ts";
 import type { SshDraft, TestArgs } from "./own.ts";

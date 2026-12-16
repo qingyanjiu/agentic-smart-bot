@@ -2,9 +2,9 @@
 // A `~side/<part>` part is read back as it is: the frame checks it against the registry. Anything else starting with
 // `~settings`, `~side`, `~thing` or `~c` is malformed: the page replaces it with the main area.
 
-import { checkValue, type ThingId, WorkspaceId } from "@earendil-works/p4/v1";
-import { ConversationKey } from "@earendil-works/p4/v1/harness";
-import type { RouteShape } from "@earendil-works/p4/v1/web";
+import { checkValue, type ThingId, WorkspaceId } from "@smart-bot/p4/v1";
+import { ConversationKey } from "@smart-bot/p4/v1/harness";
+import type { RouteShape } from "@smart-bot/p4/v1/web";
 
 /**
  * What the app's main area shows for its focus: its own screen, the focus's Settings face, the start screen, the Plugins

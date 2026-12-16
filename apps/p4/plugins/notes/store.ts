@@ -20,7 +20,7 @@ import {
 	str,
 	type Tx,
 	uuidv7,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { NotebookId, NoteId, NotesOrder, NoteText } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { notesPlugin } from "./plugin.ts";

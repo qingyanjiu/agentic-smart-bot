@@ -3,7 +3,7 @@
 // target's own view, never the address without `?app=`: there the path's Opens with may name the same app again.
 
 import { Button, EmptyState, Text } from "@earendil-works/elanor-react";
-import type { ViewId } from "@earendil-works/p4/v1";
+import type { ViewId } from "@smart-bot/p4/v1";
 import {
 	Apps,
 	type Destination,
@@ -15,9 +15,9 @@ import {
 	useNames,
 	useNarrowViewport,
 	useRegistry,
-} from "@earendil-works/p4/v1/web";
-import { AppTiles } from "@earendil-works/p4/v1/web/chrome";
-import { useViewOrder, type ViewPick } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { AppTiles } from "@smart-bot/p4/v1/web/chrome";
+import { useViewOrder, type ViewPick } from "@smart-bot/p4/v1/web/kit";
 import { page } from "./page-messages.ts";
 import styles from "./page-parts.module.css";
 

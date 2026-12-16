@@ -6,8 +6,8 @@
  */
 
 import { createInterface } from "node:readline";
-import { type ImageContent, modelsAreEqual } from "@earendil-works/pi-ai";
-import { setCapabilityOverrides, takeProgramResumeToken } from "@earendil-works/pi-tui";
+import { type ImageContent, modelsAreEqual } from "@smart-bot/pi-ai";
+import { setCapabilityOverrides, takeProgramResumeToken } from "@smart-bot/pi-tui";
 import chalk from "chalk";
 import { applyAgentDirArg } from "./cli/agent-dir-arg.ts";
 import { type Args, type Mode, normalizeSessionName, parseArgs, printHelp } from "./cli/args.ts";
@@ -620,9 +620,9 @@ export async function main(cliArgs: string[], options?: MainOptions) {
 	// Commands and startup selectors can load user-authored themes before runtime creation.
 	setThemeJsonValidator(validateThemeJson);
 	const extensionFactories = [...builtInExtensions, ...(options?.extensionFactories ?? [])];
-	const offlineMode = args.includes("--offline") || isTruthyEnvFlag(process.env.PI_OFFLINE);
+	const offlineMode = args.includes("--offline") || isTruthyEnvFlag(process.env.SMART_BOT_OFFLINE);
 	if (offlineMode) {
-		process.env.PI_OFFLINE = "1";
+		process.env.SMART_BOT_OFFLINE = "1";
 	}
 
 	if (await runAuthCommand(args)) {
@@ -1021,9 +1021,9 @@ export async function main(cliArgs: string[], options?: MainOptions) {
 		process.exit(1);
 	}
 
-	const startupBenchmark = isTruthyEnvFlag(process.env.PI_STARTUP_BENCHMARK);
+	const startupBenchmark = isTruthyEnvFlag(process.env.SMART_BOT_STARTUP_BENCHMARK);
 	if (startupBenchmark && appMode !== "interactive") {
-		console.error(chalk.red("Error: PI_STARTUP_BENCHMARK only supports interactive mode"));
+		console.error(chalk.red("Error: SMART_BOT_STARTUP_BENCHMARK only supports interactive mode"));
 		process.exit(1);
 	}
 

@@ -3,7 +3,7 @@
 // position and the rows a view draws, a Back with steps run in the page as the view is drawn (`backTo`), and the page's
 // focus.
 
-import { type Browser, DESKTOP, type OpenedPage, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
+import { type Browser, DESKTOP, type OpenedPage, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
 import { at, chromePage, pathTo } from "./chrome-page.ts";
 
 /** The frame's main area. */

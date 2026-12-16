@@ -5,9 +5,9 @@ plugin directories and single-file plugins found, each facet built into a script
 the app's versioned API) and evaluated on Node, loaded and reloaded per plugin, watched, rolled out, installed from git
 or npm, and tested alone. A Chord app modifies itself (the owner or an agent edits a plugin while it runs), so this is
 core machinery, no dev mode. Node-only (`fs`, esbuild, `vm`); the kernel stays portable and takes facets however they
-were made. esbuild is an optional peer dependency of `@earendil-works/chord`, imported only here. Exported as
-`@earendil-works/chord/plugins`; the plugin runtime alone (no esbuild, no watcher: what a worker evaluates with) as
-`@earendil-works/chord/plugins/runtime`.
+were made. esbuild is an optional peer dependency of `@smart-bot/chord`, imported only here. Exported as
+`@smart-bot/chord/plugins`; the plugin runtime alone (no esbuild, no watcher: what a worker evaluates with) as
+`@smart-bot/chord/plugins/runtime`.
 
 ## For apps (`index.ts`)
 
@@ -78,7 +78,7 @@ await plugins.rollout([plugins.step("server", server), workers.step("workers")],
   package was admitted from. A relative path leaving the root and a package outside those `dependencies` are build
   errors naming the file; a facet file linked elsewhere must be its plugin's. With `api` (slice 12 §1): an API import at
   a version the app does not list, a module the kind's `hostPackages` lack, two versions in one facet, and Chord itself
-  (`@earendil-works/chord`, but `/plugins`) are refused. With `api.files` (`ApiFiles`: the API package's real `dir`,
+  (`@smart-bot/chord`, but `/plugins`) are refused. With `api.files` (`ApiFiles`: the API package's real `dir`,
   its own `modules` below a version, the `conditions` the build resolves with), a subpath of a listed version that is
   none of those modules (`@acme/app/v3/notes`: a plugin's contract the app publishes through an `exports` pattern)
   resolves from `dir` through the package's `exports` as Node resolves them (an exact key, else the most specific
@@ -87,7 +87,7 @@ await plugins.rollout([plugins.step("server", server), workers.step("workers")],
   in `copied` and `inputs`, with the files it imports by relative path, so an edit rebuilds every importer, whichever
   root it lies in; it counts as that version's import, and its own bare imports must be host packages. A plugin's root may lie under a `node_modules` (an app
   installed from npm with its plugins): only the path below the root counts. A single-file plugin imports host packages
-  only (and the API's published files, whose own relative imports are the API's). External: host packages, `@earendil-works/chord/plugins`, the plugin's `chord.external` packages and Node
+  only (and the API's published files, whose own relative imports are the API's). External: host packages, `@smart-bot/chord/plugins`, the plugin's `chord.external` packages and Node
   builtins (Node builds; a browser build refuses both). Browser builds collect CSS into one stylesheet (`css`; a
   `*.module.css` file scoped to its plugin and file: its classes renamed `chord_<hash>_<file>_<class>`, its import
   esbuild's mapping, `composes` and escaped names included, `css-modules.ts`; a stylesheet's `url()` is an asset, an
@@ -102,7 +102,7 @@ await plugins.rollout([plugins.step("server", server), workers.step("workers")],
 - `evaluateFacet(built, { hostPackages, plugin })`: `vm.Script` in this context under a stable filename per (plugin,
   kind, digest), the default export checked to be a facet. Its `require` answers the host packages (a CommonJS package's
   exports as they are, an ESM namespace wrapped once with `__esModule` so default and named imports both work),
-  `@earendil-works/chord/plugins` with `pluginFile` bound to the plugin's directory, its package's `chord.external`
+  `@smart-bot/chord/plugins` with `pluginFile` bound to the plugin's directory, its package's `chord.external`
   packages and Node builtins from its package's directory; anything else throws naming the facet. A computed `require`
   is refused what the build refuses: another API version than the script's (the first one required pins it when the
   build saw none), Chord under an app's API, anything but host packages in a single-file plugin. No module map, no

@@ -9,16 +9,16 @@
 // the lists and the choices together (a plain member such as a choice may not read a list: the writes make the choices
 // too); what they serve is held against what a real server's A serves in `agent-stand-in.test.tsx`.
 
-import { allow, constant, ordered, type SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey, ModelChoice } from "@earendil-works/p4/v1/harness";
+import { allow, constant, ordered, type SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey, ModelChoice } from "@smart-bot/p4/v1/harness";
 import {
 	AgentKind,
 	ConversationChoice,
 	ConversationInfo,
 	ConversationSetting,
 	SubagentRow,
-} from "@earendil-works/p4/v1/sessions";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/sessions";
+import { ids, ROOT_CONVERSATION } from "@smart-bot/p4/v1/testing";
 import {
 	type StandIn,
 	type StandInList,
@@ -27,8 +27,8 @@ import {
 	standIn,
 	standInRows,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import type { EntryId } from "@earendil-works/pi-durable";
+} from "@smart-bot/p4/v1/testing/page";
+import type { EntryId } from "@smart-bot/pi-durable";
 
 /** A's reported conversations in the sessions plugin's order: newest first. */
 const ConversationOrder = ordered(ConversationInfo, {

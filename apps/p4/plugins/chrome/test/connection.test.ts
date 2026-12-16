@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, PHONE } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, PHONE } from "@smart-bot/p4/v1/testing";
 import { chromePage, statusNames } from "./chrome-page.ts";
 
 describe("the connection's chip", { skip: BROWSER_SKIP }, () => {

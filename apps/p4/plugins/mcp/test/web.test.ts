@@ -10,9 +10,9 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { makeThing, Things } from "@earendil-works/p4/v1/server";
-import { BROWSER_SKIP, type PageWorld, PHONE, pageWorld, SHOTS } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { makeThing, Things } from "@smart-bot/p4/v1/server";
+import { BROWSER_SKIP, type PageWorld, PHONE, pageWorld, SHOTS } from "@smart-bot/p4/v1/testing";
 import { LOOKS, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
 import { type McpServerId, McpServerKind, type McpTransport } from "../contract.ts";

@@ -1,9 +1,9 @@
 // The coding plugin's web facet (target §5, §20): the project kind's look and the coding app, a global app.
 // Pi opens with the app from the plugin's starter pass.
 
-import { defineFacet, Pi, Translations } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { defineFacet, Pi, Translations } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	appView,
 	CodeIcon,
@@ -16,7 +16,7 @@ import {
 	pluginTitle,
 	Recommended,
 	workspacePage,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { codingRoute, SETTINGS } from "./app-route.ts";
 import { CodingAppView } from "./coding-app.tsx";
 import { CodingApp, Project, ProjectView } from "./contract.ts";

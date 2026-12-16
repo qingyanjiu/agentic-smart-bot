@@ -10,7 +10,7 @@ import {
 	type P4Principal,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { Caches } from "./caches.ts";
 import type { ChoiceCount } from "./moves.ts";
 import { thingsPlugin } from "./plugin.ts";

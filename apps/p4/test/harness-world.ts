@@ -14,7 +14,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
 import {
 	type ChordStore,
 	type Context,
@@ -37,13 +37,13 @@ import {
 	until,
 	Workspace,
 	type Writable,
-} from "@earendil-works/p4/v1";
-import type { InputAuthor } from "@earendil-works/p4/v1/harness";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
-import { callerKey } from "@earendil-works/p4/v1/server";
-import { AgentKind } from "@earendil-works/p4/v1/sessions";
-import { builtInPlugin, ids, pluginFacet } from "@earendil-works/p4/v1/testing";
-import { fauxProvider, WorkerBusy, WorkerRuntime } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import type { InputAuthor } from "@smart-bot/p4/v1/harness";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
+import { callerKey } from "@smart-bot/p4/v1/server";
+import { AgentKind } from "@smart-bot/p4/v1/sessions";
+import { builtInPlugin, ids, pluginFacet } from "@smart-bot/p4/v1/testing";
+import { fauxProvider, WorkerBusy, WorkerRuntime } from "@smart-bot/p4/v1/worker";
 import {
 	type ExactPart,
 	type HarnessPart,
@@ -57,10 +57,10 @@ import {
 	type SessionObjects,
 	SessionSettings,
 	thingHarness,
-} from "@earendil-works/p4/v1/worker/harness";
-import type { Extension } from "@earendil-works/pi-durable";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
-import type { TelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@smart-bot/p4/v1/worker/harness";
+import type { Extension } from "@smart-bot/pi-durable";
+import { createNodePiImages } from "@smart-bot/pi-durable/images/pi-images/node";
+import type { TelemetryContext } from "@smart-bot/pi-telemetry";
 import { workerRuntime } from "../src/worker.ts";
 import { agentThingOf, type SessionsServer, sessionsServer } from "./sessions-server.ts";
 

@@ -11,8 +11,8 @@ import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { FileError, NodeExecutionEnv } from "@earendil-works/p4/v1/server";
+import { type Context, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { FileError, NodeExecutionEnv } from "@smart-bot/p4/v1/server";
 import type { Where } from "../machine-paths.ts";
 import { coversSkills, foundSkills, skillsWatchTargets } from "../skills-found.ts";
 import type { FoundSkills } from "../skills-list.ts";
@@ -71,15 +71,15 @@ function skippedOf(found: FoundSkills) {
 describe("where skills are found", () => {
 	it("finds project skills first, then the user's, each folder in pi's order", async () => {
 		await put("home/.agents/skills/a/SKILL.md", skill({ description: "user agents" }));
-		await put("home/.pi/p4/skills/b/SKILL.md", skill({ description: "user pi" }));
+		await put("home/.smart-bot/p4/skills/b/SKILL.md", skill({ description: "user pi" }));
 		await put("repo/.agents/skills/c/SKILL.md", skill({ description: "repo agents" }));
 		await put("repo/app/.agents/skills/d/SKILL.md", skill({ description: "working agents" }));
-		await put("repo/app/.pi/skills/e/SKILL.md", skill({ description: "working pi" }));
+		await put("repo/app/.smart-bot/skills/e/SKILL.md", skill({ description: "working pi" }));
 		assert.deepEqual(await listed(), [
-			["e", "project", "repo/app/.pi/skills/e/SKILL.md"],
+			["e", "project", "repo/app/.smart-bot/skills/e/SKILL.md"],
 			["d", "project", "repo/app/.agents/skills/d/SKILL.md"],
 			["c", "project", "repo/.agents/skills/c/SKILL.md"],
-			["b", "user", "home/.pi/p4/skills/b/SKILL.md"],
+			["b", "user", "home/.smart-bot/p4/skills/b/SKILL.md"],
 			["a", "user", "home/.agents/skills/a/SKILL.md"],
 		]);
 	});
@@ -104,16 +104,16 @@ describe("where skills are found", () => {
 	});
 
 	it("reads the .pi skills of the working folder only, not of the folders above it", async () => {
-		await put("repo/.pi/skills/up/SKILL.md", skill({ description: "up" }));
+		await put("repo/.smart-bot/skills/up/SKILL.md", skill({ description: "up" }));
 		assert.deepEqual(await listed(), []);
 	});
 });
 
 describe("what counts as a skill", () => {
 	it("a folder holding a SKILL.md is one skill: nothing below it is looked at", async () => {
-		await put("repo/app/.pi/skills/outer/SKILL.md", skill({ description: "outer" }));
-		await put("repo/app/.pi/skills/outer/inner/SKILL.md", skill({ description: "inner" }));
-		await put("repo/app/.pi/skills/group/deep/SKILL.md", skill({ description: "deep" }));
+		await put("repo/app/.smart-bot/skills/outer/SKILL.md", skill({ description: "outer" }));
+		await put("repo/app/.smart-bot/skills/outer/inner/SKILL.md", skill({ description: "inner" }));
+		await put("repo/app/.smart-bot/skills/group/deep/SKILL.md", skill({ description: "deep" }));
 		assert.deepEqual(
 			(await listed()).map(([name]) => name),
 			["deep", "outer"],
@@ -121,14 +121,14 @@ describe("what counts as a skill", () => {
 	});
 
 	it("skips folders starting with a dot and node_modules", async () => {
-		await put("repo/app/.pi/skills/.hidden/SKILL.md", skill({ description: "hidden" }));
-		await put("repo/app/.pi/skills/node_modules/dep/SKILL.md", skill({ description: "a dependency" }));
+		await put("repo/app/.smart-bot/skills/.hidden/SKILL.md", skill({ description: "hidden" }));
+		await put("repo/app/.smart-bot/skills/node_modules/dep/SKILL.md", skill({ description: "a dependency" }));
 		assert.deepEqual(await listed(), []);
 	});
 
 	it("counts a loose .md file right in a .pi skills folder, and below the top of an .agents one", async () => {
-		await put("repo/app/.pi/skills/top.md", skill({ name: "pi-top", description: "pi top" }));
-		await put("repo/app/.pi/skills/group/below.md", skill({ name: "pi-below", description: "pi below" }));
+		await put("repo/app/.smart-bot/skills/top.md", skill({ name: "pi-top", description: "pi top" }));
+		await put("repo/app/.smart-bot/skills/group/below.md", skill({ name: "pi-below", description: "pi below" }));
 		await put("repo/app/.agents/skills/top.md", skill({ name: "agents-top", description: "agents top" }));
 		await put("repo/app/.agents/skills/group/below.md", skill({ name: "agents-below", description: "agents below" }));
 		assert.deepEqual(
@@ -138,21 +138,21 @@ describe("what counts as a skill", () => {
 	});
 
 	it("names a skill after its folder when its frontmatter gives no name", async () => {
-		await put("repo/app/.pi/skills/review/SKILL.md", skill({ description: "Reviews code." }));
-		assert.deepEqual(await listed(), [["review", "project", "repo/app/.pi/skills/review/SKILL.md"]]);
+		await put("repo/app/.smart-bot/skills/review/SKILL.md", skill({ description: "Reviews code." }));
+		assert.deepEqual(await listed(), [["review", "project", "repo/app/.smart-bot/skills/review/SKILL.md"]]);
 	});
 
 	it("leaves out a SKILL.md without a description, saying so; a loose file without one isn't a skill", async () => {
-		await put("repo/app/.pi/skills/bare/SKILL.md", skill({ name: "bare" }));
-		await put("repo/app/.pi/skills/notes.md", "# Notes\n");
+		await put("repo/app/.smart-bot/skills/bare/SKILL.md", skill({ name: "bare" }));
+		await put("repo/app/.smart-bot/skills/notes.md", "# Notes\n");
 		const found = await foundSkills(where(), context);
 		assert.deepEqual(found.skills, []);
-		assert.deepEqual(skippedOf(found), ["repo/app/.pi/skills/bare/SKILL.md"]);
+		assert.deepEqual(skippedOf(found), ["repo/app/.smart-bot/skills/bare/SKILL.md"]);
 	});
 
 	it("lists a project and a user skill of one name both, the project's first", async () => {
-		const project = await put("repo/app/.pi/skills/commit/SKILL.md", skill({ description: "the project's" }));
-		const user = await put("home/.pi/p4/skills/commit/SKILL.md", skill({ description: "the user's" }));
+		const project = await put("repo/app/.smart-bot/skills/commit/SKILL.md", skill({ description: "the project's" }));
+		const user = await put("home/.smart-bot/p4/skills/commit/SKILL.md", skill({ description: "the user's" }));
 		const found = await foundSkills(where(), context);
 		assert.deepEqual(
 			found.skills.map(({ description, path }) => [description, path]),
@@ -166,7 +166,7 @@ describe("what counts as a skill", () => {
 
 	it("tells which skills the model may not invoke", async () => {
 		await put(
-			"repo/app/.pi/skills/deploy/SKILL.md",
+			"repo/app/.smart-bot/skills/deploy/SKILL.md",
 			"---\ndescription: Deploys.\ndisable-model-invocation: true\n---\n",
 		);
 		const [deploy] = (await foundSkills(where(), context)).skills;
@@ -180,7 +180,7 @@ describe("a machine that can't answer", () => {
 	});
 
 	it("fails the whole look when a folder can't be listed for another reason than its absence", async () => {
-		await put("repo/app/.pi/skills/a/SKILL.md", skill({ description: "a" }));
+		await put("repo/app/.smart-bot/skills/a/SKILL.md", skill({ description: "a" }));
 		await assert.rejects(foundSkills(where("repo/app", new LostEnv({ cwd: "/" })), context), /connection lost/);
 	});
 });
@@ -188,9 +188,9 @@ describe("a machine that can't answer", () => {
 describe("what a watch of the skills must cover", () => {
 	it("a linked skill folder's target, and a link back to a folder holding it isn't followed", async () => {
 		const target = await put("elsewhere/review/SKILL.md", skill({ description: "Reviews." }));
-		await mkdir(join(folder, "repo/app/.pi/skills"), { recursive: true });
-		await symlink(dirname(target), join(folder, "repo/app/.pi/skills/review"));
-		await symlink(join(folder, "repo/app/.pi"), join(folder, "repo/app/.pi/skills/loop"));
+		await mkdir(join(folder, "repo/app/.smart-bot/skills"), { recursive: true });
+		await symlink(dirname(target), join(folder, "repo/app/.smart-bot/skills/review"));
+		await symlink(join(folder, "repo/app/.smart-bot"), join(folder, "repo/app/.smart-bot/skills/loop"));
 		const found = await foundSkills(where(), context);
 		assert.deepEqual(
 			found.skills.map(({ name }) => name),

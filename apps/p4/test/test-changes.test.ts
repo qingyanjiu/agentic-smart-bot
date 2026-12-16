@@ -8,11 +8,11 @@ import { browserSelection, chordSuite, importsOf } from "../scripts/test-changes
 
 /** A small p4: the files' sources by path. */
 const SOURCES: Readonly<Record<string, string>> = {
-	"plugins/notes/test/view.test.ts": 'import { BROWSER_SKIP } from "@earendil-works/p4/v1/testing";',
+	"plugins/notes/test/view.test.ts": 'import { BROWSER_SKIP } from "@smart-bot/p4/v1/testing";',
 	"plugins/things/test/list.test.ts":
-		'import { NotesKind } from "@earendil-works/p4/v1/notes";\nimport { at } from "../../../test/page-tools.ts";',
+		'import { NotesKind } from "@smart-bot/p4/v1/notes";\nimport { at } from "../../../test/page-tools.ts";',
 	"plugins/chrome/test/menu.test.ts": 'import { helper } from "./helper.ts";',
-	"plugins/chrome/test/helper.ts": 'import { Frame } from "@earendil-works/p4/v1/web/layout";',
+	"plugins/chrome/test/helper.ts": 'import { Frame } from "@smart-bot/p4/v1/web/layout";',
 	"plugins/files/test/drop.test.ts": 'import { until } from "../../../test/until.ts";',
 	"test/page-tools.ts":
 		'import { thing } from "../plugins/things/contract.ts";\nimport { x } from "../src/api/v1/index.ts";',

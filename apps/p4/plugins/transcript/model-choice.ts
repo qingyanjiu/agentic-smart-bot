@@ -2,10 +2,10 @@
 // If refused, the previous choice shows again with a notice saying why. The picker never hands over the choice it
 // shows: picked again, it changes nothing.
 
-import type { Context } from "@earendil-works/p4/v1";
-import type { ModelChoice } from "@earendil-works/p4/v1/harness";
-import type { ProviderRows } from "@earendil-works/p4/v1/providers";
-import { useAction, useMessages } from "@earendil-works/p4/v1/web";
+import type { Context } from "@smart-bot/p4/v1";
+import type { ModelChoice } from "@smart-bot/p4/v1/harness";
+import type { ProviderRows } from "@smart-bot/p4/v1/providers";
+import { useAction, useMessages } from "@smart-bot/p4/v1/web";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ComposerProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

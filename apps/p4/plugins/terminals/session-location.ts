@@ -2,11 +2,11 @@
 // When it works nowhere the pane says so up front instead of offering New; a failed lookup is not "nowhere": it
 // says why.
 
-import { idOf, type SessionId } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import type { Location } from "@earendil-works/p4/v1/harness";
-import { AgentKind } from "@earendil-works/p4/v1/sessions";
-import { useThing, useThings } from "@earendil-works/p4/v1/web";
+import { idOf, type SessionId } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import type { Location } from "@smart-bot/p4/v1/harness";
+import { AgentKind } from "@smart-bot/p4/v1/sessions";
+import { useThing, useThings } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 
 /** Where a session works, as far as the pane needs it: not known yet, at a location, nowhere, or the lookup failed. */

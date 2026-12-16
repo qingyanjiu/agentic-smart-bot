@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { contentText } from "@earendil-works/pi-ai";
+import { contentText } from "@smart-bot/pi-ai";
 import { describeEval, StructuredOutputJudge } from "vitest-evals";
 import { createPiDocumentationEvalHarness } from "../src/harness.ts";
 
@@ -25,7 +25,7 @@ function registerScenario(scenario: (typeof SCENARIOS)[number]): void {
 	const harness = createPiDocumentationEvalHarness({
 		output: ({ session, agentDir }) => {
 			const workspace = session.sessionManager.getCwd();
-			const projectPath = join(workspace, ".pi", "prompts", `${TEMPLATE_NAME}.md`);
+			const projectPath = join(workspace, ".smart-bot", "prompts", `${TEMPLATE_NAME}.md`);
 			const userPath = join(agentDir, "prompts", `${TEMPLATE_NAME}.md`);
 			const expectedPath = scenario.scope === "project" ? projectPath : userPath;
 			const otherPath = scenario.scope === "project" ? userPath : projectPath;

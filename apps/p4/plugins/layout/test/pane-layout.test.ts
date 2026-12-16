@@ -19,7 +19,7 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PersonId, type Source, type WorkspaceId } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context, type PersonId, type Source, type WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -29,7 +29,7 @@ import {
 	PHONE,
 	SHOTS,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { TRACK_TRAVERSALS, TRAVERSALS_SETTLED } from "../../../test/held-traversals.ts";
 import {
 	at,

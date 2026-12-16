@@ -1,6 +1,6 @@
 // The ordinary header of a hosted view. Only workspaces and things have settings.
 
-import { GroupIcon, PersonIcon, type Target, useKindIcon, useLocate, useNames } from "@earendil-works/p4/v1/web";
+import { GroupIcon, PersonIcon, type Target, useKindIcon, useLocate, useNames } from "@smart-bot/p4/v1/web";
 import type { ComponentType } from "react";
 import styles from "./coding.module.css";
 import { MainHeader } from "./main-header.tsx";

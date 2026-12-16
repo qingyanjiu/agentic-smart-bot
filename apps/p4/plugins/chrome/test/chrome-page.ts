@@ -6,7 +6,7 @@
 // the chrome's tests share (`holdFrames`, `press`).
 
 import assert from "node:assert/strict";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
 import {
 	type Browser,
 	type OpenedPage,
@@ -14,7 +14,7 @@ import {
 	owner,
 	type StoreWrites,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { at, historyMoves, PAINTED, pathTo, recordHistory } from "../../../test/page-tools.ts";
 import { WITHOUT_APPS } from "../../../test/support.ts";
 import { paging, personOf, type Tree, type Who } from "../../../test/test-app-page.ts";

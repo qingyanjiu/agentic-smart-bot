@@ -6,7 +6,7 @@
 // model's: an archived workspace is no workspace until restored (target §8).
 
 import { DatabaseSync } from "node:sqlite";
-import { type Contract, type PersonId, type SessionId, ticksOf } from "@earendil-works/p4/v1";
+import { type Contract, type PersonId, type SessionId, ticksOf } from "@smart-bot/p4/v1";
 
 /** A caller as the tests name them. */
 export type Caller =

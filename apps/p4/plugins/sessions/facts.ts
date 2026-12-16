@@ -19,8 +19,8 @@ import {
 	type Reference,
 	reportError,
 	SessionId,
-} from "@earendil-works/p4/v1";
-import { setRowFacts, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { setRowFacts, Things } from "@smart-bot/p4/v1/server";
 import { type RunState, type SessionSummary, SessionWorkspace } from "./contract.ts";
 import { pages } from "./pages.ts";
 import { sessionsPlugin } from "./plugin.ts";

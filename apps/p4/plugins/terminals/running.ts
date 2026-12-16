@@ -3,8 +3,8 @@
 // gap is skipped. Bytes that only replay what the machine kept from before the attachment (after a restart or a reload)
 // draw the screen but never make the headless terminal answer the program: those queries were answered long ago.
 
-import { type EpochMs, epochNow, NO_TIME } from "@earendil-works/p4/v1";
-import type { RemoteTerminal } from "@earendil-works/p4/v1/server";
+import { type EpochMs, epochNow, NO_TIME } from "@smart-bot/p4/v1";
+import type { RemoteTerminal } from "@smart-bot/p4/v1/server";
 import type { Colors, Ghostty, VtTerminal } from "./ghostty.ts";
 import { OutputRing } from "./output-ring.ts";
 import type { TerminalScreen } from "./own.ts";

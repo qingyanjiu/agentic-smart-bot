@@ -4,8 +4,8 @@
 // `page-opener.open` on `window` with the workspace's id as `detail`; `data-page-opener` on the document marks it
 // ready.
 
-import { defineFacet, type WorkspaceId } from "@earendil-works/p4/v1";
-import { pageHold, useLinks } from "@earendil-works/p4/v1/web";
+import { defineFacet, type WorkspaceId } from "@smart-bot/p4/v1";
+import { pageHold, useLinks } from "@smart-bot/p4/v1/web";
 import { useEffect } from "react";
 
 export default defineFacet((_host, self) => {

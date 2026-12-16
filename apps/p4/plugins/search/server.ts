@@ -1,9 +1,9 @@
 // Owns the rebuildable SQLite index and purges it as part of permanent session removal.
 
 import { join } from "node:path";
-import { allow, constant, defineFacet, deny, type P4Principal } from "@earendil-works/p4/v1";
-import { ServerRuntime } from "@earendil-works/p4/v1/server";
-import { SessionRemoved } from "@earendil-works/p4/v1/server/sessions";
+import { allow, constant, defineFacet, deny, type P4Principal } from "@smart-bot/p4/v1";
+import { ServerRuntime } from "@smart-bot/p4/v1/server";
+import { SessionRemoved } from "@smart-bot/p4/v1/server/sessions";
 import { SearchDatabase } from "./database.ts";
 import { SearchIndex } from "./own.server.ts";
 import { SearchFeed, SearchHistory } from "./own.ts";

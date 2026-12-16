@@ -1,7 +1,7 @@
 // The home plugin's web facet (target §21, "Home"): the home app and its texts.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { AppsIcon, appView, pluginTitle } from "@earendil-works/p4/v1/web";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { AppsIcon, appView, pluginTitle } from "@smart-bot/p4/v1/web";
 import { HomeApp } from "./contract.ts";
 import { HomeAppView } from "./home-app.tsx";
 import { messages } from "./messages.ts";

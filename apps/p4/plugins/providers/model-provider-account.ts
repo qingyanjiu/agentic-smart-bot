@@ -7,7 +7,7 @@
 // definition for its prompt cache tiers (`ModelProviderPromptCache`: again at each change of the models, at the
 // catalog's rate).
 
-import type { Api, Ctx, FacetHost, JsonValue, Model, P4Principal } from "@earendil-works/p4/v1";
+import type { Api, Ctx, FacetHost, JsonValue, Model, P4Principal } from "@smart-bot/p4/v1";
 import type { ModelCatalog, ModelId, ModelInfo, ProviderId, ProviderTypeId } from "./contract.ts";
 import { modelDefinition } from "./model-definitions.ts";
 import { modelRows } from "./model-rows.ts";

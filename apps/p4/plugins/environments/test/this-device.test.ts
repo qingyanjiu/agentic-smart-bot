@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context, until } from "@smart-bot/p4/v1";
 import {
 	type ExecutionEnv,
 	LocalExecutionEnv,
@@ -25,8 +25,8 @@ import {
 	piEnvDaemons,
 	RemoteExecutionEnv,
 	Things,
-} from "@earendil-works/p4/v1/server";
-import { ids, type KindServer, kindServer, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/server";
+import { ids, type KindServer, kindServer, within } from "@smart-bot/p4/v1/testing";
 import { deviceRuntime } from "../../../test/device-runtime.ts";
 import { closeTerminalScope } from "../../../test/kept-terminals.ts";
 import { eventually } from "../../../test/until.ts";

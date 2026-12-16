@@ -10,7 +10,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { EntriesQuery } from "@earendil-works/p4/v1/sessions";
+import type { EntriesQuery } from "@smart-bot/p4/v1/sessions";
 import { actionOverlap } from "../../../test/action-overlap.ts";
 import { collected } from "../../../test/until.ts";
 import { ConversationModel, ConversationModels, type FeedRef, type Run } from "../conversation-model.ts";

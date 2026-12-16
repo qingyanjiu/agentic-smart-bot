@@ -2,8 +2,8 @@
 // The page CSP's `frame-src blob:` lets it show. A browser without a viewer for PDFs in a page
 // (`navigator.pdfViewerEnabled`: Chrome on Android) fetches nothing and says to download it.
 
-import type { Context } from "@earendil-works/p4/v1";
-import { useMessages } from "@earendil-works/p4/v1/web";
+import type { Context } from "@smart-bot/p4/v1";
+import { useMessages } from "@smart-bot/p4/v1/web";
 import { useEffect } from "react";
 import type { FileViewer, FileViewerProps, ViewedFile } from "./contract.web.ts";
 import styles from "./files.module.css";

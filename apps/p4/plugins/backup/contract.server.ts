@@ -1,10 +1,10 @@
-// The backup plugin's contract for server code (`@earendil-works/p4/v1/server/backup`): what a plugin carries over a
+// The backup plugin's contract for server code (`@smart-bot/p4/v1/server/backup`): what a plugin carries over a
 // restore (`RestoreCarryOvers`, a registry plugins contribute to). A restore replaces the new Pi whole: what its first
 // start set up before "Restore from a backup?" (a provider's login, a machine, the owner's browser sign-in) would be
 // gone after the restart. Each plugin with such a step exports what it set up before the restore is
 // staged, and applies it on top of the restored Pi after the restart (`carry-over.ts`).
 
-import type { Ctx, JsonValue, P4Principal, Schema, Static, TableItem } from "@earendil-works/p4/v1";
+import type { Ctx, JsonValue, P4Principal, Schema, Static, TableItem } from "@smart-bot/p4/v1";
 import { type CARRY_OVER_STAGES, readCarryOverFile } from "./own.server.ts";
 import { backupPlugin } from "./plugin.ts";
 

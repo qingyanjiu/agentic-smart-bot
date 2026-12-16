@@ -23,8 +23,8 @@ import {
 	type Watchable,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../src/things/contract.server.ts";
 import { ShareList } from "../src/things/lists.ts";
 import { NO_PARENT } from "../src/things/tables.ts";

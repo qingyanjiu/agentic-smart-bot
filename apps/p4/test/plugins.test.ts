@@ -6,8 +6,8 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { discoverPlugins } from "@earendil-works/chord/plugins";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/chord/context";
+import { discoverPlugins } from "@smart-bot/chord/plugins";
 import { KINDS } from "../src/app.ts";
 import { PLUGINS } from "../src/install.ts";
 

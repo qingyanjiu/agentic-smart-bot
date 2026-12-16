@@ -11,7 +11,7 @@
 // opened here shows in its group on a wider screen.
 
 import { Chip } from "@earendil-works/elanor-react";
-import { useMessages } from "@earendil-works/p4/v1/web";
+import { useMessages } from "@smart-bot/p4/v1/web";
 import { type PointerEvent as ReactPointerEvent, type RefObject, useEffect, useRef } from "react";
 import type { PaneLayoutProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

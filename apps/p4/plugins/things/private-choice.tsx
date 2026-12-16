@@ -2,7 +2,7 @@
 // A private make is one commit (no row from above ever sees what it made), so the choice is made at the make, never
 // switched after.
 
-import { useMessages } from "@earendil-works/p4/v1/web";
+import { useMessages } from "@smart-bot/p4/v1/web";
 import { page } from "./page-messages.ts";
 import { SwitchRow } from "./rows.tsx";
 

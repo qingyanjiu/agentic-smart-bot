@@ -13,8 +13,8 @@ import {
 	type PersonId,
 	type SignInId,
 	until,
-} from "@earendil-works/p4/v1";
-import { ids, person } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, person } from "@smart-bot/p4/v1/testing";
 import { SignIns } from "../contract.server.ts";
 import { MySignIns } from "../contract.ts";
 import { signInWorld } from "./support.ts";

@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, type EpochMs } from "@earendil-works/p4/v1";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, defineFacet, type EpochMs } from "@smart-bot/p4/v1";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { act, useState } from "react";
 import type { FileEntry } from "../contract.ts";

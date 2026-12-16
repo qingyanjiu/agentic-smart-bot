@@ -15,10 +15,10 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type MachineId, Machines, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { callerKey, OneThing, SessionAccess } from "@earendil-works/p4/v1/server";
-import { BROWSER_SKIP, ids, type PageWorld, pageWorld, ROOT_CONVERSATION, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { type MachineId, Machines, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { callerKey, OneThing, SessionAccess } from "@smart-bot/p4/v1/server";
+import { BROWSER_SKIP, ids, type PageWorld, pageWorld, ROOT_CONVERSATION, within } from "@smart-bot/p4/v1/testing";
 import { homeFolder } from "../../../test/home-folder.ts";
 import { EditBox } from "../../../test/plugins/box-machine/contract.ts";
 import { BY } from "../../../test/things/kind-server.ts";

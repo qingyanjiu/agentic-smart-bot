@@ -3,8 +3,8 @@
 // A thing's renamable title registers the start of its edit in the scope around it while mounted (`title-scope.ts`), so
 // its Settings face's Rename row starts it.
 
-import type { ManagedRow, ThingId, WorkspaceId } from "@earendil-works/p4/v1";
-import { locatedThing, useLocate, useNames, useWorkspace } from "@earendil-works/p4/v1/web";
+import type { ManagedRow, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
+import { locatedThing, useLocate, useNames, useWorkspace } from "@smart-bot/p4/v1/web";
 import { useMemo, useState } from "react";
 import { TitleInPlace } from "./title-in-place.tsx";
 import { useTitleStart } from "./title-scope.ts";

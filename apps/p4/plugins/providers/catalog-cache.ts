@@ -5,8 +5,8 @@
 
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ModelsStore, ModelsStoreEntry, ModelsStoreOperationOptions } from "@earendil-works/p4/v1/server";
-import { uuidv7 } from "@earendil-works/p4/v1/server";
+import type { ModelsStore, ModelsStoreEntry, ModelsStoreOperationOptions } from "@smart-bot/p4/v1/server";
+import { uuidv7 } from "@smart-bot/p4/v1/server";
 import { usableModels } from "./catalog-models.ts";
 
 /** pi-ai's `ModelsStore` over the files in `folder` (see the file's head). */

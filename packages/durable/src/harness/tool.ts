@@ -1,6 +1,6 @@
-import { awaitWithContext, type Context, withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
-import { type Draft, overlap, ownedSlice } from "@earendil-works/chord/delta";
-import { copyJson, type JsonRepresentation, type JsonValue } from "@earendil-works/chord/json";
+import { awaitWithContext, type Context, withAbortSignal, withoutAbortSignal } from "@smart-bot/chord/context";
+import { type Draft, overlap, ownedSlice } from "@smart-bot/chord/delta";
+import { copyJson, type JsonRepresentation, type JsonValue } from "@smart-bot/chord/json";
 import {
 	boundOutput,
 	OutputBuffer,
@@ -8,12 +8,12 @@ import {
 	PROGRESS_BYTES_PER_SECOND,
 	Progress,
 	type ProgressClock,
-} from "@earendil-works/chord/output";
-import type { ImageContent, TextContent, ToolCall, ToolResultMessage } from "@earendil-works/pi-ai";
-import { validateToolArguments } from "@earendil-works/pi-ai/utils/validation";
-import { findToolNamed } from "@earendil-works/pi-codemode/names";
-import { compile, type Validator } from "@earendil-works/pi-schema";
-import { formats } from "@earendil-works/pi-schema/formats";
+} from "@smart-bot/chord/output";
+import type { ImageContent, TextContent, ToolCall, ToolResultMessage } from "@smart-bot/pi-ai";
+import { validateToolArguments } from "@smart-bot/pi-ai/utils/validation";
+import { findToolNamed } from "@smart-bot/pi-codemode/names";
+import { compile, type Validator } from "@smart-bot/pi-schema";
+import { formats } from "@smart-bot/pi-schema/formats";
 import { defineDocFamily } from "../documents.ts";
 import { AssistantEntry, ToolResultEntry } from "../entries.ts";
 import type { ExecutionEnv } from "../env/index.ts";

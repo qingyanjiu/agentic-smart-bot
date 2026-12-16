@@ -11,7 +11,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BROWSER_SKIP, Browser, type Viewport } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, Browser, type Viewport } from "@smart-bot/p4/v1/testing";
 import { type CopiedApp, copyApp } from "../../../test/copied.ts";
 import { askServer } from "../../../test/local-socket.ts";
 import { supervisedPi } from "../../../test/supervised.ts";

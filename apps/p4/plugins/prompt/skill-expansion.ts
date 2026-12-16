@@ -3,15 +3,15 @@
 // switches, so the mention names the skill `@` offered, also one kept from the model's list. Its `SKILL.md` is read
 // through the environment the conversation's tools get there, as the agents.
 
-import type { Context, FacetSelf, NativeWatchable } from "@earendil-works/p4/v1";
-import type { Holding } from "@earendil-works/p4/v1/worker/harness";
+import type { Context, FacetSelf, NativeWatchable } from "@smart-bot/p4/v1";
+import type { Holding } from "@smart-bot/p4/v1/worker/harness";
 import {
 	type Availability,
 	type ExpandAt,
 	type Expanded,
 	mentionExpander,
 	type ToolsAt,
-} from "@earendil-works/p4/v1/worker/mentions";
+} from "@smart-bot/p4/v1/worker/mentions";
 import { SkillsKind } from "./contract.ts";
 import { heldSwitches } from "./held-switches.ts";
 import { offered } from "./offered.ts";

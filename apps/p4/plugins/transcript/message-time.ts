@@ -1,6 +1,6 @@
 // When a message was sent, as every row with a time shows it (Max's Message spec, "When it was sent").
 
-import { useMessages } from "@earendil-works/p4/v1/web";
+import { useMessages } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { messages } from "./messages.ts";
 

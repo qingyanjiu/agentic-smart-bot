@@ -21,9 +21,9 @@ import {
 	type SessionId,
 	until,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { conversationKey } from "@earendil-works/p4/v1/harness";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { conversationKey } from "@smart-bot/p4/v1/harness";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import {
 	createModels,
 	createRegistry,
@@ -34,8 +34,8 @@ import {
 	MemoryStorage,
 	ROOT_CONVERSATION_ID,
 	withChordHost,
-} from "@earendil-works/p4/v1/worker";
-import type { InterfaceHeld, SessionObjects, SessionSettings } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker";
+import type { InterfaceHeld, SessionObjects, SessionSettings } from "@smart-bot/p4/v1/worker/harness";
 import { eventually } from "../../../test/until.ts";
 import { CacheWarming } from "../cache-warming.ts";
 import {

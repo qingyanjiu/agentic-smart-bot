@@ -283,7 +283,7 @@ export interface OAuthAuth {
 	/** Selector label for the OAuth login option, e.g. "Sign in with SuperGrok or X Premium". */
 	loginLabel?: string;
 
-	/** Text shown after a successful sign-in, e.g. "Google AI Ultra plan connected". Default: "Logged in to <provider>". */
+	/** Text shown after a successful sign-in. Default: "Logged in to <provider>". */
 	signedInLabel?: string;
 
 	login(interaction: ProviderAuthInteraction, options?: LoginOptions): Promise<OAuthCredential>;

@@ -1,6 +1,6 @@
-import type { Context } from "@earendil-works/chord/context";
-import { characterEnd } from "@earendil-works/chord/output";
-import { lit, num, obj, opt, type Static, str, union } from "@earendil-works/pi-schema";
+import type { Context } from "@smart-bot/chord/context";
+import { characterEnd } from "@smart-bot/chord/output";
+import { lit, num, obj, opt, type Static, str, union } from "@smart-bot/pi-schema";
 import {
 	type BinaryReader,
 	type FileInfo,

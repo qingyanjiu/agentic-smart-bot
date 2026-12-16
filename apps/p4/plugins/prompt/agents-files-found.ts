@@ -6,8 +6,8 @@
 // holding only a byte-order mark are listed here, left out of the prompt. Only an absence means "no file": any other
 // failure fails the whole look, so a machine that can't answer never shows as one with fewer files.
 
-import type { Context } from "@earendil-works/p4/v1";
-import type { ExecutionEnv } from "@earendil-works/p4/v1/server";
+import type { Context } from "@smart-bot/p4/v1";
+import type { ExecutionEnv } from "@smart-bot/p4/v1/server";
 import type { AgentsFileSource, FoundFile } from "./agents-files-list.ts";
 import { answered, fromRoot, present } from "./machine-paths.ts";
 import { GLOBAL_FOLDER, NAMES, type WatchTarget } from "./project-context.ts";

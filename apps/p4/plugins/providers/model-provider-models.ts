@@ -24,16 +24,16 @@ import {
 	type InterfaceRef,
 	isChordError,
 	type P4Principal,
-	PI_WORKSPACE,
 	type RefState,
+	SMART_BOT_WORKSPACE,
 	sortedSplices,
 	str,
 	ThingPlace,
 	untilAborted,
 	type Watchable,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { ServerRuntime, thingAs } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { ServerRuntime, thingAs } from "@smart-bot/p4/v1/server";
 import { type ModelInfo, type ModelProviderInfo, ModelProviderV4, ModelsRefreshedAt, ProviderId } from "./contract.ts";
 import { ModelRows } from "./model-rows.ts";
 import { ModelProviderModels } from "./own.ts";
@@ -63,7 +63,7 @@ export function serveModelProviderModels(host: FacetHost<P4Principal>): void {
 			const held = Promise.withResolvers<Watchable<T>>();
 			// The server sees every thing wherever it is linked: no workspace narrows its hold.
 			const root = runtime.value.host.root(async (ctx) => {
-				held.resolve(read(await asProvider({ workspace: PI_WORKSPACE, thing: provider }, ctx)));
+				held.resolve(read(await asProvider({ workspace: SMART_BOT_WORKSPACE, thing: provider }, ctx)));
 				await untilAborted(lifetime);
 			}, lifetime);
 			root.catch((error: unknown) => held.reject(error));

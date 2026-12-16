@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, ids, PHONE } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInPlace } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, ids, PHONE } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInPlace } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { sheetOf } from "./share-page.ts";
 import { shareRow } from "./share-stand-ins.ts";
@@ -25,7 +25,7 @@ const kim = { kind: "person", person: ids.person("kim") } as const;
 /** Pi > Team, where Anna (an Admin, no owner) holds Share; its people: Anna, the owner and Leo from Pi. */
 const TREE: StandInPlace = {
 	workspace: PI,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [
 		{

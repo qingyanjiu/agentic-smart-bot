@@ -1,8 +1,8 @@
 // The backup plugin on the server: its store and the doors to it (the backup thing and its remotes), and target types.
 // A restore carries what the new Pi's first start set up over on top of the restored Pi (`carry-over.ts`).
 
-import { allow, constant, defineFacet, deny } from "@earendil-works/p4/v1";
-import { callerOfPrincipal, givesTo, thingServer } from "@earendil-works/p4/v1/server";
+import { allow, constant, defineFacet, deny } from "@smart-bot/p4/v1";
+import { callerOfPrincipal, givesTo, thingServer } from "@smart-bot/p4/v1/server";
 import { serveCarryOvers } from "./carry-over.ts";
 import { CatchUp, serveCatchUp } from "./catch-up.ts";
 import { serveCommands } from "./commands.ts";

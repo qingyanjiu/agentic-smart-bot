@@ -21,11 +21,11 @@
 // is listed by the server while it shows (`folders.ts`), and the machine's home is `Files`' followed `home`.
 
 import { Text } from "@earendil-works/elanor-react";
-import { parentPath, pathBelow, type SessionId, type WorkspaceId, withAbortSignal } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { useAction, useMessages, useNarrowViewport } from "@earendil-works/p4/v1/web";
-import { type SidePartProps, useSessionSide } from "@earendil-works/p4/v1/web/transcript";
+import { parentPath, pathBelow, type SessionId, type WorkspaceId, withAbortSignal } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { useAction, useMessages, useNarrowViewport } from "@smart-bot/p4/v1/web";
+import { type SidePartProps, useSessionSide } from "@smart-bot/p4/v1/web/transcript";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { Failure, HeldPart, Spot } from "./answer.tsx";
 import type { FileEntry, HomeRead } from "./contract.ts";

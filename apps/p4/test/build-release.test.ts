@@ -10,8 +10,8 @@ import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { describe, it } from "node:test";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { buildBase, WEB_PREFIX } from "@earendil-works/chord/surfaces";
+import { BACKGROUND_CONTEXT } from "@smart-bot/chord/context";
+import { buildBase, WEB_PREFIX } from "@smart-bot/chord/surfaces";
 import { build } from "esbuild";
 import {
 	buildRelease,
@@ -161,30 +161,30 @@ describe("the build's guards", () => {
 	});
 
 	it("refuse a dependency pinned to another version than the workspace's, which the bundle inlines", () => {
-		const manifest = { version: "0.0.1", dependencies: { "@earendil-works/chord": "1.5.2", esbuild: "0.28.2" } };
-		checkVersions(manifest, { "@earendil-works/chord": "1.5.2" });
+		const manifest = { version: "0.0.1", dependencies: { "@smart-bot/chord": "1.5.2", esbuild: "0.28.2" } };
+		checkVersions(manifest, { "@smart-bot/chord": "1.5.2" });
 		assert.throws(
-			() => checkVersions(manifest, { "@earendil-works/chord": "1.5.3" }),
-			/@earendil-works\/chord is pinned to 1\.5\.2, the workspace has 1\.5\.3$/,
+			() => checkVersions(manifest, { "@smart-bot/chord": "1.5.3" }),
+			/@smart-bot\/chord is pinned to 1\.5\.2, the workspace has 1\.5\.3$/,
 		);
 	});
 
 	it("refuse a dependency p4 pins to another version than a workspace package it depends on", () => {
 		const manifest = {
 			version: "0.0.1",
-			dependencies: { "@earendil-works/pi-codemode": "1.7.0", "quickjs-wasi": "3.6.2" },
+			dependencies: { "@smart-bot/pi-codemode": "1.7.0", "quickjs-wasi": "3.6.2" },
 		};
-		const codemode = { name: "@earendil-works/pi-codemode", dependencies: { "quickjs-wasi": "3.6.2" } };
+		const codemode = { name: "@smart-bot/pi-codemode", dependencies: { "quickjs-wasi": "3.6.2" } };
 		checkSharedPins(manifest, [codemode]);
 		assert.throws(
 			() => checkSharedPins(manifest, [{ ...codemode, dependencies: { "quickjs-wasi": "3.6.3" } }]),
-			/quickjs-wasi is pinned to 3\.6\.2, @earendil-works\/pi-codemode depends on 3\.6\.3$/,
+			/quickjs-wasi is pinned to 3\.6\.2, @smart-bot\/pi-codemode depends on 3\.6\.3$/,
 		);
 	});
 
 	it("check only workspace packages: a registry dependency is installed as pinned, whatever the root holds", () => {
-		const manifest = { version: "0.0.1", dependencies: { "@earendil-works/chord": "1.5.2", react: "19.3.0" } };
-		checkVersions(manifest, { "@earendil-works/chord": "1.5.2" });
+		const manifest = { version: "0.0.1", dependencies: { "@smart-bot/chord": "1.5.2", react: "19.3.0" } };
+		checkVersions(manifest, { "@smart-bot/chord": "1.5.2" });
 	});
 });
 
@@ -227,7 +227,7 @@ describe("the API's compile", () => {
 				.join("\n"),
 		) as { compilerOptions: { paths: Record<string, string[]> } };
 		const exported = Object.entries(manifest.exports).map(([path, target]) => [
-			`@earendil-works/p4${path.slice(1)}`,
+			`@smart-bot/p4${path.slice(1)}`,
 			[target.source],
 		]);
 		assert.deepEqual(config.compilerOptions.paths, Object.fromEntries(exported));

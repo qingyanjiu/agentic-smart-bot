@@ -15,7 +15,7 @@ import type {
 	ThingId,
 	ViewId,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type Held,
 	type Hold,
@@ -24,7 +24,7 @@ import {
 	useHeld,
 	useRegistry,
 	type ViewRoute,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { type ComponentType, createElement, useCallback } from "react";
 import { NO_READ } from "../api/v1/web/access.ts";
 import { useNamedHeld } from "../api/v1/web/held.ts";
@@ -378,7 +378,7 @@ export function useThing<K extends AnyKind, const R extends Read<K["contract"]> 
 }
 
 /**
- * Workspace `workspace` (`PI_WORKSPACE`: Pi, resolved on the server, so a reader's tree starts without naming its id;
+ * Workspace `workspace` (`SMART_BOT_WORKSPACE`: Pi, resolved on the server, so a reader's tree starts without naming its id;
  * none: nothing held, loading): the page's one reference (`useHeld`) while it is mounted (anyone present there is let
  * in; inert on a path to where they are present), its hold following what `read` names (`children`).
  */

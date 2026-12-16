@@ -44,12 +44,12 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
-import { Gives, ServerRuntime, type Subtree, serveSelections, WorkerRunners } from "@earendil-works/p4/v1/server";
-import { AgentKind } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
+import { Gives, ServerRuntime, type Subtree, serveSelections, WorkerRunners } from "@smart-bot/p4/v1/server";
+import { AgentKind } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { sessionChoices } from "../plugins/sessions/references.ts";
 import sessionsFacet from "../plugins/sessions/server.ts";
 import { AgentStore } from "../plugins/sessions/store.ts";

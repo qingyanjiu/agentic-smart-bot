@@ -22,15 +22,15 @@ import {
 	type ThingKind,
 	untilAborted,
 	viewer,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type Requirement,
 	thingServer,
 	type WorkspaceMade,
 	type WorkspaceThing,
 	workspaceServer,
-} from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { catalogOf } from "../../src/things/makes.ts";
 
 const testNames = plugin("test");

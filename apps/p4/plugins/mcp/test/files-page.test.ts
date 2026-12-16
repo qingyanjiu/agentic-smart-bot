@@ -17,17 +17,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-	BACKGROUND_CONTEXT as context,
-	type KindName,
-	sessionOf,
-	until,
-	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing, ServerRuntime } from "@earendil-works/p4/v1/server";
-import { SessionStart, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type KindName, sessionOf, until, type WorkspaceId } from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing, ServerRuntime } from "@smart-bot/p4/v1/server";
+import { SessionStart, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -40,7 +34,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { address } from "../../../test/coding-area.ts";
 import { press } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";
@@ -83,8 +77,8 @@ async function filesWorld(
 	homeBefore = process.env.HOME;
 	// This device resolves `~` with the home of the process (the worker inherits it).
 	process.env.HOME = home;
-	await mkdir(join(home, ".pi/p4"), { recursive: true });
-	await writeFile(join(home, ".pi/p4/mcp.json"), JSON.stringify({ mcpServers: servers }));
+	await mkdir(join(home, ".smart-bot/p4"), { recursive: true });
+	await writeFile(join(home, ".smart-bot/p4/mcp.json"), JSON.stringify({ mcpServers: servers }));
 	const work = join(folder, "work");
 	await mkdir(work, { recursive: true });
 	const made = { path: [] as WorkspaceId[] };
@@ -243,8 +237,8 @@ describe("the MCP files seen from a session", { skip: BROWSER_SKIP }, () => {
 	it("says the project's file is there but unread while its switch is off", async () => {
 		const w = await filesWorld(DESKTOP, { fake: fake() });
 		try {
-			await mkdir(join(w.work, ".pi"));
-			await writeFile(join(w.work, ".pi/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
+			await mkdir(join(w.work, ".smart-bot"));
+			await writeFile(join(w.work, ".smart-bot/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
 			await openFromSettings(w, 2);
 			await shows(w, '[data-mcp-file-off="project"]');
 			assert.match(

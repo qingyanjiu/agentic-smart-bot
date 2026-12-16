@@ -17,7 +17,7 @@ import {
 	useNarrowViewport,
 	usePopup,
 	useSheet,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import type { ReactElement, ReactNode } from "react";
 import styles from "./account-menu.module.css";
 import { CompactTip } from "./compact-tip.tsx";

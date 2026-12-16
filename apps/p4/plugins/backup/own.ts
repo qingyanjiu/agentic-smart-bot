@@ -20,7 +20,7 @@ import {
 	str,
 	union,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { BackupId, BackupState, BackupStatus, BackupTargetId } from "./contract.ts";
 import { backupPlugin } from "./plugin.ts";
 

@@ -5,10 +5,10 @@ import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { it } from "node:test";
-import { awaitWithContext, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { conversationKey } from "@earendil-works/p4/v1/harness";
-import { TEST_MODEL_PROVIDER, type TestHarness, testHarness, testServer } from "@earendil-works/p4/v1/testing";
-import { type EntryId, StoreStorage } from "@earendil-works/p4/v1/worker";
+import { awaitWithContext, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { conversationKey } from "@smart-bot/p4/v1/harness";
+import { TEST_MODEL_PROVIDER, type TestHarness, testHarness, testServer } from "@smart-bot/p4/v1/testing";
+import { type EntryId, StoreStorage } from "@smart-bot/p4/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { SearchIndex } from "../own.server.ts";
 

@@ -7,10 +7,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, deny, ordered } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@earendil-works/p4/v1/testing/page";
-import { PageView, usePageView } from "@earendil-works/p4/v1/web";
+import { allow, constant, BACKGROUND_CONTEXT as context, deny, ordered } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@smart-bot/p4/v1/testing/page";
+import { PageView, usePageView } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import pickerPage from "../../../test/plugins/providers-picker/web.tsx";
 import { ListedProvider, type ModelId, ModelInfo, type ProviderId, SessionModels } from "../contract.ts";
@@ -75,7 +75,7 @@ describe("the model hooks on stand-ins", () => {
 	it("answer a workspace's rows once complete, one hold per provider for the page; a denied session's undefined", async () => {
 		page = await pageStandIns(
 			{
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				builtIns: ["things", "mentions", "transcript", "preferences", "providers"],
 				facets: [{ name: "providers-picker", facet: pickerPage }],
 				address: "/?app=p4-providers-picker.home",

@@ -17,9 +17,9 @@ import {
 	type Host,
 	type HostError,
 	memoryLinkPair,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { createPluginRuntime, type PluginRuntime, type PluginScript } from "@earendil-works/chord/plugins/runtime";
+} from "@smart-bot/chord";
+import type { Context } from "@smart-bot/chord/context";
+import { createPluginRuntime, type PluginRuntime, type PluginScript } from "@smart-bot/chord/plugins/runtime";
 import {
 	BACKGROUND_CONTEXT,
 	type P4Principal,
@@ -32,17 +32,17 @@ import {
 	until,
 	uuidv7,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { conversationKey, type Location } from "@earendil-works/p4/v1/harness";
-import type { ProviderId } from "@earendil-works/p4/v1/providers";
-import { callerKey, makeWorkspace, ServerRuntime, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { conversationKey, type Location } from "@smart-bot/p4/v1/harness";
+import type { ProviderId } from "@smart-bot/p4/v1/providers";
+import { callerKey, makeWorkspace, ServerRuntime, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	fauxProvider,
 	type Message,
 	ROOT_CONVERSATION_ID,
 	type SettledSubmissionRecord,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import {
 	type HeldThing,
 	HeldThings,
@@ -52,10 +52,10 @@ import {
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@earendil-works/p4/v1/worker/harness";
-import type { FauxResponseStep } from "@earendil-works/pi-ai";
-import { ProviderDoc } from "@earendil-works/pi-durable";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
+} from "@smart-bot/p4/v1/worker/harness";
+import type { FauxResponseStep } from "@smart-bot/pi-ai";
+import { ProviderDoc } from "@smart-bot/pi-durable";
+import { createNodePiImages } from "@smart-bot/pi-durable/images/pi-images/node";
 import harnessWorker from "../../../../plugins/harness/worker.ts";
 import { serveHolding } from "../../../../plugins/sessions/holding.ts";
 import { serveSettings } from "../../../../plugins/sessions/settings.ts";

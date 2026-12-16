@@ -7,7 +7,7 @@
 
 import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { type SshTarget as PiEnvTarget, sshArguments } from "@earendil-works/p4/v1/server";
+import { type SshTarget as PiEnvTarget, sshArguments } from "@smart-bot/p4/v1/server";
 import type { AskpassEnv } from "./askpass.ts";
 
 /**

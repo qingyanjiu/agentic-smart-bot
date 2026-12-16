@@ -16,8 +16,8 @@ import {
 	type LoopLink,
 	type SocketEvents,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
-import type { Action } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import type { Action } from "@smart-bot/p4/v1/web";
 import {
 	ACK_BATCH,
 	ACK_DELAY_MS,

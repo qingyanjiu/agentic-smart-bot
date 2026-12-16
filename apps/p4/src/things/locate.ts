@@ -24,7 +24,7 @@ import {
 	ThingId,
 	union,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { OpensWith } from "./contract.ts";
 import { GroupInfo } from "./group.ts";
 import { ManagedRow, ShareRow } from "./lists.ts";

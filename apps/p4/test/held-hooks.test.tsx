@@ -15,7 +15,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { HostProvider } from "@earendil-works/chord/react";
+import { HostProvider } from "@smart-bot/chord/react";
 import {
 	allow,
 	constant,
@@ -35,17 +35,11 @@ import {
 	Translations,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Note, type NoteId, NotesKind } from "@earendil-works/p4/v1/notes";
-import { ids } from "@earendil-works/p4/v1/testing";
-import {
-	type PageStandIns,
-	pageStandIns,
-	standIn,
-	standInRows,
-	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { type Hold, useHeld, useHeldEach, useMessages, useThing } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { Note, type NoteId, NotesKind } from "@smart-bot/p4/v1/notes";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn, standInRows, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { type Hold, useHeld, useHeldEach, useMessages, useThing } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { memo, StrictMode, Suspense, startTransition, useEffect, useLayoutEffect, useState } from "react";
 import { flushSync } from "react-dom";
@@ -115,7 +109,7 @@ describe("a hold as a component reads it", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					things: [{ thing: notebook, kind: NotesKind.name, name: "Plans", ticks: ["read", "write"] }],
 				},
@@ -485,7 +479,7 @@ describe("a held list whose first run fails", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					things: [{ thing: notebook, kind: NotesKind.name, name: "Plans", ticks: ["read", "write"] }],
 				},
@@ -630,7 +624,7 @@ describe("a list of holds", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [{ workspace: place, kind: ids.kind("pi.coding.project"), name: "A" }],
 				},
@@ -667,7 +661,7 @@ describe("a list of holds that changes", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: many.map((workspace) => ({ workspace, kind: ids.kind("pi.coding.project"), name: workspace })),
 				},
@@ -788,7 +782,7 @@ describe("a list of holds that changes", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: many.map((workspace) => ({
 						workspace,
@@ -844,7 +838,7 @@ describe("a reader moved under another host", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [{ workspace: place, kind: ids.kind("pi.coding.project"), name }],
 				},
@@ -919,7 +913,7 @@ describe("a reader's answer across its watch made anew, two readers of one read 
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [{ workspace: place, kind: ids.kind("pi.coding.project"), name: "Team" }],
 				},
@@ -1067,7 +1061,7 @@ describe("a mounted reader's updates React abandons", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: TRIED.map((workspace) => ({
 						workspace,

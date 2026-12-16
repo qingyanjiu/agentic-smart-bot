@@ -14,11 +14,11 @@ import {
 	type Reference,
 	until,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { openTerminal } from "@earendil-works/p4/v1/server";
-import { MachineConnections } from "@earendil-works/p4/v1/server/environments";
-import { ids, person, refused, thingsStore, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { openTerminal } from "@smart-bot/p4/v1/server";
+import { MachineConnections } from "@smart-bot/p4/v1/server/environments";
+import { ids, person, refused, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { daemonConnection } from "../../../test/kept-terminals.ts";
 import { BY, type Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

@@ -31,9 +31,9 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Gives, NEW_AGENTS, type Subtree, serveThingReferences, workspaceServer } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { Gives, NEW_AGENTS, type Subtree, serveThingReferences, workspaceServer } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { MovePreview, MoveReport } from "../../src/things/moves.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

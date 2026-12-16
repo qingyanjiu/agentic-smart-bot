@@ -1,9 +1,9 @@
 // The base's page facet: the registries every page has, and the listener that follows a plain click on a link to an
 // address of the page's own in place.
 
-import { type ConnectionState, contribute, defineFacet } from "@earendil-works/p4/v1";
-import { Components, LinkBase, PageConnection } from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+import { type ConnectionState, contribute, defineFacet } from "@smart-bot/p4/v1";
+import { Components, LinkBase, PageConnection } from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import { followLinks } from "../api/v1/web/links.ts";
 import { composedComponents } from "./components.ts";
 

@@ -10,8 +10,8 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { isChordError } from "@earendil-works/p4/v1";
-import { sshArguments } from "@earendil-works/pi-env";
+import { isChordError } from "@smart-bot/p4/v1";
+import { sshArguments } from "@smart-bot/pi-env";
 import { writeRoute } from "../route.ts";
 
 let dir: string;

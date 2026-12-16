@@ -16,7 +16,7 @@ import {
 	query,
 	str,
 	unknown,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { Preferences } from "./contract.server.ts";
 import { messages } from "./messages.ts";
 import { preferencesPlugin } from "./plugin.ts";

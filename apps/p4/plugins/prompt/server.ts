@@ -1,8 +1,8 @@
 // The prompt plugin on the server: its kinds over their stores, and the lists of what a location gives.
 // The things layer admits every caller. The plugin's one AGENTS.md files thing in Pi is fixed; nearer ones can go.
 
-import { defineFacet } from "@earendil-works/p4/v1";
-import { NodeExecutionEnv, thingServer } from "@earendil-works/p4/v1/server";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { NodeExecutionEnv, thingServer } from "@smart-bot/p4/v1/server";
 import { serveAgentsFilesList } from "./agents-files-object.ts";
 import { AgentsFilesStore, serveAgentsFilesStore } from "./agents-files-store.ts";
 import { AgentsFilesKind, InstructionsKind } from "./contract.ts";

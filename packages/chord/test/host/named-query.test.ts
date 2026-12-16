@@ -5,7 +5,7 @@
 // named queries, made on first use (slice 15 §5); a facade re-exposing them (decision "A facade re-exposes a
 // reference's named queries"): its member check, reads, moves across restarts, and memory.
 
-import type { TelemetryContext } from "@earendil-works/pi-telemetry";
+import type { TelemetryContext } from "@smart-bot/pi-telemetry";
 import { describe, expect, it } from "vitest";
 import { BACKGROUND_CONTEXT as context } from "../../src/context/index.ts";
 import {

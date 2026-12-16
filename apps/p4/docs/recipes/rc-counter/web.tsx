@@ -1,8 +1,8 @@
 // The counter on the page: the kind's title and icon, its one view (the count, and +1 for those who may count), its
 // texts.
 import { Button, Stack, Text } from "@earendil-works/elanor-react";
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { AddIcon, ErrorLine, type ThingViewProps, thingPage, useAction, useMessages } from "@earendil-works/p4/v1/web";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { AddIcon, ErrorLine, type ThingViewProps, thingPage, useAction, useMessages } from "@smart-bot/p4/v1/web";
 import { CounterKind, CounterView } from "./contract.ts";
 import { messages } from "./messages.ts";
 

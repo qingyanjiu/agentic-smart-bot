@@ -4,10 +4,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, defineFacet, Translations } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandIn } from "@earendil-works/p4/v1/testing/page";
-import { useMe } from "@earendil-works/p4/v1/web";
+import { allow, constant, BACKGROUND_CONTEXT as context, defineFacet, Translations } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn } from "@smart-bot/p4/v1/testing/page";
+import { useMe } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { VaultRecovery } from "../contract.ts";
 import { messages } from "../messages.ts";

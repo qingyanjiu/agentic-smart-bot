@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
-import { ids, refused, thingsStore } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
+import { ids, refused, thingsStore } from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { TerminalTools } from "../own.ts";

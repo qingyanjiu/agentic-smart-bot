@@ -1,6 +1,6 @@
 // The gauge plugin on the page: the interface group's heading (the owner's), the manual meter registered.
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { BuildIcon, interfaceHeading, thingPage } from "@earendil-works/p4/v1/web";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { BuildIcon, interfaceHeading, thingPage } from "@smart-bot/p4/v1/web";
 import { ManualMeter, MeterV1 } from "./contract.ts";
 import { messages } from "./messages.ts";
 

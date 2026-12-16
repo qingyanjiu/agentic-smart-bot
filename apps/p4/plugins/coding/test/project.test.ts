@@ -17,10 +17,10 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	builtInPlugin,
 	ids,
@@ -30,7 +30,7 @@ import {
 	refused,
 	testModelProvider,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { type SessionsServer, sessionsServer, withMachines, withModels } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { Project } from "../contract.ts";

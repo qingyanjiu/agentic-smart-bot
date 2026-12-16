@@ -13,9 +13,9 @@ import {
 	type P4Principal,
 	type PluginFacet,
 	plugin,
-} from "@earendil-works/p4/v1";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { within } from "@smart-bot/p4/v1/testing";
 import { FauxModelProvider } from "../../../test/faux-model-provider.ts";
 import { DEFAULT_PROMPT_CACHE, type ModelCatalog, type ModelInfo } from "../contract.ts";
 import { messages } from "../messages.ts";

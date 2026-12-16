@@ -14,15 +14,9 @@
 // listener, a host) outlives it.
 
 import { inspect } from "node:util";
-import {
-	createHost,
-	followActiveLanguage,
-	type HostError,
-	memoryLinkPair,
-	translationsFacet,
-} from "@earendil-works/chord";
-import { HostProvider } from "@earendil-works/chord/react";
 import { MarkdownEnginesProvider } from "@earendil-works/elanor-markdown/react";
+import { createHost, followActiveLanguage, type HostError, memoryLinkPair, translationsFacet } from "@smart-bot/chord";
+import { HostProvider } from "@smart-bot/chord/react";
 import {
 	type AnyKind,
 	type ArchivedRow,
@@ -44,9 +38,9 @@ import {
 	type ViewId,
 	type WorkspaceId,
 	type WorkspaceKind,
-} from "@earendil-works/p4/v1";
-import { Components, useRegistry } from "@earendil-works/p4/v1/web";
-import { type ComponentEntry, PageHolds } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1";
+import { Components, useRegistry } from "@smart-bot/p4/v1/web";
+import { type ComponentEntry, PageHolds } from "@smart-bot/p4/v1/web/kit";
 import { type BoundFunctions, getQueriesForElement, type queries } from "@testing-library/dom";
 import { type UserEvent, userEvent } from "@testing-library/user-event";
 import type { JSDOM } from "jsdom";

@@ -8,11 +8,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, standIn, standInValue } from "@earendil-works/p4/v1/testing/page";
-import { useThing } from "@earendil-works/p4/v1/web";
+import { allow, constant, BACKGROUND_CONTEXT as context, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { DESKTOP, ids, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, standIn, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { useThing } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { TemplatesKind } from "../contract.ts";
 import { HOME_FOLDER } from "../listed-location.ts";
@@ -28,9 +28,9 @@ const templates = ids.thing("templates", TemplatesKind);
 const NO_ROUTE = { value: undefined, inner: [], go: () => {}, replace: () => {} };
 
 /** The templates' files: the working folder's review, the user's commit and their review of the same name. */
-const REVIEW = `${WORK}/.pi/prompts/review.md`;
-const COMMIT = "/home/anna/.pi/p4/prompts/commit.md";
-const TAKEN = "/home/anna/.pi/p4/prompts/review.md";
+const REVIEW = `${WORK}/.smart-bot/prompts/review.md`;
+const COMMIT = "/home/anna/.smart-bot/p4/prompts/commit.md";
+const TAKEN = "/home/anna/.smart-bot/p4/prompts/review.md";
 
 /** The user's templates, found at every location. */
 const USERS: FoundTemplates["templates"] = [

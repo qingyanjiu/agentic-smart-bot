@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineSummary, type EpochMs, obj, plugin, str } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, defineSummary, type EpochMs, obj, plugin, str } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { LineInfos } from "../../src/things/line-infos.ts";
 import { collected } from "../until.ts";
 import { probe, probeKinds } from "./world-probe.ts";

@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import type { ImageReference } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
+import type { ImageReference } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { actionOverlap } from "../../../test/action-overlap.ts";
 import { PictureUrls } from "../picture-urls.ts";
 

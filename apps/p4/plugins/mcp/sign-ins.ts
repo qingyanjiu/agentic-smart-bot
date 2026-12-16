@@ -18,10 +18,10 @@ import {
 	PluginName,
 	reportError,
 	str,
-} from "@earendil-works/p4/v1";
-import { AttemptId } from "@earendil-works/p4/v1/auth";
-import { saveSignInCredential } from "@earendil-works/p4/v1/server/auth";
-import { Secrets } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1";
+import { AttemptId } from "@smart-bot/p4/v1/auth";
+import { saveSignInCredential } from "@smart-bot/p4/v1/server/auth";
+import { Secrets } from "@smart-bot/p4/v1/server/secrets";
 import { McpSignInSources } from "./contract.server.ts";
 import { McpServerId, McpTransport } from "./contract.ts";
 import type { McpCredential } from "./credential.ts";

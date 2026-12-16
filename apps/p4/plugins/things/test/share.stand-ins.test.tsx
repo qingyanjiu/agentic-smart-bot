@@ -15,17 +15,17 @@ import {
 	type PiPersonRow,
 	type ShareRow,
 	sessionOf,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { DESKTOP, ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { DESKTOP, ids } from "@smart-bot/p4/v1/testing";
 import type {
 	PageStandIns,
 	PageStandInsOptions,
 	StandInAnswers,
 	StandInPlace,
 	StandInShareRow,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { sheetOf } from "./share-page.ts";
 import { shareRow } from "./share-stand-ins.ts";
@@ -73,7 +73,7 @@ afterEach(async () => {
 function tree(people: readonly StandInShareRow[], more: Partial<StandInPlace> = {}): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		children: [
 			{

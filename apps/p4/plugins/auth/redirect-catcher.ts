@@ -3,7 +3,7 @@
 // `loopback` on a loopback page with a port, `any` there or on https, `exact` never (it is the flow's own). Otherwise
 // it answers undefined and the flow listens itself.
 
-import type { AuthRedirect, AuthRedirectAccepts, AuthRedirectRequest } from "@earendil-works/p4/v1";
+import type { AuthRedirect, AuthRedirectAccepts, AuthRedirectRequest } from "@smart-bot/p4/v1";
 import { isLoopback } from "./browser-return.ts";
 import { OAUTH_CALLBACK_PATH, type OAuthReturnHandler } from "./contract.server.ts";
 

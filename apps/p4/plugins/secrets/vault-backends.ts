@@ -11,8 +11,8 @@ import {
 	selectBinding,
 	type TableItem,
 	type ThingId,
-} from "@earendil-works/p4/v1";
-import { ThingInterfaces, ThingKinds, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { ThingInterfaces, ThingKinds, Things } from "@smart-bot/p4/v1/server";
 import { FileVaultKind, VaultV1 } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { secretsPlugin } from "./plugin.ts";

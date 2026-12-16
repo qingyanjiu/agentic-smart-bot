@@ -19,7 +19,7 @@
 // (`ROLE_PLACES_GRANTS`, a thing's and a None row too), the subtree lines read with one role read each
 // (`ROLE_PLACES_LINES`), the path elements built (`ROLE_PLACES_PATHS`).
 
-import type { Context, FollowObserver, KindName, WorkspaceId, WorkspacePath } from "@earendil-works/p4/v1";
+import type { Context, FollowObserver, KindName, WorkspaceId, WorkspacePath } from "@smart-bot/p4/v1";
 import type { Who } from "./access-rules.ts";
 import type { WorkspaceLine } from "./caches.ts";
 import type { ListReads } from "./list-rows.ts";

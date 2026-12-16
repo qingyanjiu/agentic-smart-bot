@@ -22,7 +22,7 @@ import {
 	type SelectionRowKey,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type Hold,
 	PageConnection,
@@ -33,7 +33,7 @@ import {
 	useHost,
 	useRegistry,
 	useScreenId,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useEffect, useMemo, useState } from "react";
 import { answerCache } from "../api/v1/web/answer-cache.ts";
 import { LOADING, UNAVAILABLE } from "../api/v1/web/held.ts";

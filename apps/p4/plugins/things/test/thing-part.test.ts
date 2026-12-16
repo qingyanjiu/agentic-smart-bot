@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { NotesKind, NotesView } from "@earendil-works/p4/v1/notes";
-import { BROWSER_SKIP, ids, pageWorld } from "@earendil-works/p4/v1/testing";
-import type { ThingPart } from "@earendil-works/p4/v1/web";
+import { NotesKind, NotesView } from "@smart-bot/p4/v1/notes";
+import { BROWSER_SKIP, ids, pageWorld } from "@smart-bot/p4/v1/testing";
+import type { ThingPart } from "@smart-bot/p4/v1/web";
 import type { ComponentProps } from "react";
 
 /** The lists probe (`ThingPart` and `KindMake` on its page). */

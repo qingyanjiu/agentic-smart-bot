@@ -2,7 +2,7 @@
 // It keeps the last ordinary screen, a session's focused tab or subagent included, across moves within Settings: Close
 // returns there; Back still undoes one move at a time.
 
-import type { WorkspaceId } from "@earendil-works/p4/v1";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	homePath,
 	redirect,
@@ -11,8 +11,8 @@ import {
 	type Target,
 	useLinks,
 	type ViewRoute,
-} from "@earendil-works/p4/v1/web";
-import type { ViewPick } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import type { ViewPick } from "@smart-bot/p4/v1/web/kit";
 import { createContext, useCallback, useLayoutEffect, useRef } from "react";
 import { type CodingRoute, codingRoute, MAIN } from "./app-route.ts";
 import { CodingApp } from "./contract.ts";

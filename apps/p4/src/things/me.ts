@@ -1,7 +1,7 @@
 // Who the caller is (`Me`, target §18's `useMe`): a person with their name and owner flag now, read live from the
 // things store, or a session's agent as itself. Data only: every host imports it.
 
-import { bool, lit, obj, PersonId, Server, SessionId, type Static, str, union } from "@earendil-works/p4/v1";
+import { bool, lit, obj, PersonId, Server, SessionId, type Static, str, union } from "@smart-bot/p4/v1";
 import { thingsPlugin } from "./plugin.ts";
 
 /** The caller: a person (id, name now, whether they are an owner), or a session's agent. */

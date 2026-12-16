@@ -4,10 +4,10 @@
 // message of this session is agent output, drawn as Markdown as an answer's.
 
 import { IconButton, Menu, Message } from "@earendil-works/elanor-react";
-import { type EpochMs, epochOf } from "@earendil-works/p4/v1";
-import type { SentMention } from "@earendil-works/p4/v1/harness";
-import type { MentionWhere } from "@earendil-works/p4/v1/mentions";
-import { type EntryRecord, useNarrowViewport, usePopup } from "@earendil-works/p4/v1/web";
+import { type EpochMs, epochOf } from "@smart-bot/p4/v1";
+import type { SentMention } from "@smart-bot/p4/v1/harness";
+import type { MentionWhere } from "@smart-bot/p4/v1/mentions";
+import { type EntryRecord, useNarrowViewport, usePopup } from "@smart-bot/p4/v1/web";
 import { Fragment, type ReactNode, use, useMemo } from "react";
 import { AnswerMarkdown } from "../answer-markdown.tsx";
 import { imagesOf, saidOf, textOf } from "../content.ts";

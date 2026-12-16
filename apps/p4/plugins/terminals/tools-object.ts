@@ -22,8 +22,8 @@ import {
 	type P4Principal,
 	type SessionId,
 	type Watchable,
-} from "@earendil-works/p4/v1";
-import { givesTo, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { givesTo, Things } from "@smart-bot/p4/v1/server";
 import { liveHost, RunningTerminalsRegistry, type TerminalHost } from "./host.ts";
 import { tmuxKey } from "./keys.ts";
 import { sessionLocations, worksOn } from "./locations.ts";

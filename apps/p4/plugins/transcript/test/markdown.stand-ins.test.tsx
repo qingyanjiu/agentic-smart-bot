@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { BASE_EVENT, LINK_BASE } from "../../../test/plugins/framing-host/link-base.ts";
 import framingHost from "../../../test/plugins/framing-host/web.tsx";

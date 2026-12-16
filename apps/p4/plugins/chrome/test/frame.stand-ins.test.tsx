@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { A, C, chromeStandIns, PI, Root } from "./chrome-stand-ins.tsx";
 
@@ -59,7 +59,7 @@ describe("the frame on stand-ins", () => {
 		page = await pageStandIns(
 			{
 				as: { person: ids.person("anna"), name: "anna" },
-				tree: { workspace: PI, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: PI, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				builtIns: ["chrome", "things", "layout", "preferences"],
 				address: "/",
 			},

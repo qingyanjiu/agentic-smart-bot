@@ -2,9 +2,9 @@
 // that parks twice, then another one opens the same storage and drives the script to its end. The result, the nested
 // calls, and the effects that completed must be the same whatever the cut; a stored wait starts no VM on open.
 
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { DocumentId, Seq, StorageWrite, SubmissionId, TaskRecord } from "@earendil-works/pi-durable";
-import { type Harness, type TaskId, ToolTask, type ToolTaskInput } from "@earendil-works/pi-durable";
+import type { JsonValue } from "@smart-bot/chord/json";
+import type { DocumentId, Seq, StorageWrite, SubmissionId, TaskRecord } from "@smart-bot/pi-durable";
+import { type Harness, type TaskId, ToolTask, type ToolTaskInput } from "@smart-bot/pi-durable";
 import { describe, expect, it } from "vitest";
 import type { SessionImpl } from "../src/session/session.ts";
 import {

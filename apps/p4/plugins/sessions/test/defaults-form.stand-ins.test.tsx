@@ -4,19 +4,13 @@
 
 import assert from "node:assert/strict";
 import { afterEach, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, ordered } from "@earendil-works/p4/v1";
-import { MachineRow, Machines } from "@earendil-works/p4/v1/environments";
-import { ListedProvider, ModelProviderV2, SessionModels } from "@earendil-works/p4/v1/providers";
-import { ids } from "@earendil-works/p4/v1/testing";
-import {
-	type PageStandIns,
-	pageStandIns,
-	type StandIn,
-	standIn,
-	standInRows,
-} from "@earendil-works/p4/v1/testing/page";
-import { componentOf, useThing } from "@earendil-works/p4/v1/web";
-import { ModelPicker, type ModelPickerProps } from "@earendil-works/p4/v1/web/providers";
+import { allow, constant, BACKGROUND_CONTEXT as context, ordered } from "@smart-bot/p4/v1";
+import { MachineRow, Machines } from "@smart-bot/p4/v1/environments";
+import { ListedProvider, ModelProviderV2, SessionModels } from "@smart-bot/p4/v1/providers";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn, standIn, standInRows } from "@smart-bot/p4/v1/testing/page";
+import { componentOf, useThing } from "@smart-bot/p4/v1/web";
+import { ModelPicker, type ModelPickerProps } from "@smart-bot/p4/v1/web/providers";
 import { waitFor } from "@testing-library/dom";
 import { FIRST_DEFAULTS, SessionDefaultsKind } from "../contract.ts";
 import { DEFAULTS, DefaultsSettings } from "../defaults-form.tsx";
@@ -106,7 +100,7 @@ it("takes a second model picked while the first one's write is out: both go, in 
 			builtIns: ["things"],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [{ thing, kind: SessionDefaultsKind.name, name: "Defaults", ticks: ["edit", "read"] }],
 			},

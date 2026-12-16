@@ -18,10 +18,10 @@ import type {
 	ThingId,
 	ViewId,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { CodingToolsKind } from "@earendil-works/p4/v1/tools";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { CodingToolsKind } from "@smart-bot/p4/v1/tools";
 import {
 	type Destination,
 	type InterfaceHeading,
@@ -31,7 +31,7 @@ import {
 	type RegisteredApps,
 	type Target,
 	type WholeHold,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import type { ComponentType } from "react";
 import type { CodingRailRow, CodingRailSection, RailAction, RailRow } from "../contract.web.ts";
 import { messages } from "../messages.ts";
@@ -375,7 +375,7 @@ export function level(
 ): FixtureLevel {
 	return {
 		path,
-		kind: workspace === RAIL.pi ? ("pi.things.pi" as KindName) : KINDS.project,
+		kind: workspace === RAIL.pi ? ("pi.things.smart-bot" as KindName) : KINDS.project,
 		name: workspace,
 		opensWith: null,
 		present: true,

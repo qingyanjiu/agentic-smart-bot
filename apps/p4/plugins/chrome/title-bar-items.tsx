@@ -5,8 +5,8 @@
 // pane never puts anything into the bar.
 
 import { Heading } from "@earendil-works/elanor-react";
-import { createPortal } from "@earendil-works/p4/v1/web";
-import { useHostedView } from "@earendil-works/p4/v1/web/kit";
+import { createPortal } from "@smart-bot/p4/v1/web";
+import { useHostedView } from "@smart-bot/p4/v1/web/kit";
 import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 import styles from "./title-bar.module.css";
 import { useTitleBar } from "./title-bar.tsx";

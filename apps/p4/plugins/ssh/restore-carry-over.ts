@@ -30,11 +30,11 @@ import {
 	str,
 	type ThingId,
 	union,
-} from "@earendil-works/p4/v1";
-import { Gives, makeThing, Things } from "@earendil-works/p4/v1/server";
-import { RestoreCarryOvers, restoreCarryOver } from "@earendil-works/p4/v1/server/backup";
-import { reconnectMachine } from "@earendil-works/p4/v1/server/environments";
-import { Secrets, valueUnavailable, withSecret } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1";
+import { Gives, makeThing, Things } from "@smart-bot/p4/v1/server";
+import { RestoreCarryOvers, restoreCarryOver } from "@smart-bot/p4/v1/server/backup";
+import { reconnectMachine } from "@smart-bot/p4/v1/server/environments";
+import { Secrets, valueUnavailable, withSecret } from "@smart-bot/p4/v1/server/secrets";
 import { CARRIED_KEY_BYTES, CARRIED_PHRASE_BYTES, type CarriedSignIn, SshAccess, sameAddress } from "./access.ts";
 import { SshAddress, SshHost, SshHostId, SshHostKeys } from "./contract.ts";
 import { sshPlugin } from "./plugin.ts";

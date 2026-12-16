@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
 import {
 	createModels,
 	createRegistry,
@@ -15,8 +15,8 @@ import {
 	Harness,
 	LiveDoc,
 	MemoryStorage,
-} from "@earendil-works/p4/v1/worker";
-import type { InterfaceHeld } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker";
+import type { InterfaceHeld } from "@smart-bot/p4/v1/worker/harness";
 import { CacheWarming } from "../cache-warming.ts";
 import type { ModelProviderV4, ProviderId } from "../contract.ts";
 import { heldProvider } from "../held-provider.ts";

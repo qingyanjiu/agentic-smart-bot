@@ -21,9 +21,9 @@ import {
 	Server,
 	sqliteBackend,
 	str,
-} from "@earendil-works/p4/v1";
-import { callerKey, openNodeSqliteDatabase } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { callerKey, openNodeSqliteDatabase } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { AgentKind } from "../contract.ts";
 import { sessionsPlugin } from "../plugin.ts";
 import { Agents, AgentsV1, NO_MACHINE, NO_PROVIDER } from "../tables.ts";

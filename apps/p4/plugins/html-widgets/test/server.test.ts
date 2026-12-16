@@ -12,15 +12,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-	type Ctx,
-	BACKGROUND_CONTEXT as context,
-	type P4Principal,
-	type Reference,
-	until,
-} from "@earendil-works/p4/v1";
-import { makeThing, ThingKinds, Things } from "@earendil-works/p4/v1/server";
-import { ids, type KindServer, kindServer, refused, within } from "@earendil-works/p4/v1/testing";
+import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal, type Reference, until } from "@smart-bot/p4/v1";
+import { makeThing, ThingKinds, Things } from "@smart-bot/p4/v1/server";
+import { ids, type KindServer, kindServer, refused, within } from "@smart-bot/p4/v1/testing";
 import { kindHooks } from "../../../test/things/kind-hooks.ts";
 import { eventually } from "../../../test/until.ts";
 import { ERRORS_MAX, WIDGET_BYTES_MAX, WidgetFrame, type WidgetId, WidgetKind } from "../contract.ts";

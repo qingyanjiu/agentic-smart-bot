@@ -3,7 +3,7 @@
 // navigates, the new page taking the sheet's entry.
 
 import { Text } from "@earendil-works/elanor-react";
-import type { PluginsStatus } from "@earendil-works/p4/v1/control";
+import type { PluginsStatus } from "@smart-bot/p4/v1/control";
 import {
 	type Action,
 	Apps,
@@ -23,8 +23,8 @@ import {
 	useMessages,
 	useMessageText,
 	useRegistry,
-} from "@earendil-works/p4/v1/web";
-import type { PageShown } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import type { PageShown } from "@smart-bot/p4/v1/web/kit";
 import { ConnectionStatus } from "./connection.tsx";
 import { messages } from "./messages.ts";
 import styles from "./page-sheets.module.css";

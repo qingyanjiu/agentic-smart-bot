@@ -5,8 +5,8 @@ import {
 	type Models,
 	normalizeContext,
 	uuidv7,
-} from "@earendil-works/pi-ai";
-import { builtinModels } from "@earendil-works/pi-ai/providers/all";
+} from "@smart-bot/pi-ai";
+import { builtinModels } from "@smart-bot/pi-ai/providers/all";
 import {
 	AssistantEntry,
 	createRegistry,
@@ -16,16 +16,16 @@ import {
 	Harness,
 	hook,
 	MemoryStorage,
-} from "@earendil-works/pi-durable";
-import { obj, str } from "@earendil-works/pi-schema";
+} from "@smart-bot/pi-durable";
+import { obj, str } from "@smart-bot/pi-schema";
 import { describe, expect, it } from "vitest";
 import { streamSimple as streamSimpleAnthropic } from "../../ai/src/api/anthropic-messages.ts";
 import { resolveApiKey } from "../../ai/test/oauth.ts";
 import { context } from "./session-support.ts";
 
-// A live, paid call: only when asked (PI_LIVE_E2E=1), never because credentials happen to be in ~/.pi/agent/auth.json
+// A live, paid call: only when asked (SMART_BOT_LIVE_E2E=1), never because credentials happen to be in ~/.smart-bot/agent/auth.json
 // (ERNDL-1412).
-const anthropicToken = process.env.PI_LIVE_E2E === "1" ? await resolveApiKey("anthropic") : undefined;
+const anthropicToken = process.env.SMART_BOT_LIVE_E2E === "1" ? await resolveApiKey("anthropic") : undefined;
 
 /** Sets both mid-conversation compat flags, so tool changes use Anthropic's native additions when allowed. */
 const MODEL = { provider: "anthropic", modelId: "claude-sonnet-5-5" } as const;
@@ -131,7 +131,7 @@ async function cacheReadAfterToolChange(token: string, legacyOrder: boolean): Pr
 }
 
 describe("Durable system message order e2e", () => {
-	// Live regression coverage for #10542; runs with PI_LIVE_E2E=1 and Anthropic credentials in ~/.pi/agent/auth.json.
+	// Live regression coverage for #10542; runs with SMART_BOT_LIVE_E2E=1 and Anthropic credentials in ~/.smart-bot/agent/auth.json.
 	it.skipIf(!anthropicToken)(
 		"keeps the prompt cache across a tool change only when the system message leads",
 		{ retry: 1, timeout: 180_000 },

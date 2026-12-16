@@ -4,7 +4,7 @@
 // - Browser files: all of them when the range changes the base (`src/`, which holds `/v1*` and its testing helpers),
 //   Chord, Durable, p4's shared test code (`test/` but its test files, `test/plugins/`) or p4's dependencies (its
 //   `package.json`, the lockfile); else the browser files of each plugin the range changes, its own (`plugins/<p>/test/`)
-//   and every one that imports that plugin's code (through relative imports or `@earendil-works/p4/v1/<p>`, followed
+//   and every one that imports that plugin's code (through relative imports or `@smart-bot/p4/v1/<p>`, followed
 //   through the files they import), and a browser file the range changes itself.
 // - Chord's suite: when the range changes `packages/chord`, a workspace package Chord depends on (its `package.json`'s
 //   dependencies, peer and dev dependencies, followed through theirs), or the lockfile.
@@ -92,7 +92,7 @@ function pluginOf(file: string): string | undefined {
 
 /**
  * Every file of p4's plugins and shared test code `file` imports, followed through theirs: relative imports, and p4's
- * plugin contracts by their package name (`@earendil-works/p4/v1/<p>`, `/v1/server/<p>`, `/v1/worker/<p>`,
+ * plugin contracts by their package name (`@smart-bot/p4/v1/<p>`, `/v1/server/<p>`, `/v1/worker/<p>`,
  * `/v1/web/<p>`). The base (`src/`, the `/v1…` entry points) is not followed: a change there runs every browser file
  * anyway. `direct` keeps each file's own imports across calls.
  */
@@ -133,13 +133,13 @@ const CONTRACTS: Readonly<Record<string, string>> = {
 	web: "contract.web.ts",
 };
 
-/** The base's own entry points under `@earendil-works/p4/v1/`, which are no plugin's. */
+/** The base's own entry points under `@smart-bot/p4/v1/`, which are no plugin's. */
 const BASE_ENTRIES = new Set(["server", "worker", "web", "web/kit", "testing", "testing/page"]);
 
 /** `specifier` imported by `from` (both of apps/p4) as a path of apps/p4, or undefined when it is no file of p4's. */
 function resolveImport(from: string, specifier: string): string | undefined {
 	if (specifier.startsWith(".")) return relative(P4, resolve(P4, dirname(from), specifier));
-	const subpath = /^@earendil-works\/p4\/v1\/(.+)$/.exec(specifier)?.[1];
+	const subpath = /^@smart-bot\/p4\/v1\/(.+)$/.exec(specifier)?.[1];
 	if (subpath === undefined || BASE_ENTRIES.has(subpath)) return undefined;
 	const [first, second] = subpath.split("/");
 	return second === undefined ? `plugins/${first}/${CONTRACTS[""]}` : `plugins/${second}/${CONTRACTS[first]}`;
@@ -151,10 +151,7 @@ function resolveImport(from: string, specifier: string): string | undefined {
  */
 export function chordSuite(changed: readonly string[]): { readonly run: boolean; readonly why: string } {
 	const folders = workspaceFolders();
-	const watched = [
-		"packages/chord/",
-		...dependencyFolders("@earendil-works/chord", folders).map((folder) => `${folder}/`),
-	];
+	const watched = ["packages/chord/", ...dependencyFolders("@smart-bot/chord", folders).map((folder) => `${folder}/`)];
 	const hit = changed.find(
 		(file) => file === "package-lock.json" || watched.some((folder) => file.startsWith(folder)),
 	);

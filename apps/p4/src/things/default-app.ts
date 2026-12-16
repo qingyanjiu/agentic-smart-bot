@@ -2,7 +2,7 @@
 // One row in the things store (`pi.things.home`). A stored id no app has now is skipped by the page host. Data only:
 // every host imports it.
 
-import { method, nul, obj, Server, union, ViewId } from "@earendil-works/p4/v1";
+import { method, nul, obj, Server, union, ViewId } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { thingsPlugin } from "./plugin.ts";
 

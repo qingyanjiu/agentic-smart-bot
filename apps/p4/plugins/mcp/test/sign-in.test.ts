@@ -25,13 +25,13 @@ import {
 	until,
 	withCancel,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import type { Attempt, AttemptId } from "@earendil-works/p4/v1/auth";
-import { FileVaultKind } from "@earendil-works/p4/v1/secrets";
-import { OneThing, ServerRuntime, ThingRecords } from "@earendil-works/p4/v1/server";
-import { CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { Secrets, withSecret } from "@earendil-works/p4/v1/server/secrets";
-import { builtInPlugin, ids, type KindServer, kindServer, pluginFacet, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import type { Attempt, AttemptId } from "@smart-bot/p4/v1/auth";
+import { FileVaultKind } from "@smart-bot/p4/v1/secrets";
+import { OneThing, ServerRuntime, ThingRecords } from "@smart-bot/p4/v1/server";
+import { CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
+import { builtInPlugin, ids, type KindServer, kindServer, pluginFacet, within } from "@smart-bot/p4/v1/testing";
 import type { Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { type McpServerId, McpServerKind, type McpStatus, type McpTransport } from "../contract.ts";

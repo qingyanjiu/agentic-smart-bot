@@ -1,10 +1,10 @@
 // The people lists of the person and group pages (target §10): their rows' secondary lines, read once per list.
 // A managing workspace off the reader's paths is left unnamed and fixed words say so, also while its name loads.
 
-import type { PluginName } from "@earendil-works/p4/v1";
-import { compareNames, type ManagedBy, type Named, type Source } from "@earendil-works/p4/v1";
-import { useMessages, useMessageText, useRegistry } from "@earendil-works/p4/v1/web";
-import { PluginTitles } from "@earendil-works/p4/v1/web/kit";
+import type { PluginName } from "@smart-bot/p4/v1";
+import { compareNames, type ManagedBy, type Named, type Source } from "@smart-bot/p4/v1";
+import { useMessages, useMessageText, useRegistry } from "@smart-bot/p4/v1/web";
+import { PluginTitles } from "@smart-bot/p4/v1/web/kit";
 import { useMemo } from "react";
 import { page } from "./page-messages.ts";
 

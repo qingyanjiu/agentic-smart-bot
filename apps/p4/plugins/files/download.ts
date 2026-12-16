@@ -21,9 +21,9 @@ import {
 	type Reference,
 	type TableItem,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
-import { Http, type HttpRequest, type HttpResponse, Things } from "@earendil-works/p4/v1/server";
-import { MachineConnections, type MachineKeep } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import { Http, type HttpRequest, type HttpResponse, Things } from "@smart-bot/p4/v1/server";
+import { MachineConnections, type MachineKeep } from "@smart-bot/p4/v1/server/environments";
 import { type FileType, FileTypes } from "./contract.ts";
 import { isPage, typeIn } from "./file-type.ts";
 import { DOWNLOAD_PATH, PAGE_PATH } from "./own.ts";

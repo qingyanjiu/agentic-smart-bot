@@ -1,9 +1,9 @@
 // The Code Mode tools for finding and reading earlier material in the calling conversation.
 
-import { arr, bool, described, obj, oneOf, opt, str } from "@earendil-works/p4/v1";
-import { conversationKey } from "@earendil-works/p4/v1/harness";
-import { type ConversationId, chord, defineExtension, type EntryId, type Tx } from "@earendil-works/p4/v1/worker";
-import { defineTool } from "@earendil-works/p4/v1/worker/harness";
+import { arr, bool, described, obj, oneOf, opt, str } from "@smart-bot/p4/v1";
+import { conversationKey } from "@smart-bot/p4/v1/harness";
+import { type ConversationId, chord, defineExtension, type EntryId, type Tx } from "@smart-bot/p4/v1/worker";
+import { defineTool } from "@smart-bot/p4/v1/worker/harness";
 import { excerptAuthor, excerptPage, HistoryExcerpt, linePrefix } from "./history-excerpts.ts";
 import { ReadParameters, rangeCursor, readEntries } from "./history-read.ts";
 import { HistoryEntryId, HistoryHitFields, HistorySearchFields, SearchHistory } from "./own.ts";

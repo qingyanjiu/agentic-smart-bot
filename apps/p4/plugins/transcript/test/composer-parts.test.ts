@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { RegistryConflict } from "@earendil-works/p4/v1";
+import type { RegistryConflict } from "@smart-bot/p4/v1";
 import { composerParts } from "../composer-parts.ts";
 import type { ComposerPart } from "../contract.web.ts";
 

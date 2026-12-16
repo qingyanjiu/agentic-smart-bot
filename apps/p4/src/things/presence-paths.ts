@@ -4,14 +4,7 @@
 // again inside every commit that can change it, before the views settle: what a view and an admission read is the
 // commit's.
 
-import type {
-	Context,
-	FollowAttachment,
-	FollowObserver,
-	PersonId,
-	SessionId,
-	WorkspaceId,
-} from "@earendil-works/p4/v1";
+import type { Context, FollowAttachment, FollowObserver, PersonId, SessionId, WorkspaceId } from "@smart-bot/p4/v1";
 import { type AccessRules, partyKeysOf, type Who } from "./access-rules.ts";
 import type { Caches } from "./caches.ts";
 import { asThing, partyKey } from "./contract.ts";

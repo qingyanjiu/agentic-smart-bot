@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { compile } from "@earendil-works/pi-schema";
+import { compile } from "@smart-bot/pi-schema";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { schemaFingerprint } from "../../src/contracts/fingerprint.ts";
 import { hostKind } from "../../src/contracts/host-kind.ts";
@@ -215,7 +215,7 @@ describe("method", () => {
 
 describe("the types of a contract's members", () => {
 	// A package that exports a contract emits its declaration, which holds the contract's inferred type. A type in it
-	// that Chord's entry point does not export is written as a path into `node_modules/@earendil-works/chord/` (or
+	// that Chord's entry point does not export is written as a path into `node_modules/@smart-bot/chord/` (or
 	// refused, TS2883): a declaration no consumer of that package can resolve.
 	it("are all exported, so a contract's emitted declaration names them through Chord's entry point", () => {
 		const directory = mkdtempSync(join(tmpdir(), "chord-declarations-"));
@@ -257,7 +257,7 @@ const DECLARATIONS = {
 };
 
 const EVERY_MEMBER_KIND = `
-import * as chord from "@earendil-works/chord";
+import * as chord from "@smart-bot/chord";
 const { arr, bool, bytes, event, hostKind, int, keyed, listOf, lit, local, map, method, nul, num, obj, oneOf, opt, queries, remote, str, union, unknown, whileFollowed } = chord;
 
 export const Home = hostKind("home", { id: str() });

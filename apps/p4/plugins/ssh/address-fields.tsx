@@ -2,7 +2,7 @@
 // Host suggests the aliases of this machine's `~/.ssh/config` to owners only (`SshConfigHosts`).
 
 import { Field, Input, Stack } from "@earendil-works/elanor-react";
-import { useAction, useHeld, useMe, useMessages } from "@earendil-works/p4/v1/web";
+import { useAction, useHeld, useMe, useMessages } from "@smart-bot/p4/v1/web";
 import { useEffect, useEffectEvent, useId, useState } from "react";
 import { messages } from "./messages.ts";
 import { SshConfigHosts } from "./own.ts";

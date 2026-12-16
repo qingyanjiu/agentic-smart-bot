@@ -24,15 +24,15 @@ import {
 	StoreOwnerTables,
 	sqliteBackend,
 	str,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT, withTelemetry } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { SqliteValue } from "@earendil-works/chord/sqlite";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { createModels } from "@earendil-works/pi-ai";
-import { registerStorageConformance } from "@earendil-works/pi-durable/testing";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@smart-bot/chord";
+import type { Context } from "@smart-bot/chord/context";
+import { BACKGROUND_CONTEXT, withTelemetry } from "@smart-bot/chord/context";
+import type { JsonValue } from "@smart-bot/chord/json";
+import type { SqliteValue } from "@smart-bot/chord/sqlite";
+import { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
+import { createModels } from "@smart-bot/pi-ai";
+import { registerStorageConformance } from "@smart-bot/pi-durable/testing";
+import { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { describe, expect, it } from "vitest";
 import { COUNTS_COMPILES, compileCounting } from "../../chord/test/sqlite/helpers.ts";
 import { StorageRequestError } from "../src/errors.ts";

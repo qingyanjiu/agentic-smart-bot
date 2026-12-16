@@ -1,6 +1,6 @@
 // The gauge plugin on the server: the meter interface's owner, the manual meter, and the alarm.
-import { defineFacet, forbidden, isChordError } from "@earendil-works/p4/v1";
-import { thingAs, thingInterface, thingServer } from "@earendil-works/p4/v1/server";
+import { defineFacet, forbidden, isChordError } from "@smart-bot/p4/v1";
+import { thingAs, thingInterface, thingServer } from "@smart-bot/p4/v1/server";
 import { serveAlarm } from "./alarm.ts";
 import { ManualMeter, type MeterId, MeterV1 } from "./contract.ts";
 import { messages } from "./messages.ts";

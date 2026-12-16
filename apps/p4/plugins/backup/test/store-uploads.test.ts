@@ -22,10 +22,10 @@ import {
 	plugin,
 	union,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { NodeExecutionEnv } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
-import type { SyncFileSystem } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { NodeExecutionEnv } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
+import type { SyncFileSystem } from "@smart-bot/p4/v1/worker";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
 import { type BackupStatus, BackupTargetId } from "../contract.ts";

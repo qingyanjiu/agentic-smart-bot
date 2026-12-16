@@ -2,9 +2,9 @@
 // The mark only rises: a lower value (another device read further) is refused with `markBelow`, which is done, not a
 // failure.
 
-import { type Context, type EpochMs, isChordError, MyMarks, type SessionId } from "@earendil-works/p4/v1";
-import { ReadAt } from "@earendil-works/p4/v1/sessions";
-import { messageOf, type PlainAccess, useAction, useHeld } from "@earendil-works/p4/v1/web";
+import { type Context, type EpochMs, isChordError, MyMarks, type SessionId } from "@smart-bot/p4/v1";
+import { ReadAt } from "@smart-bot/p4/v1/sessions";
+import { messageOf, type PlainAccess, useAction, useHeld } from "@smart-bot/p4/v1/web";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 /** The marks' hold reads nothing: their `set` is all a mark calls. */

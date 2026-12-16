@@ -1,6 +1,6 @@
 // The things layer on the server: its store and World, its objects, the registries kinds and admissions meet in.
 
-import { defineFacet, type KindName, keyedEntries, type TableItem } from "@earendil-works/p4/v1";
+import { defineFacet, type KindName, keyedEntries, type TableItem } from "@smart-bot/p4/v1";
 import { serveGives } from "./admission.ts";
 import { RunningCalls, ThingCalls } from "./calls.ts";
 import {

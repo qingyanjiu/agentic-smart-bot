@@ -40,7 +40,7 @@ import {
 	str,
 	union,
 	untilAborted,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	acceptHostKey,
 	callerKey,
@@ -49,8 +49,8 @@ import {
 	type SshTarget as PiEnvTarget,
 	piEnvDaemons,
 	ServerRuntime,
-} from "@earendil-works/p4/v1/server";
-import { MAX_SECRET_VALUE_BYTES, Secrets, valueUnavailable, withSecret } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets, valueUnavailable, withSecret } from "@smart-bot/p4/v1/server/secrets";
 import { Agent, agentPaths } from "./agent.ts";
 import { SecretHandle, SignInChoice, SshAddress, SshHostId, SshHostKeys } from "./contract.ts";
 import { fingerprintOf } from "./fingerprint.ts";

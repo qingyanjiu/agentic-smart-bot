@@ -13,8 +13,8 @@ import {
 import { createServer, Socket } from "node:net";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { getOrThrow } from "@earendil-works/pi-durable/env";
+import { BACKGROUND_CONTEXT } from "@smart-bot/chord/context";
+import { getOrThrow } from "@smart-bot/pi-durable/env";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Connection } from "../src/connection.ts";
 import { LocalExecutionEnv } from "../src/list-files.ts";
@@ -142,7 +142,7 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 		mkdirSync(tools, { recursive: true });
 		writeFileSync(join(tools, "pi-env-0123456789abcdef0123456789abcdef"), "old");
 		// The old layout's Tools folder is left as it is.
-		const oldTools = join(home, ".pi/mobile/tools");
+		const oldTools = join(home, ".smart-bot/mobile/tools");
 		mkdirSync(oldTools, { recursive: true });
 		writeFileSync(join(oldTools, "pi-env-0123456789abcdef0123456789abcdef"), "old");
 		const { connection, remote } = await connectSsh({ ...target, binary: daemon });
@@ -245,8 +245,8 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 
 	it("starts the daemon through the login shell only when asked", async () => {
 		// The login shell is the account's shell: sh and bash read .profile, zsh (the macOS default) reads .zprofile.
-		writeFileSync(join(home, ".profile"), "export PI_ENV_LOGIN=yes\n");
-		writeFileSync(join(home, ".zprofile"), "export PI_ENV_LOGIN=yes\n");
+		writeFileSync(join(home, ".profile"), "export SMART_BOT_ENV_LOGIN=yes\n");
+		writeFileSync(join(home, ".zprofile"), "export SMART_BOT_ENV_LOGIN=yes\n");
 		const login = async (loginShell: boolean) => {
 			const { connection } = await connectSsh({ ...target, binary: daemon, loginShell });
 			try {
@@ -254,7 +254,7 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 				const output: string[] = [];
 				getOrThrow(
 					await env.exec(
-						["sh", "-c", 'printf "%s" "$PI_ENV_LOGIN"'],
+						["sh", "-c", 'printf "%s" "$SMART_BOT_ENV_LOGIN"'],
 						{ onOutput: (text) => output.push(text) },
 						context,
 					),

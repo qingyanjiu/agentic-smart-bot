@@ -17,9 +17,9 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import type { Location, LocationInput } from "@earendil-works/p4/v1/harness";
-import { chord, placedFolder } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import type { Location, LocationInput } from "@smart-bot/p4/v1/harness";
+import { chord, placedFolder } from "@smart-bot/p4/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -34,7 +34,7 @@ import {
 	thingTools,
 	WORKSPACE_FROM,
 	workspaceTools,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import {
 	DefaultsFields,
 	FIRST_DEFAULTS,

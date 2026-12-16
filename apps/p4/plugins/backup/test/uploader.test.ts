@@ -9,14 +9,9 @@ import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, PluginError } from "@earendil-works/p4/v1";
-import { FileSystemSyncRemote, NodeExecutionEnv } from "@earendil-works/p4/v1/server";
-import {
-	FileSyncStateStore,
-	FlushScheduler,
-	type SessionSyncUploader,
-	uploadSession,
-} from "@earendil-works/p4/v1/worker";
+import { BACKGROUND_CONTEXT as context, PluginError } from "@smart-bot/p4/v1";
+import { FileSystemSyncRemote, NodeExecutionEnv } from "@smart-bot/p4/v1/server";
+import { FileSyncStateStore, FlushScheduler, type SessionSyncUploader, uploadSession } from "@smart-bot/p4/v1/worker";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
 import type { BackupStatus } from "../contract.ts";

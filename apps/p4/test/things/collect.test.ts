@@ -14,9 +14,9 @@ import {
 	obj,
 	type P4Principal,
 	plugin,
-} from "@earendil-works/p4/v1";
-import { workspaceServer } from "@earendil-works/p4/v1/server";
-import { ThingHarnessParts, thingHarness } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import { workspaceServer } from "@smart-bot/p4/v1/server";
+import { ThingHarnessParts, thingHarness } from "@smart-bot/p4/v1/worker/harness";
 import { HARNESS_PARTS } from "../harness-parts.ts";
 import { collected } from "../until.ts";
 import { Board, Defaults } from "./kinds.ts";

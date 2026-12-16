@@ -3,7 +3,7 @@
 // neither the links nor their overflow menu need a hold per ancestor.
 
 import { IconButton, Menu } from "@earendil-works/elanor-react";
-import { type PathRow, Pi } from "@earendil-works/p4/v1";
+import { type PathRow, Pi } from "@smart-bot/p4/v1";
 import {
 	ChevronRightIcon,
 	locatedThing,
@@ -15,7 +15,7 @@ import {
 	useMessages,
 	useNames,
 	usePopup,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { page } from "./page-messages.ts";
 import styles from "./settings-path.module.css";

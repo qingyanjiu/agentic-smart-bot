@@ -16,9 +16,9 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/p4/v1";
-import { ConversationKey } from "@earendil-works/p4/v1/harness";
-import type { EntryId } from "@earendil-works/pi-durable";
+} from "@smart-bot/p4/v1";
+import { ConversationKey } from "@smart-bot/p4/v1/harness";
+import type { EntryId } from "@smart-bot/pi-durable";
 import { searchPlugin } from "./plugin.ts";
 
 const Through = int<EntryId | 0>({ min: 0 });

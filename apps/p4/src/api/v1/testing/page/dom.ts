@@ -1,4 +1,4 @@
-// The page stand-ins' register, loaded before a test file (`node --import @earendil-works/p4/v1/testing/page`).
+// The page stand-ins' register, loaded before a test file (`node --import @smart-bot/p4/v1/testing/page`).
 // A stylesheet loads as its class names only: jsdom lays nothing out. The first window is the process's before React
 // DOM loads: it decides at its load whether there is a DOM, and without one its input events take an old browser's
 // path. Testing Library's waits get no deadline of their own: the case timeout is the one guard (testing.md, rule 3).

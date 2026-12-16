@@ -4,36 +4,26 @@
 // the same launcher.
 
 import { Container, Heading, Stack } from "@earendil-works/elanor-react";
-import { PI_WORKSPACE, type WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionModels } from "@earendil-works/p4/v1/providers";
-import { type AppProps, useComponent, useHeld, useMessages, useWorkspace } from "@earendil-works/p4/v1/web";
-import { RestoreBackup } from "@earendil-works/p4/v1/web/backup";
-import { AppTiles } from "@earendil-works/p4/v1/web/chrome";
-import { ImportLogins } from "@earendil-works/p4/v1/web/login-import";
-import { FirstLogin } from "@earendil-works/p4/v1/web/sessions";
-import { type ReactNode, useState } from "react";
+import { SMART_BOT_WORKSPACE } from "@smart-bot/p4/v1";
+import { type AppProps, useComponent, useMessages, useWorkspace } from "@smart-bot/p4/v1/web";
+import { RestoreBackup } from "@smart-bot/p4/v1/web/backup";
+import { AppTiles } from "@smart-bot/p4/v1/web/chrome";
+import { ImportLogins } from "@smart-bot/p4/v1/web/login-import";
+import { FirstLogin } from "@smart-bot/p4/v1/web/sessions";
+import type { ReactNode } from "react";
 import styles from "./home.module.css";
-import { RoamIntro } from "./intro.tsx";
 import { MachinesCard } from "./machines-card.tsx";
 import { messages } from "./messages.ts";
 
-/** Home: the intro on a new Pi's first start, then the setup cards while they apply, then the app tiles. */
+/** Home: the setup cards while they apply, then the app tiles. */
 export function HomeAppView(_props: AppProps) {
-	const intro = useIntro();
-	if (intro.kind === "deciding") return null;
-	if (intro.kind === "play") return <RoamIntro onDone={intro.done} />;
-	return <Launcher entering={intro.kind === "played"} />;
-}
-
-/** The setup cards while they apply, then the app tiles; `entering`: right after the intro, its sections rise in. */
-function Launcher({ entering }: { readonly entering: boolean }) {
 	const { t } = useMessages(messages);
 	const Tiles = useComponent(AppTiles);
 	const Import = useComponent(ImportLogins);
 	const Restore = useComponent(RestoreBackup);
 	return (
 		<Container className={styles.home} data-home-app="">
-			<Stack align="stretch" className={entering ? styles.entering : undefined} direction="column" gap="large">
+			<Stack align="stretch" direction="column" gap="large">
 				<PiFirstLogin importCard={Import === undefined ? undefined : <Import />} />
 				<MachinesCard />
 				{Restore === undefined ? null : <Restore />}
@@ -56,48 +46,7 @@ const INFO = ["info"] as const;
  * a workspace below has none: Pi isn't theirs).
  */
 function PiFirstLogin({ importCard }: { readonly importCard: ReactNode }) {
-	const held = useWorkspace(PI_WORKSPACE, INFO);
+	const held = useWorkspace(SMART_BOT_WORKSPACE, INFO);
 	const info = held.kind === "ready" ? held.held.data.info : undefined;
 	return info?.present === true ? <FirstLogin importCard={importCard} workspace={info.workspace} /> : null;
 }
-
-/**
- * Whether the intro plays: `deciding` while what decides it loads, `play` with its end, `played` once it ended here,
- * `skip` when it is not to.
- */
-type Intro =
-	| { readonly kind: "deciding" }
-	| { readonly kind: "play"; readonly done: () => void }
-	| { readonly kind: "played" }
-	| { readonly kind: "skip" };
-
-/**
- * Whether the intro plays here: once per opening of home, for a reader present in Pi while no model provider reaches
- * a new session there (what the first-login ask reads: the first-use flow will show).
- */
-function useIntro(): Intro {
-	const [played, setPlayed] = useState(false);
-	const held = useWorkspace(PI_WORKSPACE, INFO);
-	const info = held.kind === "ready" ? held.held.data.info : undefined;
-	const pending = useFirstUse(played || info?.present !== true ? undefined : info.workspace);
-	if (played) return { kind: "played" };
-	if (held.kind === "ready" && info !== undefined && !info.present) return { kind: "skip" };
-	if (pending === undefined) return { kind: "deciding" };
-	if (!pending) return { kind: "skip" };
-	return { kind: "play", done: () => setPlayed(true) };
-}
-
-/** Whether no model provider reaches a new session at `workspace` (`undefined`: none given, or not known yet). */
-function useFirstUse(workspace: WorkspaceId | undefined): boolean | undefined {
-	const list = useHeld(SessionModels, workspace === undefined ? undefined : { workspace, agents: "new" }, MODELS);
-	const models = list.kind === "ready" ? list.held.data : undefined;
-	if (models === undefined) return undefined;
-	// Read on every path, as the hold reads it (a member read and never used is warned of); it decides while no provider
-	// is listed.
-	const complete = models.complete;
-	if (models.providers.length > 0) return false;
-	return complete ? true : undefined;
-}
-
-/** What the intro reads of the models a new session's agents are offered: whether the list is whole, its providers. */
-const MODELS = ["complete", "providers"] as const;

@@ -41,7 +41,7 @@ import {
 	type ThingId,
 	untilAborted,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	completeStaged,
 	NodeExecutionEnv,
@@ -50,9 +50,9 @@ import {
 	stagedDir,
 	Things,
 	unmarkStaged,
-} from "@earendil-works/p4/v1/server";
-import { Secrets, secretError } from "@earendil-works/p4/v1/server/secrets";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1/server";
+import { Secrets, secretError } from "@smart-bot/p4/v1/server/secrets";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import { exportCarryOver, refreshCarryOver, stageCarryOver } from "./carry-over.ts";
 import { RestoreCarryOvers } from "./contract.server.ts";
 import { BackupKind, PiBackup, RestoreProgress, TargetChoice } from "./contract.ts";

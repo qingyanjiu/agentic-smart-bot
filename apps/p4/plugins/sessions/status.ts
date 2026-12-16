@@ -1,7 +1,7 @@
 // A session row's status (target §20, "Sessions in lists"): `markOf`, the one rule every sidebar draws, and `reasonOf`.
 // Plain data, no page code: the page contract (`/v1/web/sessions`) exports both beside the status mark's token.
 
-import type { SelectionRow } from "@earendil-works/p4/v1";
+import type { SelectionRow } from "@smart-bot/p4/v1";
 import { ReadAt } from "./contract.ts";
 
 /**

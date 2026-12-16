@@ -43,9 +43,9 @@ import {
 	until,
 	withCancel,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { FileVaultKind, VaultRecovery } from "@earendil-works/p4/v1/secrets";
+} from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { FileVaultKind, VaultRecovery } from "@smart-bot/p4/v1/secrets";
 import {
 	completeStaged,
 	FileSyncStateStore,
@@ -59,10 +59,10 @@ import {
 	stagedDir,
 	Things,
 	uploadSession,
-} from "@earendil-works/p4/v1/server";
-import { Secrets, withSecret } from "@earendil-works/p4/v1/server/secrets";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1/server";
+import { Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -71,7 +71,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { BackupProbe, CarryProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { isRestoreRefusal, RestoreGate } from "../../../test/restore-gate.ts";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";

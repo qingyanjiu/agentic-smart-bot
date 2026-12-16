@@ -3,7 +3,7 @@
 // each once, by name, with its label from the kind (`KindInfo.roles`); a thing's Share offers its own kind's alone.
 // One rule for the page's menu and the write that checks what it sends.
 
-import { arr, type KindName, obj, type Static } from "@earendil-works/p4/v1";
+import { arr, type KindName, obj, type Static } from "@smart-bot/p4/v1";
 import type { TickFor } from "./contract.ts";
 import { covers } from "./declaration.ts";
 import { type KindInfo, tickFor } from "./kind.ts";

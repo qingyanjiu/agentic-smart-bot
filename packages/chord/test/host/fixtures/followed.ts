@@ -5,7 +5,7 @@
 // clients connect over memory links whose bytes towards each client are counted and whose messages each way are listed
 // by kind; the server counts its query runs.
 
-import type { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+import type { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { BACKGROUND_CONTEXT as context } from "../../../src/context/index.ts";
 import {
 	type AdmittedOf,

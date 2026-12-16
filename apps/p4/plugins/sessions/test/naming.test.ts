@@ -17,19 +17,12 @@ import {
 	uuidv7,
 	Workspace,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { conversationKey, INPUT_ENTRY, type InputAuthor } from "@earendil-works/p4/v1/harness";
-import type { MentionTypeName } from "@earendil-works/p4/v1/mentions";
-import {
-	BROWSER_SKIP,
-	DESKTOP,
-	ids,
-	ROOT_CONVERSATION,
-	testModelProvider,
-	within,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage } from "@earendil-works/p4/v1/worker";
-import { type OpenHarness, SessionSettings } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import { conversationKey, INPUT_ENTRY, type InputAuthor } from "@smart-bot/p4/v1/harness";
+import type { MentionTypeName } from "@smart-bot/p4/v1/mentions";
+import { BROWSER_SKIP, DESKTOP, ids, ROOT_CONVERSATION, testModelProvider, within } from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage } from "@smart-bot/p4/v1/worker";
+import { type OpenHarness, SessionSettings } from "@smart-bot/p4/v1/worker/harness";
 import { codingWorld } from "../../../test/coding-world.ts";
 import {
 	FAUX,

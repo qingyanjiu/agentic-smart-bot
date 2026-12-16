@@ -5,18 +5,12 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { setImmediate } from "node:timers/promises";
-import {
-	BACKGROUND_CONTEXT as context,
-	defineFacet,
-	type Provider,
-	until,
-	withAbortSignal,
-} from "@earendil-works/p4/v1";
-import { flowOf } from "@earendil-works/p4/v1/auth";
-import { CredentialFlows, CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { Secrets, withSecret } from "@earendil-works/p4/v1/server/secrets";
-import { refused, within } from "@earendil-works/p4/v1/testing";
-import { fauxProvider } from "@earendil-works/p4/v1/worker";
+import { BACKGROUND_CONTEXT as context, defineFacet, type Provider, until, withAbortSignal } from "@smart-bot/p4/v1";
+import { flowOf } from "@smart-bot/p4/v1/auth";
+import { CredentialFlows, CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
+import { refused, within } from "@smart-bot/p4/v1/testing";
+import { fauxProvider } from "@smart-bot/p4/v1/worker";
 import { BUILT_IN_MODEL_PROVIDERS, SessionModels } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";
 import { own } from "./own-ids.ts";

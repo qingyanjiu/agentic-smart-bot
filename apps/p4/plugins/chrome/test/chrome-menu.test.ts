@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -16,7 +16,7 @@ import {
 	owner,
 	PHONE,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 
 /** The app placing the chrome's items itself, named by the address at home. */
 const OWN_BAR = "/?app=p4-test-app.own";

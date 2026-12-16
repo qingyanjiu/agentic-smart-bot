@@ -28,8 +28,8 @@ import {
 	str,
 	type TableItem,
 	uuidv7,
-} from "@earendil-works/p4/v1";
-import { type PutBatchResult, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { type PutBatchResult, Things } from "@smart-bot/p4/v1/server";
 import type { TargetChoice } from "./contract.ts";
 import { messages } from "./messages.ts";
 import {

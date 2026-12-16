@@ -5,8 +5,8 @@ import assert from "node:assert/strict";
 import { relative } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { buildBase, nodeBaseInputs, processConditions, WEB_PREFIX } from "@earendil-works/chord/surfaces";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/chord/context";
+import { buildBase, nodeBaseInputs, processConditions, WEB_PREFIX } from "@smart-bot/chord/surfaces";
 import { WEB_ENTRY, WORKER } from "../src/install.ts";
 
 /** This checkout's `apps/p4`. */

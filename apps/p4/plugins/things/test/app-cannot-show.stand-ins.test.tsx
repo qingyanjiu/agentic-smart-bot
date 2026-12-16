@@ -9,12 +9,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type OpensWith } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPlace } from "@earendil-works/p4/v1/testing/page";
-import { useRegistry } from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT as context, type OpensWith } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { DESKTOP, ids, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace } from "@smart-bot/p4/v1/testing/page";
+import { useRegistry } from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { pathTo } from "../../../test/page-tools.ts";
 import testApp from "../../../test/plugins/test-app/web.tsx";
@@ -30,7 +30,7 @@ const plans = ids.thing("plans", NotesKind);
 function tree(opensWith?: OpensWith): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		ticks: "inert",
 		children: [

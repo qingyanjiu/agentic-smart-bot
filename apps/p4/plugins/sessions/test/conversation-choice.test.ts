@@ -5,16 +5,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import {
-	type Ctx,
-	BACKGROUND_CONTEXT as context,
-	type P4Principal,
-	type Reference,
-	until,
-} from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
-import { ids, ROOT_CONVERSATION, within } from "@earendil-works/p4/v1/testing";
+import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal, type Reference, until } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
+import { ids, ROOT_CONVERSATION, within } from "@smart-bot/p4/v1/testing";
 import { ConversationChoice, type ConversationInfo } from "../contract.ts";
 import { type SessionsServer, sessionsServer } from "./sessions.ts";
 

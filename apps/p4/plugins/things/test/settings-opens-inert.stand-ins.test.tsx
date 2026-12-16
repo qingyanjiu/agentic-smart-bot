@@ -5,11 +5,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids, PHONE } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPlace } from "@earendil-works/p4/v1/testing/page";
-import { useRegistry } from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids, PHONE } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace } from "@smart-bot/p4/v1/testing/page";
+import { useRegistry } from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import testApp from "../../../test/plugins/test-app/web.tsx";
 import { PI, PLACE } from "./things-stand-ins.tsx";
@@ -20,7 +20,7 @@ const c = ids.workspace("c");
 /** Pi > A (inert to the guest, opening with the test app's global app) > C (where she is present). */
 const TREE: StandInPlace = {
 	workspace: PI,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	ticks: "inert",
 	children: [

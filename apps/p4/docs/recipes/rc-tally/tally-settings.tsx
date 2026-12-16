@@ -3,7 +3,7 @@
 // and stays shown until the server took it, so a refusal keeps it to correct, and a goal another person set meanwhile
 // shows once the field holds nothing unsent.
 import { Input, Stack, Text } from "@earendil-works/elanor-react";
-import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@earendil-works/p4/v1/web";
+import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@smart-bot/p4/v1/web";
 import { useState } from "react";
 import type { TallyKind } from "./contract.ts";
 import { messages } from "./messages.ts";

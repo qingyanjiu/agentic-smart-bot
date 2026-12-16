@@ -11,8 +11,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { FileSyncStateStore, pullSession } from "@earendil-works/chord/sync";
+import { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
+import { FileSyncStateStore, pullSession } from "@smart-bot/chord/sync";
 import {
 	type Context,
 	BACKGROUND_CONTEXT as context,
@@ -24,11 +24,11 @@ import {
 	until,
 	type WithTicks,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { FileSystemSyncRemote, makeWorkspace, NodeExecutionEnv, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, owner as machineOwner, type TestServer, testServer, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { FileSystemSyncRemote, makeWorkspace, NodeExecutionEnv, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, owner as machineOwner, type TestServer, testServer, within } from "@smart-bot/p4/v1/testing";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { eventually } from "../../../test/until.ts";
 import { BackupKind, type BackupTargetId, type TargetChoice } from "../contract.ts";

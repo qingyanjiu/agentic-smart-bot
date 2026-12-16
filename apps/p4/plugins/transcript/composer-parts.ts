@@ -4,8 +4,8 @@
 // filled in (`word-start`, no spaces).
 
 import type { ComposerSuggestionTrigger } from "@earendil-works/elanor-react";
-import type { RegistryConflict, RegistryTable, TableItem } from "@earendil-works/p4/v1";
-import { collectedByKey } from "@earendil-works/p4/v1";
+import type { RegistryConflict, RegistryTable, TableItem } from "@smart-bot/p4/v1";
+import { collectedByKey } from "@smart-bot/p4/v1";
 import type { ComposerPart } from "./contract.web.ts";
 
 /** A suggestions entry of `ComposerParts`. */

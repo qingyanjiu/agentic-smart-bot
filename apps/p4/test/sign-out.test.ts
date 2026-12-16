@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE, type SignInId } from "@earendil-works/p4/v1";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
-import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE, type SignInId } from "@smart-bot/p4/v1";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
+import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage } from "@smart-bot/p4/v1/testing";
 
 const TOKEN = `localStorage.getItem(${JSON.stringify(SIGN_IN_STORAGE)})`;
 

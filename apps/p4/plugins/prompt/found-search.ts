@@ -2,9 +2,9 @@
 // A description matches by a word, a prefix or a part of it, never by letters merely in order: a long description has
 // most letters in some order. What is offered is worked out once per list and switches, the matching per query.
 
-import { rankLabel } from "@earendil-works/p4/v1/mentions";
-import type { SourceItem } from "@earendil-works/p4/v1/web/mentions";
-import type { TextItem } from "@earendil-works/p4/v1/web/transcript";
+import { rankLabel } from "@smart-bot/p4/v1/mentions";
+import type { SourceItem } from "@smart-bot/p4/v1/web/mentions";
+import type { TextItem } from "@smart-bot/p4/v1/web/transcript";
 import { offered, type Switches } from "./offered.ts";
 import { isMentionable, type SkillSubject } from "./skill-mention.ts";
 import type { Skill } from "./skills-list.ts";

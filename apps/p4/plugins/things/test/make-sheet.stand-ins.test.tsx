@@ -9,11 +9,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, invalid, type Makes } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { SessionDefaultsKind } from "@earendil-works/p4/v1/sessions";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInAnswers, StandInPlace } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, invalid, type Makes } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { SessionDefaultsKind } from "@smart-bot/p4/v1/sessions";
+import { DESKTOP, ids, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInAnswers, StandInPlace } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { PLACES_PAGE } from "../../../test/places-page.ts";
 import { PI, PLACE, TEAM, thingsProbe } from "./things-stand-ins.tsx";
@@ -24,7 +24,7 @@ const MAKES: Makes = [PLACE, NotesKind.name, SessionDefaultsKind.name];
 /** Pi > Team, where Anna is an Editor making `MAKES`. */
 const TREE: StandInPlace = {
 	workspace: PI,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [{ workspace: TEAM, kind: PLACE, name: "Team", ticks: ["move", "rename", "hide"], makes: MAKES }],
 };

@@ -1,7 +1,7 @@
 // The sessions plugin on the server (target §9).
 
-import { defineFacet } from "@earendil-works/p4/v1";
-import { serveMarks } from "@earendil-works/p4/v1/server";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { serveMarks } from "@smart-bot/p4/v1/server";
 import { serveAgentThing } from "./agent-thing.ts";
 import { serveAgentThings } from "./agent-things.ts";
 import { ReadAt } from "./contract.ts";

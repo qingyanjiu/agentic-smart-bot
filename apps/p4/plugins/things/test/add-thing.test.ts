@@ -14,8 +14,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { QUERY_MAX } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, ids, type PageWorld, PHONE, pageWorld } from "@earendil-works/p4/v1/testing";
+import { QUERY_MAX } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, ids, type PageWorld, PHONE, pageWorld } from "@smart-bot/p4/v1/testing";
 import { TRACK_TRAVERSALS, TRAVERSALS_SETTLED } from "../../../test/held-traversals.ts";
 import { EVERY_ROLE, gatedFrames, gateFrames, onPages, releaseFrames, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";

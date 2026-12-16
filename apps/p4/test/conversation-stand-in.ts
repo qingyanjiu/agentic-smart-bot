@@ -11,13 +11,13 @@
 // `submit`, `withdraw`, `abort`, and the composer's mentions' `check`, `Mentions`) is recorded and answered by the
 // case's `answers` (so pages before Durable's window are the case's). Built-in plugins' tests only.
 
-import { allow, type Context, constant, type SessionId, type TickName } from "@earendil-works/p4/v1";
-import { conversationId } from "@earendil-works/p4/v1/harness";
-import { Mentions } from "@earendil-works/p4/v1/mentions";
-import { AgentConversation } from "@earendil-works/p4/v1/sessions";
-import type { StandIn } from "@earendil-works/p4/v1/testing/page";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { createRegistry, Harness, MemoryStorage } from "@earendil-works/pi-durable";
+import { allow, type Context, constant, type SessionId, type TickName } from "@smart-bot/p4/v1";
+import { conversationId } from "@smart-bot/p4/v1/harness";
+import { Mentions } from "@smart-bot/p4/v1/mentions";
+import { AgentConversation } from "@smart-bot/p4/v1/sessions";
+import type { StandIn } from "@smart-bot/p4/v1/testing/page";
+import { createModels } from "@smart-bot/pi-ai/models";
+import { createRegistry, Harness, MemoryStorage } from "@smart-bot/pi-durable";
 import { type AnswerWrites, answerWrites } from "./plugins/transcript-answer/writes.ts";
 import { type ProbeWrites, probeClock, probeWrites } from "./plugins/transcript-probe/writes.ts";
 

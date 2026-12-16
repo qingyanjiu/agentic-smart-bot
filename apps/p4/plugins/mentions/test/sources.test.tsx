@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type JsonValue, RolePlaces } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, type JsonValue, RolePlaces } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import type { ComponentType } from "react";
 import type { Found, SourceProps } from "../contract.web.ts";
@@ -29,7 +29,7 @@ async function opened(failing?: { readonly name: string }): Promise<PageStandIns
 			as: { person: anna, name: "Anna" },
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				children: [{ workspace: team, kind: ids.kind("p4-test.place"), name: "Team" }],
 			},

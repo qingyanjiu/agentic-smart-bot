@@ -44,9 +44,9 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { Gives, Things, thingServer, workspaceServer } from "@earendil-works/p4/v1/server";
-import { ids, refused, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { Gives, Things, thingServer, workspaceServer } from "@smart-bot/p4/v1/server";
+import { ids, refused, within } from "@smart-bot/p4/v1/testing";
 import { KindHooks, ThingsStore } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { thingsPlugin } from "../../src/things/plugin.ts";
@@ -1141,7 +1141,7 @@ describe("a workspace's children", () => {
 		await expanded(ann.principal, pi, async (held) => assert.equal(held.info().parent, null));
 	});
 
-	it('holds Pi for `""` (`useWorkspace(PI_WORKSPACE)`), its info Pi\'s real id', async () => {
+	it('holds Pi for `""` (`useWorkspace(SMART_BOT_WORKSPACE)`), its info Pi\'s real id', async () => {
 		const team = await level(pi, "Team");
 		const ann = await member("Ann", team);
 		await expanded(ann.principal, ids.workspace(""), async (held) => {
@@ -1211,7 +1211,7 @@ describe("inert ancestors", () => {
 				present: false,
 				workspace: pi,
 				name: "Root",
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				parent: null,
 				opensWith: null,
 			});

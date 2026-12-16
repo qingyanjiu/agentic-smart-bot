@@ -3,10 +3,10 @@
 // agent thing; a crash between the two leaves an idle conversation, its anchor and a carrier waiting for a registration
 // that never comes. Anchors are a session's subagents: few, read a page at a time.
 
-import type { Context } from "@earendil-works/p4/v1";
-import { conversationKey } from "@earendil-works/p4/v1/harness";
-import type { Tx } from "@earendil-works/p4/v1/worker";
-import type { KnownSettings, OpenHarness } from "@earendil-works/p4/v1/worker/harness";
+import type { Context } from "@smart-bot/p4/v1";
+import { conversationKey } from "@smart-bot/p4/v1/harness";
+import type { Tx } from "@smart-bot/p4/v1/worker";
+import type { KnownSettings, OpenHarness } from "@smart-bot/p4/v1/worker/harness";
 import { Anchor } from "./tasks.ts";
 
 /** How many anchors one read takes. */

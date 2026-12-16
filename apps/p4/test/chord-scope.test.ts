@@ -16,9 +16,9 @@ import {
 	plugin,
 	str,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { chord, hold, withChordHost } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { chord, hold, withChordHost } from "@smart-bot/p4/v1/worker";
 
 const testNames = plugin("test");
 

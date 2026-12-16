@@ -1,8 +1,8 @@
 // A World clock a test moves by hand (`expiries.ts`'s `WorldClock`): `now` is what the test set, and `advance` moves it
 // forward and fires every timer due by then, in the order they are due (one armed while firing included).
 
-import type { EpochMs } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import type { EpochMs } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import type { WorldClock } from "../../src/things/expiries.ts";
 
 /** One armed timer: when it is due, and what it calls. */

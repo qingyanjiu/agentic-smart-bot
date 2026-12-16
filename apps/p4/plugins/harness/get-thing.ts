@@ -27,7 +27,7 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 
 /**
  * A thing of `Kind` for this call scope, as the session's agents: opened through the session, else at its place

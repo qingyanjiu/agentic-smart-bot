@@ -1,6 +1,6 @@
 // The install's team settings: an object only owners hold (Chord admits them while they have the owner flag).
-import { bool, type FacetHost, method, obj, type P4Principal, Server } from "@earendil-works/p4/v1";
-import { admitOwner } from "@earendil-works/p4/v1/server";
+import { bool, type FacetHost, method, obj, type P4Principal, Server } from "@smart-bot/p4/v1";
+import { admitOwner } from "@smart-bot/p4/v1/server";
 import { teamPlugin } from "./plugin.ts";
 import { TeamStore } from "./store.ts";
 

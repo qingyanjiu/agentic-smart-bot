@@ -19,7 +19,7 @@ powershell -c "irm https://pi.dev/install.ps1 | iex"
 Both installers pin all dependencies and update Pi with `pi update`. Alternatively, install Pi from npm, which does not pin transitive dependencies. This requires Node.js 22.19 or newer:
 
 ```bash
-npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+npm install -g --ignore-scripts @smart-bot/pi-coding-agent
 ```
 
 Pi does not require dependency lifecycle scripts for a normal npm installation.
@@ -122,7 +122,7 @@ Start with the least powerful mechanism that meets your need:
 If you installed Pi with npm, run:
 
 ```bash
-npm uninstall -g @earendil-works/pi-coding-agent
+npm uninstall -g @smart-bot/pi-coding-agent
 ```
 
 If you used the installer, run it again and choose **Uninstall Pi**:
@@ -137,4 +137,4 @@ If you installed Pi with Nix, run:
 nix profile remove pi
 ```
 
-None of these methods removes configuration, credentials, sessions, or installed Pi packages from `~/.pi/agent/`.
+None of these methods removes configuration, credentials, sessions, or installed Pi packages from `~/.smart-bot/agent/`.

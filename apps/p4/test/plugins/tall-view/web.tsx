@@ -14,7 +14,7 @@
 // names (`navigate`: a step through the page's history owner), or to a `tall-view.redirect` event's in place of where
 // the page is (`redirect`), once it marks the root `data-tall-go`.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
 import {
 	navigate,
 	pageHold,
@@ -22,7 +22,7 @@ import {
 	redirect,
 	type WorkspaceViewProps,
 	workspaceView,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tallViewPlugin } from "./plugin.ts";
 

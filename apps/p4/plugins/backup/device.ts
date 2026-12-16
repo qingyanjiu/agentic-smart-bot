@@ -7,8 +7,8 @@
 // Caveat: a copy of the whole data directory made by hand (not a backup and a restore) carries this file along, and the
 // two servers then share an id.
 
-import { type Context, type FacetHost, type P4Principal, uuidv7 } from "@earendil-works/p4/v1";
-import { type ExecutionEnv, NodeExecutionEnv, ServerRuntime } from "@earendil-works/p4/v1/server";
+import { type Context, type FacetHost, type P4Principal, uuidv7 } from "@smart-bot/p4/v1";
+import { type ExecutionEnv, NodeExecutionEnv, ServerRuntime } from "@smart-bot/p4/v1/server";
 import { DeviceId } from "./own.ts";
 import { backupPlugin } from "./plugin.ts";
 

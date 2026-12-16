@@ -3,7 +3,7 @@
 // never "Nothing found". Skipped without `P4_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BROWSER_SKIP } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP } from "@smart-bot/p4/v1/testing";
 import { closing, MENTION_LOOKS, type MentionsWorld, mentionsWorld } from "../../../test/mentions-world.ts";
 
 describe("a source's search", { skip: BROWSER_SKIP }, () => {

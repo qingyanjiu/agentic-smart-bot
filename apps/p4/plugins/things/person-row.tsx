@@ -1,7 +1,7 @@
 // A person's row on a Settings face's list (a group's members, the people a link brought).
 
-import type { PersonId } from "@earendil-works/p4/v1";
-import { ValueRow } from "@earendil-works/p4/v1/web";
+import type { PersonId } from "@smart-bot/p4/v1";
+import { ValueRow } from "@smart-bot/p4/v1/web";
 import type { ReactNode } from "react";
 import { usePartyMark } from "./party-label.ts";
 

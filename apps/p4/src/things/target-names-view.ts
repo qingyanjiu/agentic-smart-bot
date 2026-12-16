@@ -15,12 +15,12 @@ import {
 	type Context,
 	type FollowObserver,
 	type OrderedMember,
-	PI_WORKSPACE,
 	type Schema,
+	SMART_BOT_WORKSPACE,
 	type Static,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { ListReads } from "./list-rows.ts";
 import { NOT_ASKED } from "./locate.ts";
 import { locatedOf, placedOf } from "./located.ts";
@@ -75,7 +75,7 @@ export class TargetNamesView<S extends Schema> {
 		this.rows = new RowsSource(
 			{
 				// Filed by the World under its asks (`world.ts`), never under one workspace: the spec's is Pi's alias.
-				workspace: PI_WORKSPACE,
+				workspace: SMART_BOT_WORKSPACE,
 				asker: source.asker,
 				order: row.order,
 				// A row is a keyed read of its id: the rows now are each id's.

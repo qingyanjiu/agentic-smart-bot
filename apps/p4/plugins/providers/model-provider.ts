@@ -2,16 +2,9 @@
 // `authorize` needs Use; `signInAgain` and `refreshModels` need Manage. Its `making` hook has the store keep the
 // maker's own finished sign-in through Auth before the make commits.
 
-import {
-	type FacetHost,
-	invalid,
-	type P4Principal,
-	type PersonId,
-	type Self,
-	type Watchable,
-} from "@earendil-works/p4/v1";
-import { type FlowName, flowOf } from "@earendil-works/p4/v1/auth";
-import { thingServer } from "@earendil-works/p4/v1/server";
+import { type FacetHost, invalid, type P4Principal, type PersonId, type Self, type Watchable } from "@smart-bot/p4/v1";
+import { type FlowName, flowOf } from "@smart-bot/p4/v1/auth";
+import { thingServer } from "@smart-bot/p4/v1/server";
 import type { ModelProviderType } from "./contract.server.ts";
 import { DEFAULT_PROMPT_CACHE, type LoginSourceInfo, type ModelCatalog, type ModelProviderInfo } from "./contract.ts";
 import { messages } from "./messages.ts";

@@ -34,8 +34,8 @@ import {
 	str,
 	until,
 	whileFollowed,
-} from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage, within } from "@smart-bot/p4/v1/testing";
 import { HELD_LINGER_CAP, HeldStore, heldStoreOf, type Taken } from "../src/api/v1/web/held-store.ts";
 import { collected, eventually } from "./until.ts";
 

@@ -1,4 +1,4 @@
-// Checks the `mcp.json` files a session's worker reads: the machine's (`~/.pi/p4/mcp.json`) and the project's.
+// Checks the `mcp.json` files a session's worker reads: the machine's (`~/.smart-bot/p4/mcp.json`) and the project's.
 // Both are untrusted (whoever can write the machine's files wrote them, and the agents can edit them), so they may only
 // start programs where the agents already run commands: stdio servers only, run with the machine's own environment.
 // Refused: HTTP servers (where their requests run and their sign-in goes is open; they are added in Settings),
@@ -9,7 +9,7 @@
 // would give the same tool names (`a-b`, `a_b`) are refused after the first. Pure: the worker's loads read the files,
 // this checks their text.
 
-import { isMcpServerOverride, STATELESS_PROTOCOL_VERSION, validateMcpServerConfig } from "@earendil-works/p4/v1/worker";
+import { isMcpServerOverride, STATELESS_PROTOCOL_VERSION, validateMcpServerConfig } from "@smart-bot/p4/v1/worker";
 
 /** A stdio server a file gives, checked (see the file's head). */
 export type FileServer = {

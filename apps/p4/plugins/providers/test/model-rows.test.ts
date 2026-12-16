@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { testModelProvider } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { testModelProvider } from "@smart-bot/p4/v1/testing";
 import { FauxModelProvider } from "../../../test/faux-model-provider.ts";
 import { drivenProvider, framesOf } from "./driven-provider.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";

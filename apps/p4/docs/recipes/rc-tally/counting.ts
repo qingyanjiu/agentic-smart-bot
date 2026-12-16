@@ -1,5 +1,5 @@
 // One tally's counting, shared by every caller's object: the add and the event it fires after the add committed.
-import { event, type FacetHost, int, method, obj, type P4Principal } from "@earendil-works/p4/v1";
+import { event, type FacetHost, int, method, obj, type P4Principal } from "@smart-bot/p4/v1";
 import { Counted, TallyId } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 import { TallyStore } from "./store.ts";

@@ -2,8 +2,8 @@
 
 import { describe, it } from "node:test";
 // `/v1` first: it re-exports the things plugin's shared modules, which import it in turn (target §2).
-import "@earendil-works/p4/v1";
-import { thingsMessages as messages } from "@earendil-works/p4/v1";
+import "@smart-bot/p4/v1";
+import { thingsMessages as messages } from "@smart-bot/p4/v1";
 import { checkCatalog } from "./catalog.ts";
 
 describe("the things plugin's messages", () => {

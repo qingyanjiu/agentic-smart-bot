@@ -25,10 +25,10 @@ import {
 	Server,
 	str,
 	type Writable,
-} from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import {
 	type PageSlot,
 	type PageSlotOptions,
@@ -37,7 +37,7 @@ import {
 	slotOf,
 	useMe,
 	usePageSlot,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { type ReactNode, useEffect, useState } from "react";
 import { heldStoreOf, paramsKey } from "../src/api/v1/web/held-store.ts";
@@ -74,7 +74,7 @@ function record(person: PersonId, name: string, part: string): string {
 function opened(storage: Readonly<Record<string, string>> = {}): Promise<PageStandIns> {
 	return pageStandIns(
 		{
-			tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+			tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 			as: { person: anna, name: "Anna" },
 			storage,
 		},

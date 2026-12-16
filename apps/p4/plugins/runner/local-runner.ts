@@ -25,8 +25,8 @@ import {
 	reportError,
 	Session,
 	type SessionId,
-} from "@earendil-works/p4/v1";
-import type { PluginScript, RolloutHost, StartedWorker, WorkerRunner, WorkerState } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import type { PluginScript, RolloutHost, StartedWorker, WorkerRunner, WorkerState } from "@smart-bot/p4/v1/server";
 import { type RunnerRuntime, WorkerProcess } from "./worker-process.ts";
 
 /**

@@ -14,9 +14,9 @@ import {
 	PluginError,
 	type PluginFacet,
 	until,
-} from "@earendil-works/p4/v1";
-import { OneThing, type ServerRuntime as Runtime, ServerRuntime } from "@earendil-works/p4/v1/server";
-import { ids, refused, thingsStore, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { OneThing, type ServerRuntime as Runtime, ServerRuntime } from "@smart-bot/p4/v1/server";
+import { ids, refused, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { Board } from "../../../test/things/kinds.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";

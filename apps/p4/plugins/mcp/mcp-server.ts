@@ -13,11 +13,11 @@ import {
 	type P4Principal,
 	type PersonId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { callerOf, OneThing, Things, thingServer } from "@earendil-works/p4/v1/server";
-import { CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { machineAnswer, machineAvailable, placedLocation } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { callerOf, OneThing, Things, thingServer } from "@smart-bot/p4/v1/server";
+import { CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { machineAnswer, machineAvailable, placedLocation } from "@smart-bot/p4/v1/server/environments";
 import { McpConnection } from "./connection.ts";
 import { McpSignInSources } from "./contract.server.ts";
 import { McpServerKind, type McpTransport, type McpTransportInput } from "./contract.ts";

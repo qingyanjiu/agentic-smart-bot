@@ -5,8 +5,8 @@
 // a grid drawn again releases and holds in one commit. Bytes are asked through the `overlap` of the first holder, so
 // the pictures load together.
 
-import { reportError, withAbortSignal } from "@earendil-works/p4/v1";
-import type { ImageReference } from "@earendil-works/p4/v1/sessions";
+import { reportError, withAbortSignal } from "@smart-bot/p4/v1";
+import type { ImageReference } from "@smart-bot/p4/v1/sessions";
 import type { FeedRef, Run } from "./conversation-model.ts";
 
 /** A picture as the store has it: loading, loaded with its URL and size, or failed. */

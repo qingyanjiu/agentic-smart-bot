@@ -38,12 +38,12 @@ import {
 	type Reference,
 	type SignInId,
 	until,
-} from "@earendil-works/p4/v1";
-import { FileVaultKind } from "@earendil-works/p4/v1/secrets";
-import { Authenticators, LinkOpened, OneThing, People, PersonsRemoved } from "@earendil-works/p4/v1/server";
-import { CARRY_OVER_FILE, RestoreCarryOvers } from "@earendil-works/p4/v1/server/backup";
-import { Secrets } from "@earendil-works/p4/v1/server/secrets";
-import { ids, person, type TestServer, testServer, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { FileVaultKind } from "@smart-bot/p4/v1/secrets";
+import { Authenticators, LinkOpened, OneThing, People, PersonsRemoved } from "@smart-bot/p4/v1/server";
+import { CARRY_OVER_FILE, RestoreCarryOvers } from "@smart-bot/p4/v1/server/backup";
+import { Secrets } from "@smart-bot/p4/v1/server/secrets";
+import { ids, person, type TestServer, testServer, within } from "@smart-bot/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { SignIns } from "../contract.server.ts";
 import { OWNER } from "../owner.ts";

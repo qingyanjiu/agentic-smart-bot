@@ -2,9 +2,9 @@
 // Only in the composer's own place (a chip's place adds none; cmd+K opens none). The list is held as the person: the
 // machine rule decides. Skills whose file keeps them out of the agent's prompt are offered too: a person may name one.
 
-import type { FacetSelf } from "@earendil-works/p4/v1";
-import { BuildIcon, useHeld, useMessages } from "@earendil-works/p4/v1/web";
-import { mentionType, type SourceItem, type SourceProps } from "@earendil-works/p4/v1/web/mentions";
+import type { FacetSelf } from "@smart-bot/p4/v1";
+import { BuildIcon, useHeld, useMessages } from "@smart-bot/p4/v1/web";
+import { mentionType, type SourceItem, type SourceProps } from "@smart-bot/p4/v1/web/mentions";
 import {
 	type ListedProps,
 	LocatedSource,

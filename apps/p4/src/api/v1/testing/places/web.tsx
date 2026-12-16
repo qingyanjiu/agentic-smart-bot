@@ -1,9 +1,9 @@
 // A place on the page: its title and icon, its make form (Private), and what "+ New" recommends in one (notes,
 // sessions, places), so the page tests' Team, a place, offers what a workspace holding things offers.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	FolderIcon,
 	type MakeProps,
@@ -12,7 +12,7 @@ import {
 	RowList,
 	useMakeState,
 	workspacePage,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useState } from "react";
 import { Place } from "./contract.ts";
 import { placesPlugin } from "./plugin.ts";

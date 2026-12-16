@@ -3,9 +3,9 @@
 // once the Pi is in use.
 
 import { Button, Card, Heading, Stack, Text } from "@earendil-works/elanor-react";
-import { idOf, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/p4/v1";
-import { BackupKind } from "@earendil-works/p4/v1/backup";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
+import { idOf, SMART_BOT_WORKSPACE, type WorkspaceId } from "@smart-bot/p4/v1";
+import { BackupKind } from "@smart-bot/p4/v1/backup";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
 import {
 	AddThing,
 	ErrorLine,
@@ -17,8 +17,8 @@ import {
 	useThings,
 	useWorkspace,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { useMachines } from "@earendil-works/p4/v1/web/environments";
+} from "@smart-bot/p4/v1/web";
+import { useMachines } from "@smart-bot/p4/v1/web/environments";
 import { useEffect, useState } from "react";
 import { messages } from "./messages.ts";
 
@@ -32,7 +32,7 @@ const NO_READ = [] as const;
 export function MachinesCard() {
 	const me = useMe();
 	const owner = me?.kind === "person" && me.owner;
-	const hold = useWorkspace(owner ? PI_WORKSPACE : undefined, INFO);
+	const hold = useWorkspace(owner ? SMART_BOT_WORKSPACE : undefined, INFO);
 	if (!owner || hold.kind !== "ready" || !hold.held.data.info.present) return null;
 	return <WhileNew pi={hold.held.data.info.workspace} />;
 }

@@ -1,4 +1,4 @@
-// The layout plugin's contract for web facets (`@earendil-works/p4/v1/web/layout`, target §18, §21, "The pane grid"):
+// The layout plugin's contract for web facets (`@smart-bot/p4/v1/web/layout`, target §18, §21, "The pane grid"):
 // the pane layout every view places (`PaneLayout`: its panes, and a tree of splits and tab groups the host keeps as
 // JSON), the edits the layout hands its host (`PaneEdit`: what the person changed, by ids, which the host applies to
 // its whole tree with `applyPaneEdit`), what a host does with that tree itself (plain data and pure functions: make

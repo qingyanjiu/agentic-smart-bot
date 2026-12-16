@@ -6,12 +6,12 @@
 // answer is one object while it says the same, so it renders only when it changes. A read that fails is shown as a
 // failure, never as another machine.
 
-import { type IdOf, idOf, type SessionId, type ThingListRow, type WorkspaceId } from "@earendil-works/p4/v1";
-import { type MachineId, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { AgentKind } from "@earendil-works/p4/v1/sessions";
-import { type Hold, useErrorText, useThing, useThings, type WholeHold } from "@earendil-works/p4/v1/web";
-import { useConversationLocation, useMainConversation, useNearestDefaults } from "@earendil-works/p4/v1/web/sessions";
+import { type IdOf, idOf, type SessionId, type ThingListRow, type WorkspaceId } from "@smart-bot/p4/v1";
+import { type MachineId, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { AgentKind } from "@smart-bot/p4/v1/sessions";
+import { type Hold, useErrorText, useThing, useThings, type WholeHold } from "@smart-bot/p4/v1/web";
+import { useConversationLocation, useMainConversation, useNearestDefaults } from "@smart-bot/p4/v1/web/sessions";
 import { memo, type ReactNode, useMemo } from "react";
 
 /**

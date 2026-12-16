@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPreference } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPreference } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { Theme } from "../preferences.ts";
 import { REMEMBERED_THEME } from "../remembered-theme.ts";
@@ -36,7 +36,7 @@ const scheme = () => document.documentElement.dataset.colorScheme;
 async function opened(saved: readonly StandInPreference[] = []): Promise<PageStandIns> {
 	page = await pageStandIns(
 		{
-			tree: { workspace: ids.workspace("pi"), kind: ids.kind("pi.things.pi"), name: "Pi" },
+			tree: { workspace: ids.workspace("pi"), kind: ids.kind("pi.things.smart-bot"), name: "Pi" },
 			preferences: saved,
 			viewport: DESKTOP,
 		},

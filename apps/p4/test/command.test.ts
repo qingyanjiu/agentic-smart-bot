@@ -16,14 +16,14 @@ import { basename, dirname, join, relative } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, it, type TestContext } from "node:test";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
-import { processLock } from "@earendil-works/chord/workers/child";
-import { type Host, type KindName, type P4Principal, type ThingId, until, withTicks } from "@earendil-works/p4/v1";
-import { BackupKind } from "@earendil-works/p4/v1/backup";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime, Things } from "@earendil-works/p4/v1/server";
-import { testServer, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/chord/context";
+import { encodeSnapshot } from "@smart-bot/chord/sync";
+import { processLock } from "@smart-bot/chord/workers/child";
+import { type Host, type KindName, type P4Principal, type ThingId, until, withTicks } from "@smart-bot/p4/v1";
+import { BackupKind } from "@smart-bot/p4/v1/backup";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime, Things } from "@smart-bot/p4/v1/server";
+import { testServer, within } from "@smart-bot/p4/v1/testing";
 import { RESTART_EXIT, serverLog } from "../src/files.ts";
 import { COMMAND, SUPERVISOR } from "../src/install.ts";
 import { pipeOf } from "../src/local-pipe.ts";
@@ -378,8 +378,8 @@ describe("the p4 command", { concurrency: true }, () => {
 		const plugin = (root: string, folder: string, where: string) =>
 			written(
 				join(root, folder, "server.ts"),
-				`import { contribute, defineFacet, plugin } from "@earendil-works/p4/v1";
-import { ServerCommands } from "@earendil-works/p4/v1/server";
+				`import { contribute, defineFacet, plugin } from "@smart-bot/p4/v1";
+import { ServerCommands } from "@smart-bot/p4/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("p4-test-${folder}").id("where"), (self) => {

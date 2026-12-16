@@ -16,7 +16,7 @@ import type {
 	TableItem,
 	ViewId,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	ErrorLine,
 	type Held,
@@ -25,7 +25,7 @@ import {
 	type RouteShape,
 	type Target,
 	type ViewRoute,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { type ComponentType, createElement, type ReactNode } from "react";
 import { NO_READ } from "../api/v1/web/access.ts";
 import { UNAVAILABLE, useNamedHeld } from "../api/v1/web/held.ts";

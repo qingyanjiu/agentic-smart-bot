@@ -11,8 +11,8 @@ import {
 	Stack,
 	Text,
 } from "@earendil-works/elanor-react";
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { useHeld, useMessages, useMessageText } from "@earendil-works/p4/v1/web";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { useHeld, useMessages, useMessageText } from "@smart-bot/p4/v1/web";
 import { messages } from "./messages.ts";
 import { type DraftOf, type PresentedRow, type ShownRun, SshDraft, type StepFacts, type StepRow } from "./own.ts";
 import styles from "./test-panel.module.css";

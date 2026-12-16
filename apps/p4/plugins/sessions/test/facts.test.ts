@@ -7,14 +7,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import {
-	type Context,
-	BACKGROUND_CONTEXT as context,
-	type SessionId,
-	type ThingOrWorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Things } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { type Context, BACKGROUND_CONTEXT as context, type SessionId, type ThingOrWorkspaceId } from "@smart-bot/p4/v1";
+import { Things } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import type { RunState } from "../contract.ts";
 import { FactsPublisher, factsOf, healFacts, sameFacts } from "../facts.ts";

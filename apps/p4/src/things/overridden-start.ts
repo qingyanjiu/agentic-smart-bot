@@ -5,8 +5,8 @@
 // that stays blank. A transient failure still loads. Every kind a make form overrides gives Read at Viewer, so a
 // reader let in on the thing reads it. The start is a defined value (`null` may be one): `undefined` means none yet.
 
-import type { ThingId, WorkspaceId } from "@earendil-works/p4/v1";
-import type { Read, ReadData } from "@earendil-works/p4/v1/web";
+import type { ThingId, WorkspaceId } from "@smart-bot/p4/v1";
+import type { Read, ReadData } from "@smart-bot/p4/v1/web";
 import { useMemo, useState } from "react";
 import type { AnyKind, IdOf } from "./kind.ts";
 import { useThing } from "./thing-page.ts";

@@ -28,9 +28,9 @@ import {
 	type Reference,
 	type SessionId,
 	until,
-} from "@earendil-works/p4/v1";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { ids, refused, testModelProvider, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { ids, refused, testModelProvider, within } from "@smart-bot/p4/v1/testing";
 import { FauxModelProvider, fauxServer } from "../../../test/faux-model-provider.ts";
 import { collected } from "../../../test/until.ts";
 import {

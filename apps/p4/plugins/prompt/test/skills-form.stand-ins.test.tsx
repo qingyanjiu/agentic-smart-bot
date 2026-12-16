@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
+import { allow, constant, BACKGROUND_CONTEXT as context, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { DESKTOP, ids, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
@@ -19,8 +19,8 @@ import {
 	standIn,
 	standInRows,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { useThing } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/testing/page";
+import { useThing } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useSwitchesInEffect } from "../composer-place.tsx";
 import { SkillsKind } from "../contract.ts";
@@ -69,7 +69,7 @@ async function opened(
 			builtIns: ["things"],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [
 					{ thing: skills, kind: SkillsKind.name, name: "Skills", ticks: ["read", "edit"] },
@@ -139,9 +139,9 @@ describe("the skills a place's Settings list, on the page", () => {
 });
 
 /** The skills a location gives in the place world: its working folder's project skill and file left out, the user's. */
-const REVIEW = `${WORK}/.pi/skills/review/SKILL.md`;
-const BARE = `${WORK}/.pi/skills/bare/SKILL.md`;
-const COMMIT = "/home/anna/.pi/agent/skills/commit/SKILL.md";
+const REVIEW = `${WORK}/.smart-bot/skills/review/SKILL.md`;
+const BARE = `${WORK}/.smart-bot/skills/bare/SKILL.md`;
+const COMMIT = "/home/anna/.smart-bot/agent/skills/commit/SKILL.md";
 
 /** What the server finds at each location: the working folder's skills and the user's; at the home, the user's. */
 function foundAt(folder: string): { readonly skills: SkillRow[]; readonly skipped: SkippedRow[] } {

@@ -3,7 +3,7 @@
 // session defaults in a session would shape nothing). The make catalog is built once per registries' generation;
 // `makes` is computed from it and the caller's rung, never stored.
 
-import { arr, KindName, type Static, type TableItem } from "@earendil-works/p4/v1";
+import { arr, KindName, type Static, type TableItem } from "@smart-bot/p4/v1";
 import { covers } from "./declaration.ts";
 import type { KindInfo, Make } from "./kind.ts";
 import type { Audience } from "./rung-table.ts";

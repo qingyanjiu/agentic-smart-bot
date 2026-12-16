@@ -1,4 +1,4 @@
-// The providers plugin's contract (`@earendil-works/p4/v1/providers`, target §7, §14): the model provider interface.
+// The providers plugin's contract (`@smart-bot/p4/v1/providers`, target §7, §14): the model provider interface.
 // A finished sign-in's credential stays on the server; only its attempt id reaches a make.
 
 import {
@@ -27,14 +27,14 @@ import {
 	unknown,
 	viewer,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { AttemptId } from "@earendil-works/p4/v1/auth";
+} from "@smart-bot/p4/v1";
+import { AttemptId } from "@smart-bot/p4/v1/auth";
 import { BUILT_IN_PROVIDERS } from "./kinds.ts";
 import { messages } from "./messages.ts";
 import { providersPlugin } from "./plugin.ts";
 
 /** Where a model provider's credential comes from: stored, or a key the server follows from the login shell. */
-export { LoginSource } from "@earendil-works/p4/v1/auth";
+export { LoginSource } from "@smart-bot/p4/v1/auth";
 export { BUILT_IN_PROVIDERS, providerTypeOf } from "./kinds.ts";
 // The plugin's message catalog, for translations (`translations-de`).
 export { messages } from "./messages.ts";

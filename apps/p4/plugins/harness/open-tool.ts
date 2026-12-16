@@ -19,8 +19,8 @@ import {
 	ThingPlace,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { chord, LiveDoc, type ToolExecutionApi } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { chord, LiveDoc, type ToolExecutionApi } from "@smart-bot/p4/v1/worker";
 import { inputAuthor } from "./contract.ts";
 import { unlessNotGiven } from "./get-thing.ts";
 import { answered, defineTool } from "./harness-part.ts";

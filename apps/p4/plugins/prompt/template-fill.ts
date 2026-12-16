@@ -11,10 +11,10 @@ import {
 	type P4Principal,
 	type Reference,
 	until,
-} from "@earendil-works/p4/v1";
-import type { PlacedMention } from "@earendil-works/p4/v1/harness";
-import type { Holding } from "@earendil-works/p4/v1/worker/harness";
-import type { ExpandAt, Said, SlashRewrite, ToolsAt } from "@earendil-works/p4/v1/worker/mentions";
+} from "@smart-bot/p4/v1";
+import type { PlacedMention } from "@smart-bot/p4/v1/harness";
+import type { Holding } from "@smart-bot/p4/v1/worker/harness";
+import type { ExpandAt, Said, SlashRewrite, ToolsAt } from "@smart-bot/p4/v1/worker/mentions";
 import { TemplatesKind } from "./contract.ts";
 import { offeredTemplates } from "./found-search.ts";
 import { heldSwitches } from "./held-switches.ts";

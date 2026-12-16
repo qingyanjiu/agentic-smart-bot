@@ -2,7 +2,7 @@
 // the one place a providers test makes a model's, a pi-ai provider's, an attempt's, a flow's, a question's or the
 // device's id from a literal. Types only: each returns its argument.
 
-import type { AttemptId, FlowName, PromptId } from "@earendil-works/p4/v1/auth";
+import type { AttemptId, FlowName, PromptId } from "@smart-bot/p4/v1/auth";
 import type { ModelId, ProviderTypeId } from "../contract.ts";
 import type { DeviceId } from "../own.server.ts";
 

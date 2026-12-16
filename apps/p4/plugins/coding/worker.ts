@@ -1,9 +1,9 @@
 // The coding plugin on a session's worker: the project kind's tools for the agents (target §6, §8).
 
-import { agentTool, bool, defineFacet, obj, opt, str, TypedPath, Workspace, WorkspaceId } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { ModelChoiceOrNull } from "@earendil-works/p4/v1/sessions";
-import { chord } from "@earendil-works/p4/v1/worker";
+import { agentTool, bool, defineFacet, obj, opt, str, TypedPath, Workspace, WorkspaceId } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { ModelChoiceOrNull } from "@smart-bot/p4/v1/sessions";
+import { chord } from "@smart-bot/p4/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -12,7 +12,7 @@ import {
 	type SessionObjects,
 	WORKSPACE_FROM,
 	workspaceTools,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import { Project } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

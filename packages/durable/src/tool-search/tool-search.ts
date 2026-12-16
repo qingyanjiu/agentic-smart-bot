@@ -3,9 +3,9 @@
  * and the matches are loaded with `control.addTools`, so the next request offers them. Loading writes the
  * conversation's `modelTools` (its `add`), so loaded tools stay offered on that branch, also after a compaction.
  */
-import type { CodemodeJsonSchema } from "@earendil-works/pi-codemode";
-import { searchCatalog } from "@earendil-works/pi-codemode/discovery";
-import { num, obj, opt, str } from "@earendil-works/pi-schema";
+import type { CodemodeJsonSchema } from "@smart-bot/pi-codemode";
+import { searchCatalog } from "@smart-bot/pi-codemode/discovery";
+import { num, obj, opt, str } from "@smart-bot/pi-schema";
 import { defineExtension, defineTool } from "../harness/define.ts";
 
 export const TOOL_SEARCH_TOOL_NAME = "tool_search";

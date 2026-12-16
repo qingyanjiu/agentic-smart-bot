@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, isChordError, type P4Principal, until } from "@earendil-works/p4/v1";
-import { ServerCommands } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, isChordError, type P4Principal, until } from "@smart-bot/p4/v1";
+import { ServerCommands } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { Probe } from "./plugins/probe/contract.ts";
 import { ANN, letIn, shut } from "./support.ts";
 import { type Topology, topology } from "./topology.ts";

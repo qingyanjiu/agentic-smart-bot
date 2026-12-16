@@ -11,9 +11,9 @@
 // also when answered out of order or with an edit between them. A send not yet answered lives only in this page's
 // memory: a page closed or loaded before it was answered loses it.
 
-import { checkValue, type Host, type PersonId, type SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { type SlotHandle, slotOf, useHost } from "@earendil-works/p4/v1/web";
+import { checkValue, type Host, type PersonId, type SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { type SlotHandle, slotOf, useHost } from "@smart-bot/p4/v1/web";
 import { isUpload, Message } from "./chips.tsx";
 import { transcriptWeb } from "./web-plugin.ts";
 

@@ -17,7 +17,7 @@ import { createPlugins } from "../../src/node/plugins/index.ts";
 const context = BACKGROUND_CONTEXT;
 const root = await realpath(await mkdtemp(join(tmpdir(), "chord-example-102-")));
 const facet = (label: string) =>
-	`import { defineFacet } from "@earendil-works/chord";\nexport default defineFacet(() => ${JSON.stringify(label)});\n`;
+	`import { defineFacet } from "@smart-bot/chord";\nexport default defineFacet(() => ${JSON.stringify(label)});\n`;
 
 /** Writes `files` (path to text) under the root. */
 async function write(files: Readonly<Record<string, string>>): Promise<void> {
@@ -53,7 +53,7 @@ await write({
 const plugins = createPlugins(
 	{
 		roots: [root],
-		kinds: { server: { platform: "node", hostPackages: ["@earendil-works/chord"] } },
+		kinds: { server: { platform: "node", hostPackages: ["@smart-bot/chord"] } },
 		onError: () => {},
 	},
 	context,

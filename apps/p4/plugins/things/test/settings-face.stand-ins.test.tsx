@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { ids, PHONE } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInAnswers, StandInPlace, StandInThing } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { ids, PHONE } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInAnswers, StandInPlace, StandInThing } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { KitKind } from "../../../test/plugins/agent-kit/contract.ts";
 import agentKit from "../../../test/plugins/agent-kit/web.tsx";
@@ -57,7 +57,7 @@ const DONE: StandInAnswers = () => null;
 function tree(teamTicks: StandInPlace["ticks"], inTeam: StandInPlace["things"], inPi: StandInPlace["things"] = []) {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		things: inPi,
 		children: [{ workspace: TEAM, kind: PLACE, name: "Team", ticks: teamTicks, things: inTeam }],

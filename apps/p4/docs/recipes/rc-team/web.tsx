@@ -2,7 +2,7 @@
 // piece, a badge view of persons, an overview on every workspace and a sessions view on Pi, the teams'
 // home app, a chip in coding sessions' headers and its parts of the coding app's rail (`coding.tsx`), the message of the
 // day with its Settings part (`motd-settings.tsx`); its texts.
-import { defineFacet, Pi, Translations } from "@earendil-works/p4/v1";
+import { defineFacet, Pi, Translations } from "@smart-bot/p4/v1";
 import {
 	appView,
 	GroupIcon,
@@ -12,9 +12,9 @@ import {
 	thingPage,
 	workspacePage,
 	workspaceView,
-} from "@earendil-works/p4/v1/web";
-import { CodingRailActions, CodingRailRows, CodingRailSections } from "@earendil-works/p4/v1/web/coding";
-import { SessionParts } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web";
+import { CodingRailActions, CodingRailRows, CodingRailSections } from "@smart-bot/p4/v1/web/coding";
+import { SessionParts } from "@smart-bot/p4/v1/web/transcript";
 import { Badge } from "./badge.tsx";
 import { OPEN_BOARD, TEAM_ROWS, TEAMS_SECTION } from "./coding.tsx";
 import {

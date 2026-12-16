@@ -3,12 +3,12 @@
 // so a session made in the project starts in its folder: the one thing a project comes with. The maker must still use
 // that machine at the commit, and the model must be one a new session's agents there are offered.
 
-import { type Ctx, type FacetHost, forbidden, type P4Principal } from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { callerOf, OneThing, type Requirement, Things, workspaceServer } from "@earendil-works/p4/v1/server";
-import { checkMachine, machineAnswer, machineTick, placedLocation } from "@earendil-works/p4/v1/server/environments";
-import { modelOfferedCheck, nearestDefaults } from "@earendil-works/p4/v1/server/sessions";
-import { SessionDefaultsKind } from "@earendil-works/p4/v1/sessions";
+import { type Ctx, type FacetHost, forbidden, type P4Principal } from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { callerOf, OneThing, type Requirement, Things, workspaceServer } from "@smart-bot/p4/v1/server";
+import { checkMachine, machineAnswer, machineTick, placedLocation } from "@smart-bot/p4/v1/server/environments";
+import { modelOfferedCheck, nearestDefaults } from "@smart-bot/p4/v1/server/sessions";
+import { SessionDefaultsKind } from "@smart-bot/p4/v1/sessions";
 import { Project } from "./contract.ts";
 import { messages } from "./messages.ts";
 

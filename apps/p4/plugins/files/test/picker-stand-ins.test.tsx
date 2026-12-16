@@ -13,11 +13,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, memberNames } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { Files } from "@earendil-works/p4/v1/files";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandIn } from "@earendil-works/p4/v1/testing/page";
+import { allow, constant, BACKGROUND_CONTEXT as context, memberNames } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { Files } from "@smart-bot/p4/v1/files";
+import { DESKTOP, ids, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { entry, servedFolders } from "../../../test/folder-stand-in.ts";
 import { type FileEntry, FILES_PAGE as PAGE } from "../contract.ts";
@@ -95,7 +95,7 @@ describe("the pickers on stand-ins", () => {
 		asked = [];
 		page = await pageStandIns(
 			{
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				serve: served(m),
 				builtIns: ["things", ...more],
 			},
@@ -214,7 +214,7 @@ describe("the pickers over a machine's tree", () => {
 		picked = [];
 		page = await pageStandIns(
 			{
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				serve: [files],
 				builtIns: ["things"],
 				facets: [FILES_WORDS],

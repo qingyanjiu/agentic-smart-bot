@@ -4,7 +4,7 @@
 // (`ModelsRow`) is also any model provider kind's (`/v1/web/providers`).
 
 import { Button, Search, Stack, Text } from "@earendil-works/elanor-react";
-import type { FlowName } from "@earendil-works/p4/v1/auth";
+import type { FlowName } from "@smart-bot/p4/v1/auth";
 import {
 	ActionRow,
 	ErrorLine,
@@ -17,8 +17,8 @@ import {
 	useMessageText,
 	useSheet,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { SignInForm } from "@earendil-works/p4/v1/web/auth";
+} from "@smart-bot/p4/v1/web";
+import { SignInForm } from "@smart-bot/p4/v1/web/auth";
 import { type ComponentType, useMemo, useState } from "react";
 import type { ModelInfo } from "./contract.ts";
 import type { ModelsRowProps } from "./contract.web.ts";

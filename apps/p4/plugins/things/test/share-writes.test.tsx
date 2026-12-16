@@ -2,25 +2,19 @@
 // write one: Share's role pick on a party sheet, Add people, and a group's Used in. Each keeps every plugin role the
 // party's own row on the target holds (`extrasHere`) and, of those it has from elsewhere, the ones the target offers;
 // never one the target doesn't offer (`setRole` refuses it). On page stand-ins at a phone's width (a pick is a sheet),
-// the calls recorded. Run with `node --import @earendil-works/p4/v1/testing/page`.
+// the calls recorded. Run with `node --import @smart-bot/p4/v1/testing/page`.
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	type GroupId,
-	partyKey,
-	type RoleValue,
-	type ShareRow,
-} from "@earendil-works/p4/v1";
-import { ids, PHONE, Place } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type GroupId, partyKey, type RoleValue, type ShareRow } from "@smart-bot/p4/v1";
+import { ids, PHONE, Place } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	type PageStandInsOptions,
 	pageStandIns,
 	type StandInPlace,
-} from "@earendil-works/p4/v1/testing/page";
-import { useLocate } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/testing/page";
+import { useLocate } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { AddPeople } from "../add-people.tsx";
 import { GroupScreen } from "../group-view.tsx";
@@ -60,7 +54,7 @@ function row(party: ShareRow["party"], name: string, fields: Partial<ShareRow>):
 function tree(place: Partial<StandInPlace>): StandInPlace {
 	return {
 		workspace: pi,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		children: [{ workspace: team, kind: Place.name, name: "Team", ticks: ["share"], ...place }],
 	};

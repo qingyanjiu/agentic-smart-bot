@@ -9,15 +9,15 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	type PageStandInsOptions,
 	pageStandIns,
 	type StandInPlace,
 	standIn,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { BellKind, Flag, Places } from "./plugins/hooks-probe/contract.ts";
 import { IdentityProbe, LoopsProbe } from "./plugins/hooks-probe/identity.tsx";
@@ -33,7 +33,7 @@ const bell = ids.thing("bell", BellKind);
  */
 const TREE: StandInPlace = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [
 		{

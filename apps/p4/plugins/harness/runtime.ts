@@ -32,7 +32,7 @@ import {
 	until,
 	withAbortSignal,
 	withCancel,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type Conversation,
 	createFitImagesExtension,
@@ -48,7 +48,7 @@ import {
 	WorkerBusy,
 	WorkerRuntime,
 	withChordHost,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import { AgentParts, type Owners, type Plugins, type Tables } from "./agent-parts.ts";
 import { sessionCodemode, workerSandbox } from "./codemode.ts";
 import { type ConversationKey, conversationId, type ExpandedMention, INPUT_ENTRY, inputDraft } from "./contract.ts";

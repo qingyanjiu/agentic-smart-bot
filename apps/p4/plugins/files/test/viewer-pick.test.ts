@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { TableItem } from "@earendil-works/p4/v1";
+import type { TableItem } from "@smart-bot/p4/v1";
 import type { FileViewer } from "../contract.web.ts";
 import { listedViewers, viewersOf } from "../viewer-pick.ts";
 

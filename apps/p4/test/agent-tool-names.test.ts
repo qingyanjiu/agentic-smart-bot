@@ -9,8 +9,8 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, ThingKindsView, toolOfAgent, Workspace } from "@earendil-works/p4/v1";
-import { makeThing, Things } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, ThingKindsView, toolOfAgent, Workspace } from "@smart-bot/p4/v1";
+import { makeThing, Things } from "@smart-bot/p4/v1/server";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -20,7 +20,7 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { CounterKind } from "./plugins/harness-probe/contract.ts";
 
 /** A plugin's folder, from `apps/p4`. */

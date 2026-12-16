@@ -49,11 +49,11 @@ pub struct State {
 
 impl State {
     /// `--state DIR`; else the platform's data and state directories (`crate::paths`) when the machine is enrolled
-    /// there or nowhere; else `~/.pi/env` (`%USERPROFILE%\.pi\env` on Windows) when it was enrolled there, as if it
-    /// were given. The platform's enrollment wins: an `agent.json` an older pi-env writes to `~/.pi/env` later never
+    /// there or nowhere; else `~/.smart-bot/env` (`%USERPROFILE%\.pi\env` on Windows) when it was enrolled there, as if it
+    /// were given. The platform's enrollment wins: an `agent.json` an older pi-env writes to `~/.smart-bot/env` later never
     /// moves a service of the platform's directories onto another enrollment at its next start.
     pub fn new(dir: Option<&str>) -> State {
-        let old = PathBuf::from(crate::sys::home()).join(".pi").join("env");
+        let old = PathBuf::from(crate::sys::home()).join(".smart-bot").join("env");
         let dirs = crate::paths::this_machine();
         let dir = match dir {
             Some(dir) => absolute(Path::new(dir)),

@@ -6,9 +6,9 @@
 // the location asked, so the scope a place queries shows), and draws the part as a place's Settings face draws a thing
 // from above: read only below the place it lives in.
 
-import { type Context, constant, ordered, type ThingId, type WorkspaceId } from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
+import { type Context, constant, ordered, type ThingId, type WorkspaceId } from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
 import {
 	AgentKind,
 	ConversationInfo,
@@ -16,8 +16,8 @@ import {
 	FIRST_DEFAULTS,
 	SessionDefaultsKind,
 	SessionWorkspace,
-} from "@earendil-works/p4/v1/sessions";
-import { ids, type Viewport } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/sessions";
+import { ids, type Viewport } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
@@ -25,7 +25,7 @@ import {
 	type StandInThing,
 	standIn,
 	standInRows,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 
 /** The world's places, its machine and the folder the session works in. */
 export const PI = ids.workspace("pi");
@@ -75,7 +75,7 @@ export function placeStandIns(
 			builtIns: ["things"],
 			tree: {
 				workspace: PI,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				things: [
 					{

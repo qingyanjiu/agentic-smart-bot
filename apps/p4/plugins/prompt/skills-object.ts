@@ -2,8 +2,8 @@
 // for every holder. The skills folders are watched whole before a look (where the environment can). Admitted by the
 // machine rule, with the machine's kind as its admission.
 
-import { type Admission, deny, type FacetHost, KindName, type P4Principal } from "@earendil-works/p4/v1";
-import { MachineConnections } from "@earendil-works/p4/v1/server/environments";
+import { type Admission, deny, type FacetHost, KindName, type P4Principal } from "@smart-bot/p4/v1";
+import { MachineConnections } from "@smart-bot/p4/v1/server/environments";
 import { ListedFolder, ListedMachine } from "./listed-location.ts";
 import {
 	admitPartiesByMachineRule,

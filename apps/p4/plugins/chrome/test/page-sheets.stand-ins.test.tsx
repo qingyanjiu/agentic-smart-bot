@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids, PHONE } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids, PHONE } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { A, C, chromeStandIns, PI, Root } from "./chrome-stand-ins.tsx";
 
@@ -20,7 +20,7 @@ async function press(page: PageStandIns, selector: string): Promise<void> {
 	await page.user.click(document.querySelector<HTMLElement>(selector)!);
 }
 
-/** Pi's holds as `useWorkspace(PI_WORKSPACE)` makes them (`""`). */
+/** Pi's holds as `useWorkspace(SMART_BOT_WORKSPACE)` makes them (`""`). */
 const piHolds = (page: PageStandIns) =>
 	page.frames
 		.holds()
@@ -60,7 +60,7 @@ describe("the chrome's sheets on a phone, on stand-ins", () => {
 		page = await pageStandIns(
 			{
 				as: { person: ids.person("anna"), name: "Anna", owner: true },
-				tree: { workspace: PI, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: PI, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				builtIns: ["chrome", "things", "layout", "preferences"],
 				address: "/",
 				viewport: PHONE,

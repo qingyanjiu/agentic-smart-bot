@@ -13,8 +13,8 @@ import {
 	type Reference,
 	type Self,
 	type Watchable,
-} from "@earendil-works/p4/v1";
-import { callerOf, People, thingServer } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerOf, People, thingServer } from "@smart-bot/p4/v1/server";
 import { type Note, type NotebookId, NotesKind, type NotesOrder, type NotesPage } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { NotesStore, type StoredNote, serveStore } from "./store.ts";

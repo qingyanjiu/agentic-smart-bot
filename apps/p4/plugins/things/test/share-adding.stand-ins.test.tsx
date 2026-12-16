@@ -8,11 +8,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, partyKey, sessionOf } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInPlace } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, partyKey, sessionOf } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { DESKTOP, ids, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInPlace } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { shareRow } from "./share-stand-ins.ts";
 import { ANNA, PI, PLACE, TEAM, thingsProbe } from "./things-stand-ins.tsx";
@@ -38,7 +38,7 @@ afterEach(async () => {
 function tree(isPrivate: boolean): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		children: [
 			{

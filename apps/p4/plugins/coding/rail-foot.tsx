@@ -3,9 +3,9 @@
 // switch: the list it would fill is hidden.
 
 import { IconButton, Tooltip } from "@earendil-works/elanor-react";
-import { PI_WORKSPACE } from "@earendil-works/p4/v1";
-import { LayersIcon, SettingsIcon, useLinks, useMessages, useWorkspace } from "@earendil-works/p4/v1/web";
-import { Account, type ChromeVariant } from "@earendil-works/p4/v1/web/chrome";
+import { SMART_BOT_WORKSPACE } from "@smart-bot/p4/v1";
+import { LayersIcon, SettingsIcon, useLinks, useMessages, useWorkspace } from "@smart-bot/p4/v1/web";
+import { Account, type ChromeVariant } from "@smart-bot/p4/v1/web/chrome";
 import type { ReactNode } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";
@@ -30,7 +30,7 @@ export function RailFoot({
 	const { t } = useMessages(messages);
 	const links = useLinks();
 	// Pi: the page's one hold (the chrome holds it for the page's life).
-	const pi = useWorkspace(PI_WORKSPACE, INFO);
+	const pi = useWorkspace(SMART_BOT_WORKSPACE, INFO);
 	const info = pi.kind === "ready" ? pi.held.data.info : undefined;
 	const compact = variant === "compact";
 	return (

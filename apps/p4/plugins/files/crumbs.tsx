@@ -1,8 +1,8 @@
 // A path as crumbs, each a tap going there (the folder and file pickers, the Files pane).
 
 import { Button } from "@earendil-works/elanor-react";
-import { pathBelow, pathOf, pathParts } from "@earendil-works/p4/v1";
-import { ChevronRightIcon } from "@earendil-works/p4/v1/web";
+import { pathBelow, pathOf, pathParts } from "@smart-bot/p4/v1";
+import { ChevronRightIcon } from "@smart-bot/p4/v1/web";
 import styles from "./crumbs.module.css";
 
 /** How the home reads. */

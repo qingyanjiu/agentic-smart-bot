@@ -1,8 +1,8 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type * as PiTui from "@earendil-works/pi-tui";
-import type { ProgramStatus, Terminal } from "@earendil-works/pi-tui";
+import type * as PiTui from "@smart-bot/pi-tui";
+import type { ProgramStatus, Terminal } from "@smart-bot/pi-tui";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createProjectTrustContext } from "../src/cli/project-trust.ts";
 import { showFirstTimeSetup, showStartupInput, showStartupSelector } from "../src/cli/startup-ui.ts";
@@ -59,7 +59,7 @@ const { FakeTerminal } = vi.hoisted(() => {
 	return { FakeTerminal };
 });
 
-vi.mock("@earendil-works/pi-tui", async (importOriginal) => ({
+vi.mock("@smart-bot/pi-tui", async (importOriginal) => ({
 	...(await importOriginal<typeof PiTui>()),
 	ProcessTerminal: FakeTerminal,
 }));
@@ -122,8 +122,8 @@ describe("startup dialog program status", () => {
 	// The spec defines permission as approval to do something; trusting a folder lets pi run its extensions.
 	it("reports the project trust prompt as a permission request", async () => {
 		const projectDir = join(agentDir, "project");
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
-		writeFileSync(join(projectDir, ".pi", "settings.json"), "{}");
+		mkdirSync(join(projectDir, ".smart-bot"), { recursive: true });
+		writeFileSync(join(projectDir, ".smart-bot", "settings.json"), "{}");
 		const trusted = resolveProjectTrusted({
 			cwd: projectDir,
 			trustStore: new ProjectTrustStore(agentDir),

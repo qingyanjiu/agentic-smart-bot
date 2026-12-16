@@ -3,8 +3,8 @@
 // its messages, and the page's answers, on the Pi of `test-pi.ts`.
 
 import assert from "node:assert/strict";
-import { checkValue } from "@earendil-works/p4/v1";
-import { type Browser, DESKTOP, type Viewport } from "@earendil-works/p4/v1/testing";
+import { checkValue } from "@smart-bot/p4/v1";
+import { type Browser, DESKTOP, type Viewport } from "@smart-bot/p4/v1/testing";
 import { PageMessage, type Point, type Rect, type Values } from "../spec/schemas.ts";
 import type { TestPi } from "./test-pi.ts";
 

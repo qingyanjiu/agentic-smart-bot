@@ -21,7 +21,7 @@ import {
 	type Role,
 	type TableItem,
 	viewer,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { catalogOf, makesOf, mayMakeKind, sameCatalog, sameMakes } from "../../src/things/makes.ts";
 import type { WorkspaceKindInfo } from "../../src/things/workspace.ts";
 import { Board, Defaults, Login, TestArea, TestLeaf, TestSession, Tools } from "./kinds.ts";

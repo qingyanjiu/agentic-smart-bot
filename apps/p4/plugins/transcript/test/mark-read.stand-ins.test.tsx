@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, MyMarks } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, MyMarks } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { useMarkRead } from "../mark-read.ts";
@@ -24,7 +24,7 @@ function Reader() {
 /** A page over Pi alone. */
 function opened(): Promise<PageStandIns> {
 	return pageStandIns(
-		{ tree: { workspace: ids.workspace("pi"), kind: ids.kind("pi.things.pi"), name: "Root" } },
+		{ tree: { workspace: ids.workspace("pi"), kind: ids.kind("pi.things.smart-bot"), name: "Root" } },
 		context,
 	);
 }

@@ -23,14 +23,14 @@ import {
 	type RegistryTable,
 	type RegistryValue,
 	type Watchable,
-} from "@earendil-works/chord";
+} from "@smart-bot/chord";
 import {
 	awaitWithContext,
 	BACKGROUND_CONTEXT,
 	type Context,
 	withCancel,
 	withoutAbortSignal,
-} from "@earendil-works/chord/context";
+} from "@smart-bot/chord/context";
 import {
 	createHttp,
 	Http,
@@ -39,17 +39,17 @@ import {
 	type HttpRequest,
 	type HttpResponse,
 	type ListenAddress,
-} from "@earendil-works/chord/http";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@smart-bot/chord/http";
+import type { JsonValue } from "@smart-bot/chord/json";
 import {
 	createPlugins,
 	type FacetCache,
 	type PluginsError,
 	type PluginsState,
 	type RolloutStep,
-} from "@earendil-works/chord/plugins";
-import { type BuildMemo, type PageAssets, pageScripts, WEB_PREFIX, webSurface } from "@earendil-works/chord/surfaces";
-import * as v1 from "@earendil-works/p4/v1";
+} from "@smart-bot/chord/plugins";
+import { type BuildMemo, type PageAssets, pageScripts, WEB_PREFIX, webSurface } from "@smart-bot/chord/surfaces";
+import * as v1 from "@smart-bot/p4/v1";
 import {
 	type EpochMs,
 	epochNow,
@@ -61,8 +61,8 @@ import {
 	type ServerBase,
 	Session,
 	until,
-} from "@earendil-works/p4/v1";
-import * as v1server from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import * as v1server from "@smart-bot/p4/v1/server";
 import {
 	LinkOpened,
 	type LinkOpenedHook,
@@ -76,7 +76,7 @@ import {
 	WorkerRunners,
 	type WorkerRunnerWrap,
 	WorkerRunnerWraps,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import { mintedFolder } from "./api/v1/shared/ids.ts";
 import {
 	callerKey,
@@ -146,7 +146,7 @@ export type ServerOptions = {
 	readonly onStop: (end: ServerEnd) => void;
 	/** Whether a supervisor runs this server, so the exit `onStop` makes for a `restart` starts it again. */
 	readonly supervised: boolean;
-	/** Where it fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`; `null`: none). */
+	/** Where it fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`; `P4_MODEL_CATALOG`'s origin, `null`: none). */
 	readonly modelCatalogOrigin: string | null;
 	readonly onError: (error: ServerError) => void;
 };
@@ -636,7 +636,7 @@ async function answer(request: unknown, answering: Answering, context: Context):
 }
 
 /** The API's modules the server evaluates its plugins' server facets with: this process's instances, by specifier. */
-export const SERVER_MODULES = { "@earendil-works/p4/v1": v1, "@earendil-works/p4/v1/server": v1server };
+export const SERVER_MODULES = { "@smart-bot/p4/v1": v1, "@smart-bot/p4/v1/server": v1server };
 
 /**
  * Whether a page's token still signs it in (asked before it reconnects): a route that needs a principal, so a refused

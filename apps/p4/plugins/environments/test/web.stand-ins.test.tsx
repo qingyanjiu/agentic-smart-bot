@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, ids, Place } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPlace } from "@earendil-works/p4/v1/testing/page";
-import { ComputerIcon, useRegistry } from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, ids, Place } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace } from "@smart-bot/p4/v1/testing/page";
+import { ComputerIcon, useRegistry } from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -26,7 +26,7 @@ const device = ids.thing("device", ThisDevice);
  */
 const TREE: StandInPlace = {
 	workspace: PI,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	ticks: ["move", "rename", "hide", "share"],
 	things: [{ thing: device, kind: ThisDevice.name, name: "This device", ticks: ["use"], fixed: true, shares: true }],

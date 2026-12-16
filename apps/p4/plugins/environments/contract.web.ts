@@ -1,8 +1,8 @@
-// The environments plugin's page contract (`@earendil-works/p4/v1/web/environments`): the machine picker's hook.
+// The environments plugin's page contract (`@smart-bot/p4/v1/web/environments`): the machine picker's hook.
 // `Machines { workspace }` is held once per page (`useHeld`).
 
-import type { Static, WorkspaceId } from "@earendil-works/p4/v1";
-import { useHeld } from "@earendil-works/p4/v1/web";
+import type { Static, WorkspaceId } from "@smart-bot/p4/v1";
+import { useHeld } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { type MachineRow, Machines } from "./contract.ts";
 

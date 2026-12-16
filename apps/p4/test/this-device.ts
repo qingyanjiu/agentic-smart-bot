@@ -4,15 +4,11 @@
 // facet, built as a Pi builds it, on a harness world (`harness-world.ts`). `reload` renews the facet: the programs it
 // started are lost, as after a lost daemon connection, and the next entry starts new ones.
 
-import { type Context, type FolderPath, until } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { builtInPlugin, ids, pluginFacet } from "@earendil-works/p4/v1/testing";
-import type { ExecutionEnv } from "@earendil-works/p4/v1/worker";
-import {
-	type MachineEnvironment,
-	MachineEnvs,
-	type MachineProcessStarter,
-} from "@earendil-works/p4/v1/worker/environments";
+import { type Context, type FolderPath, until } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { builtInPlugin, ids, pluginFacet } from "@smart-bot/p4/v1/testing";
+import type { ExecutionEnv } from "@smart-bot/p4/v1/worker";
+import { type MachineEnvironment, MachineEnvs, type MachineProcessStarter } from "@smart-bot/p4/v1/worker/environments";
 import { harnessWorld, holdingOf, ModelProviderKind, PROVIDER, SETTINGS } from "./harness-world.ts";
 
 /** This device's environments and programs on a test worker. */

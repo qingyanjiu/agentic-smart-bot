@@ -9,7 +9,7 @@ import {
 	createCodemodeExtension,
 	type Extension,
 	type WorkerRuntime,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 
 /**
  * The heap cap of each script's VM: past it the script fails with `InternalError: out of memory`, the worker stays.

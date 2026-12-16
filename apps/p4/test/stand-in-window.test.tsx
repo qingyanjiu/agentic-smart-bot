@@ -15,8 +15,8 @@
 import assert from "node:assert/strict";
 import { getEventListeners } from "node:events";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { collected } from "./until.ts";
 
 describe("Node's signals on the page stand-ins' DOM", () => {

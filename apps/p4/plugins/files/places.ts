@@ -15,10 +15,10 @@ import {
 	type MessageData,
 	type Reference,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { type FileError, placedFolder, type Result, type Things } from "@earendil-works/p4/v1/server";
-import { type MachineHost, type MachineKeep, reachMachine } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { type FileError, placedFolder, type Result, type Things } from "@smart-bot/p4/v1/server";
+import { type MachineHost, type MachineKeep, reachMachine } from "@smart-bot/p4/v1/server/environments";
 import type { ReadFailure } from "./contract.ts";
 import { messages } from "./messages.ts";
 

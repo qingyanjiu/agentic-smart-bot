@@ -13,11 +13,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/p4/v1";
-import { AgentConversation, ConversationChoice } from "@earendil-works/p4/v1/sessions";
-import { ids, PHONE, ROOT_CONVERSATION } from "@earendil-works/p4/v1/testing";
-import { insertText, type StandInAnswers } from "@earendil-works/p4/v1/testing/page";
-import { useHeld, useMe } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, sessionOf } from "@smart-bot/p4/v1";
+import { AgentConversation, ConversationChoice } from "@smart-bot/p4/v1/sessions";
+import { ids, PHONE, ROOT_CONVERSATION } from "@smart-bot/p4/v1/testing";
+import { insertText, type StandInAnswers } from "@smart-bot/p4/v1/testing/page";
+import { useHeld, useMe } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { ConversationStandIn } from "../../../test/conversation-stand-in.ts";
 import { ANNA, party, READER, type TranscriptWorld, transcriptWorld } from "./transcript-stand-ins.tsx";

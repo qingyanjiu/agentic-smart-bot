@@ -9,12 +9,12 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { AssistantMessage, FauxResponseStep } from "@earendil-works/pi-ai";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { openaiProvider } from "@earendil-works/pi-ai/providers/openai";
-import { bool, obj, oneOf, opt, str } from "@earendil-works/pi-schema";
+import { BACKGROUND_CONTEXT } from "@smart-bot/chord/context";
+import type { AssistantMessage, FauxResponseStep } from "@smart-bot/pi-ai";
+import { createModels } from "@smart-bot/pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@smart-bot/pi-ai/providers/faux";
+import { openaiProvider } from "@smart-bot/pi-ai/providers/openai";
+import { bool, obj, oneOf, opt, str } from "@smart-bot/pi-schema";
 import {
 	AssistantEntry,
 	type ConversationId,

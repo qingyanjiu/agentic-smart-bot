@@ -13,18 +13,18 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import * as chord from "@earendil-works/chord";
-import * as http from "@earendil-works/chord/http";
-import * as react from "@earendil-works/chord/react";
-import * as v1 from "@earendil-works/p4/v1";
-import * as server from "@earendil-works/p4/v1/server";
-import * as testing from "@earendil-works/p4/v1/testing";
-import * as web from "@earendil-works/p4/v1/web";
-import * as kit from "@earendil-works/p4/v1/web/kit";
-import * as worker from "@earendil-works/p4/v1/worker";
-import * as ai from "@earendil-works/pi-ai";
-import * as durable from "@earendil-works/pi-durable";
-import * as schema from "@earendil-works/pi-schema";
+import * as chord from "@smart-bot/chord";
+import * as http from "@smart-bot/chord/http";
+import * as react from "@smart-bot/chord/react";
+import * as v1 from "@smart-bot/p4/v1";
+import * as server from "@smart-bot/p4/v1/server";
+import * as testing from "@smart-bot/p4/v1/testing";
+import * as web from "@smart-bot/p4/v1/web";
+import * as kit from "@smart-bot/p4/v1/web/kit";
+import * as worker from "@smart-bot/p4/v1/worker";
+import * as ai from "@smart-bot/pi-ai";
+import * as durable from "@smart-bot/pi-durable";
+import * as schema from "@smart-bot/pi-schema";
 import { parseAst } from "rolldown/parseAst";
 
 /** `module`'s exported names that none of `surfaces` exports, sorted. */
@@ -116,7 +116,7 @@ describe("the entry points", () => {
 			"OpensWith",
 			"P4Principal",
 			"PAGE_SIGN_IN_STORAGE",
-			"PI_WORKSPACE",
+			"SMART_BOT_WORKSPACE",
 			"PLACED_PATH_PATTERN",
 			"Party",
 			"PartyInherited",

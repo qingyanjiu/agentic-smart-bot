@@ -1,4 +1,4 @@
-# @earendil-works/pi-env
+# @smart-bot/pi-env
 
 Remote execution environments for [Pi Durable](../durable): an agent's tools run on another machine, usually over SSH,
 while the Durable worker, its storage and credentials stay local.
@@ -10,7 +10,7 @@ while the Durable worker, its storage and credentials stay local.
   ([docs/semantics.md](docs/semantics.md)).
 
 ```ts
-import { acceptHostKey, connectSsh, RemoteExecutionEnv, scanHostKey, sshConnection } from "@earendil-works/pi-env";
+import { acceptHostKey, connectSsh, RemoteExecutionEnv, scanHostKey, sshConnection } from "@smart-bot/pi-env";
 
 const target = { host: "gpu-box", knownHostsFile: "/data/ssh/known_hosts", hostKeyAlias: "pi-env-gpu" };
 // Once: show the host's key fingerprint to the owner, who compares it out of band and accepts it.
@@ -123,6 +123,6 @@ run through Git Bash as `NodeExecutionEnv` runs them there; argv commands run di
 `npm run build:daemon` builds the daemon with Cargo. Build it before running apps from a source checkout: `bin/` holds
 the released daemons only in the published package, so `localDaemon()` falls back to the newest build in
 `daemon/target` (p2's `@` file completion needs it). The tests talk to `daemon/target/debug/pi-env` over a pipe, or to
-the binary named by `PI_ENV_DAEMON` (CI tests the release builds this way). They run Durable's env conformance suite
+the binary named by `SMART_BOT_ENV_DAEMON` (CI tests the release builds this way). They run Durable's env conformance suite
 against `RemoteExecutionEnv` and compare random operation sequences and Durable's tools against `NodeExecutionEnv` on
-the same machine. `test/ssh-external.test.ts` runs the suite over a real SSH server when `PI_ENV_SSH_HOST` is set.
+the same machine. `test/ssh-external.test.ts` runs the suite over a real SSH server when `SMART_BOT_ENV_SSH_HOST` is set.

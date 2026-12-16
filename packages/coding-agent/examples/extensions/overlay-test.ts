@@ -8,7 +8,7 @@
  * - Edge case tests (wide chars, styled text, emoji)
  */
 
-import type { ExtensionAPI, ExtensionCommandContext, Theme } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI, ExtensionCommandContext, Theme } from "@smart-bot/pi-coding-agent";
 import {
 	CURSOR_MARKER,
 	decodePrintableKey,
@@ -16,7 +16,7 @@ import {
 	matchesKey,
 	renderFakeCursor,
 	visibleWidth,
-} from "@earendil-works/pi-tui";
+} from "@smart-bot/pi-tui";
 
 export default function (pi: ExtensionAPI) {
 	pi.registerCommand("overlay-test", {

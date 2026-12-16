@@ -17,7 +17,7 @@ import type {
 	ThingOrWorkspaceId,
 	WorkspaceId,
 	WorkspacePath,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { Reads, WorkspaceLine } from "./caches.ts";
 import {
 	asThing,

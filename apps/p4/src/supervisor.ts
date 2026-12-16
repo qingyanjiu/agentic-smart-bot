@@ -11,7 +11,7 @@ import "./minimum-node.ts";
 import { type ChildProcess, spawn } from "node:child_process";
 import { fchmodSync, openSync, writeSync } from "node:fs";
 import { dirname } from "node:path";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT } from "@smart-bot/chord/context";
 import { privateDirectory, RESTART_EXIT, serverLog } from "./files.ts";
 import { type SupervisorAnswer, supervisorSocket, takeSocket } from "./local-socket.ts";
 

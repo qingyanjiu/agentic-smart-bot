@@ -11,10 +11,10 @@ import {
 	segmentsPath,
 	WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
-import { MachineId } from "@earendil-works/p4/v1/environments";
-import { abortWhenLost, type HttpResponse, type Things } from "@earendil-works/p4/v1/server";
-import type { MachineHost, MachineKeep } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import { MachineId } from "@smart-bot/p4/v1/environments";
+import { abortWhenLost, type HttpResponse, type Things } from "@smart-bot/p4/v1/server";
+import type { MachineHost, MachineKeep } from "@smart-bot/p4/v1/server/environments";
 import { FilePath, Files } from "./contract.ts";
 import { reached } from "./places.ts";
 

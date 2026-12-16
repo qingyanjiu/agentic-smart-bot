@@ -4,7 +4,7 @@
 // gives way first (truncated), every button keeps its size.
 
 import { Heading } from "@earendil-works/elanor-react";
-import type { TitleRowProps } from "@earendil-works/p4/v1/web/kit";
+import type { TitleRowProps } from "@smart-bot/p4/v1/web/kit";
 import styles from "./title-row.module.css";
 
 /** A screen's title row (see the file's head); `level` its heading's level (the page's own, 1; in an app, 2). */

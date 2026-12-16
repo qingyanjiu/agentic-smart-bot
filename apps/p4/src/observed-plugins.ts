@@ -7,7 +7,7 @@
 // Chord's `state` (started by the first follower, stopped at the close); a file Chord names already is not published
 // again when its bytes change once more, so a code edit after an edit that changed no code shows at the next apply.
 
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@smart-bot/chord/context";
 import type {
 	AppliedChanges,
 	BaseInputs,
@@ -20,8 +20,8 @@ import type {
 	PluginsState,
 	RolloutResult,
 	RolloutStep,
-} from "@earendil-works/chord/plugins";
-import type { WatchHandle } from "@earendil-works/chord/watch";
+} from "@smart-bot/chord/plugins";
+import type { WatchHandle } from "@smart-bot/chord/watch";
 import {
 	BACKGROUND_CONTEXT,
 	type FailedPlugin,
@@ -36,8 +36,8 @@ import {
 	type ProblemRow,
 	type ReloadReport,
 	type Watchable,
-} from "@earendil-works/p4/v1";
-import type { DiscoveryRows } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import type { DiscoveryRows } from "@smart-bot/p4/v1/server";
 import { BaseCodeChanges } from "./base-code-changes.ts";
 import { FollowedValue } from "./followed-value.ts";
 import type { PluginFailures } from "./plugin-failures.ts";

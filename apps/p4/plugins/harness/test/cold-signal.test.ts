@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, obj, plugin } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context, obj, plugin } from "@smart-bot/p4/v1";
 import {
 	defineSignal,
 	fauxAssistantMessage,
@@ -17,8 +17,8 @@ import {
 	ROOT_CONVERSATION_ID,
 	type TaskId,
 	ToolTask,
-} from "@earendil-works/p4/v1/worker";
-import { bool } from "@earendil-works/pi-schema";
+} from "@smart-bot/p4/v1/worker";
+import { bool } from "@smart-bot/pi-schema";
 import { eventually } from "../../../test/until.ts";
 import { defineTool } from "../harness-part.ts";
 import {

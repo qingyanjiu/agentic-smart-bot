@@ -3,8 +3,8 @@
 // re-renders per frame, and its Markdown treats only its last block as growing.
 
 import { CopyButton, IconButton, TextReveal } from "@earendil-works/elanor-react";
-import { type EpochMs, epochOf } from "@earendil-works/p4/v1";
-import { type AssistantMessage, type EntryRecord, ReplyIcon, useMessages } from "@earendil-works/p4/v1/web";
+import { type EpochMs, epochOf } from "@smart-bot/p4/v1";
+import { type AssistantMessage, type EntryRecord, ReplyIcon, useMessages } from "@smart-bot/p4/v1/web";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnswerMarkdown } from "../answer-markdown.tsx";
 import { answerOf } from "../content.ts";

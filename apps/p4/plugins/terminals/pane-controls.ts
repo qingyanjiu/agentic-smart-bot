@@ -3,8 +3,8 @@
 // asked about only while the person is still where they asked from. A Kill of the shown terminal leaves the route
 // naming none, so the pane shows the next one, not "gone".
 
-import type { Context, SessionId } from "@earendil-works/p4/v1";
-import type { Action, PlainAccess, ViewRoute } from "@earendil-works/p4/v1/web";
+import type { Context, SessionId } from "@smart-bot/p4/v1";
+import type { Action, PlainAccess, ViewRoute } from "@smart-bot/p4/v1/web";
 import { type RefObject, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { TerminalId } from "./contract.ts";
 import type { MachineRows } from "./location-words.ts";

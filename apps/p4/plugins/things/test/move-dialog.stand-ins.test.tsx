@@ -14,13 +14,13 @@ import {
 	MovePreview,
 	type MoveReport,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, PHONE, Place } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandIn, type StandInPlace } from "@earendil-works/p4/v1/testing/page";
-import { useRegistry } from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, PHONE, Place } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn, type StandInPlace } from "@smart-bot/p4/v1/testing/page";
+import { useRegistry } from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import moveProbe from "../../../test/plugins/move-probe/web.tsx";
 import { PI, PLACE, TEAM } from "./things-stand-ins.tsx";
@@ -106,7 +106,7 @@ function present(selector: string): Promise<HTMLElement> {
 function team(more: readonly StandInPlace[] = []): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		ticks: ALL,
 		children: [

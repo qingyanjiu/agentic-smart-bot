@@ -3,8 +3,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until, Workspace } from "@earendil-works/p4/v1";
-import { type KindServer, kindServer, refused, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, until, Workspace } from "@smart-bot/p4/v1";
+import { type KindServer, kindServer, refused, within } from "@smart-bot/p4/v1/testing";
 import { TallyKind } from "../contract.ts";
 import { tallyPlugin } from "../plugin.ts";
 import tallyServer from "../server.ts";

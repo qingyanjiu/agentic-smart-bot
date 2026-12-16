@@ -8,9 +8,9 @@ import {
 	type P4Principal,
 	type PluginFacet,
 	type Provider,
-} from "@earendil-works/p4/v1";
-import { flowOf } from "@earendil-works/p4/v1/auth";
-import { fauxProvider } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { flowOf } from "@smart-bot/p4/v1/auth";
+import { fauxProvider } from "@smart-bot/p4/v1/worker";
 import type { ProviderId } from "../contract.ts";
 import { serveBuiltInKind } from "../model-provider.ts";
 import { ModelProviderStore } from "../own.server.ts";

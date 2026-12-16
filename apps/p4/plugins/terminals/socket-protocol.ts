@@ -16,7 +16,7 @@
 // - **Closing:** a socket closed with another code than `CLOSE_ENDED`, `CLOSE_FORBIDDEN` or `CLOSE_GONE` (a reload of
 //   the plugin, the server's restart, a lost network) is opened again by the page, with a new address.
 
-import { int, lit, obj, type Static, union } from "@earendil-works/p4/v1";
+import { int, lit, obj, type Static, union } from "@smart-bot/p4/v1";
 import { TERMINAL_SIZE } from "./own.ts";
 
 /** What the server sends as text. */

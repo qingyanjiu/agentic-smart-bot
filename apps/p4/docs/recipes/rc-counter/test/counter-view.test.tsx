@@ -1,14 +1,14 @@
 // The counter's view on page stand-ins (`/v1/testing/page`): the page draws the counter at its address through the real
 // page host (the things plugin's `PageView`, the counter's page facet), its count live; +1 counts; with Read alone there
 // is no +1, and with no tick left the counter is not available; a refused +1 says why on the kit's error line. Run with
-// `node --import @earendil-works/p4/v1/testing/page --test ./test/counter-view.test.tsx` (the `.tsx`: page stand-ins'
+// `node --import @smart-bot/p4/v1/testing/page --test ./test/counter-view.test.tsx` (the `.tsx`: page stand-ins'
 // tests).
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, invalid } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, standIn, standInValue } from "@earendil-works/p4/v1/testing/page";
-import { PageView, usePageView } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, invalid } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { PageView, usePageView } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { CounterKind, CounterView } from "../contract.ts";
 import counterWeb from "../web.tsx";
@@ -34,7 +34,7 @@ beforeEach(async () => {
 		{
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				things: [{ thing: counter, kind: CounterKind.name, name: "Visits", ticks: ["read", "write"] }],
 			},

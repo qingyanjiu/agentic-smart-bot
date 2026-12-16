@@ -15,7 +15,7 @@ import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP } from "@smart-bot/p4/v1/testing";
 
 /**
  * Runs the fixture `name` of `test/timed-out/` under `node --test` (with `args` before it) to its natural end (nothing
@@ -76,7 +76,7 @@ describe("a page stand-in case that timed out", () => {
 		// A Testing Library wait can't be stopped: the run ends with the file (as `npm run test:page` runs one).
 		const { passed, output } = await run("page-wait.tsx", t.signal, [
 			"--import",
-			"@earendil-works/p4/v1/testing/page",
+			"@smart-bot/p4/v1/testing/page",
 			"--test-force-exit",
 		]);
 		assert.equal(passed, false, output);

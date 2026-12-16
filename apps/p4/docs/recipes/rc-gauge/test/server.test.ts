@@ -3,17 +3,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-	constant,
-	BACKGROUND_CONTEXT as context,
-	defineFacet,
-	obj,
-	plugin,
-	ticksOf,
-	until,
-} from "@earendil-works/p4/v1";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { ids, type KindServer, kindServer, refused, within } from "@earendil-works/p4/v1/testing";
+import { constant, BACKGROUND_CONTEXT as context, defineFacet, obj, plugin, ticksOf, until } from "@smart-bot/p4/v1";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { ids, type KindServer, kindServer, refused, within } from "@smart-bot/p4/v1/testing";
 import { GaugeAlarm } from "../alarm.ts";
 import { ManualMeter, type MeterId, MeterV1 } from "../contract.ts";
 import { gaugePlugin } from "../plugin.ts";

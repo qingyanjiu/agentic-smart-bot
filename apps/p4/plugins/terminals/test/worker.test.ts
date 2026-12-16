@@ -14,10 +14,10 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until, uuidv7 } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import type { Location } from "@earendil-works/p4/v1/harness";
-import { OneThing } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, until, uuidv7 } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import type { Location } from "@smart-bot/p4/v1/harness";
+import { OneThing } from "@smart-bot/p4/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -28,8 +28,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/p4/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { TerminalTools, type ToolRead } from "../own.ts";
 import { closeTerminalTest, keptOf } from "./kept-terminals.ts";

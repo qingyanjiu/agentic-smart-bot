@@ -19,10 +19,10 @@ import {
 	type Reference,
 	type SignInId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { makeThing, Things } from "@earendil-works/p4/v1/server";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
-import { person, type TestServer, testServer, thingsStore } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { makeThing, Things } from "@smart-bot/p4/v1/server";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
+import { person, type TestServer, testServer, thingsStore } from "@smart-bot/p4/v1/testing";
 import { RELAY_HEADER, SECRET, SHELL } from "../../../test/plugins/relay-probe/server.ts";
 import { BY, type Person } from "../../../test/things/kind-server.ts";
 import { SEND_MAX, type WidgetId, WidgetKind } from "../contract.ts";

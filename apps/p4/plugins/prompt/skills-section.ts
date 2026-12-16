@@ -3,10 +3,10 @@
 // lists does (the list keeps its order between looks). A thing that goes away keeps its last switches here until the
 // harness gives the part again without it (plugins.md §7).
 
-import { withTicks } from "@earendil-works/p4/v1";
-import { conversationKey } from "@earendil-works/p4/v1/harness";
-import type { PromptSection } from "@earendil-works/p4/v1/worker";
-import type { HeldThing } from "@earendil-works/p4/v1/worker/harness";
+import { withTicks } from "@smart-bot/p4/v1";
+import { conversationKey } from "@smart-bot/p4/v1/harness";
+import type { PromptSection } from "@smart-bot/p4/v1/worker";
+import type { HeldThing } from "@smart-bot/p4/v1/worker/harness";
 import type { SkillsKind } from "./contract.ts";
 import { offered } from "./offered.ts";
 import type { SkillsHeld } from "./skills-held.ts";

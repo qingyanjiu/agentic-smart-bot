@@ -3,7 +3,7 @@
 // may be called several times in one setup, so each call adds its entries to one array made at the first call; the
 // registries compose those arrays by key, a duplicate reported whether it came from another plugin or the same setup.
 
-import type { ComposeContext, FacetSelf, Registry, RegistryTable, TableItem } from "@earendil-works/p4/v1";
+import type { ComposeContext, FacetSelf, Registry, RegistryTable, TableItem } from "@smart-bot/p4/v1";
 
 /** Each setup's arrays, by registry name: the one value it contributed to each. */
 const collected = new WeakMap<FacetSelf, Map<string, unknown[]>>();

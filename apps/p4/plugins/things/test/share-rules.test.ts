@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import "@earendil-works/p4/v1";
+import "@smart-bot/p4/v1";
 import {
 	BACKGROUND_CONTEXT as context,
 	type KindView,
@@ -13,8 +13,8 @@ import {
 	type Rung,
 	type ShareRow,
 	type ThingListRow,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { previewLines } from "../invite-preview.ts";
 import { write } from "../share.ts";
 import { hereFirst, isHere, shareOrder } from "../share-order.ts";

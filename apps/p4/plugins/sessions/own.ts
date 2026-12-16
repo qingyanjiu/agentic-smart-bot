@@ -20,9 +20,9 @@ import {
 	str,
 	ThingId,
 	union,
-} from "@earendil-works/p4/v1";
-import { MachineId } from "@earendil-works/p4/v1/environments";
-import { ConversationKey } from "@earendil-works/p4/v1/harness";
+} from "@smart-bot/p4/v1";
+import { MachineId } from "@smart-bot/p4/v1/environments";
+import { ConversationKey } from "@smart-bot/p4/v1/harness";
 import { ConversationInfo, ConversationSetting, LocationOrNull, ModelChoiceOrNull, RunState } from "./contract.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

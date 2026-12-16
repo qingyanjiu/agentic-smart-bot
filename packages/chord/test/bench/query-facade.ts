@@ -13,7 +13,7 @@
 // Run by hand from packages/chord (not in CI), through heavy.sh:
 //   node --conditions=source --expose-gc test/bench/query-facade.ts <direct|facade|chain> [n] [writes]
 import { performance } from "node:perf_hooks";
-import type { TelemetrySpan } from "@earendil-works/pi-telemetry";
+import type { TelemetrySpan } from "@smart-bot/pi-telemetry";
 import { BACKGROUND_CONTEXT, withTelemetry } from "../../src/context/index.ts";
 import { arr, bool, local, method, obj, queries, str } from "../../src/contracts/index.ts";
 import { createHost, defineFacet, type FacetHost, type Self } from "../../src/host/index.ts";

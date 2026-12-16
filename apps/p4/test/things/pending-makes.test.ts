@@ -30,9 +30,9 @@ import {
 	until,
 	untilAborted,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { thingServer, type WorkspaceHooks, workspaceServer } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { thingServer, type WorkspaceHooks, workspaceServer } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { PendingMakesRun } from "../../src/things/pending-makes.ts";
 import { thingsPlugin } from "../../src/things/plugin.ts";

@@ -2,7 +2,7 @@
 // Kept by slot (a kind's name, `plugin <name>`, `own <name>`), so it holds no more than the slots there are and what
 // they give now: a slot gone takes its entries along, and a list given again keeps only its entries refused then.
 
-import { BACKGROUND_CONTEXT, reportError, type SessionId } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT, reportError, type SessionId } from "@smart-bot/p4/v1";
 import type { InstallWhy } from "./installs.ts";
 
 /**

@@ -18,9 +18,9 @@ import {
 	Server,
 	type Source,
 	until,
-} from "@earendil-works/p4/v1";
-import { admitOwner, callerKey, OwnerAccess } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { admitOwner, callerKey, OwnerAccess } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { type World, world } from "./world.ts";
 

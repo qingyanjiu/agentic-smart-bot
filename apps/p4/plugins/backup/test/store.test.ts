@@ -36,9 +36,9 @@ import {
 	unknown,
 	until,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
-import { callerKey, openNodeSqliteDatabase, ServerRuntime, type SessionSyncStore } from "@earendil-works/p4/v1/server";
-import { ids, refused, thingsStore, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { callerKey, openNodeSqliteDatabase, ServerRuntime, type SessionSyncStore } from "@smart-bot/p4/v1/server";
+import { ids, refused, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { CatchUp } from "../catch-up.ts";
 import { BackupKind, type BackupState, type BackupStatus, type BackupTargetId, Counts } from "../contract.ts";
 import { messages, stoppedMessage } from "../messages.ts";

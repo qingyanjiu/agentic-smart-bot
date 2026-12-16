@@ -2,7 +2,7 @@
 // stops, no outcome is written, and the call waits on its nested calls' tasks with policy `any`; a wake replays the
 // script from its journal and reattaches the calls by key. Restarts: codemode-park-restart.test.ts; deadlines:
 // codemode-park-deadline.test.ts.
-import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/pi-ai";
+import { fauxAssistantMessage, fauxToolCall } from "@smart-bot/pi-ai";
 import {
 	type DocumentId,
 	type Harness,
@@ -11,7 +11,7 @@ import {
 	type TaskId,
 	ToolTask,
 	type ToolTaskInput,
-} from "@earendil-works/pi-durable";
+} from "@smart-bot/pi-durable";
 import { describe, expect, it } from "vitest";
 import { CodemodeJournalDoc, CodemodeRunDoc, CodemodeStoreDoc } from "../src/codemode/codemode.ts";
 import { CLASSIFY_TOOL } from "../src/codemode/models.ts";

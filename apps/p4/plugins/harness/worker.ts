@@ -1,6 +1,6 @@
 // The harness plugin on a session's worker (target §6, §19).
 
-import { contribute, defineFacet } from "@earendil-works/p4/v1";
+import { contribute, defineFacet } from "@smart-bot/p4/v1";
 import { serveAgentTools } from "./agent-tools.ts";
 import { onlyContribution, pluginsByName, runSettings } from "./compose.ts";
 import { HarnessPlugins, HarnessSettings, HeldThings, SessionHarness, SessionSettings } from "./contract.worker.ts";

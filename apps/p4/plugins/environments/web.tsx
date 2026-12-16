@@ -1,7 +1,7 @@
 // The environments plugin's web facet: This device's look and Settings part, and the machine interface's page parts.
 // The interface's owner gives the face of every machine kind's Settings: no Share.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
 import {
 	BuildIcon,
 	ComputerIcon,
@@ -9,7 +9,7 @@ import {
 	pluginTitle,
 	type ThingSettingsProps,
 	thingPage,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { MachineV1, ThisDevice } from "./contract.ts";
 import { composeMachineSettingsParts, MachineSettingsExtras, MachineSettingsParts } from "./machine-settings-parts.ts";
 import { messages } from "./messages.ts";

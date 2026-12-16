@@ -10,7 +10,7 @@ import {
 	type FacetHost,
 	type P4Principal,
 	type Watchable,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { RecentFolders } from "./own.ts";
 import { AgentStore } from "./store.ts";

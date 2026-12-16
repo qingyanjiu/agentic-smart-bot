@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { type Context, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import type { ViewedFile, ViewerStatus } from "../contract.web.ts";
 import { type Loaded, useViewerLoad } from "../viewer-load.ts";
@@ -47,7 +47,10 @@ describe("a viewer's load", () => {
 		loads = [];
 		statuses = [];
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" }, builtIns: ["translations-de"] },
+			{
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
+				builtIns: ["translations-de"],
+			},
 			context,
 		);
 	});

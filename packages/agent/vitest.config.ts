@@ -17,10 +17,10 @@ export default defineConfig({
 	resolve: {
 		conditions: ["source"],
 		alias: [
-			{ find: /^@earendil-works\/pi-telemetry$/, replacement: telemetrySrcIndex },
-			{ find: /^@earendil-works\/pi-agent-core$/, replacement: agentSrcIndex },
-			{ find: /^@earendil-works\/pi-ai$/, replacement: aiSrcIndex },
-			{ find: /^@earendil-works\/pi-ai\/compat$/, replacement: aiSrcCompat },
+			{ find: /^@smart-bot\/pi-telemetry$/, replacement: telemetrySrcIndex },
+			{ find: /^@smart-bot\/pi-agent-core$/, replacement: agentSrcIndex },
+			{ find: /^@smart-bot\/pi-ai$/, replacement: aiSrcIndex },
+			{ find: /^@smart-bot\/pi-ai\/compat$/, replacement: aiSrcCompat },
 		],
 	},
 	ssr: { resolve: { conditions: ["source"] } },

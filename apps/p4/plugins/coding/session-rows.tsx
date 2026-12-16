@@ -1,6 +1,6 @@
 // The coding plugin's look for session rows in the rail (its `CodingRailRows` entry, target §20).
 
-import { markOf, reasonOf, SessionMark, TimeAgo } from "@earendil-works/p4/v1/web/sessions";
+import { markOf, reasonOf, SessionMark, TimeAgo } from "@smart-bot/p4/v1/web/sessions";
 import type { RailRow } from "./contract.web.ts";
 import styles from "./rail.module.css";
 

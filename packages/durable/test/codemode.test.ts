@@ -1,9 +1,9 @@
 import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
-import { type CodemodeRun, CodemodeSandbox } from "@earendil-works/pi-codemode";
+import type { Context } from "@smart-bot/chord/context";
+import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/pi-ai";
+import { type CodemodeRun, CodemodeSandbox } from "@smart-bot/pi-codemode";
 import {
 	defineExtension,
 	defineTool,
@@ -13,8 +13,8 @@ import {
 	ToolResultEntry,
 	ToolTask,
 	type ToolTaskInput,
-} from "@earendil-works/pi-durable";
-import { bool, num, obj, opt, str } from "@earendil-works/pi-schema";
+} from "@smart-bot/pi-durable";
+import { bool, num, obj, opt, str } from "@smart-bot/pi-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import {
 	type CodemodeGlobal,

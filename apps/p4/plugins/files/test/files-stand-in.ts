@@ -19,9 +19,9 @@ import {
 	invalid,
 	memberNames,
 	Translations,
-} from "@earendil-works/p4/v1";
-import { rankLabel } from "@earendil-works/p4/v1/mentions";
-import type { StandIn, StandInCall } from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1";
+import { rankLabel } from "@smart-bot/p4/v1/mentions";
+import type { StandIn, StandInCall } from "@smart-bot/p4/v1/testing/page";
 import { servedFolders } from "../../../test/folder-stand-in.ts";
 import { type FileEntry, FileShown, Files, type FilesFound, type ShownEntry } from "../contract.ts";
 import { messages } from "../messages.ts";

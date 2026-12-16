@@ -13,7 +13,7 @@ import {
 	type SessionId,
 	Workspace,
 	withTicks,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { AgentStore } from "./store.ts";
 
 /** Names session `session` `name` if it still has its stand-in name (see the file's head), as the server on `host`. */

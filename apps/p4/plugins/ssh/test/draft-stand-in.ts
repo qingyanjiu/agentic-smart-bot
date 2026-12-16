@@ -2,14 +2,14 @@
 // presented keys values the test sets, Pi's key staged anew per call (each staging held until `stage` lets it answer),
 // every other call answered by the page stand-ins' `answers`; admitted, or refused with `refused`'s words.
 
-import { allow, constant, deny, type MessageData, ordered } from "@earendil-works/p4/v1";
+import { allow, constant, deny, type MessageData, ordered } from "@smart-bot/p4/v1";
 import {
 	type StandIn,
 	type StandInList,
 	type StandInValue,
 	standInRows,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 import { PresentedRow, type ShownRun, SshDraft, StepRow } from "../own.ts";
 
 /** A draft the test plays: its values, what it served, and how many keys it staged. */

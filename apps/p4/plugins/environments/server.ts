@@ -2,8 +2,8 @@
 // This device's mode is decided in the setup: under `P4_LOCAL_PI_ENV=1` with no daemon it throws there, and the server
 // refuses to start.
 
-import { contribute, defineFacet } from "@earendil-works/p4/v1";
-import { piEnvDaemons, ServerRuntime, thingInterface, thingServer } from "@earendil-works/p4/v1/server";
+import { contribute, defineFacet } from "@smart-bot/p4/v1";
+import { piEnvDaemons, ServerRuntime, thingInterface, thingServer } from "@smart-bot/p4/v1/server";
 import { MachineHosts, machineGone, machineStatus } from "./contract.server.ts";
 import { MachineV1, ThisDevice } from "./contract.ts";
 import { serveHosts } from "./hosts.ts";

@@ -4,8 +4,8 @@
 // sessions' agents are read a page at a time, the query debounced. A list that failed or was refused says why.
 
 import { Stack } from "@earendil-works/elanor-react";
-import type { Context, PickerRow, WorkspaceId } from "@earendil-works/p4/v1";
-import { compareNames, matchesWords } from "@earendil-works/p4/v1";
+import type { Context, PickerRow, WorkspaceId } from "@smart-bot/p4/v1";
+import { compareNames, matchesWords } from "@smart-bot/p4/v1";
 import {
 	ActionRow,
 	CheckIcon,
@@ -16,8 +16,8 @@ import {
 	useAction,
 	useMessages,
 	type WholeHold,
-} from "@earendil-works/p4/v1/web";
-import { useAgentsPicker, usePicker } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { useAgentsPicker, usePicker } from "@smart-bot/p4/v1/web/kit";
 import { memo, type ReactNode, useMemo, useState } from "react";
 import { useDebounced } from "./debounced.ts";
 import { ErrorLine } from "./error-line.tsx";

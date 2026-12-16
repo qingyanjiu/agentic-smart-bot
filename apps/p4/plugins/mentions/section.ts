@@ -1,7 +1,7 @@
 // The plugin's prompt section on mentions (target §6): how to read `<mention>` blocks and name things as chips.
 // Its text is fixed, so it never adds a system entry after the first request or costs the provider's prompt cache.
 
-import { defineExtension, section } from "@earendil-works/p4/v1/worker";
+import { defineExtension, section } from "@smart-bot/p4/v1/worker";
 import { mentionsPlugin } from "./plugin.ts";
 
 /** What the model is told about mentions (English: prompts are never translated). */

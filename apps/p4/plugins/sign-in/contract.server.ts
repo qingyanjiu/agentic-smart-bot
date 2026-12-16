@@ -1,7 +1,7 @@
-// The sign-in plugin's contract for server code (`@earendil-works/p4/v1/server/sign-in`, target §10).
+// The sign-in plugin's contract for server code (`@smart-bot/p4/v1/server/sign-in`, target §10).
 // A token is `<id>.<secret>`, its secret kept only as its hash. Server code only: none of them checks a caller.
 
-import type { Ctx } from "@earendil-works/p4/v1";
+import type { Ctx } from "@smart-bot/p4/v1";
 import {
 	arr,
 	bool,
@@ -20,8 +20,8 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/p4/v1";
-import type { HttpRequest, HttpResponse } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import type { HttpRequest, HttpResponse } from "@smart-bot/p4/v1/server";
 import { PersonSignIns } from "./contract.ts";
 import { signInPlugin } from "./plugin.ts";
 

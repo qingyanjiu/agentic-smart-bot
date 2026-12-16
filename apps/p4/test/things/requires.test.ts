@@ -19,11 +19,11 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
-import type { Requirement } from "@earendil-works/p4/v1/server";
-import { modelOfferedCheck } from "@earendil-works/p4/v1/server/sessions";
-import { builtInPlugin, ids, pluginFacet, testModelProvider } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
+import type { Requirement } from "@smart-bot/p4/v1/server";
+import { modelOfferedCheck } from "@smart-bot/p4/v1/server/sessions";
+import { builtInPlugin, ids, pluginFacet, testModelProvider } from "@smart-bot/p4/v1/testing";
 import { ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { sessionsServer, withModels } from "../sessions-server.ts";

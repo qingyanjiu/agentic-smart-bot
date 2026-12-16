@@ -6,7 +6,7 @@
 // kind from above here (things-decisions 235): none of it from above applies then. Settings also shows the one living
 // here where it isn't in effect (the reader only manages it), marked so, so a Move or Hide holder can still manage it.
 
-import type { KindName, ThingId } from "@earendil-works/p4/v1";
+import type { KindName, ThingId } from "@smart-bot/p4/v1";
 import type { ThingListRow } from "./lists.ts";
 
 /** An override kind at a place (see the file's head). */

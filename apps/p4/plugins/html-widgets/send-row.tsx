@@ -2,9 +2,9 @@
 // whose it is (the person whose frame sent it), this draws which widget sent it (its chip, as a message names a thing,
 // opening the widget) with the version its frame showed, and the value, as JSON laid out.
 
-import { thingMentionType } from "@earendil-works/p4/v1/mentions";
-import { CodeText, useMessages } from "@earendil-works/p4/v1/web";
-import { type EntryRendererProps, MessageMention } from "@earendil-works/p4/v1/web/transcript";
+import { thingMentionType } from "@smart-bot/p4/v1/mentions";
+import { CodeText, useMessages } from "@smart-bot/p4/v1/web";
+import { type EntryRendererProps, MessageMention } from "@smart-bot/p4/v1/web/transcript";
 import { useMemo } from "react";
 import { WidgetKind, type WidgetSendData } from "./contract.ts";
 import { messages } from "./messages.ts";

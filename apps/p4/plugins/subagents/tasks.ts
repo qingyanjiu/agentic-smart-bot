@@ -20,8 +20,8 @@ import {
 	reportError,
 	until,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { conversationId, conversationKey, type InputAuthor, inputDraft } from "@earendil-works/p4/v1/harness";
+} from "@smart-bot/p4/v1";
+import { conversationId, conversationKey, type InputAuthor, inputDraft } from "@smart-bot/p4/v1/harness";
 import {
 	type ConversationId,
 	chord,
@@ -36,9 +36,9 @@ import {
 	type TaskId,
 	type TaskRuntime,
 	type Tx,
-} from "@earendil-works/p4/v1/worker";
-import type { KnownSettings, OpenHarness, SessionObjects, SessionSettings } from "@earendil-works/p4/v1/worker/harness";
-import { StopsDoc } from "@earendil-works/p4/v1/worker/sessions";
+} from "@smart-bot/p4/v1/worker";
+import type { KnownSettings, OpenHarness, SessionObjects, SessionSettings } from "@smart-bot/p4/v1/worker/harness";
+import { StopsDoc } from "@smart-bot/p4/v1/worker/sessions";
 import { type LegacyState, migrateCarrier, v1Ask, v1Deliver, v1Handed, v1Report, v1Settled } from "./legacy.ts";
 import { type Outcome, outcomeOf, reportAuthor } from "./outcome.ts";
 import { subagentsPlugin } from "./plugin.ts";

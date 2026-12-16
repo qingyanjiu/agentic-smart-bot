@@ -22,8 +22,8 @@ import {
 	sortedSplices,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { callerKey, callerOfPrincipal, givesTo, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey, callerOfPrincipal, givesTo, Things } from "@smart-bot/p4/v1/server";
 import { SshAccess } from "./access.ts";
 import { SshHost } from "./contract.ts";
 import { messages } from "./messages.ts";

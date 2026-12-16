@@ -34,11 +34,11 @@ import {
 	type Tx,
 	union,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { ConversationKey, Location, ToolsAllowlist } from "@earendil-works/p4/v1/harness";
-import type { ProviderId } from "@earendil-works/p4/v1/providers";
-import { ServerRuntime } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { ConversationKey, Location, ToolsAllowlist } from "@smart-bot/p4/v1/harness";
+import type { ProviderId } from "@smart-bot/p4/v1/providers";
+import { ServerRuntime } from "@smart-bot/p4/v1/server";
 import { SessionRemoved } from "./contract.server.ts";
 import {
 	AddAgent,

@@ -3,8 +3,8 @@
 // runs through the source's `useAction` as `overlap`: a new query's search never waits on the old one, even one that
 // ignores its cancel. Only a failure that is no refusal is reported as a bug.
 
-import { type Context, isChordError, type JsonValue, reportError, withAbortSignal } from "@earendil-works/p4/v1";
-import { useAction } from "@earendil-works/p4/v1/web";
+import { type Context, isChordError, type JsonValue, reportError, withAbortSignal } from "@smart-bot/p4/v1";
+import { useAction } from "@smart-bot/p4/v1/web";
 import { useEffect } from "react";
 import type { SourceItem, SourceProps } from "./contract.web.ts";
 

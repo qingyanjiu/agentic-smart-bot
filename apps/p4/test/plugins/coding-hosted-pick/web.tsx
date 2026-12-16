@@ -2,8 +2,8 @@
 // as a view with pages does at its start. Hosted in the coding app's main area, it must not move the address while the
 // settings sheet owns it. `data-` hooks.
 
-import { defineFacet, plugin } from "@earendil-works/p4/v1";
-import { type WorkspaceViewProps, workspaceView } from "@earendil-works/p4/v1/web";
+import { defineFacet, plugin } from "@smart-bot/p4/v1";
+import { type WorkspaceViewProps, workspaceView } from "@smart-bot/p4/v1/web";
 import { useEffect } from "react";
 
 const hostedPick = plugin("p4-test-hosted-pick");

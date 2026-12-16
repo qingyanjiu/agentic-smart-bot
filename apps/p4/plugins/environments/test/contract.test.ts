@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { memberNames, ticksOf } from "@earendil-works/p4/v1";
+import { memberNames, ticksOf } from "@smart-bot/p4/v1";
 import { TestBox } from "../../../test/test-machine.ts";
 import { Machines, MachineV1, ThisDevice } from "../contract.ts";
 import { MachineKeeper } from "../own.server.ts";

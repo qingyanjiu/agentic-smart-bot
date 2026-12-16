@@ -11,12 +11,12 @@ import {
 	type P4Principal,
 	type SessionId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { Location, LocationInput, ModelChoice } from "@earendil-works/p4/v1/harness";
-import { SessionModels } from "@earendil-works/p4/v1/providers";
-import { type Requirement, Things } from "@earendil-works/p4/v1/server";
-import { checkMachine, machineAnswer, placedLocation } from "@earendil-works/p4/v1/server/environments";
-import { listOffers } from "@earendil-works/p4/v1/server/providers";
+} from "@smart-bot/p4/v1";
+import type { Location, LocationInput, ModelChoice } from "@smart-bot/p4/v1/harness";
+import { SessionModels } from "@smart-bot/p4/v1/providers";
+import { type Requirement, Things } from "@smart-bot/p4/v1/server";
+import { checkMachine, machineAnswer, placedLocation } from "@smart-bot/p4/v1/server/environments";
+import { listOffers } from "@smart-bot/p4/v1/server/providers";
 import { messages } from "./messages.ts";
 
 /**

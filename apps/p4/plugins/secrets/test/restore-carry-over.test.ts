@@ -24,7 +24,7 @@ import { existsSync } from "node:fs";
 import { readFile, rename, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { it } from "node:test";
-import { checkValue, BACKGROUND_CONTEXT as context, type JsonValue, type ThingId } from "@earendil-works/p4/v1";
+import { checkValue, BACKGROUND_CONTEXT as context, type JsonValue, type ThingId } from "@smart-bot/p4/v1";
 import { Secrets } from "../contract.server.ts";
 import { fileVaultKeyPath } from "../file-vault.ts";
 import { secretsPlugin } from "../plugin.ts";

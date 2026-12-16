@@ -1,5 +1,5 @@
 // The code mode lab: runs scenarios against real models through pi's CLI (this checkout's source, the user's
-// ~/.pi/agent sign-ins), records what the model did, and renders `api()` answers over the real MCP catalog.
+// ~/.smart-bot/agent sign-ins), records what the model did, and renders `api()` answers over the real MCP catalog.
 // See README.md.
 
 import { spawn } from "node:child_process";
@@ -416,7 +416,7 @@ async function evalPackage(args: string[]): Promise<void> {
 						"--reporter=json",
 						`--outputFile=${output}`,
 					],
-					{ cwd: evals, env: { ...process.env, PI_PROVIDER: provider, PI_MODEL: model.join("/") }, stdio: "ignore" },
+					{ cwd: evals, env: { ...process.env, SMART_BOT_PROVIDER: provider, SMART_BOT_MODEL: model.join("/") }, stdio: "ignore" },
 				);
 				child.on("close", () => done());
 			});

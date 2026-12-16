@@ -17,9 +17,9 @@ import {
 	ordered,
 	type PersonId,
 	type PersonRoleRow,
-} from "@earendil-works/p4/v1";
-import { PeopleSignIns, PersonSignIns } from "@earendil-works/p4/v1/sign-in";
-import { DESKTOP, ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { PeopleSignIns, PersonSignIns } from "@smart-bot/p4/v1/sign-in";
+import { DESKTOP, ids } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	type StandIn,
@@ -27,7 +27,7 @@ import {
 	type StandInPiPerson,
 	type StandInPlace,
 	standInRows,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { shareRow } from "./share-stand-ins.ts";
 import { ANNA, PI, PLACE, thingsProbe } from "./things-stand-ins.tsx";
@@ -77,7 +77,7 @@ const ANNA_ROW = piPerson(
 function tree(people: StandInPlace["people"] = [], invites: StandInPlace["invites"] = []): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		children: [
 			{

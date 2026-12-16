@@ -1,9 +1,9 @@
-// p4's API v1 for web facets (`@earendil-works/p4/v1/web`, target §18-§21): what a plugin's pages use, one instance
+// p4's API v1 for web facets (`@smart-bot/p4/v1/web`, target §18-§21): what a plugin's pages use, one instance
 // per page. What only the base's component implementations and the page host use is `/v1/web/kit`. Browser only.
 
 /// <reference path="./web/css.d.ts" />
 
-import { type ConnectionState, defineRegistry } from "@earendil-works/chord";
+import { type ConnectionState, defineRegistry } from "@smart-bot/chord";
 import type { FunctionComponent } from "react";
 import { type Plugin, plugin as sharedPlugin } from "./index.ts";
 import { type ComponentToken, defineComponent } from "./web/component-tokens.ts";
@@ -16,10 +16,6 @@ import {
 	type StoredSlotValue,
 } from "./web/page-slot.ts";
 
-// Chord's React bindings a page uses beside p4's holds: the host, member watches and events, registries, messages.
-// Chord's `useHold`, `useLive`, `useRefState` and `usePageState` are not the page's: a page holds through `useHeld`
-// (a `Hold`), and keeps state across a plugin reload in a page slot (`pageSlot`).
-export { useEvents, useHost, useMessages, useRegistry, useWatch } from "@earendil-works/chord/react";
 // The icons p4 offers web facets, by name: Elanor's whole set would weigh 695 KB gzipped in every page, so a plugin
 // imports icons from here (one outside the set fails its type check) and a new one is an API addition.
 export {
@@ -90,13 +86,17 @@ export {
 	VisibilityOffIcon,
 	WarningIcon,
 } from "@earendil-works/elanor-icons-react";
+// Chord's React bindings a page uses beside p4's holds: the host, member watches and events, registries, messages.
+// Chord's `useHold`, `useLive`, `useRefState` and `usePageState` are not the page's: a page holds through `useHeld`
+// (a `Hold`), and keeps state across a plugin reload in a page slot (`pageSlot`).
+export { useEvents, useHost, useMessages, useRegistry, useWatch } from "@smart-bot/chord/react";
 // The shapes of a conversation as Durable and pi-ai give them, for views of a transcript (types only: nothing loads).
 // pi-ai's `ToolCall` is left out: target-api.md §18 gives that name to a tool card's call.
-export type { AssistantMessage } from "@earendil-works/pi-ai";
-export type { ConversationView, EntryRecord, LiveState } from "@earendil-works/pi-durable";
+export type { AssistantMessage } from "@smart-bot/pi-ai";
+export type { ConversationView, EntryRecord, LiveState } from "@smart-bot/pi-durable";
 // Durable's client-side transcript (run time: a page facet can't import Durable): what a page holds of a conversation,
 // every view merged into it and earlier pages and gaps loaded through it (the transcript plugin's rows read its items).
-export { ConversationTranscript, type EntryLoader, type TranscriptItem } from "@earendil-works/pi-durable";
+export { ConversationTranscript, type EntryLoader, type TranscriptItem } from "@smart-bot/pi-durable";
 // React DOM's portal, for a component that renders into an element elsewhere on the page (a title bar item's container): the
 // page's one React DOM, which a web facet also imports as the host package `react-dom`.
 export { createPortal } from "react-dom";

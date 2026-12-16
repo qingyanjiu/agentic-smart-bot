@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids, PHONE } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, standIn } from "@earendil-works/p4/v1/testing/page";
+import { constant, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids, PHONE } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, standIn } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { CardKind } from "../../../test/plugins/chrome-kinds/contract.ts";
 import { A, chromeStandIns, PI } from "./chrome-stand-ins.tsx";

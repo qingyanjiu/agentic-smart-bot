@@ -21,7 +21,7 @@ import assert from "node:assert/strict";
 import { mkdir, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS } from "@smart-bot/p4/v1/testing";
 import { address, moved, settledArea } from "../../../test/coding-area.ts";
 import { at, historyMoves, pathTo } from "../../../test/page-tools.ts";
 import { terminalPalette } from "../terminal-palette.ts";

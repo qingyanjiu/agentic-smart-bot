@@ -28,21 +28,21 @@ import {
 	type P4Principal,
 	type Party,
 	type PersonId,
-	PI_WORKSPACE,
 	plugin,
 	type Reference,
 	type Role,
 	RUNGS,
 	type SessionId,
+	SMART_BOT_WORKSPACE,
 	type Source,
 	sessionOf,
 	type ThingId,
 	ticksOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Gives, serveSelections } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { Gives, serveSelections } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { type CleanupSource, managedByKey, partyKey, sourceKey } from "../../src/things/contract.ts";
 import { EVERY_THING, hereOf, thingAt } from "../../src/things/list-rows.ts";
@@ -83,7 +83,7 @@ const MAKE_KINDS: MakeKinds = [
 	{ name: Login.name, make: make("editor", "editor", "people"), agents: true },
 	{ name: Tools.name, agents: true },
 	{ name: Seeded.name, make: make("editor"), agents: true },
-	{ name: "pi.things.pi", agents: true, workspace: { leaf: false } },
+	{ name: "pi.things.smart-bot", agents: true, workspace: { leaf: false } },
 	{ name: TestLeaf.name, make: make("editor"), agents: true, workspace: { leaf: true } },
 	{ name: TestArea.name, make: make("editor"), agents: true, workspace: { leaf: false } },
 	{ name: TestSession.name, make: make("editor"), agents: true, workspace: { leaf: true } },
@@ -1460,7 +1460,7 @@ describe("the World's own views and names", () => {
 			{ name: other.name, facet: defineFacet((host) => serveSelections(host, [selection])) },
 		]);
 		try {
-			const source = { workspace: PI_WORKSPACE, viewer: { kind: "server" } as const };
+			const source = { workspace: SMART_BOT_WORKSPACE, viewer: { kind: "server" } as const };
 			const observer = { advance() {}, end() {}, fail() {} };
 			const children = await engine.attachChildren(source, observer);
 			const picked = await engine.attachView({ ...source, selection: selection.name }, observer);

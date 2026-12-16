@@ -12,16 +12,16 @@ import {
 	type JsonObject,
 	type JsonValue,
 	ToolResultEntry,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	conversationId,
 	conversationKey,
 	type ExpandedMention,
 	type InputAuthor,
 	inputDraft,
-} from "@earendil-works/p4/v1/harness";
-import { LiveDoc, ROOT_CONVERSATION_ID } from "@earendil-works/p4/v1/worker";
-import type { Harness } from "@earendil-works/pi-durable";
+} from "@smart-bot/p4/v1/harness";
+import { LiveDoc, ROOT_CONVERSATION_ID } from "@smart-bot/p4/v1/worker";
+import type { Harness } from "@smart-bot/pi-durable";
 import type { TranscriptAnswer } from "./contract.ts";
 
 /** Durable's root conversation: where an answer (unless told another), a step, a call and a script are written. */

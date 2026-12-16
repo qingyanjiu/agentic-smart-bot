@@ -1,7 +1,7 @@
 // A value the base keeps for the objects that follow it (`self.follow`, Chord design §11): `ControlPlugins`' members.
 // An object's attempt detaches its observer when it ends, so an object nobody holds leaves nothing here.
 
-import { BACKGROUND_CONTEXT, type FollowAttach, type FollowObserver, type JsonValue } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT, type FollowAttach, type FollowObserver, type JsonValue } from "@smart-bot/p4/v1";
 
 /** A value (JSON, never changed once given) and the observers following it. */
 export class FollowedValue<T extends JsonValue> {

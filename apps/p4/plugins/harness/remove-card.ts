@@ -1,8 +1,8 @@
 // The agents' `remove` tool's name, its call's details and its card (target §18, "Tool cards"). Browser-safe.
 // The name, read before the remove, is in the call's details: a script's settled call doesn't keep it.
 
-import { agentTool, Workspace } from "@earendil-works/p4/v1";
-import type { CardCall, ToolCard } from "@earendil-works/p4/v1/web/transcript";
+import { agentTool, Workspace } from "@smart-bot/p4/v1";
+import type { CardCall, ToolCard } from "@smart-bot/p4/v1/web/transcript";
 import { messages } from "./messages.ts";
 
 /** The `remove` tool's installed name (`pi__things__workspace__remove`), the name its calls carry. */

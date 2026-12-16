@@ -1,4 +1,4 @@
-// p4's API v1 for server facets (`@earendil-works/p4/v1/server`): the base's names for server code.
+// p4's API v1 for server facets (`@smart-bot/p4/v1/server`): the base's names for server code.
 // It re-exports the packages it pins, one instance per server. Its things layer side: target §3-§15.
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
@@ -12,11 +12,11 @@ import {
 	type LoadReport,
 	type ReloadReport,
 	type RouteHandle,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { HttpRequest, ListenAddress } from "@earendil-works/chord/http";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { PluginScript, RolloutHost, RolloutResult } from "@earendil-works/chord/plugins";
+} from "@smart-bot/chord";
+import type { Context } from "@smart-bot/chord/context";
+import type { HttpRequest, ListenAddress } from "@smart-bot/chord/http";
+import type { JsonValue } from "@smart-bot/chord/json";
+import type { PluginScript, RolloutHost, RolloutResult } from "@smart-bot/chord/plugins";
 import type { P4Principal } from "../../app.ts";
 import type { Session } from "./index.ts";
 import type { FolderPath, SessionId, SignInId } from "./shared/ids.ts";
@@ -34,13 +34,13 @@ import "./index.ts";
 
 // Chord's `uuidv7`, `/v1`'s: it takes the place of pi-ai's (its root is re-exported whole below), so every `/v1*` entry
 // gives the same function, one generator for the ids p4 and its plugins mint (pi-ai and Durable keep their own).
-export { uuidv7 } from "@earendil-works/chord";
-export * from "@earendil-works/chord/http";
+export { uuidv7 } from "@smart-bot/chord";
+export * from "@smart-bot/chord/http";
 // Whether a value is strict JSON (finite numbers, plain objects and arrays, no cycles): stored by a JSON column as is.
-export { isJsonValue } from "@earendil-works/chord/json";
-export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@earendil-works/chord/plugins";
+export { isJsonValue } from "@smart-bot/chord/json";
+export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@smart-bot/chord/plugins";
 // SQLite opened for a store file of this machine: the backup's restore writes a new Pi's stores before it starts.
-export { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+export { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
 // Chord's sync layer, for the backup plugin's server facet: targets, the relay, the upload of the server's own store,
 // and the restore.
 export {
@@ -59,26 +59,26 @@ export {
 	type SyncFileSystem,
 	type UploadResult,
 	uploadSession,
-} from "@earendil-works/chord/sync";
+} from "@smart-bot/chord/sync";
 export {
 	/**
 	 * Takes the lock of a name (a session's), owned by the kernel for the holder's life; waits while another holds it.
 	 */
 	processLock,
-} from "@earendil-works/chord/workers/child";
+} from "@smart-bot/chord/workers/child";
 // Durable's and pi-ai's roots whole, tied to the versions p4 pins.
-export * from "@earendil-works/pi-ai";
+export * from "@smart-bot/pi-ai";
 // pi-ai's names of the server's variables holding a provider's API key (`findEnvKeys`), for the login import's
 // server facet.
-export { findEnvKeys } from "@earendil-works/pi-ai/compat";
+export { findEnvKeys } from "@smart-bot/pi-ai/compat";
 // When pi-ai's built-in model data was generated, read from its manifest alone (no provider loaded): a remote catalog
 // is used only when it is newer.
-export { getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/model-data-generated-at";
-export * from "@earendil-works/pi-durable";
+export { getBuiltinModelDataGeneratedAt } from "@smart-bot/pi-ai/providers/model-data-generated-at";
+export * from "@smart-bot/pi-durable";
 // Durable's environments, for server code that works with a machine's files (a machine's host, the backup's folder
 // target and its data directory).
-export { type ExecutionEnv, FileError, type Result } from "@earendil-works/pi-durable/env";
-export { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
+export { type ExecutionEnv, FileError, type Result } from "@smart-bot/pi-durable/env";
+export { NodeExecutionEnv } from "@smart-bot/pi-durable/env/node";
 // pi-env's client, for machine kinds' connections (This device through its daemon, remote machines: an SSH host's
 // connection and its host-key trust), programs started there
 // with plain pipes (`openProcess`) and their kept terminals (`keptTerminals`, below); the daemons it starts are found
@@ -107,7 +107,7 @@ export {
 	type TerminalOptions,
 	type Transport,
 	type TransportEvents,
-} from "@earendil-works/pi-env";
+} from "@smart-bot/pi-env";
 // pi-mcp's client, for the MCP servers Pi's server connects to (the mcp plugin): over HTTP or as a program on This
 // device, with the errors a failed connect tells apart and the revision whose tool changes need a subscription.
 export {
@@ -123,7 +123,7 @@ export {
 	STATELESS_PROTOCOL_VERSION,
 	StdioTransport,
 	StreamableHttpTransport,
-} from "@earendil-works/pi-mcp";
+} from "@smart-bot/pi-mcp";
 // pi-mcp's OAuth, for the MCP servers that sign in (the mcp plugin): the sign-in's two halves with the loopback address
 // the browser returns to, a server's challenge, the errors a sign-in tells apart, and the auth provider a connection
 // sends and refreshes the stored tokens with.
@@ -142,7 +142,7 @@ export {
 	parseWwwAuthenticate,
 	startMcpSignIn,
 	waitForLoopbackSignIn,
-} from "@earendil-works/pi-mcp/oauth";
+} from "@smart-bot/pi-mcp/oauth";
 // `ws`'s WebSocket client, for server code whose refused upgrade must say why (Node's own WebSocket hides the
 // response's status).
 export { WebSocket } from "ws";
@@ -219,9 +219,8 @@ export type ServerRuntime = {
 	/** The Pi's cache directory (a real path, private): what can be made again, such as Node's compile cache. */
 	readonly cacheDir: string;
 	/**
-	 * Where the server fetches live model catalogs (an origin: pi.dev unless `P4_MODEL_CATALOG` names another); `null`:
-	 * it fetches none (a test's server, or a bad `P4_MODEL_CATALOG`), its models the shipped ones and the saved
-	 * catalogs.
+	 * Where the server fetches live model catalogs (an origin: `P4_MODEL_CATALOG` when set); `null`: it fetches none
+	 * (the default, a test's server, or a bad `P4_MODEL_CATALOG`), its models the shipped ones and the saved catalogs.
 	 */
 	readonly modelCatalogOrigin: string | null;
 	/**

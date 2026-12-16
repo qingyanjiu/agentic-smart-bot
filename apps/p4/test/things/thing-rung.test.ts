@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { admin, editor, participant, type Role, viewer } from "@earendil-works/p4/v1";
+import { admin, editor, participant, type Role, viewer } from "@smart-bot/p4/v1";
 import { type CallerParties, type RoleRowView, roleAt, type WalkStep } from "../../src/things/role-at.ts";
 import { homeWalkOf, thingRole, thingSideOf } from "../../src/things/thing-rung.ts";
 

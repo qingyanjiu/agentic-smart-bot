@@ -24,17 +24,17 @@ import {
 	method,
 	type P4Principal,
 	type Party,
-	PI_WORKSPACE,
 	plugin,
 	type Reference,
 	type Role,
+	SMART_BOT_WORKSPACE,
 	type Source,
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Gives, thingServer } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { Gives, thingServer } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { ThingCalls } from "../../src/things/calls.ts";
 import { type AccessHandle, AccessHandles, ThingsStore } from "../../src/things/contract.server.ts";
 import { thingsPlugin } from "../../src/things/plugin.ts";
@@ -287,9 +287,9 @@ describe("calls after a thing went (target §22)", () => {
 		held.release();
 	});
 
-	it("a server reference held through Pi's alias (`PI_WORKSPACE`) is let in: Pi is never removed", async () => {
+	it("a server reference held through Pi's alias (`SMART_BOT_WORKSPACE`) is let in: Pi is never removed", async () => {
 		const thing = await board(pi, "Shared");
-		const read = await w.host.get(Board.contract, { workspace: PI_WORKSPACE, thing }, context).then(
+		const read = await w.host.get(Board.contract, { workspace: SMART_BOT_WORKSPACE, thing }, context).then(
 			async (held) => {
 				const answer = await held.doRead!(context);
 				held.release();

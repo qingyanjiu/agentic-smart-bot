@@ -36,7 +36,7 @@ import {
 	type Tx,
 	type WorkspaceId,
 	type WorkspacePath,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { Caches, Reads } from "./caches.ts";
 import { type CheckIn, notWorkspaceBelow, type Permission } from "./checks.ts";
 import { AGENT_KEY_PREFIX, asThing, asWorkspace, partyKey, sessionOf } from "./contract.ts";

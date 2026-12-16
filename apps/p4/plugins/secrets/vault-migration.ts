@@ -12,8 +12,8 @@ import {
 	str,
 	type ThingId,
 	unknown,
-} from "@earendil-works/p4/v1";
-import { OneThing, ServerRuntime, ThingRecords, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { OneThing, ServerRuntime, ThingRecords, Things } from "@smart-bot/p4/v1/server";
 import { Secrets } from "./contract.server.ts";
 import { FileVaultKind } from "./contract.ts";
 import { EncryptedValueStore } from "./encrypted-value-store.ts";

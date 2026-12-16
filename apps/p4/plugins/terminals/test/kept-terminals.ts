@@ -1,8 +1,8 @@
 // The terminals plugin's test Pi owns its scope across restarts.
 
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { listTerminals } from "@earendil-works/p4/v1/server";
-import type { TestServer } from "@earendil-works/p4/v1/testing";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { listTerminals } from "@smart-bot/p4/v1/server";
+import type { TestServer } from "@smart-bot/p4/v1/testing";
 import { closeTerminalScope, daemonConnection } from "../../../test/kept-terminals.ts";
 import { terminalsPlugin } from "../plugin.ts";
 

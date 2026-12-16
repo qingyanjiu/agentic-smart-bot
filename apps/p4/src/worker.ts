@@ -5,23 +5,15 @@
 
 import { flushCompileCache } from "node:module";
 import { join } from "node:path";
-import {
-	createHost,
-	defineFacet,
-	type Facet,
-	type IpcPort,
-	ipcLink,
-	type Link,
-	TellingLink,
-} from "@earendil-works/chord";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { createPluginRuntime, type PluginScript } from "@earendil-works/chord/plugins/runtime";
-import { crossed, crossedReport, processLock } from "@earendil-works/chord/workers/child";
-import * as v1 from "@earendil-works/p4/v1";
-import { reportError, Session } from "@earendil-works/p4/v1";
-import * as v1worker from "@earendil-works/p4/v1/worker";
-import { WorkerBusy, WorkerRuntime } from "@earendil-works/p4/v1/worker";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
+import { createHost, defineFacet, type Facet, type IpcPort, ipcLink, type Link, TellingLink } from "@smart-bot/chord";
+import { type Context, BACKGROUND_CONTEXT as context } from "@smart-bot/chord/context";
+import { createPluginRuntime, type PluginScript } from "@smart-bot/chord/plugins/runtime";
+import { crossed, crossedReport, processLock } from "@smart-bot/chord/workers/child";
+import * as v1 from "@smart-bot/p4/v1";
+import { reportError, Session } from "@smart-bot/p4/v1";
+import * as v1worker from "@smart-bot/p4/v1/worker";
+import { WorkerBusy, WorkerRuntime } from "@smart-bot/p4/v1/worker";
+import { createNodePiImages } from "@smart-bot/pi-durable/images/pi-images/node";
 import { type FromWorker, type ToWorker, workerControl, workerMessage } from "./api/v1/shared/control.ts";
 import type { SessionId } from "./api/v1/shared/ids.ts";
 import { callerKey, type P4Principal, SERVER, workerPrincipal } from "./app.ts";
@@ -250,7 +242,7 @@ function fatal(error: unknown): void {
  * The API's modules a session worker evaluates its plugins' worker facets with: this process's instances, by
  * specifier; never the server's module, which holds the HTTP stack.
  */
-export const WORKER_MODULES = { "@earendil-works/p4/v1": v1, "@earendil-works/p4/v1/worker": v1worker };
+export const WORKER_MODULES = { "@smart-bot/p4/v1": v1, "@smart-bot/p4/v1/worker": v1worker };
 
 /** The base's facet on a worker: it serves `WorkerRuntime` (the process values) and `WorkerBusy` (the counts' sum). */
 export function workerCoreFacet(runtime: WorkerRuntime): Facet<P4Principal> {

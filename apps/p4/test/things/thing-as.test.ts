@@ -43,9 +43,9 @@ import {
 	type ThingInterface,
 	ThingKindsView,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { type InterfaceHolder, thingAs, thingInterface, thingServer } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { type InterfaceHolder, thingAs, thingInterface, thingServer } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import type { Selection } from "../../src/things/binding.ts";
 import { type RegisteredKind, type ServedBinding, ThingsStore } from "../../src/things/contract.server.ts";
 import { kindAccepts, servedOf } from "../../src/things/interface-accepts.ts";

@@ -15,17 +15,9 @@
 // reader is left in place (no history step, so Back never returns to it) for the nearest place above it the reader
 // still sees, the address's app kept; a cold link to it stays "Not available".
 
-import type { Contract, ParamsOf, PathRow, ViewId, WorkspaceId } from "@earendil-works/p4/v1";
-import {
-	homePath,
-	navigate,
-	type OnPiece,
-	redirect,
-	type Target,
-	useHeld,
-	useRegistry,
-} from "@earendil-works/p4/v1/web";
-import { type Route, useRoute } from "@earendil-works/p4/v1/web/kit";
+import type { Contract, ParamsOf, PathRow, ViewId, WorkspaceId } from "@smart-bot/p4/v1";
+import { homePath, navigate, type OnPiece, redirect, type Target, useHeld, useRegistry } from "@smart-bot/p4/v1/web";
+import { type Route, useRoute } from "@smart-bot/p4/v1/web/kit";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { NO_READ } from "../api/v1/web/access.ts";
 import { LOADING, UNAVAILABLE, useCarriedHeld } from "../api/v1/web/held.ts";

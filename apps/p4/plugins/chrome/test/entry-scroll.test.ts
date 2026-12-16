@@ -13,7 +13,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@smart-bot/p4/v1/testing";
 import { WITHHOLD_TRAVERSALS } from "../../../test/held-traversals.ts";
 import { gatedFrames, gateFrames, recordFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { at, chromePage, pathTo } from "./chrome-page.ts";

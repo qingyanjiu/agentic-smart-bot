@@ -18,8 +18,8 @@ import {
 	ordered,
 	sessionOf,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
+} from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
 import {
 	AgentConversation,
 	AgentKind,
@@ -27,11 +27,11 @@ import {
 	ConversationSetting,
 	SessionPresence,
 	SessionWorkspace,
-} from "@earendil-works/p4/v1/sessions";
-import { ids, PHONE } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, standIn, standInRows } from "@earendil-works/p4/v1/testing/page";
-import { componentOf, useHeld, useWorkspace, type ViewRoute } from "@earendil-works/p4/v1/web";
-import { useSessionAgent } from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1/sessions";
+import { ids, PHONE } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn, standInRows } from "@smart-bot/p4/v1/testing/page";
+import { componentOf, useHeld, useWorkspace, type ViewRoute } from "@smart-bot/p4/v1/web";
+import { useSessionAgent } from "@smart-bot/p4/v1/web/sessions";
 import { waitFor } from "@testing-library/dom";
 import { type ReactNode, Suspense, startTransition, use } from "react";
 import probeSecond from "../../../test/plugins/transcript-probe-second/web.tsx";
@@ -131,7 +131,7 @@ describe("the session's own view", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [
 						{

@@ -5,8 +5,8 @@
 // The cap comes with the event, not by an import of the base's `held.ts`: a plugin bundles what it imports by path, a
 // second copy of a module `/v1/web` shares.
 
-import { defineFacet, type WorkspaceId } from "@earendil-works/p4/v1";
-import { pageHold, useWorkspace } from "@earendil-works/p4/v1/web";
+import { defineFacet, type WorkspaceId } from "@smart-bot/p4/v1";
+import { pageHold, useWorkspace } from "@smart-bot/p4/v1/web";
 import { useEffect, useState } from "react";
 
 export default defineFacet((_host, self) => {

@@ -5,7 +5,7 @@
 // slot per rail root and level, so it outlives a reload of the coding plugin): a level on the address's path opens when
 // the path first reaches it, then only the person's folds and expansions decide.
 
-import type { KindName, PathRow, Workspace, WorkspaceId } from "@earendil-works/p4/v1";
+import type { KindName, PathRow, Workspace, WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	Apps,
 	type Held,
@@ -24,7 +24,7 @@ import {
 	useRegistry,
 	useWatch,
 	useWorkspace,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import {
 	createContext,
 	useCallback,

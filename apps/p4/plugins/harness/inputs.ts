@@ -12,7 +12,7 @@ import {
 	type FacetHost,
 	type P4Principal,
 	until,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { type DrawnEntry, type InputAuthor, SessionInputs } from "./contract.ts";
 import { SessionHarness } from "./contract.worker.ts";
 

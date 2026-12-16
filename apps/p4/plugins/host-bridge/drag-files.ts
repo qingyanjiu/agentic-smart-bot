@@ -1,8 +1,8 @@
 // The files a drag starting on the page carries out of it (`spec/README.md`, "Capabilities", `fileDrag`).
 // Read in `dragstart`, after the source's own handler (the page's root takes the event before the window).
 
-import { type Ctx, checkValue, type JsonValue, type P4Principal, type TableItem } from "@earendil-works/p4/v1";
-import { droppedMentions, type MentionTypeEntry } from "@earendil-works/p4/v1/web/mentions";
+import { type Ctx, checkValue, type JsonValue, type P4Principal, type TableItem } from "@smart-bot/p4/v1";
+import { droppedMentions, type MentionTypeEntry } from "@smart-bot/p4/v1/web/mentions";
 import type { OfferedFile } from "./file-drag.ts";
 
 /** The files of the drag `data`, by the page's mention types `types`, their addresses made with `ctx` when asked. */

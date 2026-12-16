@@ -4,7 +4,7 @@
 // the session's. The session's agent thing is found as `SessionAccess` finds it (`SessionOf`). For people let in on it
 // and the server (`admitLetIn`): no worker holds it.
 
-import type { FacetHost, P4Principal } from "@earendil-works/p4/v1";
+import type { FacetHost, P4Principal } from "@smart-bot/p4/v1";
 import { ConversationChoice } from "./contract.ts";
 import { admitLetIn, SessionOf } from "./session-access.ts";
 import { AgentStore } from "./store.ts";

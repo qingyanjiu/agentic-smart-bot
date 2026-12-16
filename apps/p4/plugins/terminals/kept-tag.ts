@@ -2,7 +2,7 @@
 // Enough to list a terminal no row of this Pi holds any more in the machine's Settings, and to find a started program
 // whose id was never stored. Read back from the machine: a trust boundary, checked by its schema.
 
-import { checkValue, FolderPath, int, lit, obj, opt, SessionId, type Static, str, union } from "@earendil-works/p4/v1";
+import { checkValue, FolderPath, int, lit, obj, opt, SessionId, type Static, str, union } from "@smart-bot/p4/v1";
 import { TerminalId } from "./contract.ts";
 
 /** Whom a kept terminal belongs to: a session (later a workspace may own one: a field, not a fixed shape). */

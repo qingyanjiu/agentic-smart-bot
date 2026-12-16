@@ -2,8 +2,8 @@
 // `{ p4: message }` in V8 serialization, so a `Map` crosses as it is; the IPC link takes only its frames. Reports,
 // errors and what a worker runs follow Chord's workers (`sameStart`, `runsAll`).
 
-import type { PluginScript } from "@earendil-works/chord/plugins/runtime";
-import type { CrossedError, CrossedReport, Runs } from "@earendil-works/chord/workers/child";
+import type { PluginScript } from "@smart-bot/chord/plugins/runtime";
+import type { CrossedError, CrossedReport, Runs } from "@smart-bot/chord/workers/child";
 import type { SessionId } from "./ids.ts";
 
 export {
@@ -18,7 +18,7 @@ export {
 	startSetOf,
 	uncrossed,
 	uncrossedReport,
-} from "@earendil-works/chord/workers/child";
+} from "@smart-bot/chord/workers/child";
 
 /** What the server sends a worker. */
 export type ToWorker =

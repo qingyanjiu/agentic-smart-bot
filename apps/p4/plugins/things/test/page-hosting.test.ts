@@ -15,9 +15,9 @@ import assert from "node:assert/strict";
 import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { BROWSER_SKIP, ids, type OpenedPage, PHONE, thingsStore } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { BROWSER_SKIP, ids, type OpenedPage, PHONE, thingsStore } from "@smart-bot/p4/v1/testing";
 import { at, pathTo } from "../../../test/page-tools.ts";
 import { paging, personOf } from "../../../test/test-app-page.ts";
 import { BY } from "../../../test/things/kind-server.ts";
@@ -45,10 +45,10 @@ async function applied(page: OpenedPage, edit: () => Promise<void>): Promise<voi
 /** A user plugin's app (it draws a marker of its own), which the case's O opens with. */
 const OTHER_APP = `import {
 	defineFacet,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	appView,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { createElement } from "react";
 export default defineFacet((_host, self) => {
 	appView(self, {
@@ -65,10 +65,10 @@ const LATER_KIND = `import {
 	defineFacet,
 	plugin,
 	obj,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	workspaceServer,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 
 const laterPlugin = plugin("later");
 const Later = laterPlugin.workspace("kind", { leaf: false, make: { atLeast: "editor", for: "people" }, input: obj({}) });

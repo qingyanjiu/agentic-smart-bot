@@ -4,10 +4,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context, type JsonValue, sessionOf } from "@earendil-works/p4/v1";
-import { AgentKind, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { type Context, BACKGROUND_CONTEXT as context, type JsonValue, sessionOf } from "@smart-bot/p4/v1";
+import { AgentKind, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { type AgentLists, agentOf, agentsStandIn, withSubagents } from "../../../test/agent-stand-in.ts";
 import { sessionModels } from "../../../test/coding-stand-ins.tsx";
@@ -36,7 +36,7 @@ function opened(): Promise<PageStandIns> {
 			builtIns: ["things"],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				children: [
 					{

@@ -3,7 +3,7 @@
 // case that times out prints the waits it began, the last one where it stopped.
 
 import { afterEach, beforeEach, type TestContext } from "node:test";
-import { type Context, withAbortSignal } from "@earendil-works/chord/context";
+import { type Context, withAbortSignal } from "@smart-bot/chord/context";
 import { CaseWaits } from "./case-waits.ts";
 
 /** A wait a case began: what names it, and what ends it once the case timed out. */

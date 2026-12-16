@@ -1,7 +1,7 @@
 // Whether a session's model choice is offered among the model rows a page holds (`modelOffer`) and which model it names
 // (`offeredModel`): the model picker's reads.
 
-import type { ModelChoice } from "@earendil-works/p4/v1/harness";
+import type { ModelChoice } from "@smart-bot/p4/v1/harness";
 import type { ModelInfo, ProviderRows } from "./contract.ts";
 
 /** The model a choice names among the rows, with its provider's name as people know it (its row's `name`). */

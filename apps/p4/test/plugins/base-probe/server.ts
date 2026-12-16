@@ -1,6 +1,6 @@
 // The base probe on the server: serves `Counter`, counting the objects it makes per id.
 
-import { constant, defineFacet } from "@earendil-works/p4/v1";
+import { constant, defineFacet } from "@smart-bot/p4/v1";
 import { Counter } from "./contract.ts";
 
 export default defineFacet((host) => {

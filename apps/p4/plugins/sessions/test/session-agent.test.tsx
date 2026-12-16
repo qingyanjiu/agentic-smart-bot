@@ -5,11 +5,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/p4/v1";
-import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPlace, standIn } from "@earendil-works/p4/v1/testing/page";
-import { componentOf, ErrorLine, type MakeState } from "@earendil-works/p4/v1/web";
+import { constant, BACKGROUND_CONTEXT as context, sessionOf } from "@smart-bot/p4/v1";
+import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace, standIn } from "@smart-bot/p4/v1/testing/page";
+import { componentOf, ErrorLine, type MakeState } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { SessionDefaults } from "../contract.ts";
 import { DefaultsMake } from "../defaults-form.tsx";
@@ -39,7 +39,7 @@ function Refusal({ text }: { readonly text?: string }) {
 function tree(things: StandInPlace["things"]): StandInPlace {
 	return {
 		workspace: pi,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		children: [{ workspace: session, kind: SessionWorkspace.name, name: "Session", things }],
 	};

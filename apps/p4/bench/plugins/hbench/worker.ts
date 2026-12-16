@@ -13,7 +13,7 @@ import { createRequire } from "node:module";
 import { setTimeout as sleep } from "node:timers/promises";
 import { getHeapStatistics } from "node:v8";
 import { deflateSync } from "node:zlib";
-import { pluginFile } from "@earendil-works/chord/plugins";
+import { pluginFile } from "@smart-bot/chord/plugins";
 import {
 	type Context,
 	constant,
@@ -29,11 +29,11 @@ import {
 	until,
 	uuidv7,
 	Workspace,
-} from "@earendil-works/p4/v1";
-import { conversationKey } from "@earendil-works/p4/v1/harness";
-import type { ModelId, ProviderId } from "@earendil-works/p4/v1/providers";
-import { AgentKind } from "@earendil-works/p4/v1/sessions";
-import { lazyStream, ROOT_CONVERSATION_ID, WorkerRuntime } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { conversationKey } from "@smart-bot/p4/v1/harness";
+import type { ModelId, ProviderId } from "@smart-bot/p4/v1/providers";
+import { AgentKind } from "@smart-bot/p4/v1/sessions";
+import { lazyStream, ROOT_CONVERSATION_ID, WorkerRuntime } from "@smart-bot/p4/v1/worker";
 import {
 	defineTool,
 	type HeldThing,
@@ -42,8 +42,8 @@ import {
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@earendil-works/p4/v1/worker/harness";
-import type { Model } from "@earendil-works/pi-ai";
+} from "@smart-bot/p4/v1/worker/harness";
+import type { Model } from "@smart-bot/pi-ai";
 import { HBench } from "./contract.ts";
 import { hbenchPlugin } from "./plugin.ts";
 

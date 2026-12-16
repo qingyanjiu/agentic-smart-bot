@@ -18,10 +18,10 @@ import {
 	type SessionId,
 	until,
 	Workspace,
-} from "@earendil-works/p4/v1";
-import { setRowFacts, Things } from "@earendil-works/p4/v1/server";
-import { ReadAt, type SessionSummary, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { setRowFacts, Things } from "@smart-bot/p4/v1/server";
+import { ReadAt, type SessionSummary, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, within } from "@smart-bot/p4/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { attributeValues, recordAttribute } from "../../../test/page-tools.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";

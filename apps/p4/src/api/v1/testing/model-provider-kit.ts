@@ -11,10 +11,10 @@ import {
 	type P4Principal,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { AttemptId } from "@earendil-works/p4/v1/auth";
-import { DEFAULT_PROMPT_CACHE, type ModelProviderV4, type ProviderId } from "@earendil-works/p4/v1/providers";
-import { ModelRows } from "@earendil-works/p4/v1/server/providers";
+} from "@smart-bot/p4/v1";
+import type { AttemptId } from "@smart-bot/p4/v1/auth";
+import { DEFAULT_PROMPT_CACHE, type ModelProviderV4, type ProviderId } from "@smart-bot/p4/v1/providers";
+import { ModelRows } from "@smart-bot/p4/v1/server/providers";
 import { within } from "./waits.ts";
 
 /** A person, as the kit's cases hold the provider. */

@@ -3,8 +3,8 @@
 // document (`data-page-reader`: the page's kind) and unmounts on `page-reader.hide`; the page's view host must not
 // depend on it.
 
-import { defineFacet } from "@earendil-works/p4/v1";
-import { pageHold, usePageView } from "@earendil-works/p4/v1/web";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { pageHold, usePageView } from "@smart-bot/p4/v1/web";
 import { useEffect, useState } from "react";
 
 export default defineFacet((_host, self) => {

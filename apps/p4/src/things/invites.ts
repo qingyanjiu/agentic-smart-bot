@@ -25,8 +25,8 @@ import {
 	type Tx,
 	uuidv7,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { hashToken, matchesHash, newToken } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { hashToken, matchesHash, newToken } from "@smart-bot/p4/v1/server";
 import type { Reads } from "./caches.ts";
 import { callerOf } from "./callers.ts";
 import { type Checked, type CheckIn, type Permission, shareCheck } from "./checks.ts";

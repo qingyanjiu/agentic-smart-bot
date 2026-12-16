@@ -1,7 +1,7 @@
 // Rungs and plugin roles (target §11), and a tick's `atLeast` in one normal form, its reach.
 // Data only: kinds' contract files import it, on every host.
 
-import { arr, type MessageData, MessageSchema, obj, oneOf, type Static, str } from "@earendil-works/p4/v1";
+import { arr, type MessageData, MessageSchema, obj, oneOf, type Static, str } from "@smart-bot/p4/v1";
 
 /** The rungs, lowest first. */
 export const RUNGS = ["viewer", "participant", "editor", "admin"] as const;

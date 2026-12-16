@@ -9,12 +9,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import {
-	MENTIONS_MAX,
-	type MentionAvailability,
-	type MentionTypeName,
-	PartyMention,
-} from "@earendil-works/p4/v1/mentions";
+import { MENTIONS_MAX, type MentionAvailability, type MentionTypeName, PartyMention } from "@smart-bot/p4/v1/mentions";
 import { actionOverlap } from "../../../test/action-overlap.ts";
 import type { Message } from "../chips.tsx";
 import { CHECK_PAUSE_MS, mentionMarks } from "../mention-marks.ts";

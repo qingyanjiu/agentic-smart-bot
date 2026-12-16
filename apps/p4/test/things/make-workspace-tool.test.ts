@@ -12,8 +12,8 @@ import {
 	type Reference,
 	sessionOf,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -23,8 +23,8 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/p4/v1/worker";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 
 let t: TestServer;

@@ -2,9 +2,9 @@
 // plugin): an extension in every conversation whose `beforeRequest` hook changes only what the model receives, never
 // the stored transcript: it adds the prompt section `marker` and redacts every tool result's text.
 
-import { defineFacet } from "@earendil-works/p4/v1";
-import { defineExtension, GenerationTask, hook } from "@earendil-works/p4/v1/worker";
-import { HarnessPlugins } from "@earendil-works/p4/v1/worker/harness";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { defineExtension, GenerationTask, hook } from "@smart-bot/p4/v1/worker";
+import { HarnessPlugins } from "@smart-bot/p4/v1/worker/harness";
 import { harnessHookProbePlugin } from "./plugin.ts";
 
 /** The request's rewrite: the section `marker` on its system messages, every tool result's text `redacted`. */

@@ -2,7 +2,7 @@
 // A plugin fails now only while a running host reports it (a host that stopped reports nothing); failed wins over
 // changed. "Restart needed" means base files changed: only a restart loads them.
 
-import type { HostFailures, PluginMarks, PluginPath, PluginRow, RunningHost } from "@earendil-works/p4/v1";
+import type { HostFailures, PluginMarks, PluginPath, PluginRow, RunningHost } from "@smart-bot/p4/v1";
 import type { FailingPlugin, ListedPlugin, PluginState, PluginsStatus } from "./contract.ts";
 
 /** The plugins failing now on some host that runs. */

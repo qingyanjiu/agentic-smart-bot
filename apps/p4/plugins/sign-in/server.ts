@@ -1,6 +1,6 @@
 // The sign-in plugin on the server: who someone is.
 
-import { defineFacet } from "@earendil-works/p4/v1";
+import { defineFacet } from "@smart-bot/p4/v1";
 import { serveFlow } from "./flow.ts";
 import { serveInvite } from "./invite.ts";
 import { serveMine } from "./mine.ts";

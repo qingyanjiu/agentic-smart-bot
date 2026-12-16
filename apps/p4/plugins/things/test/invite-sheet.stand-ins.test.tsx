@@ -17,16 +17,16 @@ import {
 	type PreviewedThing,
 	type ThingId,
 	Translations,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { DESKTOP, ids, PHONE } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { DESKTOP, ids, PHONE } from "@smart-bot/p4/v1/testing";
 import type {
 	PageStandIns,
 	StandInGroup,
 	StandInLink,
 	StandInPlace,
 	StandInThing,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { TagKind } from "../../../test/plugins/chrome-kinds/contract.ts";
 import chromeKinds from "../../../test/plugins/chrome-kinds/web.tsx";
@@ -81,7 +81,7 @@ function tree(
 ): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		things: options.inPi ?? [],
 		children: [

@@ -27,10 +27,10 @@ import {
 	type ViewId,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { type ConversationKey, conversationKey, type ModelChoice, ThinkingLevel } from "@earendil-works/p4/v1/harness";
-import { type ModelId, ModelProviderV2, type ProviderId } from "@earendil-works/p4/v1/providers";
-import { chord, type ToolExecutionApi } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { type ConversationKey, conversationKey, type ModelChoice, ThinkingLevel } from "@smart-bot/p4/v1/harness";
+import { type ModelId, ModelProviderV2, type ProviderId } from "@smart-bot/p4/v1/providers";
+import { chord, type ToolExecutionApi } from "@smart-bot/p4/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -41,7 +41,7 @@ import {
 	topLevel,
 	WORKSPACE_FROM,
 	type SessionSettings as WorkerSettings,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import {
 	DefaultsFields,
 	LocationInputOrNull,

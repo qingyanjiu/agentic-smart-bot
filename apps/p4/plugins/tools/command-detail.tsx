@@ -2,8 +2,8 @@
 // The output shows as the command wrote it (empty lines and trailing spaces kept).
 
 import { Text } from "@earendil-works/elanor-react";
-import { useMessages } from "@earendil-works/p4/v1/web";
-import type { ToolCall } from "@earendil-works/p4/v1/web/transcript";
+import { useMessages } from "@smart-bot/p4/v1/web";
+import type { ToolCall } from "@smart-bot/p4/v1/web/transcript";
 import styles from "./code-block.module.css";
 import { CodeBlock } from "./code-block.tsx";
 import { callFailed, commandErrors, commandOf } from "./coding-words.ts";

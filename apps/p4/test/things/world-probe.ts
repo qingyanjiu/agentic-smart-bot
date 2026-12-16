@@ -9,7 +9,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { TestContext } from "node:test";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -37,9 +37,9 @@ import {
 	type WorkspaceId,
 	type WorkspaceKind,
 	type WorkspacePath,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { ArchiveWrites } from "../../src/things/archive.ts";
 import { archivedRows } from "../../src/things/archived-lists.ts";
 import { type Caches, openCaches } from "../../src/things/caches.ts";

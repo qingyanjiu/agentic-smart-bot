@@ -2,7 +2,7 @@
 // catalog has a text, and a second catalog of the same keys renders in its place.
 
 import assert from "node:assert/strict";
-import { type Catalog, type Messages, plugin } from "@earendil-works/p4/v1";
+import { type Catalog, type Messages, plugin } from "@smart-bot/p4/v1";
 
 /** Asserts that every key of `messages`' own catalog renders a text, and that a second catalog renders instead. */
 export function checkCatalog(messages: Messages<string, Catalog>): void {

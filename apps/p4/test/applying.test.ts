@@ -16,17 +16,17 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { promisify } from "node:util";
-import { type Context, BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
+import { type Context, BACKGROUND_CONTEXT as context, withCancel } from "@smart-bot/chord/context";
 import {
 	type AppliedChanges,
 	type Built,
 	createPlugins,
 	type RolloutHost,
 	type RolloutStep,
-} from "@earendil-works/chord/plugins";
-import { type SurfaceBuilt, webSurface } from "@earendil-works/chord/surfaces";
-import { epochNow, type HostFailures, until } from "@earendil-works/p4/v1";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/chord/plugins";
+import { type SurfaceBuilt, webSurface } from "@smart-bot/chord/surfaces";
+import { epochNow, type HostFailures, until } from "@smart-bot/p4/v1";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { ApplyRecords } from "../src/apply-records.ts";
 import { Applying } from "../src/applying.ts";
 import { BASE_RECORD_MS, BaseRecords, type BaseRecordsOptions, type Bases, INSTALLED_BASES } from "../src/base-code.ts";

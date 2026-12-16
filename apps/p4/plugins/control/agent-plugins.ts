@@ -11,10 +11,10 @@ import {
 	type FacetHost,
 	forbidden,
 	type P4Principal,
-} from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { type ApplyResult, OneThing, ServerRuntime, Things } from "@earendil-works/p4/v1/server";
-import { machineAnswer, machineAvailable } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { type ApplyResult, OneThing, ServerRuntime, Things } from "@smart-bot/p4/v1/server";
+import { machineAnswer, machineAvailable } from "@smart-bot/p4/v1/server/environments";
 import { AgentPlugins } from "./agent-contract.ts";
 import { messages } from "./messages.ts";
 import { restartSupervised } from "./restart.ts";

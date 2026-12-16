@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { BACKGROUND_CONTEXT as context, type Reference, until } from "@earendil-works/p4/v1";
-import { flowOf } from "@earendil-works/p4/v1/auth";
+import { BACKGROUND_CONTEXT as context, type Reference, until } from "@smart-bot/p4/v1";
+import { flowOf } from "@smart-bot/p4/v1/auth";
 import { eventually } from "../../../test/until.ts";
 import type { ProviderId } from "../contract.ts";
 import { ENV_FOLLOWER, handKey } from "../env-follow.ts";

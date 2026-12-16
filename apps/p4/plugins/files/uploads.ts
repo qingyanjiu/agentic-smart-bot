@@ -5,8 +5,8 @@
 // (nothing would show it or its failure). A landing needs nothing more here: the server reads the folder's listings
 // again.
 
-import { withAbortSignal } from "@earendil-works/p4/v1";
-import { useAction, useMessages } from "@earendil-works/p4/v1/web";
+import { withAbortSignal } from "@smart-bot/p4/v1";
+import { useAction, useMessages } from "@smart-bot/p4/v1/web";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FilesAccess } from "./machine-files.ts";
 import { messages } from "./messages.ts";

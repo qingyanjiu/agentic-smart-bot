@@ -5,8 +5,8 @@
 // `HostProvider`, which mean a Chord host (where code runs). Browser only: the one copy the page's view and every part
 // share.
 
-import type { PathRow, ViewId } from "@earendil-works/p4/v1";
-import { navigate, redirect, type Target, useHost, useLinkHref, useRegistry } from "@earendil-works/p4/v1/web";
+import type { PathRow, ViewId } from "@smart-bot/p4/v1";
+import { navigate, redirect, type Target, useHost, useLinkHref, useRegistry } from "@smart-bot/p4/v1/web";
 import { createContext, useContext, useLayoutEffect, useMemo, useSyncExternalStore } from "react";
 import { atPath, type RouteOf, targetPath } from "../api/v1/web/route.ts";
 import { arrivalOf } from "./app-order.ts";

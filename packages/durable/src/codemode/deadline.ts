@@ -12,7 +12,7 @@
  * waits for the timer (the task is owned work: its owner holds `completing` until it ends). An abort reaches it by the
  * owner's cascade. Created once with the start data's deadline, so parking again never extends a timeout.
  */
-import { nul } from "@earendil-works/pi-schema";
+import { nul } from "@smart-bot/pi-schema";
 import { defineSignal } from "../signals.ts";
 import { defineTask } from "../tasks.ts";
 import type { TaskId, Tx } from "../types.ts";

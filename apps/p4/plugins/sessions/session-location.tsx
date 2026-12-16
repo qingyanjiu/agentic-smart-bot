@@ -3,9 +3,9 @@
 // With Configure it is the folder picker: a pick applies from the next run, so while a run under way still works
 // elsewhere, a muted "from the next run" follows it. Without Configure a press opens it read only.
 
-import type { SessionId } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import type { ConversationKey, Location } from "@earendil-works/p4/v1/harness";
+import type { SessionId } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import type { ConversationKey, Location } from "@smart-bot/p4/v1/harness";
 import {
 	ComputerIcon,
 	ErrorLine,
@@ -18,8 +18,8 @@ import {
 	useMessages,
 	useThings,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { useMachines } from "@earendil-works/p4/v1/web/environments";
+} from "@smart-bot/p4/v1/web";
+import { useMachines } from "@smart-bot/p4/v1/web/environments";
 import { memo, useMemo } from "react";
 import { LocationPicker } from "./contract.web.ts";
 import { useConversationLocation } from "./conversation-location.ts";

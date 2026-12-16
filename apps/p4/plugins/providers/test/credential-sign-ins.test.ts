@@ -9,24 +9,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	defineFacet,
-	type JsonValue,
-	type Provider,
-	until,
-} from "@earendil-works/p4/v1";
-import {
-	type Attempt,
-	type AttemptId,
-	type Failure,
-	flowOf,
-	type Said,
-	type SaidKey,
-} from "@earendil-works/p4/v1/auth";
-import { CredentialFlows, CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { ids, refused, within } from "@earendil-works/p4/v1/testing";
-import { fauxProvider } from "@earendil-works/p4/v1/worker";
+import { BACKGROUND_CONTEXT as context, defineFacet, type JsonValue, type Provider, until } from "@smart-bot/p4/v1";
+import { type Attempt, type AttemptId, type Failure, flowOf, type Said, type SaidKey } from "@smart-bot/p4/v1/auth";
+import { CredentialFlows, CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { ids, refused, within } from "@smart-bot/p4/v1/testing";
+import { fauxProvider } from "@smart-bot/p4/v1/worker";
 import { BUILT_IN_MODEL_PROVIDERS } from "../contract.ts";
 import { own } from "./own-ids.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";
@@ -96,7 +83,7 @@ const CHOOSING = defineFacet((_host, self) =>
  * A flow telling pi-ai's own texts (Anthropic's login, word for word: its choice of way, its copy-code address and
  * question, its exchange), one note of its own, then failing as pi-ai does for a code of an older sign-in.
  */
-const PI_AI_WORDS = defineFacet((_host, self) =>
+const SMART_BOT_AI_WORDS = defineFacet((_host, self) =>
 	self.contribute(CredentialFlows, [
 		{
 			flow: own.flow("test.pi-ai-words"),
@@ -281,7 +268,7 @@ describe("signing in", () => {
 
 	// Page audit round 2 (auth-small-1 M3): pi-ai's English reached the page, which classified it again at every render.
 	it("says pi-ai's texts as Auth's messages, a flow's own as it said them, never pi-ai's English in the attempt", async () => {
-		s = await providersServer([], [{ name: "test-pi-ai-words", facet: PI_AI_WORDS }]);
+		s = await providersServer([], [{ name: "test-pi-ai-words", facet: SMART_BOT_AI_WORDS }]);
 		const ann = await s.person("Ann");
 		const flow = own.flow("test.pi-ai-words");
 		await s.signInAs(ann, async (sign, ctx) => {

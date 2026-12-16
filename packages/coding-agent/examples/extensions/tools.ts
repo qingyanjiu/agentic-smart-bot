@@ -5,13 +5,13 @@
  * Tool selection persists across session reloads and respects branch navigation.
  *
  * Usage:
- * 1. Copy this file to ~/.pi/agent/extensions/ or your project's .pi/extensions/
+ * 1. Copy this file to ~/.smart-bot/agent/extensions/ or your project's .smart-bot/extensions/
  * 2. Use /tools to open the tool selector
  */
 
-import type { ExtensionAPI, ExtensionContext, ToolInfo } from "@earendil-works/pi-coding-agent";
-import { getSettingsListTheme } from "@earendil-works/pi-coding-agent";
-import { Container, type SettingItem, SettingsList } from "@earendil-works/pi-tui";
+import type { ExtensionAPI, ExtensionContext, ToolInfo } from "@smart-bot/pi-coding-agent";
+import { getSettingsListTheme } from "@smart-bot/pi-coding-agent";
+import { Container, type SettingItem, SettingsList } from "@smart-bot/pi-tui";
 
 // State persisted to session
 interface ToolsState {

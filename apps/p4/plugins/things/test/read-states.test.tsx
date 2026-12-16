@@ -20,12 +20,12 @@ import {
 	partyKey,
 	type ShareRow,
 	thingsMessages,
-} from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
-import { ids, Place } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, type PageStandInsOptions, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { useHeld } from "@earendil-works/p4/v1/web";
-import { useAgentsPicker, useInviteLink, usePersonRoles } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
+import { ids, Place } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, type PageStandInsOptions, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { useHeld } from "@smart-bot/p4/v1/web";
+import { useAgentsPicker, useInviteLink, usePersonRoles } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { Invite } from "../invite-dialog.tsx";
 import { LinkSheet } from "../link-rows.tsx";
@@ -74,7 +74,7 @@ const LINK: LinkRow = {
 /** Pi with Team below it, where the reader has Share, Leo's row and the link. */
 const TREE: PageStandInsOptions["tree"] = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [{ workspace: team, kind: Place.name, name: "Team", ticks: ["share"], people: [ROW], invites: [LINK] }],
 };
@@ -244,7 +244,7 @@ describe("the things plugin's reads, refused or failed", () => {
 		const page = await open({
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				children: [
 					{

@@ -2,7 +2,7 @@
 // schema. Each brand's values are made in one place (named on each), with its one cast; everything read back comes
 // typed through these schemas. The base declares them, as its principals and the page's address hold them.
 
-import { type Brand, int, str } from "@earendil-works/chord";
+import { type Brand, int, str } from "@smart-bot/chord";
 import { checkValue } from "./check-value.ts";
 import { FULL_PATH_PATTERN, normalPath, PLACED_PATH_PATTERN } from "./full-paths.ts";
 
@@ -159,5 +159,5 @@ export const VIEW_ID_PATTERN = "^(?=.{1,256}$)[a-z][a-z0-9]*(-[a-z0-9]+)*(\\.[a-
 export type ViewId = Brand<string, "view">;
 export const ViewId = str<ViewId>({ pattern: VIEW_ID_PATTERN });
 
-/** Pi, whatever its id: `Workspace { workspace: PI_WORKSPACE }` holds the root workspace. */
-export const PI_WORKSPACE = "" as WorkspaceId;
+/** Pi, whatever its id: `Workspace { workspace: SMART_BOT_WORKSPACE }` holds the root workspace. */
+export const SMART_BOT_WORKSPACE = "" as WorkspaceId;

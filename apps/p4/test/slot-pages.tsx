@@ -5,10 +5,10 @@
 // storage that is full, and a drag of a splitter's border by pointer events.
 
 import assert from "node:assert/strict";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { useMe } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { useMe } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { ReactNode } from "react";
 
@@ -19,7 +19,7 @@ export const anna = ids.person("anna");
 export function openedAsAnna(storage: Readonly<Record<string, string>> = {}): Promise<PageStandIns> {
 	return pageStandIns(
 		{
-			tree: { workspace: ids.workspace("pi"), kind: ids.kind("pi.things.pi"), name: "Root" },
+			tree: { workspace: ids.workspace("pi"), kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 			as: { person: anna, name: "Anna" },
 			storage,
 		},

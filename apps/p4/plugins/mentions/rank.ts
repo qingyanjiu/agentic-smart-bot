@@ -4,8 +4,8 @@
 // Case and accents are folded first; a query holding a `/` (a path) matches only labels holding one. Lengths are UTF-16
 // code units on both sides. Pure, on every host: a server's search ranks with it.
 
-import type { JsonValue } from "@earendil-works/p4/v1";
-import { matchesWords } from "@earendil-works/p4/v1";
+import type { JsonValue } from "@smart-bot/p4/v1";
+import { matchesWords } from "@smart-bot/p4/v1";
 import type { SourceItem } from "./contract.web.ts";
 
 /** How well `label` matches `query`, from 0 (no match: leave it out) to 100 (the same); an empty query: 1. */

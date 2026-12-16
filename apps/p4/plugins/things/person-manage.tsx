@@ -9,8 +9,8 @@
 // `Person` could not answer once the removal ends every hold of them). No act on the reader's own row; the machine's
 // owner's a line saying they stay one; another owner's a line saying they are removed as owner first.
 
-import { AllPeople, type PersonId, type PersonRoleRow, PI_WORKSPACE, type PiPersonRow } from "@earendil-works/p4/v1";
-import { PeopleSignIns, type PersonSignIns } from "@earendil-works/p4/v1/sign-in";
+import { AllPeople, type PersonId, type PersonRoleRow, type PiPersonRow, SMART_BOT_WORKSPACE } from "@smart-bot/p4/v1";
+import { PeopleSignIns, type PersonSignIns } from "@smart-bot/p4/v1/sign-in";
 import {
 	ActionRow,
 	type Held,
@@ -24,8 +24,8 @@ import {
 	usePerson,
 	useWorkspace,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { comparePersonRoles, usePersonRoles, usePlaceAt } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { comparePersonRoles, usePersonRoles, usePlaceAt } from "@smart-bot/p4/v1/web/kit";
 import { useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { HoldError } from "./hold-error.tsx";
@@ -119,7 +119,7 @@ function PersonGroups({ row }: { readonly row: PiPersonRow }) {
 	const { t } = useMessages(page);
 	const links = useLinks();
 	// Pi's id: where a group no workspace manages opens.
-	const held = useWorkspace(PI_WORKSPACE, INFO);
+	const held = useWorkspace(SMART_BOT_WORKSPACE, INFO);
 	const info = held.kind === "ready" ? held.held.data.info : undefined;
 	const pi = info?.present === true ? info.workspace : undefined;
 	const person = usePerson(row.person, GROUPS);

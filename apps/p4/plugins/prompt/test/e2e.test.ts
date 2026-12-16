@@ -25,14 +25,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-	collectedByKey,
-	BACKGROUND_CONTEXT as context,
-	defineFacet,
-	type ThingId,
-	ThingsList,
-} from "@earendil-works/p4/v1";
-import { MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
+import { collectedByKey, BACKGROUND_CONTEXT as context, defineFacet, type ThingId, ThingsList } from "@smart-bot/p4/v1";
+import { MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
 import {
 	builtInPlugin,
 	ids,
@@ -43,11 +37,11 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, ROOT_CONVERSATION_ID } from "@earendil-works/p4/v1/worker";
-import type { OpenHarness } from "@earendil-works/p4/v1/worker/harness";
-import { type HeldThing, interfaceSlot } from "@earendil-works/p4/v1/worker/harness";
-import { type MentionExpanderEntry, MentionExpanders, SlashRewrites } from "@earendil-works/p4/v1/worker/mentions";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, ROOT_CONVERSATION_ID } from "@smart-bot/p4/v1/worker";
+import type { OpenHarness } from "@smart-bot/p4/v1/worker/harness";
+import { type HeldThing, interfaceSlot } from "@smart-bot/p4/v1/worker/harness";
+import { type MentionExpanderEntry, MentionExpanders, SlashRewrites } from "@smart-bot/p4/v1/worker/mentions";
 import {
 	FAUX,
 	type HarnessWorld,
@@ -217,9 +211,9 @@ describe("AGENTS.md files in the harness", () => {
 		// This device's environment resolves `~` with Node's `homedir()`, which reads `HOME`.
 		process.env.HOME = join(folder, "home");
 		const work = join(folder, "work");
-		await mkdir(join(folder, "home/.pi/p4"), { recursive: true });
+		await mkdir(join(folder, "home/.smart-bot/p4"), { recursive: true });
 		await mkdir(work);
-		await writeFile(join(folder, "home/.pi/p4/AGENTS.md"), "Answer briefly.");
+		await writeFile(join(folder, "home/.smart-bot/p4/AGENTS.md"), "Answer briefly.");
 		await writeFile(join(work, "AGENTS.md"), "Use npm.");
 		world = await harnessWorld(context, {
 			settings: { ...SETTINGS, location: { machine: DEVICE, folder: ids.folder(work) } },
@@ -246,7 +240,7 @@ describe("AGENTS.md files in the harness", () => {
 			(key) => key === "senders" || key === "project_context" || key === "workspace_instructions",
 		);
 		assert.deepEqual(keys, ["senders", "project_context", "workspace_instructions"]);
-		const globalPath = join(folder, "home/.pi/p4/AGENTS.md");
+		const globalPath = join(folder, "home/.smart-bot/p4/AGENTS.md");
 		assert.deepEqual(
 			[files[0], files.at(-1)],
 			[globalPath, join(work, "AGENTS.md")],
@@ -385,8 +379,8 @@ describe("AGENTS.md files hidden in a session", () => {
 		homeBefore = process.env.HOME;
 		// The server's machine's global file, read with Node's `homedir()`, which reads `HOME`.
 		process.env.HOME = homeFolder;
-		await mkdir(join(homeFolder, ".pi/p4"), { recursive: true });
-		await writeFile(join(homeFolder, ".pi/p4/AGENTS.md"), "Answer briefly.");
+		await mkdir(join(homeFolder, ".smart-bot/p4"), { recursive: true });
+		await writeFile(join(homeFolder, ".smart-bot/p4/AGENTS.md"), "Answer briefly.");
 		t = await testServer({ plugins: [TEST_MODEL_PROVIDER] }, context);
 		h = await testHarness(t, { plugins: [PROMPT, MENTIONS] }, context);
 	});

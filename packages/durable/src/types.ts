@@ -1,9 +1,9 @@
-import type { Context } from "@earendil-works/chord/context";
-import type { Draft, Op } from "@earendil-works/chord/delta";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { WatchCall, WatchEnd, WatchHandle } from "@earendil-works/chord/watch";
-import type { Message, Models } from "@earendil-works/pi-ai";
-import type { TelemetryCarrier } from "@earendil-works/pi-telemetry";
+import type { Context } from "@smart-bot/chord/context";
+import type { Draft, Op } from "@smart-bot/chord/delta";
+import type { JsonValue } from "@smart-bot/chord/json";
+import type { WatchCall, WatchEnd, WatchHandle } from "@smart-bot/chord/watch";
+import type { Message, Models } from "@smart-bot/pi-ai";
+import type { TelemetryCarrier } from "@smart-bot/pi-telemetry";
 import type { ExecutionEnv } from "./env/index.ts";
 import type {
 	Agent,

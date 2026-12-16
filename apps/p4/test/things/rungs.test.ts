@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { admin, editor, participant, plugin, RUNGS, type Rung, reaches, viewer } from "@earendil-works/p4/v1";
+import { admin, editor, participant, plugin, RUNGS, type Rung, reaches, viewer } from "@smart-bot/p4/v1";
 import {
 	type AtLeast,
 	mergedRoles,

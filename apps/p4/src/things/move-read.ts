@@ -11,7 +11,7 @@ import {
 	type ThingId,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import type { MoveReport } from "./moves.ts";
 import { Workspace } from "./workspace.ts";

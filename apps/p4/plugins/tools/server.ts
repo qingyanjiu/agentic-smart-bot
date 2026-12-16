@@ -3,8 +3,8 @@
 // `making` before the commit that makes it and gone with the thing. The plugin makes no thing itself but through its
 // `seed`.
 
-import { arr, bool, defineFacet, eq, json, method, obj, queries, query, str } from "@earendil-works/p4/v1";
-import { thingServer } from "@earendil-works/p4/v1/server";
+import { arr, bool, defineFacet, eq, json, method, obj, queries, query, str } from "@smart-bot/p4/v1";
+import { thingServer } from "@smart-bot/p4/v1/server";
 import { CODING_TOOLS, CodingTool, CodingToolsId, CodingToolsKind, Disabled } from "./contract.ts";
 import { toolsPlugin } from "./plugin.ts";
 

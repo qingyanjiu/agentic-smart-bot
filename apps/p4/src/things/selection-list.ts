@@ -21,8 +21,8 @@ import {
 	type TableItem,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
 import { DENIED } from "./admission.ts";
 import { callerOfKey } from "./callers.ts";
 import {
@@ -122,7 +122,7 @@ function viewerOf(caller: Caller): SelectionViewer {
 /**
  * `SelectionList`'s admission, live: its name registered; then the server, for any workspace id (one of no workspace
  * is an empty view); a person present in its workspace (their answer on its own thing, through `Gives`; Pi's id read
- * for `PI_WORKSPACE`), and an owner for a Selection of thing kinds (anyone else's things are a workspace's lists).
+ * for `SMART_BOT_WORKSPACE`), and an owner for a Selection of thing kinds (anyone else's things are a workspace's lists).
  */
 function admitSelection(
 	{ selection, workspace }: { readonly selection: string; readonly workspace: WorkspaceId },

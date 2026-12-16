@@ -27,7 +27,7 @@ import {
 	type ThingId,
 	union,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { ATTENTION, type Attention, RowMarks, RowSummary } from "./contract.ts";
 import { type Mark, MarkName, type MarkValue } from "./marks.ts";
 import type { SummaryFieldRef } from "./summary.ts";

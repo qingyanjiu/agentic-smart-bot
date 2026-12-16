@@ -1,7 +1,7 @@
-// The sessions plugin's contract for server facets (`@earendil-works/p4/v1/server/sessions`): what other plugins'
+// The sessions plugin's contract for server facets (`@smart-bot/p4/v1/server/sessions`): what other plugins'
 // server code uses of sessions, including optional cleanup after permanent session removal (`SessionRemoved`).
 
-import type { Ctx, P4Principal, SessionId } from "@earendil-works/p4/v1";
+import type { Ctx, P4Principal, SessionId } from "@smart-bot/p4/v1";
 import { sessionsPlugin } from "./plugin.ts";
 
 /** A repeatable cleanup after worker removal and before the agent thing's rows are deleted. */

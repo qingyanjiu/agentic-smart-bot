@@ -24,15 +24,15 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { BackupKind } from "@earendil-works/p4/v1/backup";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { type NotebookId, NotesKind } from "@earendil-works/p4/v1/notes";
-import { FileVaultKind } from "@earendil-works/p4/v1/secrets";
-import { callerKey, makeWorkspace, OneThing, Things } from "@earendil-works/p4/v1/server";
-import { Secrets, withSecret } from "@earendil-works/p4/v1/server/secrets";
-import { AgentConversation, AgentKind } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { BackupKind } from "@smart-bot/p4/v1/backup";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { type NotebookId, NotesKind } from "@smart-bot/p4/v1/notes";
+import { FileVaultKind } from "@smart-bot/p4/v1/secrets";
+import { callerKey, makeWorkspace, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
+import { AgentConversation, AgentKind } from "@smart-bot/p4/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -43,8 +43,8 @@ import {
 	testModelProvider,
 	testServer,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/testing";
+import type { ConversationView, EntryRecord } from "@smart-bot/p4/v1/web";
 import { setUpHome, startSession } from "../setup.ts";
 
 let t: TestServer;

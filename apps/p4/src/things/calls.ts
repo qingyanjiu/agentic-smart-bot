@@ -3,7 +3,7 @@
 // beside a run may have written after it, so the run runs again once no call runs, until a run had none beside it.
 // One set per server process: a restart starts it empty, and nothing from before the restart still runs.
 
-import { awaitWithContext, type Ctx, type P4Principal } from "@earendil-works/p4/v1";
+import { awaitWithContext, type Ctx, type P4Principal } from "@smart-bot/p4/v1";
 import { thingsPlugin } from "./plugin.ts";
 
 /**

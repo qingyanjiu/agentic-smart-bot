@@ -2,9 +2,9 @@
 // and write there: Pi's seeded coding tools, a thing's stored switches, a switch flipped by an Editor of Pi.
 
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until, withTicks } from "@earendil-works/p4/v1";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, until, withTicks } from "@smart-bot/p4/v1";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { kindServerOn } from "../../../test/things/kind-server.ts";
 import { type CodingTool, type CodingToolsId, CodingToolsKind } from "../contract.ts";
 import toolsServer, { CodingToolsStore } from "../server.ts";

@@ -3,9 +3,9 @@
 // (comma-separated; none: every method), the finished attempt's id shown (`[data-probe-done]`); for any other probe an
 // empty page (`[data-probe-blank]`), signed in.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { SignInForm } from "@earendil-works/p4/v1/web/auth";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { SignInForm } from "@smart-bot/p4/v1/web/auth";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import { useState } from "react";
 import { messages } from "./messages.ts";
 import { LOGIN_FLOW, PROBE_FLOW } from "./own.ts";

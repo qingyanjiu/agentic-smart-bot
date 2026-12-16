@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type InterfaceRef } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context, type InterfaceRef } from "@smart-bot/p4/v1";
 import { BUILT_IN_MODEL_PROVIDERS, type ModelProviderV3 } from "../contract.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";
 

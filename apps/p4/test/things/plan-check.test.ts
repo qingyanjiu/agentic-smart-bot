@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import "@earendil-works/p4/v1";
+import "@smart-bot/p4/v1";
 import { assertPlans, recorded } from "./plans.ts";
 
 it("refuses a read that scans its table even beside one that searches the key", async () => {

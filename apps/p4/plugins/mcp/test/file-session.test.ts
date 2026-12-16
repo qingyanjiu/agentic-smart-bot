@@ -15,10 +15,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import type { Location } from "@earendil-works/p4/v1/harness";
-import { makeThing, OneThing, Things } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, until } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import type { Location } from "@smart-bot/p4/v1/harness";
+import { makeThing, OneThing, Things } from "@smart-bot/p4/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -29,8 +29,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/p4/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { McpServerKind } from "../contract.ts";
 import { type McpFilesId, McpFilesKind } from "../files-kind.ts";
@@ -56,7 +56,7 @@ beforeEach(async () => {
 	home = process.env.HOME;
 	// This device resolves `~` with the home of the process (Node's `homedir()`, a daemon started from it).
 	process.env.HOME = join(folder, "home");
-	await mkdir(join(folder, "home/.pi/p4"), { recursive: true });
+	await mkdir(join(folder, "home/.smart-bot/p4"), { recursive: true });
 	pids = join(folder, "pids");
 	await mkdir(pids);
 	await mkdir(join(folder, "work"));
@@ -90,7 +90,7 @@ function fake(more: readonly string[] = []): object {
 
 /** Writes the machine's file with `servers`. */
 async function machineFile(servers: Record<string, object>): Promise<void> {
-	await writeFile(join(folder, "home/.pi/p4/mcp.json"), JSON.stringify({ mcpServers: servers }));
+	await writeFile(join(folder, "home/.smart-bot/p4/mcp.json"), JSON.stringify({ mcpServers: servers }));
 }
 
 /** The process ids of the fake servers still running. */
@@ -207,8 +207,8 @@ describe("an mcp.json server in a session", () => {
 	});
 
 	it("runs the project's file's servers with Pi's MCP files' project switch on", async () => {
-		await mkdir(join(location.folder, ".pi"));
-		await writeFile(join(location.folder, ".pi/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
+		await mkdir(join(location.folder, ".smart-bot"));
+		await writeFile(join(location.folder, ".smart-bot/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
 		await echo();
 		const one = await t.host.get(OneThing, { kind: McpFilesKind.name }, context);
 		// The seeded thing of the MCP files kind.

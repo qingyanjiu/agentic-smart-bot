@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, Pi, PluginError } from "@earendil-works/p4/v1";
-import type { AttemptId } from "@earendil-works/p4/v1/auth";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { allow, constant, BACKGROUND_CONTEXT as context, Pi, PluginError } from "@smart-bot/p4/v1";
+import type { AttemptId } from "@smart-bot/p4/v1/auth";
+import { ids } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
@@ -17,9 +17,9 @@ import {
 	standIn,
 	standInRows,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { componentOf, ThingPart } from "@earendil-works/p4/v1/web";
-import { SignInForm, type SignInFormProps } from "@earendil-works/p4/v1/web/auth";
+} from "@smart-bot/p4/v1/testing/page";
+import { componentOf, ThingPart } from "@smart-bot/p4/v1/web";
+import { SignInForm, type SignInFormProps } from "@smart-bot/p4/v1/web/auth";
 import { waitFor } from "@testing-library/dom";
 import {
 	builtInKindOf,

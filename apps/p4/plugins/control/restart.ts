@@ -2,8 +2,8 @@
 // Refused where no supervisor runs the server (a restart would only stop it), else the server restarts once the call's
 // answer is out.
 
-import { ChordError } from "@earendil-works/p4/v1";
-import type { ServerRuntime } from "@earendil-works/p4/v1/server";
+import { ChordError } from "@smart-bot/p4/v1";
+import type { ServerRuntime } from "@smart-bot/p4/v1/server";
 
 /**
  * Restarts the server after this turn, so the caller's answer goes out before the close ends its link; refused

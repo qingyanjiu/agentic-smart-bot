@@ -3,11 +3,11 @@
 // renders nothing more.
 
 import { Composer } from "@earendil-works/elanor-react";
-import { checkValue, type TableItem } from "@earendil-works/p4/v1";
-import type { Location, LocationInput } from "@earendil-works/p4/v1/harness";
-import type { MentionScope, MentionWhere } from "@earendil-works/p4/v1/mentions";
-import { useRegistry } from "@earendil-works/p4/v1/web";
-import { type MentionTypeEntry, MentionTypes } from "@earendil-works/p4/v1/web/mentions";
+import { checkValue, type TableItem } from "@smart-bot/p4/v1";
+import type { Location, LocationInput } from "@smart-bot/p4/v1/harness";
+import type { MentionScope, MentionWhere } from "@smart-bot/p4/v1/mentions";
+import { useRegistry } from "@smart-bot/p4/v1/web";
+import { type MentionTypeEntry, MentionTypes } from "@smart-bot/p4/v1/web/mentions";
 import { useCallback, useRef, useSyncExternalStore } from "react";
 import type { Message } from "./chips.tsx";
 import type { DraftStore } from "./draft.ts";

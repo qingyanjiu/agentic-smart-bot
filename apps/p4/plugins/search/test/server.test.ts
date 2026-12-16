@@ -5,8 +5,8 @@ import { stat } from "node:fs/promises";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, epochOf } from "@earendil-works/p4/v1";
-import { ids, testServer } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, epochOf } from "@smart-bot/p4/v1";
+import { ids, testServer } from "@smart-bot/p4/v1/testing";
 import { type Batch, SearchIndex } from "../own.server.ts";
 
 const TRANSCRIPT = { session: ids.session("first"), conversation: ids.conversation("2") };

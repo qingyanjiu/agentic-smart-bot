@@ -2,7 +2,7 @@
 // and `Intl`'s units: bytes below a kilobyte, then the largest unit that keeps the number at least 1 (1000 to a step),
 // at most one decimal. Each unit's options are declared once: a language keeps one formatter per options object.
 
-import { formatNumber } from "@earendil-works/chord";
+import { formatNumber } from "@smart-bot/chord";
 
 /** The units' options, smallest first: bytes in words ("1 byte", "21 bytes"), the larger units short. */
 const UNITS: readonly Intl.NumberFormatOptions[] = [

@@ -9,7 +9,7 @@
 import assert from "node:assert/strict";
 import { StatementSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it, type TestContext } from "node:test";
-import { binaryCodec } from "@earendil-works/chord";
+import { binaryCodec } from "@smart-bot/chord";
 import {
 	type Context,
 	BACKGROUND_CONTEXT as context,
@@ -24,12 +24,12 @@ import {
 	type SessionId,
 	until,
 	untilAborted,
-} from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
-import { conversationKey } from "@earendil-works/p4/v1/harness";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
-import { OneThing, Things } from "@earendil-works/p4/v1/server";
-import { builtInPlugin, ids, pluginFacet, ROOT_CONVERSATION, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
+import { conversationKey } from "@smart-bot/p4/v1/harness";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
+import { OneThing, Things } from "@smart-bot/p4/v1/server";
+import { builtInPlugin, ids, pluginFacet, ROOT_CONVERSATION, within } from "@smart-bot/p4/v1/testing";
 import {
 	defineExtension,
 	defineTask,
@@ -40,7 +40,7 @@ import {
 	ROOT_CONVERSATION_ID,
 	WorkerBusy,
 	WorkerRuntime,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import {
 	defineTool,
 	type HarnessPart,
@@ -50,7 +50,7 @@ import {
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import {
 	FAUX,
 	type HarnessWorld,

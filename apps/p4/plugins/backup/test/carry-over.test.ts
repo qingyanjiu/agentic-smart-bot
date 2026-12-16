@@ -40,8 +40,8 @@ import {
 	unknown,
 	until,
 	untilAborted,
-} from "@earendil-works/p4/v1";
-import { FileVaultKind } from "@earendil-works/p4/v1/secrets";
+} from "@smart-bot/p4/v1";
+import { FileVaultKind } from "@smart-bot/p4/v1/secrets";
 import {
 	FileSyncStateStore,
 	FileSystemSyncRemote,
@@ -50,9 +50,9 @@ import {
 	ServerRuntime,
 	stagedDir,
 	uploadSession,
-} from "@earendil-works/p4/v1/server";
-import { MAX_SECRET_VALUE_BYTES, Secrets } from "@earendil-works/p4/v1/server/secrets";
-import { builtInPlugin, pluginFacet, type TestServer, testServer, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets } from "@smart-bot/p4/v1/server/secrets";
+import { builtInPlugin, pluginFacet, type TestServer, testServer, within } from "@smart-bot/p4/v1/testing";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
 import { applyCarryOver, carryOversByName, exportCarryOver, refreshCarryOver, stageCarryOver } from "../carry-over.ts";

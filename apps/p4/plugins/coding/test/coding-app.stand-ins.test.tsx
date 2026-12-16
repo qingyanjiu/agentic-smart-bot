@@ -15,18 +15,18 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context, Workspace } from "@earendil-works/p4/v1";
-import { ModelProviderV2, type ProviderId } from "@earendil-works/p4/v1/providers";
-import { SessionDefaultsKind } from "@earendil-works/p4/v1/sessions";
-import { DESKTOP, ids, PHONE, targetPath } from "@earendil-works/p4/v1/testing";
+import { constant, BACKGROUND_CONTEXT as context, Workspace } from "@smart-bot/p4/v1";
+import { ModelProviderV2, type ProviderId } from "@smart-bot/p4/v1/providers";
+import { SessionDefaultsKind } from "@smart-bot/p4/v1/sessions";
+import { DESKTOP, ids, PHONE, targetPath } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
 	type StandInPlace,
 	standIn,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { homePath, navigate, PageView, usePageView } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/testing/page";
+import { homePath, navigate, PageView, usePageView } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { at, codingStandIns, DEPLOY_FIX, sessionModels } from "../../../test/coding-stand-ins.tsx";
 import { pathTo } from "../../../test/page-tools.ts";
@@ -44,7 +44,7 @@ const APP = { kind: "app", app: CodingApp } as const;
 /** Pi > p3, a project the reader is present in. */
 const TREE: StandInPlace = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [{ workspace: p3, kind: Project.name, name: "p3" }],
 };

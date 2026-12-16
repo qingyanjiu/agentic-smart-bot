@@ -23,9 +23,9 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { serveMarks, workspaceServer } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { serveMarks, workspaceServer } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { HasWorkspaceOfKind, ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

@@ -4,9 +4,9 @@
 // things layer's file as `/v1` doesn't export it (the same for every collected registry; exporting it is Mario's to
 // decide).
 
-import { collectedByKey, defineFacet, Translations } from "@earendil-works/p4/v1";
-import { ForumIcon, pluginTitle } from "@earendil-works/p4/v1/web";
-import { composerPart } from "@earendil-works/p4/v1/web/transcript";
+import { collectedByKey, defineFacet, Translations } from "@smart-bot/p4/v1";
+import { ForumIcon, pluginTitle } from "@smart-bot/p4/v1/web";
+import { composerPart } from "@smart-bot/p4/v1/web/transcript";
 import { type MentionTypeEntry, MentionTypes } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import { partyPage } from "./party-web.tsx";

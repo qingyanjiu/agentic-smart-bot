@@ -26,7 +26,7 @@ import {
 	until,
 	type Watchable,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { thingsPlugin } from "./plugin.ts";
 

@@ -1,7 +1,7 @@
 // Which app draws the main area, at home and where a link arrives (target §21, "Which app draws").
 // A pure function of the address's face, the target's path rows and the registered apps, so each step is one test.
 
-import type { OpensWith, PathRow, WorkspaceId } from "@earendil-works/p4/v1";
+import type { OpensWith, PathRow, WorkspaceId } from "@smart-bot/p4/v1";
 import type { AppChoice, Face, RouteOf, Target } from "../api/v1/web/route.ts";
 import type { RegisteredApp, RegisteredApps } from "./apps.ts";
 

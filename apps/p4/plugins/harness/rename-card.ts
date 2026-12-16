@@ -1,8 +1,8 @@
 // The agents' `rename` tool's name and its card (target §18, "Tool cards"). Browser-safe.
 // The name comes from the call's whole arguments: a settled script's cut text names none.
 
-import { agentTool, Workspace } from "@earendil-works/p4/v1";
-import type { CardCall, ToolCard } from "@earendil-works/p4/v1/web/transcript";
+import { agentTool, Workspace } from "@smart-bot/p4/v1";
+import type { CardCall, ToolCard } from "@smart-bot/p4/v1/web/transcript";
 import { messages } from "./messages.ts";
 
 /** The `rename` tool's installed name (`pi__things__workspace__rename`), the name its calls carry. */

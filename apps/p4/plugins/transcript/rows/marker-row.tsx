@@ -3,7 +3,7 @@
 // entry's row, keyed alike), so its end is announced.
 
 import { Marker } from "@earendil-works/elanor-react";
-import { CompressIcon, MoveUpIcon, RestartAltIcon, StopCircleIcon, useMessages } from "@earendil-works/p4/v1/web";
+import { CompressIcon, MoveUpIcon, RestartAltIcon, StopCircleIcon, useMessages } from "@smart-bot/p4/v1/web";
 import type { ComponentType } from "react";
 import { messages } from "../messages.ts";
 import type { MarkerKind } from "../rows.ts";

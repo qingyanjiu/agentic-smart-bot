@@ -30,8 +30,8 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type MachineId, Machines, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
+} from "@smart-bot/p4/v1";
+import { type MachineId, Machines, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
 import {
 	Connection,
 	LocalExecutionEnv,
@@ -40,11 +40,11 @@ import {
 	piEnvDaemons,
 	RemoteExecutionEnv,
 	Things,
-} from "@earendil-works/p4/v1/server";
-import { MachineConnections, reachMachine } from "@earendil-works/p4/v1/server/environments";
-import { ids, testPlugin } from "@earendil-works/p4/v1/testing";
-import { NodeExecutionEnv } from "@earendil-works/p4/v1/worker";
-import { InterfaceHarnessParts, type InterfaceHeld, type SessionObjects } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/server";
+import { MachineConnections, reachMachine } from "@smart-bot/p4/v1/server/environments";
+import { ids, testPlugin } from "@smart-bot/p4/v1/testing";
+import { NodeExecutionEnv } from "@smart-bot/p4/v1/worker";
+import { InterfaceHarnessParts, type InterfaceHeld, type SessionObjects } from "@smart-bot/p4/v1/worker/harness";
 import environmentsServer from "../plugins/environments/server.ts";
 import thingsWorker from "../plugins/harness/thing-parts.ts";
 import { ThingsStore } from "../src/things/contract.server.ts";

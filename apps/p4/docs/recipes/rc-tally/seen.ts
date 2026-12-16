@@ -1,8 +1,8 @@
 // The newest count a person has seen on a tally, written by whatever shows it: reported at any time, written once the
 // person's marks are held; a write refused for another reason than a newer mark stored comes back as `error`, for the
 // caller to show.
-import { isChordError, MyMarks, type WorkspaceId } from "@earendil-works/p4/v1";
-import { messageOf, useAction, useHeld } from "@earendil-works/p4/v1/web";
+import { isChordError, MyMarks, type WorkspaceId } from "@smart-bot/p4/v1";
+import { messageOf, useAction, useHeld } from "@smart-bot/p4/v1/web";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SeenAt, type TallyId } from "./contract.ts";
 

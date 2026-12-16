@@ -1,5 +1,5 @@
-import type { Context } from "@earendil-works/chord/context";
-import { uuidv7 } from "@earendil-works/pi-ai/utils/uuid";
+import type { Context } from "@smart-bot/chord/context";
+import { uuidv7 } from "@smart-bot/pi-ai/utils/uuid";
 import { defineDoc } from "../documents.ts";
 import type { TaskRuntime } from "../types.ts";
 

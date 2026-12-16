@@ -1,8 +1,8 @@
 // Send with its menu of Steer and Queue (Max's Composer spec, "Sending while the agent works").
 
 import { Composer, ContextMenu, KeyboardKey, KeyboardShortcut } from "@earendil-works/elanor-react";
-import type { WhenBusy } from "@earendil-works/p4/v1/sessions";
-import { useMessages, usePopup } from "@earendil-works/p4/v1/web";
+import type { WhenBusy } from "@smart-bot/p4/v1/sessions";
+import { useMessages, usePopup } from "@smart-bot/p4/v1/web";
 import { Fragment, useMemo, useRef } from "react";
 import styles from "./composer.module.css";
 import { messages } from "./messages.ts";

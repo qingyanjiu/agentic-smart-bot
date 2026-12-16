@@ -15,7 +15,7 @@ import {
 	useMessages,
 	useSheet,
 	useWatch,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { InstructionsId, InstructionsKind } from "./contract.ts";
 import styles from "./instructions.module.css";

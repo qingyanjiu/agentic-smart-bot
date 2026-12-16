@@ -1,6 +1,6 @@
 // Personal preferences owned by the chrome.
 
-import { oneOf } from "@earendil-works/p4/v1";
+import { oneOf } from "@smart-bot/p4/v1";
 import { chromePlugin } from "./plugin.ts";
 
 /** The person's appearance choice, not the scheme resolved by the device. */

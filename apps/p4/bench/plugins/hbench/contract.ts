@@ -1,7 +1,7 @@
 // The harness bench's contract (`bench/harness.ts`): a session's worker running the harness with a model provider whose
 // provider is pi-ai's real Anthropic provider pointed at the bench's HTTPS stub, driven by the bench's commands.
 
-import { arr, method, num, obj, Session, SessionId, str } from "@earendil-works/p4/v1";
+import { arr, method, num, obj, Session, SessionId, str } from "@smart-bot/p4/v1";
 import { hbenchPlugin } from "./plugin.ts";
 
 /** What a worker's V8 holds, in bytes (`process.memoryUsage()`, `v8.getHeapStatistics()`). */

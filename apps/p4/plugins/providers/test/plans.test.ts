@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { BACKGROUND_CONTEXT as context, type Reference } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context, type Reference } from "@smart-bot/p4/v1";
 import type { ProviderId } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";
 import { envWorld } from "./env-world.ts";

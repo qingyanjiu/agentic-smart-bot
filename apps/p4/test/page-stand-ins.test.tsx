@@ -5,7 +5,7 @@
 // place re-admitting the page's hold live (fewer ticks, then none: denied); a place's line and `make` while `makes`
 // offers anything, live; a things list along the path, nearest last, by kind and `from`, and the management listing, a
 // thing without ticks bare there and out of the things list, back once regranted; a thing held as another kind denied;
-// a Selection's rows paged as the real list pages them (50 first, `more`), seeded at `PI_WORKSPACE`, a row aging out
+// a Selection's rows paged as the real list pages them (50 first, `more`), seeded at `SMART_BOT_WORKSPACE`, a row aging out
 // leaving the others' order and objects (no row renders again, the window's end kept), a row put in front, rows put
 // again and again into one place and in batches in front, in the middle and at the end paging in the order set, a
 // thing's marks given with it; `Locate`'s path rows and a thing's placement; a mark set through `MyMarks` and a
@@ -25,7 +25,7 @@
 // hosts, window and document collectable, the history ended first (no traversal lands while a facet closes, or after),
 // no media listener fires in the next page, every closer runs when one throws, and a start that fails closes what it
 // opened; the entry's names (`test/entry-points.test.ts` pins the other entries': this one installs a page's window in
-// the process that imports it). Run with `node --import @earendil-works/p4/v1/testing/page` (testing.md, "The page,
+// the process that imports it). Run with `node --import @smart-bot/p4/v1/testing/page` (testing.md, "The page,
 // stand-ins").
 
 import assert from "node:assert/strict";
@@ -41,29 +41,29 @@ import {
 	MyMarks,
 	obj,
 	ordered,
-	PI_WORKSPACE,
 	Pi,
 	plugin,
 	SelectionList,
 	type SelectionRow,
 	Server,
+	SMART_BOT_WORKSPACE,
 	str,
 	ThingKindsView,
 	Translations,
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { AgentConversation } from "@earendil-works/p4/v1/sessions";
-import { DESKTOP, ids, PHONE, Place, ROOT_CONVERSATION } from "@earendil-works/p4/v1/testing";
-import * as testingPage from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1";
+import { AgentConversation } from "@smart-bot/p4/v1/sessions";
+import { DESKTOP, ids, PHONE, Place, ROOT_CONVERSATION } from "@smart-bot/p4/v1/testing";
+import * as testingPage from "@smart-bot/p4/v1/testing/page";
 import {
 	type PageStandIns,
 	pageStandIns,
 	type StandInPlace,
 	standIn,
 	standInRows,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 import {
 	AddThing,
 	type ConversationView,
@@ -84,9 +84,9 @@ import {
 	useWatch,
 	useWorkspace,
 	plugin as webPlugin,
-} from "@earendil-works/p4/v1/web";
-import { PaneLayout } from "@earendil-works/p4/v1/web/layout";
-import { usePreference } from "@earendil-works/p4/v1/web/preferences";
+} from "@smart-bot/p4/v1/web";
+import { PaneLayout } from "@smart-bot/p4/v1/web/layout";
+import { usePreference } from "@smart-bot/p4/v1/web/preferences";
 import { waitFor } from "@testing-library/dom";
 import { memo, useEffect } from "react";
 import { flushSync } from "react-dom";
@@ -101,7 +101,7 @@ const webshop = ids.workspace("webshop");
 const s1 = ids.workspace("s1");
 const s2 = ids.workspace("s2");
 const bell = ids.thing("bell", BellKind);
-const PI = ids.kind("pi.things.pi");
+const PI = ids.kind("pi.things.smart-bot");
 const SESSION = ids.kind("pi.sessions.session");
 const PROJECT = ids.kind("pi.coding.project");
 
@@ -1009,14 +1009,17 @@ describe("page stand-ins: a Selection's rows", () => {
 	let page: PageStandIns | undefined;
 	afterEach(() => page?.close(context));
 
-	it("seeded at Pi's `PI_WORKSPACE`, reads at it", async () => {
+	it("seeded at Pi's `SMART_BOT_WORKSPACE`, reads at it", async () => {
 		const [a, b] = [ids.workspace("a"), ids.workspace("b")];
 		page = await pageStandIns(
-			{ tree: placesTree(["a", "b"]), selections: [{ selection: Places, workspace: PI_WORKSPACE, rows: [a, b] }] },
+			{
+				tree: placesTree(["a", "b"]),
+				selections: [{ selection: Places, workspace: SMART_BOT_WORKSPACE, rows: [a, b] }],
+			},
 			context,
 		);
 		function Rows() {
-			const rows = useSelection(Places, { workspace: PI_WORKSPACE });
+			const rows = useSelection(Places, { workspace: SMART_BOT_WORKSPACE });
 			return rows.kind === "ready" ? <p>ready {rows.rows.length}</p> : null;
 		}
 		page.render(<Rows />);

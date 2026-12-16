@@ -4,9 +4,9 @@
 // the list keeps their place. Every row comes from the row cache: an unchanged row is the same object.
 
 import { repairOpenEnd } from "@earendil-works/elanor-markdown/core";
-import { type EpochMs, epochOf, type JsonObject } from "@earendil-works/p4/v1";
-import { drawnInput, INPUT_ENTRY, type InputAuthor, inputAuthor } from "@earendil-works/p4/v1/harness";
-import type { AssistantMessage, EntryRecord, TranscriptItem } from "@earendil-works/p4/v1/web";
+import { type EpochMs, epochOf, type JsonObject } from "@smart-bot/p4/v1";
+import { drawnInput, INPUT_ENTRY, type InputAuthor, inputAuthor } from "@smart-bot/p4/v1/harness";
+import type { AssistantMessage, EntryRecord, TranscriptItem } from "@smart-bot/p4/v1/web";
 import { CODEMODE_TOOL } from "./cards.ts";
 import { answerOf, entryTime } from "./content.ts";
 import type { NestedCall } from "./contract.web.ts";

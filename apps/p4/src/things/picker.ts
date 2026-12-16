@@ -16,7 +16,7 @@
 // reader may name (an agent offered but not named is in the list unsearched only: its session's name is no field the
 // reader sees).
 
-import type { GroupId, ManagedByKey, PartyKey, PersonId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { GroupId, ManagedByKey, PartyKey, PersonId, WorkspaceId } from "@smart-bot/p4/v1";
 import type { Asks, Who } from "./access-rules.ts";
 import { type AgentGrant, offeredAgents } from "./agents-offer.ts";
 import type { Reads, WorkspaceLine } from "./caches.ts";

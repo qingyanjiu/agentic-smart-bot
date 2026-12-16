@@ -15,9 +15,9 @@ import {
 	type Reference,
 	until,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { Things } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { Things } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { THINGS, type World, world } from "./world.ts";
 

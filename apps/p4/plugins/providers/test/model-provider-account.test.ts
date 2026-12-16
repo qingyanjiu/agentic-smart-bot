@@ -19,10 +19,10 @@ import {
 	type Provider,
 	Server,
 	until,
-} from "@earendil-works/p4/v1";
-import type { FlowName } from "@earendil-works/p4/v1/auth";
-import { ids, within } from "@earendil-works/p4/v1/testing";
-import { fauxProvider } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import type { FlowName } from "@smart-bot/p4/v1/auth";
+import { ids, within } from "@smart-bot/p4/v1/testing";
+import { fauxProvider } from "@smart-bot/p4/v1/worker";
 import { collected } from "../../../test/until.ts";
 import { ModelProviderTypes } from "../contract.server.ts";
 import { ModelInfo, ModelProviderV2, ProviderId, ProviderTypeId } from "../contract.ts";

@@ -1,7 +1,7 @@
-// Auth's page contract (`@earendil-works/p4/v1/web/auth`): the sign-in form component token.
+// Auth's page contract (`@smart-bot/p4/v1/web/auth`): the sign-in form component token.
 
-import type { Context, ThingId } from "@earendil-works/p4/v1";
-import { plugin } from "@earendil-works/p4/v1/web";
+import type { Context, ThingId } from "@smart-bot/p4/v1";
+import { plugin } from "@smart-bot/p4/v1/web";
 import type { ReactNode } from "react";
 import type { AttemptId, FlowName } from "./contract.ts";
 

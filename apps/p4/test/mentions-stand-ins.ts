@@ -14,10 +14,10 @@ import {
 	partyKey,
 	type ShareRow,
 	sessionOf,
-} from "@earendil-works/p4/v1";
-import { ListedProvider, SessionModels } from "@earendil-works/p4/v1/providers";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, type Viewport } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ListedProvider, SessionModels } from "@smart-bot/p4/v1/providers";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, type Viewport } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	type PageStandInsOptions,
@@ -25,7 +25,7 @@ import {
 	type StandIn,
 	type StandInThing,
 	standInRows,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 import { Place } from "../src/api/v1/testing/places/contract.ts";
 import { Pi } from "../src/things/workspace.ts";
 import { CardKind } from "./plugins/mention-kind/contract.ts";

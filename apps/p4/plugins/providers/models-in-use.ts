@@ -24,9 +24,9 @@ import {
 	reportError,
 	type Watchable,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { hold } from "@earendil-works/p4/v1/worker";
-import type { InterfaceHeld, SessionObjects, SessionSettings } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import { hold } from "@smart-bot/p4/v1/worker";
+import type { InterfaceHeld, SessionObjects, SessionSettings } from "@smart-bot/p4/v1/worker/harness";
 import {
 	type ModelId,
 	type ModelInfo,

@@ -16,7 +16,7 @@ import {
 	type Static,
 	sortedSplices,
 	type Watchable,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { sameValue } from "../../../../things/world-rows.ts";
 
 /** An observer attached to a source, with the context its attachment ran under. */

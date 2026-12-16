@@ -23,8 +23,8 @@ import {
 	type ThingId,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { callerKey, callerOfPrincipal, Gives, givesTo, NEW_AGENTS } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey, callerOfPrincipal, Gives, givesTo, NEW_AGENTS } from "@smart-bot/p4/v1/server";
 import { type MachineAnswer, MachineConnections } from "./contract.server.ts";
 import { MachineRow, Machines, MachineV1 } from "./contract.ts";
 import { messages } from "./messages.ts";

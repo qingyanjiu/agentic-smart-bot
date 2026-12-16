@@ -21,7 +21,7 @@
 // loaded, earlier pages one after another, and the list says where it lies, so the chrome scrolls there.
 
 import { IconButton } from "@earendil-works/elanor-react";
-import { ArrowDownwardIcon } from "@earendil-works/p4/v1/web";
+import { ArrowDownwardIcon } from "@smart-bot/p4/v1/web";
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import column from "../column.module.css";
 import { type Glide, glideToEnd, tokenMs } from "./glide.ts";

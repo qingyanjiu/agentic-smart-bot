@@ -15,11 +15,11 @@ import {
 	type RefState,
 	type SessionId,
 	until,
-} from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
-import { Things } from "@earendil-works/p4/v1/server";
-import { ids, ROOT_CONVERSATION, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
+import { Things } from "@smart-bot/p4/v1/server";
+import { ids, ROOT_CONVERSATION, within } from "@smart-bot/p4/v1/testing";
 import { RowFacts } from "../../../test/things/faults.ts";
 import { collected } from "../../../test/until.ts";
 import { OwnAgent, type Report } from "../own.ts";

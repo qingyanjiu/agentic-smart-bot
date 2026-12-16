@@ -14,7 +14,7 @@ export default mergeConfig(
 	defineConfig({
 		test: {
 			name: "durable-store",
-			env: { PI_DURABLE_TEST_STORAGE: "store" },
+			env: { SMART_BOT_DURABLE_TEST_STORAGE: "store" },
 			include: [
 				"test/harness-after-run.test.ts",
 				"test/harness-blocked.test.ts",

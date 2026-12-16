@@ -3,17 +3,17 @@
 // `Secret` beside them) seen by Anna (in `A` only), Kim (in `C` only) or Lea (in `O` only), on a page whose root is the
 // chrome's (`PageRoot`), the test app's page facet and the test plugins a case names beside it, at an address.
 
-import type { Context, P4Principal, PluginFacet } from "@earendil-works/p4/v1";
-import { ids, Place, type Viewport } from "@earendil-works/p4/v1/testing";
+import type { Context, P4Principal, PluginFacet } from "@smart-bot/p4/v1";
+import { ids, Place, type Viewport } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
 	type StandIn,
 	type StandInPlace,
 	type StandInThing,
-} from "@earendil-works/p4/v1/testing/page";
-import { useRegistry } from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/testing/page";
+import { useRegistry } from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import chromeKinds from "../../../test/plugins/chrome-kinds/web.tsx";
 import framingHost from "../../../test/plugins/framing-host/web.tsx";
 import testApp from "../../../test/plugins/test-app/web.tsx";
@@ -72,7 +72,7 @@ function tree(who: Who, inA: readonly StandInThing[]): StandInPlace {
 	});
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		ticks: "inert",
 		children: [

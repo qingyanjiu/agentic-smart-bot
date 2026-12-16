@@ -9,9 +9,9 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, it } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
-import { BACKGROUND_CONTEXT as context, type SessionId, until } from "@earendil-works/p4/v1";
-import { WorkerRunners } from "@earendil-works/p4/v1/server";
-import { ids, type TestServer, testServer, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type SessionId, until } from "@smart-bot/p4/v1";
+import { WorkerRunners } from "@smart-bot/p4/v1/server";
+import { ids, type TestServer, testServer, within } from "@smart-bot/p4/v1/testing";
 import { askServer } from "../src/local-socket.ts";
 import { Probe } from "./plugins/probe/contract.ts";
 import {
@@ -198,10 +198,10 @@ describe("session workers", () => {
 function wrapPlugin(pid: number): string {
 	return `import {
 	defineFacet,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	WorkerRunnerWraps,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 export default defineFacet((_host, self) =>
 	self.contribute(WorkerRunnerWraps, (inner) => ({
 		start: (address, ctx) => inner.start(address, ctx),

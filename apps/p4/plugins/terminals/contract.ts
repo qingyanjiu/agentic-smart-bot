@@ -1,8 +1,8 @@
-// The terminals plugin's contract (`@earendil-works/p4/v1/terminals`): a terminal's id and its message catalog.
+// The terminals plugin's contract (`@smart-bot/p4/v1/terminals`): a terminal's id and its message catalog.
 // Terminals are kept by the machine, so a program outlives the page, an apply, a restart and a dropped connection; the
 // objects people and agents reach them through are the plugin's own (`own.ts`).
 
-import { type Brand, str } from "@earendil-works/p4/v1";
+import { type Brand, str } from "@smart-bot/p4/v1";
 
 // The plugin's message catalog, for translations (`translations-de`).
 export { messages } from "./messages.ts";

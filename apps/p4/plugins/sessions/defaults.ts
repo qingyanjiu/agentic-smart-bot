@@ -27,11 +27,11 @@ import {
 	ThingsList,
 	type Tx,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import type { ProviderId } from "@earendil-works/p4/v1/providers";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { placedLocation } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import type { ProviderId } from "@smart-bot/p4/v1/providers";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { placedLocation } from "@smart-bot/p4/v1/server/environments";
 import {
 	DefaultsFields,
 	FIRST_DEFAULTS,

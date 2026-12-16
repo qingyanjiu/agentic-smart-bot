@@ -1,7 +1,7 @@
 // A thing row's sheet on a place's Settings face (target §20): the row's ⋯ opens it, its tap the thing's Settings face.
 // The ⋯ shows only where the sheet holds an action for the reader (`row-actions.ts`, the rule its rows are drawn by).
 
-import type { KindName, ManagedRow, WorkspaceId } from "@earendil-works/p4/v1";
+import type { KindName, ManagedRow, WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	ActionRow,
 	AddThing,
@@ -20,8 +20,8 @@ import {
 	useRegistry,
 	useWorkspace,
 	VisibilityOffIcon,
-} from "@earendil-works/p4/v1/web";
-import { ThingPages, useOpenThing, WorkspacePages } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { ThingPages, useOpenThing, WorkspacePages } from "@smart-bot/p4/v1/web/kit";
 import { useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { useKindsData } from "./kinds-data.ts";

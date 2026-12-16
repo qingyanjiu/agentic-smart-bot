@@ -2,7 +2,7 @@
 // Outside a transcript (a row drawn alone) an answer's words stay as written.
 
 import { InlineCode } from "@earendil-works/elanor-react";
-import type { MentionWhere } from "@earendil-works/p4/v1/mentions";
+import type { MentionWhere } from "@smart-bot/p4/v1/mentions";
 import { createContext, type ReactNode, use, useCallback, useSyncExternalStore } from "react";
 import { codeMention, type Known, type KnownLabels, type Run } from "./answer-mentions.ts";
 import type { PathChipProps } from "./contract.web.ts";

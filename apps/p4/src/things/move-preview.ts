@@ -17,8 +17,8 @@ import {
 	type P4Principal,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
 import { DENIED } from "./admission.ts";
 import { callerOfKey } from "./callers.ts";
 import {

@@ -12,14 +12,8 @@ import {
 	type SessionId,
 	type TableItem,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import {
-	createModels,
-	type ExecutionEnv,
-	type Extension,
-	type Models,
-	type Registry,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { createModels, type ExecutionEnv, type Extension, type Models, type Registry } from "@smart-bot/p4/v1/worker";
 import type { Holding } from "./contract.worker.ts";
 import { GivenWaits } from "./given-waits.ts";
 import type {

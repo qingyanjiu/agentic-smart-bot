@@ -23,7 +23,7 @@ import {
 	type P4Principal,
 	union,
 	until,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	FileSyncStateStore,
 	FlushScheduler,
@@ -33,7 +33,7 @@ import {
 	type SessionSyncUploader,
 	type SyncBody,
 	uploadSession,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import { BackupStatus, type BackupTargetId } from "./contract.ts";
 import { BackupDevice } from "./device.ts";
 import { backupPlugin } from "./plugin.ts";

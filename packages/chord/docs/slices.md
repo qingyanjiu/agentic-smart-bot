@@ -371,7 +371,7 @@ slice spec's section citations are for orientation, not a reading limit (owner, 
   again and shipped to workers. Tests in `test/node/plugins/runtime.test.ts`, `plugins.test.ts` (the describe "plugins
   whose files move, and removed plugins") and `test/node/workers/runs.test.ts`.
 - **A build memo for test harnesses** (built 2026-12-08, no slice of its own; ERNDL-1586): `BuildMemo`
-  (`node/surfaces/build-memo.ts`, exported from `@earendil-works/chord/surfaces` with `BuildMemoOptions`) keeps a base
+  (`node/surfaces/build-memo.ts`, exported from `@smart-bot/chord/surfaces` with `BuildMemoOptions`) keeps a base
   bundle for the life of the process by its request (entry, platform, prefix, conditions, tsconfig), for entries under
   its `under`, checking nothing before a reuse: the harness's contract is that those directories do not change
   meanwhile. One build per request at a time; a failed build is never kept; a joiner's wait is bounded by its own

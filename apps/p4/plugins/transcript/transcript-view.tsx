@@ -12,9 +12,9 @@ import {
 	SkeletonText,
 	Text,
 } from "@earendil-works/elanor-react";
-import type { Context, SessionId, TableItem } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import type { AgentConversation } from "@earendil-works/p4/v1/sessions";
+import type { Context, SessionId, TableItem } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import type { AgentConversation } from "@smart-bot/p4/v1/sessions";
 import {
 	type AssistantMessage,
 	ErrorLine,
@@ -24,8 +24,8 @@ import {
 	useMessages,
 	useRegistry,
 	useWarmCodeColors,
-} from "@earendil-works/p4/v1/web";
-import { usePreference } from "@earendil-works/p4/v1/web/preferences";
+} from "@smart-bot/p4/v1/web";
+import { usePreference } from "@smart-bot/p4/v1/web/preferences";
 import {
 	Fragment,
 	useCallback,

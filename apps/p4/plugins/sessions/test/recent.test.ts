@@ -14,11 +14,11 @@ import {
 	type Reference,
 	sessionOf,
 	until,
-} from "@earendil-works/p4/v1";
-import { type MachineId, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import { ids, refused, testModelProvider, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { type MachineId, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { ids, refused, testModelProvider, within } from "@smart-bot/p4/v1/testing";
 import { kindHooks } from "../../../test/things/kind-hooks.ts";
 import { type Person, refusalKey } from "../../../test/things/kind-server.ts";
 import { AgentKind, SessionWorkspace } from "../contract.ts";

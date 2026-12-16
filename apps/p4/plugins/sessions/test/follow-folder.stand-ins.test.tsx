@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, ordered, type WorkspaceId } from "@earendil-works/p4/v1";
-import { type MachineId, MachineRow, Machines } from "@earendil-works/p4/v1/environments";
-import type { Location } from "@earendil-works/p4/v1/harness";
-import { AgentKind, ConversationInfo, ConversationSetting, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { allow, constant, BACKGROUND_CONTEXT as context, ordered, type WorkspaceId } from "@smart-bot/p4/v1";
+import { type MachineId, MachineRow, Machines } from "@smart-bot/p4/v1/environments";
+import type { Location } from "@smart-bot/p4/v1/harness";
+import { AgentKind, ConversationInfo, ConversationSetting, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
@@ -18,7 +18,7 @@ import {
 	standIn,
 	standInRows,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 import { type SessionDefaults, SessionDefaultsKind } from "../contract.ts";
 import { followFolder } from "../follow-folder.ts";
 
@@ -63,7 +63,7 @@ function opened(): Promise<PageStandIns> {
 		{
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				children: [
 					{

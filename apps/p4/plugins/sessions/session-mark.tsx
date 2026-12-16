@@ -4,7 +4,7 @@
 // A stand-in until the design's status mark: Elanor has no status dot, so the dots are drawn here with its tokens.
 
 import { Tooltip } from "@earendil-works/elanor-react";
-import { useMessages } from "@earendil-works/p4/v1/web";
+import { useMessages } from "@smart-bot/p4/v1/web";
 import type { SessionMarkProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import styles from "./session-mark.module.css";

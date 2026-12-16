@@ -2,9 +2,9 @@
 // Who set it is named under the hidden-names rule (`ShareBy`): an agent the reader may not name is "an agent".
 
 import { Text } from "@earendil-works/elanor-react";
-import type { RoleValue, ShareRow, ShareSetter, WorkspaceId } from "@earendil-works/p4/v1";
-import { thingsMessages as messages } from "@earendil-works/p4/v1";
-import { useMessages, useMessageText } from "@earendil-works/p4/v1/web";
+import type { RoleValue, ShareRow, ShareSetter, WorkspaceId } from "@smart-bot/p4/v1";
+import { thingsMessages as messages } from "@smart-bot/p4/v1";
+import { useMessages, useMessageText } from "@smart-bot/p4/v1/web";
 import { useCallback } from "react";
 import { page, RUNG_WORD } from "./page-messages.ts";
 import styles from "./page-parts.module.css";

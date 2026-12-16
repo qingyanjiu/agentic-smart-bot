@@ -3,8 +3,8 @@
 // its connect).
 
 import { join } from "node:path";
-import { defineFacet, type FolderPath, type P4Principal, type PluginFacet } from "@earendil-works/p4/v1";
-import { ServerRuntime } from "@earendil-works/p4/v1/server";
+import { defineFacet, type FolderPath, type P4Principal, type PluginFacet } from "@smart-bot/p4/v1";
+import { ServerRuntime } from "@smart-bot/p4/v1/server";
 
 /** `ServerRuntime` served as `pi.server` (the test host then loads no stand-in of its own), its folders in `dir`. */
 export function deviceRuntime(dir: string): PluginFacet<P4Principal> {

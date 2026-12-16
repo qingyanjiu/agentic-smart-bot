@@ -7,9 +7,9 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type Reference, type WorkspaceId } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, type Reference, type WorkspaceId } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
 import {
 	Place,
 	TEST_MODEL_PROVIDER,
@@ -18,9 +18,9 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/p4/v1/worker";
-import { HeldThings } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/p4/v1/worker";
+import { HeldThings } from "@smart-bot/p4/v1/worker/harness";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 
 /** The notes plugin's folder: its worker facet is the session's. */

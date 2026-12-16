@@ -122,7 +122,7 @@ workspaces at and below them (by key), patches by key what only changed a shown 
 change that can't reach a watcher touches nothing.
 
 **Admission** (`admission.ts`): the server gets every tick while the thing's row and the line of the workspace the
-reference is held in exist (Pi's alias `PI_WORKSPACE` always), then is denied; anyone else gets their answer from
+reference is held in exist (Pi's alias `SMART_BOT_WORKSPACE` always), then is denied; anyone else gets their answer from
 `Gives`, else `notGiven`, or `catchingUp` while the answer was read at another contract version (right after a reload
 of the kind's plugin). `thing-server.ts` serves a kind's object with it and its `accepts`.
 `Workspace` admits present, inert (on a path to presence: the inert `info`, `children` toward it, nothing else: no

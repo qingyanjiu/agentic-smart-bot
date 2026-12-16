@@ -1,7 +1,7 @@
 // What the agents' terminal tools tell the model: each answer as short text (scripts get the same answer as a value),
 // in the form the tools eval reads.
 
-import type { Static } from "@earendil-works/p4/v1";
+import type { Static } from "@smart-bot/p4/v1";
 import type { ToolRead, ToolWindow } from "./own.ts";
 import type { ListAnswer } from "./tool-answers.ts";
 

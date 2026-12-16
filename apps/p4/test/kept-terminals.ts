@@ -1,9 +1,9 @@
 // A test Pi owns its kept terminals across page, worker and server restarts. Only final teardown ends them.
 
 import assert from "node:assert/strict";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { Connection, closeTerminal, listTerminals, piEnvDaemons } from "@earendil-works/p4/v1/server";
-import type { TestServer } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { Connection, closeTerminal, listTerminals, piEnvDaemons } from "@smart-bot/p4/v1/server";
+import type { TestServer } from "@smart-bot/p4/v1/testing";
 
 /** Stops the case's clients and server in order, then closes even detached and ended terminals of this test scope alone. */
 export async function closeTerminalScope(scope: string, ...resources: Pick<TestServer, "close">[]): Promise<void> {

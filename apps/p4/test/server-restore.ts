@@ -5,14 +5,14 @@
 import { mkdir, mkdtemp, open, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { type Context, sqliteBackend } from "@earendil-works/p4/v1";
+import { type Context, sqliteBackend } from "@smart-bot/p4/v1";
 import {
 	FileSyncStateStore,
 	openNodeSqliteDatabase,
 	pullSession,
 	type SessionSyncStore,
 	type SyncFileSystem,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 
 /**
  * Pulls server store `name` (`server-<device>`) from `remote` into the new data directory `dataDir`, its sync state

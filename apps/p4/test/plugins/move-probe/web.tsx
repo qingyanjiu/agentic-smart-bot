@@ -4,9 +4,9 @@
 // (`MoveOptions`): its line (`probeStep`), on at first, and its step's runs shown; its texts (its server's stored
 // choices in a report). Test code: plain elements.
 
-import { defineFacet, type KindName, Translations, type WorkspaceId } from "@earendil-works/p4/v1";
-import { MoveDialog, moveOption } from "@earendil-works/p4/v1/web";
-import { PageRoot, useRoute } from "@earendil-works/p4/v1/web/kit";
+import { defineFacet, type KindName, Translations, type WorkspaceId } from "@smart-bot/p4/v1";
+import { MoveDialog, moveOption } from "@smart-bot/p4/v1/web";
+import { PageRoot, useRoute } from "@smart-bot/p4/v1/web/kit";
 import { useState } from "react";
 import { Place } from "../../../src/api/v1/testing/places/contract.ts";
 import { messages } from "./messages.ts";

@@ -1,9 +1,9 @@
 // A global app drawing the chrome's `AppTiles` for the tiles' tests (test code): `p4-test-tiles.app`, the tiles of the
 // page it draws, as a launcher shows them.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { AppsIcon, appView, useComponent } from "@earendil-works/p4/v1/web";
-import { AppTiles } from "@earendil-works/p4/v1/web/chrome";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { AppsIcon, appView, useComponent } from "@smart-bot/p4/v1/web";
+import { AppTiles } from "@smart-bot/p4/v1/web/chrome";
 import { testTilesPlugin } from "./plugin.ts";
 
 /** The app's title, a catalog of its own, so a page that renders it (the switcher) reports nothing. */

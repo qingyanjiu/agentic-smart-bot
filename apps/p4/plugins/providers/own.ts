@@ -1,7 +1,7 @@
 // The providers plugin's own names, which its facets share: not its public API (its contract files), so no other plugin
 // imports them.
 
-import { listOf, obj, Server, str } from "@earendil-works/p4/v1";
+import { listOf, obj, Server, str } from "@smart-bot/p4/v1";
 import { type BUILT_IN_MODEL_PROVIDERS, ModelInfo, ModelsRefreshedAt, ProviderId } from "./contract.ts";
 import { providersPlugin } from "./plugin.ts";
 

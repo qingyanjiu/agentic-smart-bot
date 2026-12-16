@@ -4,8 +4,8 @@
 // sheet with it.
 
 import { Stack, Text } from "@earendil-works/elanor-react";
-import { type SessionId, sessionOf, type ThingId, type WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { type SessionId, sessionOf, type ThingId, type WorkspaceId } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	ErrorLine,
 	type MakeProps,
@@ -25,7 +25,7 @@ import {
 	useSheet,
 	useWatch,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { memo, useState } from "react";
 import type { McpStatus } from "./contract.ts";
 import { McpFileStatus, type PlaceStatus } from "./file-status.ts";

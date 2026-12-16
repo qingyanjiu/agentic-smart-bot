@@ -1,5 +1,5 @@
 // `pi-env paths`, and where the agent keeps its files (docs/agent.md, "Files"): the platform's directories, the
-// `--state` directory, or `~/.pi/env` on a machine enrolled there. A temporary home: nothing of the real home is read
+// `--state` directory, or `~/.smart-bot/env` on a machine enrolled there. A temporary home: nothing of the real home is read
 // or written.
 
 import { spawnSync } from "node:child_process";
@@ -24,7 +24,7 @@ const env = {
 	XDG_STATE_HOME: join(home, "xdg-state"),
 };
 const platform = envPathsOn(process.platform, env, home);
-const old = join(home, ".pi", "env");
+const old = join(home, ".smart-bot", "env");
 
 /** Run the daemon; its stdout parsed as JSON. */
 function cli(args: string[]): unknown {
@@ -33,7 +33,7 @@ function cli(args: string[]): unknown {
 	return JSON.parse(run.stdout);
 }
 
-/** A machine enrolled in `dir`: `~/.pi/env` or the platform's data directory. */
+/** A machine enrolled in `dir`: `~/.smart-bot/env` or the platform's data directory. */
 function enrollIn(dir: string): void {
 	mkdirSync(dir, { recursive: true });
 	const config = { gateway: "https://radius.example", serverId: "s", organizationId: "o", principalId: "p" };
@@ -56,13 +56,13 @@ describe.skipIf(process.platform === "win32")("where the agent keeps its files",
 		{ name: "a new machine: the platform's directories", args: [], enrolledIn: [], ...platform },
 		{ name: "--state: that one directory", args: ["--state", one], enrolledIn: [], data: one, state: one },
 		{
-			name: "a machine enrolled in ~/.pi/env: that one directory",
+			name: "a machine enrolled in ~/.smart-bot/env: that one directory",
 			args: [],
 			enrolledIn: [old],
 			data: old,
 			state: old,
 		},
-		// An older pi-env enrolling in ~/.pi/env later never moves the machine off its enrollment.
+		// An older pi-env enrolling in ~/.smart-bot/env later never moves the machine off its enrollment.
 		{
 			name: "a machine enrolled in both: the platform's directories",
 			args: [],
@@ -81,7 +81,7 @@ describe.skipIf(process.platform === "win32")("where the agent keeps its files",
 					expect(existsSync(platform.data), "nothing is made in the platform's directories").toBe(false);
 				}
 			} finally {
-				for (const dir of [join(home, ".pi"), platform.data, platform.state]) {
+				for (const dir of [join(home, ".smart-bot"), platform.data, platform.state]) {
 					rmSync(dir, { recursive: true, force: true });
 				}
 			}

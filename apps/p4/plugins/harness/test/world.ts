@@ -1,7 +1,7 @@
 // The harness plugin's tests' world: the shared harness world (`test/harness-world.ts`) on this plugin's own worker
 // facet, loaded as a module of its files (a case may reach into them).
 
-import type { Context, P4Principal, PluginFacet } from "@earendil-works/p4/v1";
+import type { Context, P4Principal, PluginFacet } from "@smart-bot/p4/v1";
 import { type HarnessWorld, harnessWorld as shared, type WorldOptions } from "../../../test/harness-world.ts";
 import harnessWorker from "../worker.ts";
 

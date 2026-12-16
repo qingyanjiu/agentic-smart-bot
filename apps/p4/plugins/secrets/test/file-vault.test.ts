@@ -10,8 +10,8 @@ import { chmod, lstat, mkdir, mkdtemp, readFile, rename, rm, symlink, unlink, wr
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, PluginError } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, PluginError } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { gateKeyRead, fileVaultKeyPath as helperKeyPath } from "../../../test/vault-key.ts";
 import { FileVaults, fileVaultBackend, fileVaultKeyPath, provisionFileVaultKey } from "../file-vault.ts";
 import { messages } from "../messages.ts";

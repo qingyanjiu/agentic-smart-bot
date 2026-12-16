@@ -4,14 +4,8 @@
 // one entry per plugin and interface, all applied (a plugin's second for one interface reported). Acting kinds give
 // their tools with `thingTools` instead and are never held.
 
-import type { FacetSelf, KindName, TableItem } from "@earendil-works/p4/v1";
-import {
-	type AnyKind,
-	collect,
-	type InterfaceIdentity,
-	type KindInfo,
-	type ThingInterface,
-} from "@earendil-works/p4/v1";
+import type { FacetSelf, KindName, TableItem } from "@smart-bot/p4/v1";
+import { type AnyKind, collect, type InterfaceIdentity, type KindInfo, type ThingInterface } from "@smart-bot/p4/v1";
 import type { HarnessPart, HeldThing, InterfaceHeld, SessionObjects } from "./harness-part.ts";
 import { harnessPlugin } from "./plugin.ts";
 

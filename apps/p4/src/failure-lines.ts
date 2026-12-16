@@ -1,7 +1,7 @@
 // Failures as `ControlPlugins` and `p4 apply` show them: Chord's messages as Chord formats them, one line each.
 // No coordinates are parsed out and none are invented.
 
-import type { FailedPlugin, PluginFailure, PluginPath } from "@earendil-works/p4/v1";
+import type { FailedPlugin, PluginFailure, PluginPath } from "@smart-bot/p4/v1";
 
 /** `error`'s message, a line each: an error's `message`, anything else as text. */
 export function linesOf(error: unknown): string[] {

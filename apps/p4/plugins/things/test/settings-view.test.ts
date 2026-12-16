@@ -11,8 +11,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { BROWSER_SKIP, ids, pageWorld } from "@earendil-works/p4/v1/testing";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { BROWSER_SKIP, ids, pageWorld } from "@smart-bot/p4/v1/testing";
 import { EVERY_ROLE, onPages, press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { FACE, inPi, renameIn } from "./share-page.ts";
 

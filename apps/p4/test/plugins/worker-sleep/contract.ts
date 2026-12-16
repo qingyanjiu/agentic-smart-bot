@@ -2,7 +2,7 @@
 // would (target §12), a mailbox on the server that keeps one request per gated call across the worker's stops, and the
 // session worker's probe through which the test submits, answers, and reads what Durable and the worker hold.
 
-import { bool, int, method, obj, Server, Session, SessionId, str } from "@earendil-works/p4/v1";
+import { bool, int, method, obj, Server, Session, SessionId, str } from "@smart-bot/p4/v1";
 import { workerSleepPlugin } from "./plugin.ts";
 
 /**

@@ -19,7 +19,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { StatementSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
+import { encodeSnapshot } from "@smart-bot/chord/sync";
 import {
 	bool,
 	BACKGROUND_CONTEXT as context,
@@ -40,10 +40,10 @@ import {
 	str,
 	union,
 	ViewId,
-} from "@earendil-works/p4/v1";
-import { type MachineId, MachineV1 } from "@earendil-works/p4/v1/environments";
-import { type ConversationKey, ModelChoice } from "@earendil-works/p4/v1/harness";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
+} from "@smart-bot/p4/v1";
+import { type MachineId, MachineV1 } from "@smart-bot/p4/v1/environments";
+import { type ConversationKey, ModelChoice } from "@smart-bot/p4/v1/harness";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
 import {
 	callerKey,
 	FileSystemSyncRemote,
@@ -51,9 +51,9 @@ import {
 	openNodeSqliteDatabase,
 	ServerRuntime,
 	WorkerRunners,
-} from "@earendil-works/p4/v1/server";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/p4/v1/testing";
-import type { EntryId } from "@earendil-works/pi-durable";
+} from "@smart-bot/p4/v1/server";
+import { ids, ROOT_CONVERSATION } from "@smart-bot/p4/v1/testing";
+import type { EntryId } from "@smart-bot/pi-durable";
 import { restoreServerStore } from "../../../test/server-restore.ts";
 import { THINGS } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";

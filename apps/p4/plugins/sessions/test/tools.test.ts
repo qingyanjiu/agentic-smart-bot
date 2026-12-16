@@ -22,9 +22,9 @@ import {
 	until,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { makeThing, makeWorkspace, OneThing, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { makeThing, makeWorkspace, OneThing, Things } from "@smart-bot/p4/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -38,8 +38,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/p4/v1/worker";
 import { FIRST_DEFAULTS, type SessionDefaults, SessionDefaultsKind } from "../contract.ts";
 
 /** The environments plugin's folder: its worker facet gives the agents This device's environment. */

@@ -34,13 +34,13 @@ import {
 	obj,
 	opt,
 	type P4Principal,
-	PI_WORKSPACE,
 	query,
 	reportError,
 	SelectionList,
 	type SelectionRow,
 	type SelectionRowKey,
 	SessionId,
+	SMART_BOT_WORKSPACE,
 	sessionOf,
 	sleep,
 	str,
@@ -48,9 +48,9 @@ import {
 	type WorkspaceId,
 	withAbortSignal,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { ServerRuntime, serveSelections, Things } from "@earendil-works/p4/v1/server";
-import { SessionStart, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { ServerRuntime, serveSelections, Things } from "@smart-bot/p4/v1/server";
+import { SessionStart, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import { BackupStatus, BackupTargetId } from "./contract.ts";
 import { stoppedMessage } from "./messages.ts";
 import { StateKind } from "./own.ts";
@@ -413,7 +413,7 @@ export async function walkLiveSessions(
 		const walk = await root.get(SelectionList, {
 			screen: CATCH_UP_SCREEN,
 			selection: LiveSessions.name,
-			workspace: PI_WORKSPACE,
+			workspace: SMART_BOT_WORKSPACE,
 		});
 		// A list has a window only while followed: the watch keeps it for the walk.
 		const followed = await walk.list.watch(context);

@@ -2,7 +2,7 @@
 // tests. Its piece of the address is the view's mode (`tally-route.ts`); the mode's button is a step (a button: in a
 // session's area a press on it is that step alone, its pane not focused first).
 import { Button, Stack, Text } from "@earendil-works/elanor-react";
-import { ErrorLine, type ThingViewProps, useAction, useEvents, useMessages } from "@earendil-works/p4/v1/web";
+import { ErrorLine, type ThingViewProps, useAction, useEvents, useMessages } from "@smart-bot/p4/v1/web";
 import { useState } from "react";
 import type { TallyKind } from "./contract.ts";
 import { messages } from "./messages.ts";

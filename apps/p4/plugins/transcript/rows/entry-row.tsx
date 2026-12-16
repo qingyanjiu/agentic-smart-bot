@@ -3,9 +3,9 @@
 // bubble, sender line and time the transcript's, by its author, its body the renderer's. Its data is typed by its
 // entry kind and never checked here.
 
-import { epochOf, type JsonValue } from "@earendil-works/p4/v1";
-import { drawnInput } from "@earendil-works/p4/v1/harness";
-import { type EntryRecord, useRegistry } from "@earendil-works/p4/v1/web";
+import { epochOf, type JsonValue } from "@smart-bot/p4/v1";
+import { drawnInput } from "@smart-bot/p4/v1/harness";
+import { type EntryRecord, useRegistry } from "@smart-bot/p4/v1/web";
 import { type ReactNode, use, useMemo } from "react";
 import { contentOf, imagesOf, textOf } from "../content.ts";
 import { type EntryRendererEntry, EntryRenderers } from "../contract.web.ts";

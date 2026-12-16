@@ -11,10 +11,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { checkValue } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { ids } from "@earendil-works/p4/v1/testing";
-import type { SessionSide } from "@earendil-works/p4/v1/web/transcript";
+import { checkValue } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { ids } from "@smart-bot/p4/v1/testing";
+import type { SessionSide } from "@smart-bot/p4/v1/web/transcript";
 import { FilePane, FilesPane } from "../contract.web.ts";
 import { FileSubject } from "../file-mention.ts";
 import {

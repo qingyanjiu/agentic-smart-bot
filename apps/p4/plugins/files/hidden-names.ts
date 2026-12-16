@@ -27,7 +27,7 @@ const SHOWN: ReadonlySet<string> = new Set([
 	".gitlab",
 	".gitlab-ci.yml",
 	// Pi's own settings in a project.
-	".pi",
+	".smart-bot",
 	// Editors, formatters and linters.
 	".editorconfig",
 	".prettierignore",

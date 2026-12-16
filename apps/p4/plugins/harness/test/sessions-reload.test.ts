@@ -4,10 +4,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, type SessionId, until } from "@earendil-works/p4/v1";
-import { builtInPlugin, pluginFacet, within } from "@earendil-works/p4/v1/testing";
-import { ROOT_CONVERSATION_ID } from "@earendil-works/p4/v1/worker";
-import { HeldThings, interfaceSlot, thingHarness } from "@earendil-works/p4/v1/worker/harness";
+import { BACKGROUND_CONTEXT as context, defineFacet, type SessionId, until } from "@smart-bot/p4/v1";
+import { builtInPlugin, pluginFacet, within } from "@smart-bot/p4/v1/testing";
+import { ROOT_CONVERSATION_ID } from "@smart-bot/p4/v1/worker";
+import { HeldThings, interfaceSlot, thingHarness } from "@smart-bot/p4/v1/worker/harness";
 import { type SessionsServer, sessionsServer, withMachines } from "../../../test/sessions-server.ts";
 import { DEVICES, Device, Local } from "../../../test/things/devices.ts";
 import { eventually } from "../../../test/until.ts";

@@ -3,7 +3,7 @@
 // while the next address loads (`PageCurrent` false) leaves the address to the next page, so its host drops such a
 // replace; the correction is asked again once that page is current again, if its piece is still malformed.
 
-import type { OnPiece, RouteShape, ViewRoute } from "@earendil-works/p4/v1/web";
+import type { OnPiece, RouteShape, ViewRoute } from "@smart-bot/p4/v1/web";
 import {
 	createContext,
 	createElement,

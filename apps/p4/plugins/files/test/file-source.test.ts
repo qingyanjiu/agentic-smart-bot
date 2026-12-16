@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, invalid } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { byRank } from "@earendil-works/p4/v1/web/mentions";
+import { BACKGROUND_CONTEXT as context, invalid } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { byRank } from "@smart-bot/p4/v1/web/mentions";
 import type { FilesCompleted, FilesFound } from "../contract.ts";
 import { type FileScope, fileSearch } from "../file-source.ts";
 import { messages } from "../messages.ts";

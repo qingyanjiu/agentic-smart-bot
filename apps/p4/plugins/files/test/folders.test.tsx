@@ -5,12 +5,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { mentionPart } from "@earendil-works/p4/v1/mentions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { droppedMentions } from "@earendil-works/p4/v1/web/mentions";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { mentionPart } from "@smart-bot/p4/v1/mentions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { droppedMentions } from "@smart-bot/p4/v1/web/mentions";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { useEffect, useState } from "react";
 import { dragData } from "../../../test/drag-data.ts";
@@ -74,7 +74,7 @@ describe("the Files pane's tree", () => {
 		asked = [];
 		page = await pageStandIns(
 			{
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				serve: [servedFolders(answer, asked)],
 			},
 			context,

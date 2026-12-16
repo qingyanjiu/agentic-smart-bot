@@ -2,8 +2,8 @@
 // Its `ServerCommands` are the owner's alone, over the data directory's socket; `stop`'s answer may not arrive.
 // `pi.control.agent-plugins` is only for a session's agents that hold Work on This device.
 
-import { contribute, defineFacet } from "@earendil-works/p4/v1";
-import { ServerCommands, ServerRuntime } from "@earendil-works/p4/v1/server";
+import { contribute, defineFacet } from "@smart-bot/p4/v1";
+import { ServerCommands, ServerRuntime } from "@smart-bot/p4/v1/server";
 import { serveAgentPlugins } from "./agent-plugins.ts";
 import { applyAnswer } from "./answer.ts";
 import { controlPlugin } from "./plugin.ts";

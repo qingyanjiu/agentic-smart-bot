@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { cp, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/p4/v1";
-import { testServer, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@smart-bot/p4/v1";
+import { testServer, within } from "@smart-bot/p4/v1/testing";
 import { SearchIndex } from "../own.server.ts";
 
 it("leaves a missing index absent when search is first applied to a running server", async () => {

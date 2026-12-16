@@ -2,7 +2,7 @@
 // the things layer would run it again (a second `deleted` after a failure or a restart), or that gate one (`made`) to
 // interleave a case's step before it.
 
-import type { Context, Host, KindName, P4Principal } from "@earendil-works/p4/v1";
+import type { Context, Host, KindName, P4Principal } from "@smart-bot/p4/v1";
 import { type KindHook, KindHooks } from "../../src/things/contract.server.ts";
 
 /** Kind `kind`'s hooks on `host` (a kind server's), as the things layer runs them. */

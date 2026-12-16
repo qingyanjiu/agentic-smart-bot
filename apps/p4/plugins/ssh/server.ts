@@ -1,8 +1,8 @@
 // The ssh plugin on the server: the SSH host kind over its store, its writer, connector, drafts, workers' targets
 // and its part of a restore's carry-over (`restore-carry-over.ts`).
 
-import { contribute, defineFacet } from "@earendil-works/p4/v1";
-import { MachineHosts } from "@earendil-works/p4/v1/server/environments";
+import { contribute, defineFacet } from "@smart-bot/p4/v1";
+import { MachineHosts } from "@smart-bot/p4/v1/server/environments";
 import { SshAccess, serveAccess } from "./access.ts";
 import { serveConfigHosts } from "./config-hosts.ts";
 import { sshConnector } from "./connector.ts";

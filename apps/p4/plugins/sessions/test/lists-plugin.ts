@@ -14,8 +14,8 @@ import {
 	plugin,
 	type SelectionSpec,
 	unread,
-} from "@earendil-works/p4/v1";
-import { serveMarks, serveSelections } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { serveMarks, serveSelections } from "@smart-bot/p4/v1/server";
 import { ReadAt, SessionSummary, SessionWorkspace } from "../contract.ts";
 
 const testNames = plugin("test");

@@ -5,8 +5,8 @@
 // Imported by facets of both sides, so it imports only types of their APIs (a value of one would load it into the
 // other's bundle).
 
-import { awaitWithContext, type Context, type JsonValue, sleep } from "@earendil-works/p4/v1";
-import type { McpClient } from "@earendil-works/p4/v1/worker";
+import { awaitWithContext, type Context, type JsonValue, sleep } from "@smart-bot/p4/v1";
+import type { McpClient } from "@smart-bot/p4/v1/worker";
 import type { McpTool } from "./contract.ts";
 
 /** A tool as listed: what Read shows (`McpTool`), and its input and output schemas (if any), the JSON the server sent. */

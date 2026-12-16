@@ -6,7 +6,7 @@
 // reader's moves the page tests and the transcript bench (`bench/transcript.ts`) share: leaving the end, loading the
 // whole conversation; each phase bounded, so a failed precondition throws instead of looping.
 
-import type { Browser } from "@earendil-works/p4/v1/testing";
+import type { Browser } from "@smart-bot/p4/v1/testing";
 
 /**
  * Counts each row's renders per commit in `window.rowRenders` (by row key), those of a row already drawn (not its

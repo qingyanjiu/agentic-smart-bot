@@ -19,7 +19,7 @@ import {
 	type ThingId,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type Hold,
 	PageConnection,
@@ -62,8 +62,8 @@ import {
 	useThings,
 	useWatch,
 	useWorkspace,
-} from "@earendil-works/p4/v1/web";
-import { useMachines } from "@earendil-works/p4/v1/web/environments";
+} from "@smart-bot/p4/v1/web";
+import { useMachines } from "@smart-bot/p4/v1/web/environments";
 import {
 	type PageShown,
 	useAgentsPicker,
@@ -89,17 +89,17 @@ import {
 	useThingFaces,
 	useViewChoices,
 	useViewOrder,
-} from "@earendil-works/p4/v1/web/kit";
-import { usePreference } from "@earendil-works/p4/v1/web/preferences";
-import { useModelNotice, useSessionModels } from "@earendil-works/p4/v1/web/providers";
+} from "@smart-bot/p4/v1/web/kit";
+import { usePreference } from "@smart-bot/p4/v1/web/preferences";
+import { useModelNotice, useSessionModels } from "@smart-bot/p4/v1/web/providers";
 import {
 	useConversationLocation,
 	useMainConversation,
 	useNearestDefaults,
 	useSessionAgent,
-} from "@earendil-works/p4/v1/web/sessions";
-import { useThingTitleScope } from "@earendil-works/p4/v1/web/things";
-import { useMarkRead, useOpenConversation, useSessionSide } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web/sessions";
+import { useThingTitleScope } from "@smart-bot/p4/v1/web/things";
+import { useMarkRead, useOpenConversation, useSessionSide } from "@smart-bot/p4/v1/web/transcript";
 import { memo, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { BellKind, Flag, messages, Places } from "./contract.ts";
 

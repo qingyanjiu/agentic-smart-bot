@@ -19,16 +19,16 @@ import {
 	memoryLinkPair,
 	openStore,
 	sqliteBackend,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { createHttp, type HttpError } from "@earendil-works/chord/http";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { BACKGROUND_CONTEXT, type P4Principal, Server, Session } from "@earendil-works/p4/v1";
-import type { ServerRuntime } from "@earendil-works/p4/v1/server";
-import { callerKey } from "@earendil-works/p4/v1/server";
-import { builtInPlugin, ids, pluginFacet } from "@earendil-works/p4/v1/testing";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@smart-bot/chord";
+import type { Context } from "@smart-bot/chord/context";
+import { createHttp, type HttpError } from "@smart-bot/chord/http";
+import { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
+import { BACKGROUND_CONTEXT, type P4Principal, Server, Session } from "@smart-bot/p4/v1";
+import type { ServerRuntime } from "@smart-bot/p4/v1/server";
+import { callerKey } from "@smart-bot/p4/v1/server";
+import { builtInPlugin, ids, pluginFacet } from "@smart-bot/p4/v1/testing";
+import { createNodePiImages } from "@smart-bot/pi-durable/images/pi-images/node";
+import { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { SERVER, workerPrincipal } from "../src/app.ts";
 import { CurrentWorkers } from "../src/current-workers.ts";
 import { inOneDirectory } from "../src/files.ts";

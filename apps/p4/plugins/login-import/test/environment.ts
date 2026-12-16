@@ -6,16 +6,16 @@
 // finds it. The tests that read the login shell on a real server run on POSIX only (on Windows it is the machine's
 // registry, which no test stands in for there). All of it is put back after.
 
-import { BUILT_IN_PROVIDERS } from "@earendil-works/p4/v1/providers";
+import { BUILT_IN_PROVIDERS } from "@smart-bot/p4/v1/providers";
 import { apiKeyVariables } from "../env-variables.ts";
 
 /**
- * Sets `variables` in `process.env`, every provider key pi-ai knows and `PI_CODING_AGENT_DIR` cleared first, `SHELL`
+ * Sets `variables` in `process.env`, every provider key pi-ai knows and `SMART_BOT_CODING_AGENT_DIR` cleared first, `SHELL`
  * `/bin/sh`; answers the function that puts back what was there.
  */
 export function standIn(variables: Readonly<Record<string, string>>): () => void {
 	const names = new Set([
-		"PI_CODING_AGENT_DIR",
+		"SMART_BOT_CODING_AGENT_DIR",
 		"USERPROFILE",
 		"SHELL",
 		"ANTHROPIC_AUTH_TOKEN",

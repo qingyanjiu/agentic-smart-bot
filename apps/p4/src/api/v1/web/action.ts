@@ -13,7 +13,7 @@
 // An optimistic guess composes: `startTransition(async () => { guess(); await action.run(call); })` drops the guess
 // after the answering host's commits (Chord settles a call after its changes reached the page).
 
-import { useHost } from "@earendil-works/chord/react";
+import { useHost } from "@smart-bot/chord/react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useErrorText } from "../../../things/texts.ts";
 import { BACKGROUND_CONTEXT, type Context, reportWarning } from "../index.ts";

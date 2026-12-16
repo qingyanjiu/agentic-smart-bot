@@ -2,8 +2,8 @@
 // A hold follows the members its holder reads, so its first answer carries them; the reference follows every member
 // its holders named until it is released. Browser only, exported from `/v1/web`.
 
-import { followedNames } from "@earendil-works/chord";
-import { useHost, watchStore } from "@earendil-works/chord/react";
+import { followedNames } from "@smart-bot/chord";
+import { useHost, watchStore } from "@smart-bot/chord/react";
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { messageOf, useErrorText } from "../../../things/texts.ts";
 import {

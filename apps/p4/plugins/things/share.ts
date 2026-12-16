@@ -1,7 +1,7 @@
 // Share's writes and words, shared by its rows (`share-rows.tsx`) and its party sheets.
 
-import type { Context, Party, RoleValue, Rung, ShareRow, ThingId, WorkspaceId } from "@earendil-works/p4/v1";
-import type { useMessageText } from "@earendil-works/p4/v1/web";
+import type { Context, Party, RoleValue, Rung, ShareRow, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
+import type { useMessageText } from "@smart-bot/p4/v1/web";
 import type { PluginRoles, ShareTicks } from "./share-ticks.ts";
 
 /** A party sheet's role choice: a rung, a plugin role toggled, Use inherited, or Remove from here. */

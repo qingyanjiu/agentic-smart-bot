@@ -1,14 +1,8 @@
 // A message's content as rows draw it, and what the list's estimate reads of a row.
 
-import {
-	type InputAuthor,
-	inputAuthor,
-	inputMentions,
-	type SentMention,
-	saidParts,
-} from "@earendil-works/p4/v1/harness";
-import type { ImageReference } from "@earendil-works/p4/v1/sessions";
-import type { AssistantMessage, EntryRecord } from "@earendil-works/p4/v1/web";
+import { type InputAuthor, inputAuthor, inputMentions, type SentMention, saidParts } from "@smart-bot/p4/v1/harness";
+import type { ImageReference } from "@smart-bot/p4/v1/sessions";
+import type { AssistantMessage, EntryRecord } from "@smart-bot/p4/v1/web";
 import { plainText } from "./quote-text.ts";
 
 /** A user message's or a result's content: a text, or parts. */

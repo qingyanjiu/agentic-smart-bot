@@ -16,16 +16,10 @@ import {
 	type ComposerSuggestionsChangeReason,
 	type ComposerSuggestionTrigger,
 } from "@earendil-works/elanor-react";
-import type { JsonValue, TableItem } from "@earendil-works/p4/v1";
-import type { MentionScope, MentionTypeName, MentionWhere } from "@earendil-works/p4/v1/mentions";
-import {
-	ChevronRightIcon,
-	useMessages,
-	useMessageText,
-	useNarrowViewport,
-	useRegistry,
-} from "@earendil-works/p4/v1/web";
-import { byRank, type Found, type MentionTypeEntry, MentionTypes } from "@earendil-works/p4/v1/web/mentions";
+import type { JsonValue, TableItem } from "@smart-bot/p4/v1";
+import type { MentionScope, MentionTypeName, MentionWhere } from "@smart-bot/p4/v1/mentions";
+import { ChevronRightIcon, useMessages, useMessageText, useNarrowViewport, useRegistry } from "@smart-bot/p4/v1/web";
+import { byRank, type Found, type MentionTypeEntry, MentionTypes } from "@smart-bot/p4/v1/web/mentions";
 import {
 	type ComponentType,
 	memo,

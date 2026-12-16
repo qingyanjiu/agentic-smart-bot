@@ -1,8 +1,8 @@
 // Messages as the person reads them on the page: everything that reaches the UI is a message.
 // A failed call's message is read off its error as a trust boundary: it came over a link.
 
-import { hostLanguage, type Language, type MessageData, renderMessage, thingsMessages } from "@earendil-works/p4/v1";
-import { useHost } from "@earendil-works/p4/v1/web";
+import { hostLanguage, type Language, type MessageData, renderMessage, thingsMessages } from "@smart-bot/p4/v1";
+import { useHost } from "@smart-bot/p4/v1/web";
 import { useCallback, useSyncExternalStore } from "react";
 
 /**

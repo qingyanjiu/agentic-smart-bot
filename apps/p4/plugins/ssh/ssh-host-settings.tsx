@@ -4,7 +4,7 @@
 // last shows.
 
 import { Button, Heading, Stack, Text } from "@earendil-works/elanor-react";
-import type { Context } from "@earendil-works/p4/v1";
+import type { Context } from "@smart-bot/p4/v1";
 import {
 	type Access,
 	ErrorLine,
@@ -15,8 +15,8 @@ import {
 	useMessageText,
 	useThing,
 	useWatch,
-} from "@earendil-works/p4/v1/web";
-import { MachineSettingsExtras } from "@earendil-works/p4/v1/web/environments";
+} from "@smart-bot/p4/v1/web";
+import { MachineSettingsExtras } from "@smart-bot/p4/v1/web/environments";
 import { useMemo, useRef, useState } from "react";
 import { type AddressDraft, AddressFields, addressOf } from "./address-fields.tsx";
 import { type SignInChoice, type SignInView, type SshAddress, SshHost } from "./contract.ts";

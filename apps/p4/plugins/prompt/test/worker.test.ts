@@ -10,16 +10,10 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-	type Ctx,
-	BACKGROUND_CONTEXT as context,
-	type P4Principal,
-	until,
-	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, type KindServer, kindServer, Place, refused, within } from "@earendil-works/p4/v1/testing";
-import type { PromptSection } from "@earendil-works/p4/v1/worker";
-import { type HarnessPart, type HeldThing, ThingHarnessParts } from "@earendil-works/p4/v1/worker/harness";
+import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal, until, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ids, type KindServer, kindServer, Place, refused, within } from "@smart-bot/p4/v1/testing";
+import type { PromptSection } from "@smart-bot/p4/v1/worker";
+import { type HarnessPart, type HeldThing, ThingHarnessParts } from "@smart-bot/p4/v1/worker/harness";
 import { BY } from "../../../test/things/kind-server.ts";
 import { AgentsFilesKind, type InstructionsId, InstructionsKind, SkillsKind, TemplatesKind } from "../contract.ts";
 import promptServer from "../server.ts";

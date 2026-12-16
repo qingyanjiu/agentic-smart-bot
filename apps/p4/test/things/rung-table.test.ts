@@ -5,15 +5,15 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { admin, editor, Pi, participant, plugin, RUNGS, type Rung, viewer } from "@earendil-works/p4/v1";
-import { BackupKind } from "@earendil-works/p4/v1/backup";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { BUILT_IN_MODEL_PROVIDERS } from "@earendil-works/p4/v1/providers";
-import { FileVaultKind } from "@earendil-works/p4/v1/secrets";
-import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { CodingToolsKind } from "@earendil-works/p4/v1/tools";
+import { admin, editor, Pi, participant, plugin, RUNGS, type Rung, viewer } from "@smart-bot/p4/v1";
+import { BackupKind } from "@smart-bot/p4/v1/backup";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { BUILT_IN_MODEL_PROVIDERS } from "@smart-bot/p4/v1/providers";
+import { FileVaultKind } from "@smart-bot/p4/v1/secrets";
+import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { CodingToolsKind } from "@smart-bot/p4/v1/tools";
 import { FauxModelProvider } from "../../src/api/v1/testing/faux-model-provider/contract.ts";
 import { recordedTicksOf } from "../../src/things/kind-forms.ts";
 import { type RungTable, rungTableOf, type TableTick, ticksAt } from "../../src/things/rung-table.ts";
@@ -290,7 +290,7 @@ describe("the built-in kinds' tables (ERNDL-1534)", () => {
 			"pi.tools.coding": { atLeast: { people: editor, agents: admin }, for: "all" },
 			"pi.backup.backup": undefined,
 			"pi.secrets.file": undefined,
-			"pi.things.pi": undefined,
+			"pi.things.smart-bot": undefined,
 			"pi.sessions.session": { atLeast: { people: editor, agents: editor }, for: "all" },
 			"pi.coding.project": { atLeast: { people: editor, agents: editor }, for: "all" },
 		});

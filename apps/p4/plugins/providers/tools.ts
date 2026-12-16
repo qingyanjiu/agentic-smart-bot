@@ -1,8 +1,8 @@
 // The models tool on a session's worker: the models the session's agent may use, as `SessionModels.list` answers them.
 // One tool whatever the number of model provider kinds.
 
-import { agentTool, arr, obj, opt, PluginError, str } from "@earendil-works/p4/v1";
-import { defineTool } from "@earendil-works/p4/v1/worker/harness";
+import { agentTool, arr, obj, opt, PluginError, str } from "@smart-bot/p4/v1";
+import { defineTool } from "@smart-bot/p4/v1/worker/harness";
 import { ModelProviderV2, ProviderRows } from "./contract.ts";
 import type { ModelsInUse } from "./models-in-use.ts";
 import { providersPlugin } from "./plugin.ts";

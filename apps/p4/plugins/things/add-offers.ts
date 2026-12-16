@@ -2,7 +2,7 @@
 // Each kind shows once. Recommended wins over the Configuration fold, and a search ignores the fold. Pure: the sheet
 // hands it titles already in the reader's language.
 
-import type { KindName, PluginName, ThingId } from "@earendil-works/p4/v1";
+import type { KindName, PluginName, ThingId } from "@smart-bot/p4/v1";
 import {
 	foldName,
 	type KindView,
@@ -11,8 +11,8 @@ import {
 	type ThingListRow,
 	type WorkspaceKindView,
 	wordsOf,
-} from "@earendil-works/p4/v1";
-import { overrideStateOf } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { overrideStateOf } from "@smart-bot/p4/v1/web";
 
 /**
  * One kind offered: a thing kind or a workspace kind (`makes`, as the server's kinds view says: what the make calls), its

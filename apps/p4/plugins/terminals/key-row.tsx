@@ -2,7 +2,7 @@
 // Every button keeps the focus (and the on-screen keyboard) in the terminal's field.
 
 import { Button } from "@earendil-works/elanor-react";
-import { useMessages } from "@earendil-works/p4/v1/web";
+import { useMessages } from "@smart-bot/p4/v1/web";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { useSyncExternalStore } from "react";
 import type { KeyInput } from "./ghostty.ts";

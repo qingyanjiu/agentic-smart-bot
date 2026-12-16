@@ -308,7 +308,7 @@ export const SettingsSchema = Type.Object(
 			Type.Array(Type.String(), {
 				minItems: 1,
 				description:
-					'Command `pi update` runs to update Pi itself, in argv form such as ["mise", "use", "-g", "npm:{installSpec}"]. Placeholders: {packageName}, {installSpec}. PI_SELF_UPDATE_COMMAND takes precedence. Global setting only.',
+					'Command `pi update` runs to update Pi itself, in argv form such as ["mise", "use", "-g", "npm:{installSpec}"]. Placeholders: {packageName}, {installSpec}. SMART_BOT_SELF_UPDATE_COMMAND takes precedence. Global setting only.',
 			}),
 		),
 		collapseChangelog: Type.Optional(

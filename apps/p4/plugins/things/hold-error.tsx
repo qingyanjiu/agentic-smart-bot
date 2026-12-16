@@ -1,8 +1,8 @@
 // The words of a page read that didn't come (page.md's four states): a failure's words, a refusal's (`why`) or the
 // neutral "Not available" when it came without words; nothing while it loads or once it is ready.
 
-import { thingsMessages as messages } from "@earendil-works/p4/v1";
-import { useMessageText } from "@earendil-works/p4/v1/web";
+import { thingsMessages as messages } from "@smart-bot/p4/v1";
+import { useMessageText } from "@smart-bot/p4/v1/web";
 import { ErrorLine } from "./error-line.tsx";
 
 /** A read's state as `HoldError` reads it: a hold's (`useHeld`), or a list hook's that answers the same four. */

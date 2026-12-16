@@ -3,7 +3,7 @@
 // choice of a destination, ready only with both; a destination chosen again (A, B, A) shows nothing of its earlier
 // reading's offers, so Move is never enabled with options read for another choice. On page stand-ins: the preview
 // served by a `StandIn` of the test's own over a value it sets, the options by a page facet whose offers wait until the
-// test lets each go. Run with `node --import @earendil-works/p4/v1/testing/page`.
+// test lets each go. Run with `node --import @smart-bot/p4/v1/testing/page`.
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
@@ -15,11 +15,11 @@ import {
 	MovePreview,
 	type MoveReport,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, Place } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, standInValue } from "@earendil-works/p4/v1/testing/page";
-import { moveOption } from "@earendil-works/p4/v1/web";
-import { useMoveRead } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1";
+import { ids, Place } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { moveOption } from "@smart-bot/p4/v1/web";
+import { useMoveRead } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 

@@ -2,8 +2,8 @@
 // The workspace above is on the reader's own path: they are present or inert there, so its name is theirs to see.
 
 import { Text } from "@earendil-works/elanor-react";
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { useMessages, useNames, useTargetNames } from "@earendil-works/p4/v1/web";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { useMessages, useNames, useTargetNames } from "@smart-bot/p4/v1/web";
 import { type ReactNode, useCallback } from "react";
 import { page } from "./page-messages.ts";
 import styles from "./page-parts.module.css";

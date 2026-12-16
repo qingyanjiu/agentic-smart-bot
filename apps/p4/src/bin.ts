@@ -10,9 +10,9 @@ import { isAbsolute, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { type JsonValue, reportError } from "@earendil-works/p4/v1";
-import type { ApplyAnswer } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/chord/context";
+import { type JsonValue, reportError } from "@smart-bot/p4/v1";
+import type { ApplyAnswer } from "@smart-bot/p4/v1/server";
 import { modelCatalogOrigin } from "./api/v1/shared/providers.ts";
 import {
 	DEFAULT_PI,
@@ -285,7 +285,10 @@ async function serve(resolved: PiDirs, port: number | undefined): Promise<void> 
 	process.send?.("listening");
 }
 
-/** Where the server fetches live model catalogs: a bad `P4_MODEL_CATALOG` turns them off, never stops the server. */
+/**
+ * Where the server fetches live model catalogs (`null`: none): a bad `P4_MODEL_CATALOG` turns them off, never stops
+ * the server.
+ */
 function configuredCatalog(): string | null {
 	try {
 		return modelCatalogOrigin();

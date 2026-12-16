@@ -2,9 +2,9 @@
 // The list is held as the person: the machine rule decides. A pick inserts `/<name> ` as plain text; the worker fills
 // the template in at the send.
 
-import type { FacetSelf } from "@earendil-works/p4/v1";
-import { useHeld, useMessages } from "@earendil-works/p4/v1/web";
-import { composerPart, type TextItem, type TextSourceProps } from "@earendil-works/p4/v1/web/transcript";
+import type { FacetSelf } from "@smart-bot/p4/v1";
+import { useHeld, useMessages } from "@smart-bot/p4/v1/web";
+import { composerPart, type TextItem, type TextSourceProps } from "@smart-bot/p4/v1/web/transcript";
 import { type ListedProps, LocatedSource, useListed, useReportListed, useSwitchesInEffect } from "./composer-place.tsx";
 import { TemplatesKind } from "./contract.ts";
 import { matchingTemplates, offeredTemplates } from "./found-search.ts";

@@ -22,7 +22,7 @@ import {
 	until,
 	type Watchable,
 	withCancel,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { type RunningCalls, untilQuiet } from "./calls.ts";
 import type { ThingCleanup } from "./contract.server.ts";
 import type { ServerHooks } from "./hooks.ts";

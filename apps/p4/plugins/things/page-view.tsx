@@ -7,8 +7,8 @@
 // component: a move inside it doesn't blank or rebuild it. It renders again only when its props change, not at each
 // change of the frame's own (its bar, a sheet).
 
-import { Settings, useHostedRoute } from "@earendil-works/p4/v1/web";
-import { PageCurrent, type PageShown, targetKey, usePageStep } from "@earendil-works/p4/v1/web/kit";
+import { Settings, useHostedRoute } from "@smart-bot/p4/v1/web";
+import { PageCurrent, type PageShown, targetKey, usePageStep } from "@smart-bot/p4/v1/web/kit";
 import { useMemo } from "react";
 import { SettingsNavigation } from "./contract.web.ts";
 import { ErrorLine } from "./error-line.tsx";

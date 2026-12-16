@@ -1,7 +1,7 @@
 // The mentions plugin's own names for its web facet, which its page code shares: not its public API (its contract
 // files), so no other plugin imports them.
 
-import { collect, type FacetSelf, type JsonValue } from "@earendil-works/p4/v1";
+import { collect, type FacetSelf, type JsonValue } from "@smart-bot/p4/v1";
 import { useEffect } from "react";
 import type { MentionType } from "./contract.ts";
 import {

@@ -7,10 +7,10 @@
 // `onAbort: "keep"`: nobody could send them again). Each sender's composer learns of its own withdrawn input from that
 // input's settlement (`AgentConversation.settled`) and takes it back into the draft.
 
-import type { Context } from "@earendil-works/p4/v1";
-import { type ConversationKey, conversationId } from "@earendil-works/p4/v1/harness";
-import { defineDoc, InboxDoc } from "@earendil-works/p4/v1/worker";
-import type { OpenHarness } from "@earendil-works/p4/v1/worker/harness";
+import type { Context } from "@smart-bot/p4/v1";
+import { type ConversationKey, conversationId } from "@smart-bot/p4/v1/harness";
+import { defineDoc, InboxDoc } from "@smart-bot/p4/v1/worker";
+import type { OpenHarness } from "@smart-bot/p4/v1/worker/harness";
 import { sessionsPlugin } from "./plugin.ts";
 
 /** How many times p4 stopped a conversation (each a commit before its abort). A fork starts with none. */

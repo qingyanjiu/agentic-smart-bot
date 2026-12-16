@@ -22,21 +22,21 @@ import {
 	type OrderedValueCall,
 	type P4Principal,
 	type Party,
-	PI_WORKSPACE,
 	type PluginFacet,
 	plugin,
 	type Reference,
 	type Selection,
 	SelectionList,
 	type SelectionRow,
+	SMART_BOT_WORKSPACE,
 	type Source,
 	type ThingOrWorkspaceId,
 	touchedWithin,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { serveMarks, serveSelections } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { serveMarks, serveSelections } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { asWorkspace } from "../../src/things/contract.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
@@ -275,7 +275,7 @@ describe("the server's Selections", () => {
 		await holding(SERVER, { selection: Newest.name, workspace: team }, async (held) => {
 			assert.deepEqual(names(held.rows()), ["Two"]);
 		});
-		await holding(SERVER, { selection: ByPlace.name, workspace: PI_WORKSPACE }, async (held) => {
+		await holding(SERVER, { selection: ByPlace.name, workspace: SMART_BOT_WORKSPACE }, async (held) => {
 			assert.deepEqual(names(held.rows()).sort(), ["One", "Two"]);
 		});
 		await holding(SERVER, { selection: Everything.name, workspace: team }, async (held) => {
@@ -333,16 +333,16 @@ describe("the server's Selections", () => {
 		);
 	});
 
-	it("reads Pi for a person holding PI_WORKSPACE: present in Pi, admitted; present below only, denied", async () => {
+	it("reads Pi for a person holding SMART_BOT_WORKSPACE: present in Pi, admitted; present below only, denied", async () => {
 		const team = await plain(pi, "Team");
 		const cy = await person("Cy", pi);
 		const ann = await person("Ann", team);
 		await session(team, "One", 1);
-		await holding(cy.principal, { selection: ByPlace.name, workspace: PI_WORKSPACE }, async (held) => {
+		await holding(cy.principal, { selection: ByPlace.name, workspace: SMART_BOT_WORKSPACE }, async (held) => {
 			assert.deepEqual(names(held.rows()), ["One"]);
 		});
 		await denied(
-			holding(ann.principal, { selection: ByPlace.name, workspace: PI_WORKSPACE }, async () => {}),
+			holding(ann.principal, { selection: ByPlace.name, workspace: SMART_BOT_WORKSPACE }, async () => {}),
 			"notGiven",
 		);
 	});

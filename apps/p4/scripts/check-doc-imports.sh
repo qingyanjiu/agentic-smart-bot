@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Type-checks every name the docs import from p4 (`import { ... } from "@earendil-works/p4/v1..."` in docs/**/*.md and
+# Type-checks every name the docs import from p4 (`import { ... } from "@smart-bot/p4/v1..."` in docs/**/*.md and
 # README.md) against the real entry points and contracts: writes each as `import { type X as _xN } from "<spec>"` into
 # a throwaway file inside apps/p4 (so the package's own name resolves), runs tsc over it alone, prints each miss with
 # its doc file and line, and exits non-zero on any. Prose mentions ("`X` (`/v1/web`)") are not covered.
@@ -12,7 +12,7 @@ trap 'rm -f "$FILE" "$CONFIG"' EXIT
 
 python3 - "$FILE" <<'PY'
 import glob, re, sys
-pattern = re.compile(r'import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+"(@earendil-works/p4/v1[^"]*)"', re.S)
+pattern = re.compile(r'import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+"(@smart-bot/p4/v1[^"]*)"', re.S)
 lines = []
 for doc in sorted(set(glob.glob("docs/**/*.md", recursive=True))) + ["README.md"]:
     text = open(doc).read()

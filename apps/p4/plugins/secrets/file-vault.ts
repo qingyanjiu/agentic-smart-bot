@@ -8,7 +8,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { constants, type Stats } from "node:fs";
 import { chmod, type FileHandle, link, lstat, mkdtemp, open, readdir, rename, rm, rmdir } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
-import type { Context, ThingId } from "@earendil-works/p4/v1";
+import type { Context, ThingId } from "@smart-bot/p4/v1";
 import { FileVaultKind } from "./contract.ts";
 import { SECRET_KEY_BYTES, sanitizeVaultError, secretError, type VaultBackend } from "./vault-backends.ts";
 

@@ -1,7 +1,7 @@
 // The sign-in form's page tests' helpers (`test/plugins/redirect-probe` as the page's root): the form's press, the
 // tabs the page opened, and the probe's login flow's form.
 
-import type { PageWorld } from "@earendil-works/p4/v1/testing";
+import type { PageWorld } from "@smart-bot/p4/v1/testing";
 import { LOGIN_FLOW } from "../../../test/plugins/redirect-probe/own.ts";
 
 /** The redirect probe plugin's folder. */

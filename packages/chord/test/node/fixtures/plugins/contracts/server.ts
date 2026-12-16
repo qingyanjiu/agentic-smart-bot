@@ -1,5 +1,5 @@
 // Fixture plugin (slice 7c): a facet serving nothing; its contracts are what the other fixtures import (copy).
 
-import { defineFacet } from "@earendil-works/chord";
+import { defineFacet } from "@smart-bot/chord";
 
 export default defineFacet(() => {});

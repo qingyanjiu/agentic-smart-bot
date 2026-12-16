@@ -7,12 +7,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { type SidePartToken, useHostedRoute } from "@earendil-works/p4/v1/web";
-import { groupsOf, type PaneId } from "@earendil-works/p4/v1/web/layout";
-import type { SessionPart, SessionSide } from "@earendil-works/p4/v1/web/transcript";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { type SidePartToken, useHostedRoute } from "@smart-bot/p4/v1/web";
+import { groupsOf, type PaneId } from "@smart-bot/p4/v1/web/layout";
+import type { SessionPart, SessionSide } from "@smart-bot/p4/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useState } from "react";
 import { codingRoute } from "../app-route.ts";

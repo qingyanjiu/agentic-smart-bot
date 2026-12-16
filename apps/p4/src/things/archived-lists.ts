@@ -22,7 +22,7 @@ import {
 	type Tx,
 	type WorkspaceId,
 	type WorkspacePath,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { partyKeysOf } from "./access-rules.ts";
 import { agentKeysOf, closesSession, placeOf, sessionOfAgent } from "./archive.ts";
 import type { Caches } from "./caches.ts";

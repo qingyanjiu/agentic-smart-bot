@@ -38,9 +38,9 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Gives, thingServer, workspaceServer } from "@earendil-works/p4/v1/server";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { Gives, thingServer, workspaceServer } from "@smart-bot/p4/v1/server";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { type KindHook, KindHooks, ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { type MakeStore, make as makeFrom } from "../../src/things/make.ts";
 import { PendingMakesRun } from "../../src/things/pending-makes.ts";

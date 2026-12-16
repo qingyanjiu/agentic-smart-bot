@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PersonId, SIGN_IN_STORAGE } from "@earendil-works/p4/v1";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
-import { BROWSER_SKIP, Browser, type OpenedPage, PHONE } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PersonId, SIGN_IN_STORAGE } from "@smart-bot/p4/v1";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
+import { BROWSER_SKIP, Browser, type OpenedPage, PHONE } from "@smart-bot/p4/v1/testing";
 import { Theme } from "../preferences.ts";
 import { REMEMBERED_THEME } from "../remembered-theme.ts";
 import { chromePage } from "./chrome-page.ts";

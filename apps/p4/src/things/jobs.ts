@@ -26,7 +26,7 @@ import {
 	type TableItem,
 	type Tx,
 	until,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { KindHook } from "./contract.server.ts";
 import { thingsPlugin } from "./plugin.ts";
 

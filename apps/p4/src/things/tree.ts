@@ -22,7 +22,7 @@ import {
 	type ViewId,
 	type WorkspaceId,
 	type WorkspacePath,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { Asks } from "./access-rules.ts";
 import type { Reads } from "./caches.ts";
 import { notWorkspaceBelow } from "./checks.ts";

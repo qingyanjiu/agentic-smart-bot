@@ -1,6 +1,6 @@
 // The environment variables a provider's API key is read from: pi-ai's names per provider, as pi takes them.
 
-import { findEnvKeys, type ProviderEnv } from "@earendil-works/p4/v1/server";
+import { findEnvKeys, type ProviderEnv } from "@smart-bot/p4/v1/server";
 
 /**
  * pi-ai's environment variables holding provider `providerType`'s API key, in pi-ai's order; none for a provider whose

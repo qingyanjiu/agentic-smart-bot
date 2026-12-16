@@ -1,4 +1,4 @@
-// The home plugin's app token (`@earendil-works/p4/v1/home`): the home app's name for the page, server and plugins.
+// The home plugin's app token (`@smart-bot/p4/v1/home`): the home app's name for the page, server and plugins.
 // Data only: every facet imports it.
 
 import { homePlugin } from "./plugin.ts";

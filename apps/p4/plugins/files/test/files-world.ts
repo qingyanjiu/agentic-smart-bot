@@ -5,17 +5,11 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import {
-	BACKGROUND_CONTEXT as context,
-	type SessionId,
-	sessionOf,
-	until,
-	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, until, type WorkspaceId } from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -25,7 +19,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { recordHistory } from "../../../test/page-tools.ts";
 import { asAgents } from "../../../test/sessions-server.ts";
 import { starterOpensWith } from "../../../test/starter-coding.ts";

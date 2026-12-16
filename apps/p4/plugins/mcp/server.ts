@@ -2,9 +2,9 @@
 // status. The MCP files kind checks no caller: the things layer admits every one. The plugin's one MCP files thing in
 // Pi is fixed; nearer ones people make can go.
 
-import { contribute, defineFacet, keyedEntries } from "@earendil-works/p4/v1";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { CredentialFlows, OAuthReturnReceiver } from "@earendil-works/p4/v1/server/auth";
+import { contribute, defineFacet, keyedEntries } from "@smart-bot/p4/v1";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { CredentialFlows, OAuthReturnReceiver } from "@smart-bot/p4/v1/server/auth";
 import { serveConnection } from "./connection.ts";
 import { McpSignInSources } from "./contract.server.ts";
 import { serveFileBoard } from "./file-board.ts";

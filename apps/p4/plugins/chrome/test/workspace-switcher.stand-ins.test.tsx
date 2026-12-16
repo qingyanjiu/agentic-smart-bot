@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, PHONE } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, PHONE } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { A, C, chromeStandIns, PI } from "./chrome-stand-ins.tsx";
 
@@ -113,7 +113,7 @@ describe("the app switcher on stand-ins", () => {
 		await waitFor(() => assert.equal(trigger(), "Nested"));
 		await page.user.click(document.querySelector<HTMLElement>("[data-switcher-pi]")!);
 		await at(page, "/?app=p4-test-app.global");
-		// Pi held as `useWorkspace(PI_WORKSPACE)` does (`""`), once for the page.
+		// Pi held as `useWorkspace(SMART_BOT_WORKSPACE)` does (`""`), once for the page.
 		const pis = page.frames
 			.holds()
 			.filter(({ contract, params }) => contract === "pi.things.workspace" && JSON.parse(params).workspace === "");

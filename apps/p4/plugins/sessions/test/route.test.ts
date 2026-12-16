@@ -14,8 +14,8 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, type TestThings, thingsStore, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, type TestThings, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { Probe } from "../../../test/plugins/probe/contract.ts";
 import { type Topology, topology } from "../../../test/topology.ts";
 import { type AgentThingId, SessionWorkspace } from "../contract.ts";

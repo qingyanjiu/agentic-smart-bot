@@ -14,9 +14,9 @@ import {
 	type Reference,
 	SessionId,
 	type Static,
-} from "@earendil-works/p4/v1";
-import { type MachineRow, Machines } from "@earendil-works/p4/v1/environments";
-import { abortWhenLost, Http, type HttpRequest, type WebSocketHandle } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { type MachineRow, Machines } from "@smart-bot/p4/v1/environments";
+import { abortWhenLost, Http, type HttpRequest, type WebSocketHandle } from "@smart-bot/p4/v1/server";
 import { TerminalId } from "./contract.ts";
 import { type RunningTerminals, RunningTerminalsRegistry } from "./host.ts";
 import { ATTACH_PATH } from "./own.ts";

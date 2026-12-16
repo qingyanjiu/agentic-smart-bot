@@ -7,11 +7,11 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, until } from "@earendil-works/p4/v1";
-import { SessionModels } from "@earendil-works/p4/v1/providers";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { callAnswer, owner, type TestServer, testServer, thingsStore, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, until } from "@smart-bot/p4/v1";
+import { SessionModels } from "@smart-bot/p4/v1/providers";
+import { makeThing, makeWorkspace, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { callAnswer, owner, type TestServer, testServer, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import {
 	CACHED_MODEL,
 	CACHED_MODELS,

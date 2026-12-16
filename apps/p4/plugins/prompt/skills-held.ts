@@ -13,10 +13,10 @@ import {
 	until,
 	type WorkspaceId,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import type { ConversationKey, Location } from "@earendil-works/p4/v1/harness";
-import { hold } from "@earendil-works/p4/v1/worker";
-import type { OpenHarness, SessionObjects } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import type { ConversationKey, Location } from "@smart-bot/p4/v1/harness";
+import { hold } from "@smart-bot/p4/v1/worker";
+import type { OpenHarness, SessionObjects } from "@smart-bot/p4/v1/worker/harness";
 import { locationKey } from "./listed-location.ts";
 import { type SkillRow, SkillsList } from "./skills-list.ts";
 

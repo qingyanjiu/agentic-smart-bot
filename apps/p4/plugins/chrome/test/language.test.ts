@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { copyFile, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, LocaleChoice, type PersonId, SIGN_IN_STORAGE } from "@earendil-works/p4/v1";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
+import { BACKGROUND_CONTEXT as context, LocaleChoice, type PersonId, SIGN_IN_STORAGE } from "@smart-bot/p4/v1";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -16,7 +16,7 @@ import {
 	PHONE,
 	person,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { Language } from "../language-preference.ts";
 
 const trigger = `[data-preference-choice="${Language.name}"]`;

@@ -7,8 +7,8 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, defineFacet, type P4Principal, type PluginFacet } from "@earendil-works/p4/v1";
-import { ids, type TestedPlugin, testPlugin } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, defineFacet, type P4Principal, type PluginFacet } from "@smart-bot/p4/v1";
+import { ids, type TestedPlugin, testPlugin } from "@smart-bot/p4/v1/testing";
 import {
 	type HeldThing,
 	InterfaceHarnessParts,
@@ -16,7 +16,7 @@ import {
 	type SessionObjects,
 	SessionSettings,
 	ThingHarnessParts,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import { serveHarnessParts } from "../../../test/harness-parts.ts";
 import { BUILT_IN_MODEL_PROVIDERS, ModelProviderV2 } from "../contract.ts";
 import { ModelProviderCode } from "../contract.worker.ts";

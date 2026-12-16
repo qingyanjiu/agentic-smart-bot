@@ -5,14 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Api, Model } from "@earendil-works/p4/v1";
-import {
-	createModels,
-	fauxAssistantMessage,
-	fauxProvider,
-	type SimpleStreamOptions,
-} from "@earendil-works/p4/v1/worker";
-import type { InterfaceHeld } from "@earendil-works/p4/v1/worker/harness";
+import type { Api, Model } from "@smart-bot/p4/v1";
+import { createModels, fauxAssistantMessage, fauxProvider, type SimpleStreamOptions } from "@smart-bot/p4/v1/worker";
+import type { InterfaceHeld } from "@smart-bot/p4/v1/worker/harness";
 import type { SentRequest } from "../cache-warming.ts";
 import type { ModelProviderV4, PromptCache } from "../contract.ts";
 import { heldProvider } from "../held-provider.ts";

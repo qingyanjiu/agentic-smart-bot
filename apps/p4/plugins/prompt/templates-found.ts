@@ -5,7 +5,7 @@
 // are taken by name, so the same files give the same list. Only an absence means "nothing there": any other failure
 // fails the look. Each path is full, as the worker reads the file.
 
-import type { Context } from "@earendil-works/p4/v1";
+import type { Context } from "@smart-bot/p4/v1";
 import { answered, entriesOf, present, type Where } from "./machine-paths.ts";
 import type { WatchTarget } from "./project-context.ts";
 import { templateFile } from "./template-file.ts";
@@ -75,7 +75,7 @@ type Folder = { readonly path: string; readonly source: TemplateSource };
 async function foldersOf({ env, home, folder }: Where, context: Context): Promise<readonly Folder[]> {
 	const join = async (parts: string[]) => answered(await env.joinPath(parts, context));
 	return [
-		{ path: await join([folder, ".pi", "prompts"]), source: "project" },
-		{ path: await join([home, ".pi", "p4", "prompts"]), source: "user" },
+		{ path: await join([folder, ".smart-bot", "prompts"]), source: "project" },
+		{ path: await join([home, ".smart-bot", "p4", "prompts"]), source: "user" },
 	];
 }

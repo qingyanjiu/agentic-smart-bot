@@ -1,6 +1,6 @@
 // The tally store: one row per tally, keyed by the thing's id (its name and links are the things layer's). Server code
 // of this plugin only: it checks no caller (the things layer admits them).
-import { eq, type FacetHost, int, method, obj, type P4Principal, queries, query } from "@earendil-works/p4/v1";
+import { eq, type FacetHost, int, method, obj, type P4Principal, queries, query } from "@smart-bot/p4/v1";
 import { TallyId } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 

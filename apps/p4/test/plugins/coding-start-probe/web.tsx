@@ -3,9 +3,9 @@
 // marks the session its first message made (`data-test-started`), so a page test sees the session handed over and the
 // address left alone; and a link to the probe at Pi (`data-test-up`), so a test moves the composer's place in the page.
 
-import { defineFacet, plugin, type SessionId, Translations } from "@earendil-works/p4/v1";
-import { type AppProps, appView, FolderIcon, useLinks } from "@earendil-works/p4/v1/web";
-import { StartComposer } from "@earendil-works/p4/v1/web/coding";
+import { defineFacet, plugin, type SessionId, Translations } from "@smart-bot/p4/v1";
+import { type AppProps, appView, FolderIcon, useLinks } from "@smart-bot/p4/v1/web";
+import { StartComposer } from "@smart-bot/p4/v1/web/coding";
 import { useState } from "react";
 
 /** The maker of the probe's names. */

@@ -1,8 +1,8 @@
 // Reads a bounded page of original Durable entries of the calling conversation.
 
 import { Buffer } from "node:buffer";
-import { arr, checkValue, described, int, invalid, obj, oneOf, opt, type Static, str } from "@earendil-works/p4/v1";
-import type { ConversationId, EntryId, EntryRecord, Tx } from "@earendil-works/p4/v1/worker";
+import { arr, checkValue, described, int, invalid, obj, oneOf, opt, type Static, str } from "@smart-bot/p4/v1";
+import type { ConversationId, EntryId, EntryRecord, Tx } from "@smart-bot/p4/v1/worker";
 import { HistoryEntryId } from "./own.ts";
 
 /** Arguments to read selected entries, an ascending range, or the tail before the current context. */

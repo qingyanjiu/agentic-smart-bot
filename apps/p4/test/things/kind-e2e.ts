@@ -17,9 +17,9 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { ApplyResult, RolloutResult } from "@earendil-works/p4/v1/server";
-import { ids, type TestServer, testServer, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import type { ApplyResult, RolloutResult } from "@smart-bot/p4/v1/server";
+import { ids, type TestServer, testServer, within } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { BY, type Person } from "./kind-server.ts";

@@ -12,7 +12,7 @@ import {
 	useAction,
 	useHeld,
 	useMessages,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { ModelProviderPromptCache, type PromptCacheRetention } from "./contract.ts";
 import type { PromptCacheSettingsProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

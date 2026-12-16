@@ -7,10 +7,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { AgentsFilesKind } from "@earendil-works/p4/v1/prompt";
-import { ids } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInPlace, StandInThing } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { AgentsFilesKind } from "@smart-bot/p4/v1/prompt";
+import { ids } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInPlace, StandInThing } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { PI, PLACE, TEAM, thingsProbe } from "./things-stand-ins.tsx";
 
@@ -28,7 +28,7 @@ const filesIn = (hidden: boolean): StandInThing => ({
 /** Pi with its AGENTS.md files > Team, where the reader may hide things and make AGENTS.md files. */
 const TREE: StandInPlace = {
 	workspace: PI,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	things: [filesIn(false)],
 	children: [

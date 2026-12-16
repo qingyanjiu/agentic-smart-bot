@@ -1,12 +1,12 @@
 # Configuration
 
-Pi supports user-level and project configuration. User-level configuration lives in the agent directory, which defaults to `~/.pi/agent`. Project configuration lives in `.pi` under the working directory and loads after [project trust](security.md#understand-project-trust) is granted. The only exception is `sessionDir`, which Pi reads before resolving trust so it can locate sessions.
+Pi supports user-level and project configuration. User-level configuration lives in the agent directory, which defaults to `~/.smart-bot/agent`. Project configuration lives in `.pi` under the working directory and loads after [project trust](security.md#understand-project-trust) is granted. The only exception is `sessionDir`, which Pi reads before resolving trust so it can locate sessions.
 
 In interactive mode, use `/settings` to change common preferences. For other options, ask Pi to update the configuration or edit the relevant files directly. Run `/reload` after manually changing settings, keybindings, instructions, or resources.
 
 ## Agent directory
 
-The agent directory is shown as `<agent-dir>` below. Set its location with the `PI_CODING_AGENT_DIR` environment variable or the SDK's [`agentDir`](sdk.md) option.
+The agent directory is shown as `<agent-dir>` below. Set its location with the `SMART_BOT_CODING_AGENT_DIR` environment variable or the SDK's [`agentDir`](sdk.md) option.
 
 | Path | Responsibility |
 |---|---|
@@ -27,14 +27,14 @@ The agent directory is shown as `<agent-dir>` below. Set its location with the `
 
 | Path | Responsibility |
 |---|---|
-| `.pi/settings.json` | Project-level [settings](settings.md), resource paths, and Pi package declarations. |
-| `.pi/mcp.json` | Project [MCP servers](mcp.md). |
-| `.pi/SYSTEM.md` | Replaces the system prompt for the project. |
-| `.pi/APPEND_SYSTEM.md` | Adds project-specific instructions to the system prompt. |
-| `.pi/extensions/` | Project extensions. |
-| `.pi/skills/` | Project skills and supporting files. |
-| `.pi/prompts/` | Project prompt templates exposed as slash commands. |
-| `.pi/themes/` | Project theme files. |
+| `.smart-bot/settings.json` | Project-level [settings](settings.md), resource paths, and Pi package declarations. |
+| `.smart-bot/mcp.json` | Project [MCP servers](mcp.md). |
+| `.smart-bot/SYSTEM.md` | Replaces the system prompt for the project. |
+| `.smart-bot/APPEND_SYSTEM.md` | Adds project-specific instructions to the system prompt. |
+| `.smart-bot/extensions/` | Project extensions. |
+| `.smart-bot/skills/` | Project skills and supporting files. |
+| `.smart-bot/prompts/` | Project prompt templates exposed as slash commands. |
+| `.smart-bot/themes/` | Project theme files. |
 
 For `SYSTEM.md` and `APPEND_SYSTEM.md`, the trusted project file takes precedence over the corresponding agent-directory file. Files with the same name are not combined.
 

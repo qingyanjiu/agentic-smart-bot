@@ -24,8 +24,8 @@ import type {
 	ThingId,
 	ViewId,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type OnPiece, plugin, type Target, useHost } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { type OnPiece, plugin, type Target, useHost } from "@smart-bot/p4/v1/web";
 import { type ComponentType, type ReactElement, type ReactNode, useCallback } from "react";
 import { type MakeFields, makeThrough } from "./held-make.ts";
 import type { AnyKind, ThingKind } from "./kind.ts";

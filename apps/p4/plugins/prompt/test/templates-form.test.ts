@@ -11,11 +11,11 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until, type WorkspaceId } from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { BACKGROUND_CONTEXT as context, until, type WorkspaceId } from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	ids,
@@ -26,7 +26,7 @@ import {
 	TEST_MODEL_PROVIDER,
 	type Viewport,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type TemplatesId, TemplatesKind } from "../contract.ts";
 import { TemplatesStore } from "../switches-store.ts";
@@ -56,7 +56,7 @@ async function put(path: string, text: string): Promise<string> {
 async function templatesWorld(viewport: Viewport): Promise<TemplatesWorld> {
 	const work = await realpath(await mkdtemp(join(tmpdir(), "p4-templates-form-")));
 	const review = await put(
-		join(work, ".pi/prompts/review.md"),
+		join(work, ".smart-bot/prompts/review.md"),
 		'---\ndescription: Reviews code.\nargument-hint: "[focus]"\n---\nReview.\n',
 	);
 	const made = { path: [] as WorkspaceId[] };
@@ -105,8 +105,8 @@ async function templatesWorld(viewport: Viewport): Promise<TemplatesWorld> {
 		},
 		context,
 	);
-	const commit = await put(join(page.server.home, ".pi/p4/prompts/commit.md"), "Writes commits.\n");
-	const taken = await put(join(page.server.home, ".pi/p4/prompts/review.md"), "The user's review.\n");
+	const commit = await put(join(page.server.home, ".smart-bot/p4/prompts/commit.md"), "Writes commits.\n");
+	const taken = await put(join(page.server.home, ".smart-bot/p4/prompts/review.md"), "The user's review.\n");
 	const one = await page.server.host.get(OneThing, { kind: TemplatesKind.name }, context);
 	// The seeded thing of the prompt templates kind.
 	const thing = (await until(one.thing, (id) => id !== "", within("Pi's prompt templates", context))) as TemplatesId;

@@ -8,9 +8,9 @@
 // address: no history step, Back is the placing app's.
 
 import { Notice, Skeleton } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { AgentConversation } from "@earendil-works/p4/v1/sessions";
+import type { SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { AgentConversation } from "@smart-bot/p4/v1/sessions";
 import {
 	ErrorLine,
 	NotAvailable,
@@ -23,9 +23,9 @@ import {
 	useRegistry,
 	useWorkspace,
 	type ViewRoute,
-} from "@earendil-works/p4/v1/web";
-import { useMainConversation } from "@earendil-works/p4/v1/web/sessions";
-import { SubagentsBar } from "@earendil-works/p4/v1/web/subagents";
+} from "@smart-bot/p4/v1/web";
+import { useMainConversation } from "@smart-bot/p4/v1/web/sessions";
+import { SubagentsBar } from "@smart-bot/p4/v1/web/subagents";
 import {
 	AttachDrop,
 	type OpenConversation,
@@ -38,7 +38,7 @@ import {
 	Transcript,
 	TranscriptDock,
 	useMarkRead,
-} from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web/transcript";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type CodingRoute, codingRoute } from "./app-route.ts";
 import { Areas, areaPart, type StoredArea } from "./area-grid.ts";

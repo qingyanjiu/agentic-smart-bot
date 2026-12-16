@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, type Reference, type WorkspaceId } from "@earendil-works/p4/v1";
-import { PersonsRemoved } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, defineFacet, type Reference, type WorkspaceId } from "@smart-bot/p4/v1";
+import { PersonsRemoved } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import type { CleanupSource } from "../../src/things/contract.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

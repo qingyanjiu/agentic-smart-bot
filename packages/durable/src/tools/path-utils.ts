@@ -1,7 +1,7 @@
 // How the file tools turn a model's path into the file they touch: writes take the path as written; reads try it first,
 // then the spellings a model commonly gets wrong (macOS screenshot and accent forms, Unicode spaces typed as plain ones
 // or the reverse).
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@smart-bot/chord/context";
 import { type ExecutionEnv, getOrThrow } from "../env/index.ts";
 
 /** A file a tool works on: the spelling that names it (the path as written, or one varied from it) and its place. */

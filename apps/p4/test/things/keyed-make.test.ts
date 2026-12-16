@@ -23,9 +23,9 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { thingIdFor, thingServer } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { thingIdFor, thingServer } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { derivedId, KEYED_WAITS } from "../../src/things/keyed-make.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

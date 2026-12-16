@@ -8,8 +8,8 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage, owner } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage, owner } from "@smart-bot/p4/v1/testing";
 import {
 	chromePage,
 	ERROR_TEXT,

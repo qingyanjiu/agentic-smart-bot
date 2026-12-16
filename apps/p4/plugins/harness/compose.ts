@@ -2,8 +2,8 @@
 // Durable's run settings with one owner per field, and the session's inputs that one plugin gives (the holding, the
 // settings).
 
-import type { ComposeContext, RegistryTable, TableItem } from "@earendil-works/p4/v1";
-import type { Extension } from "@earendil-works/p4/v1/worker";
+import type { ComposeContext, RegistryTable, TableItem } from "@smart-bot/p4/v1";
+import type { Extension } from "@smart-bot/p4/v1/worker";
 import type { RunSettings } from "./contract.worker.ts";
 
 /**

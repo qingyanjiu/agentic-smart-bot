@@ -6,7 +6,7 @@
 // plugin's contribution to `FileTypes` (`KNOWN_TYPES`), on the server and the page, where a name's type is read
 // (`typeIn`). And its extension (`extensionOf`, which viewers and types are found by).
 
-import type { TableItem } from "@earendil-works/p4/v1";
+import type { TableItem } from "@smart-bot/p4/v1";
 import type { FileType } from "./contract.ts";
 
 /** A file shown as media: its element and its MIME type. */

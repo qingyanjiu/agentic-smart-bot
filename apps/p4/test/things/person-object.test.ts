@@ -16,8 +16,8 @@ import {
 	type Reference,
 	type Source,
 	until,
-} from "@earendil-works/p4/v1";
-import { ids, refused, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, refused, within } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { type World, world } from "./world.ts";

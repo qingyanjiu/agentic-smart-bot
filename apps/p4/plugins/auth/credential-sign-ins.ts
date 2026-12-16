@@ -27,8 +27,8 @@ import {
 	untilAborted,
 	uuidv7,
 	type Watchable,
-} from "@earendil-works/p4/v1";
-import { ModelsError } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { ModelsError } from "@smart-bot/p4/v1/server";
 import {
 	type CredentialFlow,
 	CredentialFlows,

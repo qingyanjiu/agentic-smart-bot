@@ -19,10 +19,10 @@ import {
 	QUERY_MAX,
 	SIGN_IN_STORAGE,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { ServerRuntime } from "@earendil-works/p4/v1/server";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { ServerRuntime } from "@smart-bot/p4/v1/server";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -31,7 +31,7 @@ import {
 	type PageWorld,
 	Place,
 	pageWorld,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import {
 	gatedFrames,
 	gateFrames,

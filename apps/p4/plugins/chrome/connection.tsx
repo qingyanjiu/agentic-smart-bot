@@ -3,15 +3,8 @@
 // takes its name from its label, not from its text.
 
 import { Chip } from "@earendil-works/elanor-react";
-import type { ConnectionState } from "@earendil-works/p4/v1";
-import {
-	CheckIcon,
-	PageConnection,
-	RefreshIcon,
-	useMessages,
-	useRegistry,
-	WarningIcon,
-} from "@earendil-works/p4/v1/web";
+import type { ConnectionState } from "@smart-bot/p4/v1";
+import { CheckIcon, PageConnection, RefreshIcon, useMessages, useRegistry, WarningIcon } from "@smart-bot/p4/v1/web";
 import { messages } from "./messages.ts";
 
 /** Each state's word, semantic colour and icon. */

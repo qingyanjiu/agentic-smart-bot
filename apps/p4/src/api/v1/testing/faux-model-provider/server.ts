@@ -2,22 +2,10 @@
 // `authorize` gives the script in the request's environment, no key; `signInAgain` and `refreshModels` are refused:
 // nothing to sign in to, no live catalog.
 
-import {
-	arr,
-	constant,
-	defineFacet,
-	invalid,
-	json,
-	method,
-	obj,
-	opt,
-	str,
-	ThingId,
-	type Tx,
-} from "@earendil-works/p4/v1";
-import { DEFAULT_PROMPT_CACHE, type ModelsRefreshedAt, PromptCache } from "@earendil-works/p4/v1/providers";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { ModelDefinitions, ModelRows, modelRows, setPromptCache } from "@earendil-works/p4/v1/server/providers";
+import { arr, constant, defineFacet, invalid, json, method, obj, opt, str, ThingId, type Tx } from "@smart-bot/p4/v1";
+import { DEFAULT_PROMPT_CACHE, type ModelsRefreshedAt, PromptCache } from "@smart-bot/p4/v1/providers";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { ModelDefinitions, ModelRows, modelRows, setPromptCache } from "@smart-bot/p4/v1/server/providers";
 import { FAUX_MODELS, FAUX_PROVIDER, FauxModelProvider, fauxPlugin, SCRIPT_ENV } from "./contract.ts";
 
 /** Each test model provider's script. */

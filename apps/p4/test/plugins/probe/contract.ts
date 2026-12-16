@@ -2,7 +2,7 @@
 // serves as `SessionAccess` (`ProbeAgents`), which the route to session workers holds before it admits a caller (the
 // sessions plugin serves `SessionAccess` in a Pi; a test loads the agents probe in its place).
 
-import { arr, bool, CallerKey, method, num, obj, queries, Session, SessionId, str } from "@earendil-works/p4/v1";
+import { arr, bool, CallerKey, method, num, obj, queries, Session, SessionId, str } from "@smart-bot/p4/v1";
 import { probePlugin } from "./plugin.ts";
 
 /** What pi-ai's late loads answer on a host (`late-loads.ts`). */

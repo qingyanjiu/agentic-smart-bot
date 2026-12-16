@@ -9,8 +9,8 @@ import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { FileError, NodeExecutionEnv } from "@earendil-works/p4/v1/server";
+import { type Context, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { FileError, NodeExecutionEnv } from "@smart-bot/p4/v1/server";
 import type { Where } from "../machine-paths.ts";
 import { foundTemplates } from "../templates-found.ts";
 
@@ -55,20 +55,20 @@ async function listed() {
 
 describe("where prompt templates are found", () => {
 	it("finds the project's templates first, then the user's, each folder in name order", async () => {
-		await put("home/.pi/p4/prompts/b.md");
-		await put("home/.pi/p4/prompts/a.md");
-		await put("work/.pi/prompts/review.md");
+		await put("home/.smart-bot/p4/prompts/b.md");
+		await put("home/.smart-bot/p4/prompts/a.md");
+		await put("work/.smart-bot/prompts/review.md");
 		assert.deepEqual(await listed(), [
-			["review", "project", "work/.pi/prompts/review.md"],
-			["a", "user", "home/.pi/p4/prompts/a.md"],
-			["b", "user", "home/.pi/p4/prompts/b.md"],
+			["review", "project", "work/.smart-bot/prompts/review.md"],
+			["a", "user", "home/.smart-bot/p4/prompts/a.md"],
+			["b", "user", "home/.smart-bot/p4/prompts/b.md"],
 		]);
 	});
 
 	it("counts only a folder's direct .md files, nothing in folders below it", async () => {
-		await put("work/.pi/prompts/top.md");
-		await put("work/.pi/prompts/group/below.md");
-		await put("work/.pi/prompts/notes.txt");
+		await put("work/.smart-bot/prompts/top.md");
+		await put("work/.smart-bot/prompts/group/below.md");
+		await put("work/.smart-bot/prompts/notes.txt");
 		assert.deepEqual(
 			(await listed()).map(([name]) => name),
 			["top"],
@@ -77,22 +77,25 @@ describe("where prompt templates are found", () => {
 
 	it("follows a link to a file", async () => {
 		const real = await put("elsewhere/linked.md");
-		await mkdir(join(folder, "work/.pi/prompts"), { recursive: true });
-		await symlink(real, join(folder, "work/.pi/prompts/linked.md"));
-		assert.deepEqual(await listed(), [["linked", "project", "work/.pi/prompts/linked.md"]]);
+		await mkdir(join(folder, "work/.smart-bot/prompts"), { recursive: true });
+		await symlink(real, join(folder, "work/.smart-bot/prompts/linked.md"));
+		assert.deepEqual(await listed(), [["linked", "project", "work/.smart-bot/prompts/linked.md"]]);
 	});
 
 	it("doesn't read pi's own prompts folder or the folders above the working folder", async () => {
-		await put("home/.pi/agent/prompts/pi.md");
-		await put(".pi/prompts/above.md");
+		await put("home/.smart-bot/agent/prompts/pi.md");
+		await put(".smart-bot/prompts/above.md");
 		assert.deepEqual(await listed(), []);
 	});
 });
 
 describe("what a prompt template says", () => {
 	it("is named after its file and described by it, with its argument hint", async () => {
-		await put("work/.pi/prompts/review.md", '---\ndescription: Reviews.\nargument-hint: "[focus]"\n---\nReview.\n');
-		await put("work/.pi/prompts/plain.md", "Explain it.\n");
+		await put(
+			"work/.smart-bot/prompts/review.md",
+			'---\ndescription: Reviews.\nargument-hint: "[focus]"\n---\nReview.\n',
+		);
+		await put("work/.smart-bot/prompts/plain.md", "Explain it.\n");
 		const found = await foundTemplates(where(), context);
 		assert.deepEqual(
 			found.templates.map(({ name, description, argumentHint }) => [name, description, argumentHint]),
@@ -104,8 +107,8 @@ describe("what a prompt template says", () => {
 	});
 
 	it("lists a project and a user template of one name both, the project's first", async () => {
-		const project = await put("work/.pi/prompts/commit.md", "The project's.\n");
-		const user = await put("home/.pi/p4/prompts/commit.md", "The user's.\n");
+		const project = await put("work/.smart-bot/prompts/commit.md", "The project's.\n");
+		const user = await put("home/.smart-bot/p4/prompts/commit.md", "The user's.\n");
 		const found = await foundTemplates(where(), context);
 		assert.deepEqual(
 			found.templates.map(({ description, path }) => [description, path]),
@@ -123,7 +126,7 @@ describe("a machine that can't answer", () => {
 	});
 
 	it("fails the whole look when a folder can't be listed for another reason than its absence", async () => {
-		await put("work/.pi/prompts/a.md");
+		await put("work/.smart-bot/prompts/a.md");
 		await assert.rejects(foundTemplates(where(new LostEnv({ cwd: "/" })), context), /connection lost/);
 	});
 });

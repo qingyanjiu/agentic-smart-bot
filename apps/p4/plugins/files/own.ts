@@ -1,8 +1,8 @@
 // The files plugin's own names, which its facets share: not its public API (its contract files), so no other plugin
 // imports them.
 
-import { pathSegments, type WorkspaceId } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
+import { pathSegments, type WorkspaceId } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
 import { filesPlugin } from "./plugin.ts";
 
 /** The download route's path: below it, the file's workspace and machine, then its full path's names. */

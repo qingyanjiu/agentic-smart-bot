@@ -13,18 +13,18 @@ import {
 	memberNames,
 	ordered,
 	type Static,
-} from "@earendil-works/p4/v1";
-import { type MachineId, MachineRow, Machines, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { Files } from "@earendil-works/p4/v1/files";
-import type { Location } from "@earendil-works/p4/v1/harness";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { type MachineId, MachineRow, Machines, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { Files } from "@smart-bot/p4/v1/files";
+import type { Location } from "@smart-bot/p4/v1/harness";
+import { ids } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
 	type StandIn,
 	type StandInPlace,
 	standInRows,
-} from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { LocationChoices } from "../location-sheet.tsx";
 import { RecentFolders } from "../own.ts";
@@ -93,7 +93,7 @@ function served(rows: readonly Row[], options: { readonly homes?: false; readonl
 function tree(withDevice: boolean): StandInPlace {
 	return {
 		workspace: pi,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Pi",
 		things: withDevice ? [{ thing: device, kind: ThisDevice.name, name: "This device", ticks: ["work"] }] : [],
 	};

@@ -22,8 +22,8 @@ import {
 	type Source,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, refused, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, refused, within } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { PersonRoles } from "../../src/things/lists.ts";

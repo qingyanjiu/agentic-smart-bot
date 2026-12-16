@@ -2,8 +2,8 @@
 // A face shows a Manage row only where the host offers it, its kind's face allows it too and the reader's ticks give
 // it.
 
-import type { SettingsManage, SettingsTarget } from "@earendil-works/p4/v1/web";
-import { EVERY_MANAGE } from "@earendil-works/p4/v1/web/kit";
+import type { SettingsManage, SettingsTarget } from "@smart-bot/p4/v1/web";
+import { EVERY_MANAGE } from "@smart-bot/p4/v1/web/kit";
 import { ThingSettings } from "./thing-settings.tsx";
 import { WorkspaceSettings } from "./workspace-settings.tsx";
 

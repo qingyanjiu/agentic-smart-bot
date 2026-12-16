@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP } from "@smart-bot/p4/v1/testing";
 import { chromePage } from "./chrome-page.ts";
 
 /** Each part's visible, clickable width in the bar (0: hidden or covered), and how far the page overflows sideways. */

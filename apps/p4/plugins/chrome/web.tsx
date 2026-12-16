@@ -2,7 +2,7 @@
 // Its page holds (`Me`, Pi, the owner's `pi.control.plugins`, the appearance) are held from the page's start for its
 // life.
 
-import { defineFacet, PI_WORKSPACE, Translations } from "@earendil-works/p4/v1";
+import { defineFacet, SMART_BOT_WORKSPACE, Translations } from "@smart-bot/p4/v1";
 import {
 	Components,
 	componentOf,
@@ -12,9 +12,9 @@ import {
 	pluginTitle,
 	useMe,
 	useWorkspace,
-} from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
-import { preferenceView } from "@earendil-works/p4/v1/web/preferences";
+} from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
+import { preferenceView } from "@smart-bot/p4/v1/web/preferences";
 import { AccountPart } from "./account-menu.tsx";
 import { PlacedSwitcher } from "./app-switcher.tsx";
 import { AppTilesPart } from "./app-tiles.tsx";
@@ -74,7 +74,7 @@ function MeHold() {
 
 /** Pi, held for the page's life (an app drawn at home, with no path, reads it there). */
 function PiHold() {
-	useWorkspace(PI_WORKSPACE, NO_READ);
+	useWorkspace(SMART_BOT_WORKSPACE, NO_READ);
 	return null;
 }
 

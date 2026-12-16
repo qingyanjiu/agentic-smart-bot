@@ -5,8 +5,8 @@
 // `overlap` of the component that asked for it (`useAction`; they may be out together, none waits): the model has no
 // context of its own.
 
-import { type Context, reportError, withAbortSignal } from "@earendil-works/p4/v1";
-import type { EntriesPage, EntriesQuery, ImageRef } from "@earendil-works/p4/v1/sessions";
+import { type Context, reportError, withAbortSignal } from "@smart-bot/p4/v1";
+import type { EntriesPage, EntriesQuery, ImageRef } from "@smart-bot/p4/v1/sessions";
 import {
 	type Action,
 	ConversationTranscript,
@@ -14,7 +14,7 @@ import {
 	type EntryLoader,
 	type EntryRecord,
 	type TranscriptItem,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import type { UsageLedger } from "./conversation-figures.ts";
 import { LiveStore, type Schedule } from "./live-store.ts";
 import type { Gap } from "./rows.ts";

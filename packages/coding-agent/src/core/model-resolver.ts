@@ -2,14 +2,8 @@
  * Model resolution, scoping, and initial selection
  */
 
-import type { ThinkingLevel } from "@earendil-works/pi-agent-core";
-import {
-	type Api,
-	type AuthOperationOptions,
-	type KnownProvider,
-	type Model,
-	modelsAreEqual,
-} from "@earendil-works/pi-ai";
+import type { ThinkingLevel } from "@smart-bot/pi-agent-core";
+import { type Api, type AuthOperationOptions, type KnownProvider, type Model, modelsAreEqual } from "@smart-bot/pi-ai";
 import { minimatch } from "minimatch";
 import { isValidThinkingLevel } from "../cli/args.ts";
 import { DEFAULT_THINKING_LEVEL } from "./defaults.ts";
@@ -27,7 +21,6 @@ export const defaultModelPerProvider: Partial<Record<KnownProvider, string>> = {
 	deepseek: "deepseek-v4-pro",
 	google: "gemini-4-argon",
 	"google-vertex": "gemini-4-argon",
-	"google-ai-ultra": "gemini-4-hydrogen",
 	"github-copilot": "gpt-6.1-sol",
 	openrouter: "moonshotai/kimi-k2.7-code",
 	"vercel-ai-gateway": "zai/glm-5.3",

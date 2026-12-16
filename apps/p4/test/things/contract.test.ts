@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/p4/v1/testing";
-import "@earendil-works/p4/v1";
-import { callerKeyOf, type Party, type Source } from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
+import "@smart-bot/p4/v1";
+import { callerKeyOf, type Party, type Source } from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
 import {
 	itemKey,
 	managedByKey,

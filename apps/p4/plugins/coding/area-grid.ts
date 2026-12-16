@@ -14,8 +14,8 @@
 // stored tree, views whose entry the registry lacks included), what a close leaves (`closeViews`), what the address's
 // focused view makes of the grid (`withFocused`).
 
-import type { SessionId, ThingId } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
+import type { SessionId, ThingId } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
 import {
 	activatePane,
 	applyPaneEdit,
@@ -36,8 +36,8 @@ import {
 	paneTree,
 	parsePaneTree,
 	splitPane,
-} from "@earendil-works/p4/v1/web/layout";
-import type { SidePlacement, SideTabs } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web/layout";
+import type { SidePlacement, SideTabs } from "@smart-bot/p4/v1/web/transcript";
 import { codingWeb } from "./web-plugin.ts";
 
 /**

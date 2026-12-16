@@ -1,7 +1,7 @@
 // What the agents' calls wait for before they answer (`TerminalWait`), and the wait for a new terminal's shell's first
 // prompt before its command is typed (`shellReady`). A timeout is no error.
 
-import type { Context } from "@earendil-works/p4/v1";
+import type { Context } from "@smart-bot/p4/v1";
 import type { TerminalWait } from "./own.ts";
 import { plainText } from "./plain-text.ts";
 import type { RunningTerminal } from "./running.ts";

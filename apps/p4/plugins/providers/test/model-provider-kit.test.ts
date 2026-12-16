@@ -2,7 +2,7 @@
 // `/v1/testing`): what every model provider kind keeps, for a provider a person made with an API key; one with a live
 // catalog (a stand-in for pi.dev), one without (the server fetches none).
 
-import { modelProviderCases } from "@earendil-works/p4/v1/testing";
+import { modelProviderCases } from "@smart-bot/p4/v1/testing";
 import { BUILT_IN_MODEL_PROVIDERS } from "../contract.ts";
 import { catalogStandIn } from "./catalog-stand-in.ts";
 import { providersServer } from "./server-world.ts";

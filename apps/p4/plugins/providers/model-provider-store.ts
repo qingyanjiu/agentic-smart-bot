@@ -38,10 +38,10 @@ import {
 	type Tx,
 	union,
 	uuidv7,
-} from "@earendil-works/p4/v1";
-import { ServerRuntime } from "@earendil-works/p4/v1/server";
-import { saveSignInCredential } from "@earendil-works/p4/v1/server/auth";
-import { Secrets, valueUnavailable, withSecret } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1";
+import { ServerRuntime } from "@smart-bot/p4/v1/server";
+import { saveSignInCredential } from "@smart-bot/p4/v1/server/auth";
+import { Secrets, valueUnavailable, withSecret } from "@smart-bot/p4/v1/server/secrets";
 import { type CredentialRow, ModelProviderTypes } from "./contract.server.ts";
 import { type LoginSource, ModelId, type PromptCache, ProviderId, ProviderTypeId, SignInMethod } from "./contract.ts";
 import {
@@ -133,7 +133,7 @@ const Device = providersPlugin.table("device", {
 });
 
 /** The one device row's slot. */
-const PI_SLOT = "pi";
+const SMART_BOT_SLOT = "pi";
 
 /** Serves `ModelProviderStore` on `host`. */
 export function serveModelProviderStore(host: FacetHost<P4Principal>): void {
@@ -427,11 +427,11 @@ export function serveModelProviderStore(host: FacetHost<P4Principal>): void {
 				},
 				device: (_args, ctx) =>
 					self.tx(async (tx) => {
-						const found = await tx.get(device, { slot: PI_SLOT });
+						const found = await tx.get(device, { slot: SMART_BOT_SLOT });
 						if (found !== undefined) return found.device;
 						// A new device id, made here once per Pi.
 						const made = uuidv7() as DeviceId;
-						tx.put(device, { slot: PI_SLOT, device: made });
+						tx.put(device, { slot: SMART_BOT_SLOT, device: made });
 						return made;
 					}, ctx),
 				logins: async ({ among }, ctx) => {

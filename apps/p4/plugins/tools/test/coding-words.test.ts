@@ -10,9 +10,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { JsonObject } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import type { CallStatus, ToolCall } from "@earendil-works/p4/v1/web/transcript";
+import type { JsonObject } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import type { CallStatus, ToolCall } from "@smart-bot/p4/v1/web/transcript";
 import {
 	bashWords,
 	commandErrors,

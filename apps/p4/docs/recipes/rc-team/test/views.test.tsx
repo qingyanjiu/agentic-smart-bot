@@ -1,13 +1,13 @@
 // The team's board and sessions views on page stand-ins (`/v1/testing/page`), each drawn as its host draws it (the
 // team held): a list whose hold failed shows the failure's own words, never Not available. The
 // team's rows offer Move to only where the reader has Move on the team. Run with
-// `node --import @earendil-works/p4/v1/testing/page --test ./test/views.test.tsx`.
+// `node --import @smart-bot/p4/v1/testing/page --test ./test/views.test.tsx`.
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, SelectionList, ThingsList } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type Standing } from "@earendil-works/p4/v1/testing/page";
-import { useWorkspace, type ViewRoute, type WorkspaceViewProps } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, SelectionList, ThingsList } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type Standing } from "@smart-bot/p4/v1/testing/page";
+import { useWorkspace, type ViewRoute, type WorkspaceViewProps } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { ComponentType } from "react";
 import { Sessions } from "../sessions.tsx";
@@ -42,7 +42,7 @@ async function teamPage(ticks?: Standing): Promise<PageStandIns> {
 		{
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				children: [
 					{

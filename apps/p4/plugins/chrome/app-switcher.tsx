@@ -12,8 +12,8 @@ import {
 	useMessageText,
 	usePopup,
 	useRegistry,
-} from "@earendil-works/p4/v1/web";
-import type { PageShown } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import type { PageShown } from "@smart-bot/p4/v1/web/kit";
 import { type ReactNode, useContext } from "react";
 import styles from "./app-switcher.module.css";
 import { messages } from "./messages.ts";

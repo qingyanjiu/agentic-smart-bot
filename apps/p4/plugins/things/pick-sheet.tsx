@@ -3,8 +3,8 @@
 // while that sheet is open, so Back closes it.
 
 import { Stack, Text } from "@earendil-works/elanor-react";
-import { matchesWords } from "@earendil-works/p4/v1";
-import { CheckIcon, ChoiceRow, RowList, SearchField, SheetFrame, useMessages } from "@earendil-works/p4/v1/web";
+import { matchesWords } from "@smart-bot/p4/v1";
+import { CheckIcon, ChoiceRow, RowList, SearchField, SheetFrame, useMessages } from "@smart-bot/p4/v1/web";
 import { type ComponentType, useState } from "react";
 import { page } from "./page-messages.ts";
 

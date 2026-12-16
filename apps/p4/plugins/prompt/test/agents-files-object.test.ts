@@ -22,10 +22,10 @@ import {
 	until,
 	viewer,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing } from "@smart-bot/p4/v1/server";
 import {
 	owner,
 	type PagePerson,
@@ -34,7 +34,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { AgentsFilesList, type FileRow } from "../agents-files-list.ts";
@@ -64,8 +64,8 @@ beforeEach(async () => {
 	home = process.env.HOME;
 	// The server's machine's global file is found through Node's home folder, which reads `HOME`.
 	process.env.HOME = join(folder, "home");
-	await mkdir(join(folder, "home/.pi/p4"), { recursive: true });
-	await writeFile(join(folder, "home/.pi/p4/AGENTS.md"), "Answer briefly.");
+	await mkdir(join(folder, "home/.smart-bot/p4"), { recursive: true });
+	await writeFile(join(folder, "home/.smart-bot/p4/AGENTS.md"), "Answer briefly.");
 	const work = join(folder, "work");
 	await mkdir(work);
 	await writeFile(join(work, "AGENTS.md"), "Use npm.");
@@ -127,7 +127,7 @@ function filesOf(files: readonly FileRow[]): Listed {
 
 /** The server's global file's full path. */
 function global(): string {
-	return join(w!.folder, "home/.pi/p4/AGENTS.md");
+	return join(w!.folder, "home/.smart-bot/p4/AGENTS.md");
 }
 
 /** Whether `files` lists `path`. */

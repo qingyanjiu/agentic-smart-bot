@@ -3,8 +3,8 @@
 // a synced copy can bring old rows, only the rows say which layout they are in, and a seq the rewrite took would not
 // replay on other copies. While the storage is open its claims refuse a batch, so no old rows arrive.
 
-import type { ChordStore } from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
+import type { ChordStore } from "@smart-bot/chord";
+import type { Context } from "@smart-bot/chord/context";
 import { identityProblem } from "../../ids.ts";
 import type { DocumentRecord } from "../../types.ts";
 import { addressOf } from "./documents.ts";

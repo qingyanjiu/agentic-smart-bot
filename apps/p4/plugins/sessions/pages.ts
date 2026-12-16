@@ -1,7 +1,7 @@
 // Reading a named query a page at a time (`pages`): what the start pass and the facts' start pass walk every row of, a
 // batch of rows per read and nothing kept between pages.
 
-import type { Context } from "@earendil-works/p4/v1";
+import type { Context } from "@smart-bot/p4/v1";
 
 /** A named query as `pages` reads it: a page of rows after a cursor. */
 type Paged<A, T> = {

@@ -3,8 +3,8 @@
 // plugin's step for removed persons; `worldWithEngine` catches the store's World.
 
 import { mock } from "node:test";
-import { type Context, defineFacet, type P4Principal, type PluginFacet } from "@earendil-works/p4/v1";
-import { PersonsRemoved } from "@earendil-works/p4/v1/server";
+import { type Context, defineFacet, type P4Principal, type PluginFacet } from "@smart-bot/p4/v1";
+import { PersonsRemoved } from "@smart-bot/p4/v1/server";
 import { type ThingsHost, type ThingsHostOptions, thingsHost } from "../../src/api/v1/testing/things-host.ts";
 import { World as TheWorld } from "../../src/things/world.ts";
 import { BOARD, SPACES } from "./kinds.ts";

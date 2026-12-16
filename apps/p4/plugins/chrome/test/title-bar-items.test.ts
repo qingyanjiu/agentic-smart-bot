@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@smart-bot/p4/v1/testing";
 import { TestOwnApp } from "../../../test/plugins/test-app/contract.ts";
 import { chromePage } from "./chrome-page.ts";
 

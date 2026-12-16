@@ -121,7 +121,7 @@ function daemonFile(system: System): string {
  */
 function packageRoot(): string | undefined {
 	try {
-		return dirname(dirname(fileURLToPath(import.meta.resolve("@earendil-works/pi-env"))));
+		return dirname(dirname(fileURLToPath(import.meta.resolve("@smart-bot/pi-env"))));
 	} catch {
 		return undefined;
 	}

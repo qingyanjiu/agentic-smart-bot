@@ -26,8 +26,8 @@ import {
 	type ThingId,
 	type ThingListRow,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
+} from "@smart-bot/p4/v1";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
 import {
 	GroupIcon,
 	InputRow,
@@ -47,8 +47,8 @@ import {
 	useThings,
 	useWorkspace,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { useDialog, usePicker, useThingFaces } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { useDialog, usePicker, useThingFaces } from "@smart-bot/p4/v1/web/kit";
 import { useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { HoldError } from "./hold-error.tsx";

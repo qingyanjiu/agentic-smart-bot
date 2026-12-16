@@ -2,10 +2,10 @@
 // app would: `p4-coding-frame-probe.app` (not listed) draws a frame for each session right in the address's workspace,
 // side by side, so a page test sees each frame move on its own and the address left alone.
 
-import { defineFacet, plugin, sessionOf, Translations, type WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { type AppProps, appView, FolderIcon, useWorkspace } from "@earendil-works/p4/v1/web";
-import { SessionFrame } from "@earendil-works/p4/v1/web/coding";
+import { defineFacet, plugin, sessionOf, Translations, type WorkspaceId } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { type AppProps, appView, FolderIcon, useWorkspace } from "@smart-bot/p4/v1/web";
+import { SessionFrame } from "@smart-bot/p4/v1/web/coding";
 
 /** The maker of the probe's names. */
 const frameProbePlugin = plugin("p4-coding-frame-probe");

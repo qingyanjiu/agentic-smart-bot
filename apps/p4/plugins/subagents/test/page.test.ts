@@ -17,9 +17,9 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, until, Workspace } from "@earendil-works/p4/v1";
-import type { ConversationKey, InputAuthor } from "@earendil-works/p4/v1/harness";
-import { ReadAt } from "@earendil-works/p4/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type SessionId, until, Workspace } from "@smart-bot/p4/v1";
+import type { ConversationKey, InputAuthor } from "@smart-bot/p4/v1/harness";
+import { ReadAt } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	callAnswer,
@@ -32,7 +32,7 @@ import {
 	testModelProvider,
 	type Viewport,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";
 import { asAgents } from "../../../test/sessions-server.ts";

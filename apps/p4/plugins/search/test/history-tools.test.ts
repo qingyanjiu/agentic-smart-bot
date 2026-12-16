@@ -3,16 +3,16 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { binaryCodec, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { conversationKey, INPUT_ENTRY } from "@earendil-works/p4/v1/harness";
+import { binaryCodec, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { conversationKey, INPUT_ENTRY } from "@smart-bot/p4/v1/harness";
 import {
 	TEST_MODEL_PROVIDER,
 	type TestHarness,
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxToolCall } from "@smart-bot/p4/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { SearchIndex } from "../own.server.ts";
 import { SearchFeed, SearchHistory } from "../own.ts";

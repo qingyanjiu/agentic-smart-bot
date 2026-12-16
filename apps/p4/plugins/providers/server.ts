@@ -3,10 +3,10 @@
 // pi-ai's providers are declared from the built-in list and each loaded at its first use (a sign-in, a request's auth,
 // an account read): the server holds only the providers of its model providers.
 
-import { defineFacet, type Provider } from "@earendil-works/p4/v1";
-import { flowOf } from "@earendil-works/p4/v1/auth";
-import { loadProvider, thingInterface } from "@earendil-works/p4/v1/server";
-import { CredentialFlows } from "@earendil-works/p4/v1/server/auth";
+import { defineFacet, type Provider } from "@smart-bot/p4/v1";
+import { flowOf } from "@smart-bot/p4/v1/auth";
+import { loadProvider, thingInterface } from "@smart-bot/p4/v1/server";
+import { CredentialFlows } from "@smart-bot/p4/v1/server/auth";
 import {
 	type ModelDefinitionSource,
 	ModelDefinitions,

@@ -1,6 +1,6 @@
 // The notes plugin's worker facet: serves `Notes`, its count kept in a document.
 
-import { constant, defineDocument, defineFacet, int, obj } from "@earendil-works/chord";
+import { constant, defineDocument, defineFacet, int, obj } from "@smart-bot/chord";
 import { Notes } from "../contracts/contract.ts";
 import { label } from "./label.ts";
 

@@ -1,7 +1,7 @@
 // People on the page (target §10, §18): a person held by id (`usePerson`) and who the caller is (`useMe`).
 
-import type { PersonId } from "@earendil-works/p4/v1";
-import { type Hold, type Read, useHeld } from "@earendil-works/p4/v1/web";
+import type { PersonId } from "@smart-bot/p4/v1";
+import { type Hold, type Read, useHeld } from "@smart-bot/p4/v1/web";
 import { Me, type MeValue } from "./me.ts";
 import { Person } from "./person.ts";
 

@@ -12,8 +12,8 @@ import { mkdir, mkdtemp, readdir, realpath, rm, symlink, writeFile } from "node:
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, isFullPath } from "@earendil-works/p4/v1";
-import { NodeExecutionEnv, placedFolder } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, isFullPath } from "@smart-bot/p4/v1";
+import { NodeExecutionEnv, placedFolder } from "@smart-bot/p4/v1/server";
 
 /** The test's own folder, as this machine spells it. */
 let root: string;

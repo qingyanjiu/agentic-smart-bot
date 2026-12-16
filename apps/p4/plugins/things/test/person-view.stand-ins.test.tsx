@@ -15,9 +15,9 @@ import {
 	partyKey,
 	type ShareRow,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInGroup, StandInPlace } from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInGroup, StandInPlace } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { ANNA, PI, PLACE, TEAM, thingsProbe } from "./things-stand-ins.tsx";
 
@@ -59,7 +59,7 @@ const KIDS: StandInGroup = {
 function tree(owner: boolean): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		children: [
 			{

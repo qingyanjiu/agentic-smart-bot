@@ -32,7 +32,7 @@ async function scriptsOf(
 	const root = await tempRoot();
 	await cp(PLUGINS, root, { recursive: true });
 	for (const [dir, files] of Object.entries(more)) await writePlugin(root, dir, files);
-	const kinds = { worker: { platform: "node", hostPackages: ["@earendil-works/chord"] } } as const;
+	const kinds = { worker: { platform: "node", hostPackages: ["@smart-bot/chord"] } } as const;
 	const plugins = createPlugins({ roots: [root], kinds, onError: () => {} }, context);
 	const scripts = await plugins.scripts("worker", context);
 	plugins.close();

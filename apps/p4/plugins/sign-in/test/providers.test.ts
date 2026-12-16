@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, type P4Principal, type PluginFacet } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context, defineFacet, type P4Principal, type PluginFacet } from "@smart-bot/p4/v1";
 import { SignInFlow, SignInProviders } from "../contract.server.ts";
 import { request, type SignInWorld, signInWorld } from "./support.ts";
 

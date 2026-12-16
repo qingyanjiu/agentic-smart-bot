@@ -16,8 +16,8 @@ import {
 	type Schema,
 	type Static,
 	sortedSplices,
-} from "@earendil-works/p4/v1";
-import { admitOwner, ServerRuntime } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { admitOwner, ServerRuntime } from "@smart-bot/p4/v1/server";
 import { ControlPlugins, FailingOrder, ListedPluginOrder, ProblemOrder } from "./contract.ts";
 import { controlPlugin } from "./plugin.ts";
 import { failingRows, listedPlugins, pluginsStatus } from "./plugin-states.ts";

@@ -19,15 +19,15 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Workspace package name -> its source root, so cross-package imports are followed. */
 const WORKSPACE = {
-	"@earendil-works/chord": "packages/chord/src",
-	"@earendil-works/pi-ai": "packages/ai/src",
-	"@earendil-works/pi-durable": "packages/durable/src",
-	"@earendil-works/pi-agent-core": "packages/agent/src",
-	"@earendil-works/pi-codemode": "packages/codemode/src",
-	"@earendil-works/pi-telemetry": "packages/telemetry/src",
-	"@earendil-works/pi-mcp": "packages/mcp/src",
-	"@earendil-works/pi-schema": "packages/schema/src",
-	"@earendil-works/pi-tui": "packages/tui/src",
+	"@smart-bot/chord": "packages/chord/src",
+	"@smart-bot/pi-ai": "packages/ai/src",
+	"@smart-bot/pi-durable": "packages/durable/src",
+	"@smart-bot/pi-agent-core": "packages/agent/src",
+	"@smart-bot/pi-codemode": "packages/codemode/src",
+	"@smart-bot/pi-telemetry": "packages/telemetry/src",
+	"@smart-bot/pi-mcp": "packages/mcp/src",
+	"@smart-bot/pi-schema": "packages/schema/src",
+	"@smart-bot/pi-tui": "packages/tui/src",
 };
 
 /**

@@ -24,13 +24,13 @@ the agent, from `harness-part.ts` (what a part and a tool are made of): `thingHa
 (a subagent's tools allowlist as its Durable tools filter), `runtime.ts` (open, ready, resume, submit, end), `agent-parts.ts` and `installs.ts` (calling parts,
 installing them), `settings.ts` (choices into Durable), `codemode.ts`.
 
-A worker facet imports the harness's contract from `@earendil-works/p4/v1/worker/harness` (bundled into the facet as
+A worker facet imports the harness's contract from `@smart-bot/p4/v1/worker/harness` (bundled into the facet as
 a copy, like every built-in's contract): `thingTools`, `workspaceTools`, `thingHarness`, `defineTool` (Durable's, typed
 with p4's `direct?` and `scope?`), `answered`, `getThing`, `getThingWith`, `makeAsAgents`, `makeWorkspaceAsAgents`,
 `inEffectAt`, `noPlace`, `MAKER_NOTE`, `WORKSPACE_FROM`, `againWhen`, the types `SessionObjects`, `HeldThing` and
-`KindToolsDeclaration`. From the base's `@earendil-works/p4/v1/worker` (the worker loads one instance): `chord`,
+`KindToolsDeclaration`. From the base's `@smart-bot/p4/v1/worker` (the worker loads one instance): `chord`,
 `hold`, and Durable's values (`hook`, `ToolTask`, `defineExtension`, `section`). Schemas (`obj`, `str`, `opt`, ...),
-`agentTool`, `Workspace`, `WorkspaceId`, `withTicks` and `defineFacet` come from `@earendil-works/p4/v1`.
+`agentTool`, `Workspace`, `WorkspaceId`, `withTicks` and `defineFacet` come from `@smart-bot/p4/v1`.
 
 ### Acting or shaping
 
@@ -49,8 +49,8 @@ with p4's `direct?` and `scope?`), `answered`, `getThing`, `getThingWith`, `make
 
 ```ts
 // notes/worker.ts
-import { agentTool, defineFacet, obj, opt, str, Workspace, WorkspaceId } from "@earendil-works/p4/v1";
-import { chord } from "@earendil-works/p4/v1/worker";
+import { agentTool, defineFacet, obj, opt, str, Workspace, WorkspaceId } from "@smart-bot/p4/v1";
+import { chord } from "@smart-bot/p4/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -59,7 +59,7 @@ import {
 	makeAsAgents,
 	type SessionObjects,
 	thingTools,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import { NotebookId, NoteId, NotesKind, NotesPage, NoteText } from "./contract.ts";
 
 /** Where a notebook's id comes from, as the tools' descriptions say it. */

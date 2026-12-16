@@ -1,7 +1,7 @@
 // The runner bench's worker object (`bench/runner.ts`): one per session worker, its state the version of the worker
 // plugin's script it runs (`version.ts`), so the bench sees a rollout reach every worker.
 
-import { Session, SessionId, str } from "@earendil-works/p4/v1";
+import { Session, SessionId, str } from "@smart-bot/p4/v1";
 import { workerStartPlugin } from "./plugin.ts";
 
 /** The bench's object on session `session`'s worker. */

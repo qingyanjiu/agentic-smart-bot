@@ -3,14 +3,7 @@
 // name or a marker changed.
 
 import { Menu, ProjectSwitcher } from "@earendil-works/elanor-react";
-import {
-	CheckIcon,
-	CloseIcon,
-	KeyboardArrowDownIcon,
-	SmartToyIcon,
-	useMessages,
-	usePopup,
-} from "@earendil-works/p4/v1/web";
+import { CheckIcon, CloseIcon, KeyboardArrowDownIcon, SmartToyIcon, useMessages, usePopup } from "@smart-bot/p4/v1/web";
 import { memo } from "react";
 import { useLocationWords } from "./location-words.ts";
 import { messages } from "./messages.ts";

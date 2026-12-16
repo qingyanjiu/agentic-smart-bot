@@ -28,7 +28,7 @@ import {
 	plugin,
 	str,
 	untilAborted,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	CodemodeSandbox,
 	type CodemodeSandboxBase,
@@ -46,9 +46,9 @@ import {
 	type TaskId,
 	ToolTask,
 	WorkerBusy,
-} from "@earendil-works/p4/v1/worker";
-import { defineSignal, MemoryStorage, type Storage } from "@earendil-works/pi-durable";
-import { openNodeSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite/node";
+} from "@smart-bot/p4/v1/worker";
+import { defineSignal, MemoryStorage, type Storage } from "@smart-bot/pi-durable";
+import { openNodeSqliteStorage } from "@smart-bot/pi-durable/storage/sqlite/node";
 import { collected, eventually } from "../../../test/until.ts";
 import { CODEMODE_HEAP_BYTES, sessionCodemode, workerSandbox } from "../codemode.ts";
 import type { OpenHarness } from "../contract.worker.ts";

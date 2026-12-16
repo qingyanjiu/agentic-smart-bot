@@ -9,7 +9,7 @@ import { appendFile, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "n
 import { createServer, Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { piEnvDaemons } from "@earendil-works/p4/v1/server";
+import { piEnvDaemons } from "@smart-bot/p4/v1/server";
 import { eventually } from "../../../test/until.ts";
 
 /** This machine's sshd, if one is installed. */

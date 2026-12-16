@@ -13,7 +13,7 @@ import {
 	type MessageData,
 	PluginError,
 	type Problem,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 // Types only: a module both facets use loads neither facet's API at run time (the server's may not load `/v1/worker`);
 // the functions come with `sync`.
 import type {
@@ -23,7 +23,7 @@ import type {
 	SyncFileSystem,
 	UploadResult,
 	uploadSession,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import type { BackupState, BackupStatus, BackupTargetId } from "./contract.ts";
 import { messages, stoppedMessage } from "./messages.ts";
 import { CopyId, copyName, type DeviceId, INVALID_TARGET, NO_TARGET, SESSION_GONE, UNREACHABLE } from "./own.ts";

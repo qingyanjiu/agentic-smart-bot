@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, standIn } from "@earendil-works/p4/v1/testing/page";
-import type { MakeState } from "@earendil-works/p4/v1/web";
+import { constant, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn } from "@smart-bot/p4/v1/testing/page";
+import type { MakeState } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { SkillsKind, type SkillsSwitches } from "../contract.ts";
 import { SkillsMake } from "../skills-form.tsx";
@@ -24,7 +24,7 @@ async function opened(ticks: readonly string[]): Promise<PageStandIns> {
 			builtIns: ["things"],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [{ thing: skills, kind: SkillsKind.name, name: "Skills", ticks }],
 				children: [{ workspace: team, kind: ids.kind("p4-test.place"), name: "Team" }],

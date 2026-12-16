@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ControlPlugins, type PluginsStatus } from "@earendil-works/p4/v1/control";
-import { DESKTOP } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, standInValue } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ControlPlugins, type PluginsStatus } from "@smart-bot/p4/v1/control";
+import { DESKTOP } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, standInValue } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { at, codingStandIns, DEPLOY_FIX, P3, PI } from "../../../test/coding-stand-ins.tsx";
 

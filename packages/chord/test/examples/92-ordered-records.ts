@@ -7,7 +7,7 @@
 // the first page 3, a record moving into the window 1, a pin 1, a rename behind the window 0, a `more` 3.
 // Run from packages/chord:
 //   node --conditions=source --experimental-strip-types test/examples/92-ordered-records.ts
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+import { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { BACKGROUND_CONTEXT as context, withTelemetry } from "../../src/context/index.ts";
 import { byEq, int, listOf, local, method, obj, ordered, type Static, str } from "../../src/contracts/index.ts";
 import { createHost, defineFacet, type OrderedValueObserver, type OrderedValueOp } from "../../src/host/index.ts";

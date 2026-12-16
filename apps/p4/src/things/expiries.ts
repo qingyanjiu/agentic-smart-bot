@@ -10,7 +10,7 @@
 // The clock is the World's (`WorldClock`), so tests move time by hand; `SYSTEM_CLOCK` waits out a delay past
 // `setTimeout`'s limit in steps.
 
-import { type EpochMs, epochNow } from "@earendil-works/p4/v1";
+import { type EpochMs, epochNow } from "@smart-bot/p4/v1";
 
 /** The World's clock (as Durable's Harness takes `now` and `setTimer`): the system's, or a test's. */
 export type WorldClock = {

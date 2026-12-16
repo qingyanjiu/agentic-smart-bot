@@ -18,9 +18,9 @@ import {
 	TOKEN_PROTOCOL,
 	webSocketLink,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { LINK_PROTOCOL } from "../src/app.ts";
 import { COMMAND } from "../src/install.ts";
 import { exchange, serverSocket } from "../src/local-socket.ts";

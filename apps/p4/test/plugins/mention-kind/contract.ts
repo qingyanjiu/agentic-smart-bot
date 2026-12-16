@@ -4,7 +4,7 @@
 // part, no tools): nothing holds them, a mention opens its thing for the call; its page facet puts cards in the
 // composer's "Things here". Data only.
 
-import { type IdOf, obj, participant, plugin, str, viewer } from "@earendil-works/p4/v1";
+import { type IdOf, obj, participant, plugin, str, viewer } from "@smart-bot/p4/v1";
 
 /** The maker of the probe's names. */
 export const mentionKindPlugin = plugin("p4-test-mention-kind");

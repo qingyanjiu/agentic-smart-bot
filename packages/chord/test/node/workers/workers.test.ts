@@ -12,7 +12,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+import { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { withAbortSignal } from "../../../src/context/index.ts";
 import { arr, local, method, obj, remote, str } from "../../../src/contracts/index.ts";
@@ -1061,7 +1061,7 @@ describe("the rollout step (§4)", () => {
 /** A worker plugin `tags` serving `test.tags` with the label of its `label.ts` (written as `label`). */
 const tagsPlugin = (label: string) => ({
 	"worker.ts": [
-		'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
+		'import { constant, defineFacet, local, str } from "@smart-bot/chord";',
 		'import { label } from "./label.ts";',
 		'const Tags = local("test.tags", { version: 1, params: {}, members: { label: str() } });',
 		"export default defineFacet((host) => host.serve(Tags, () => ({ label: constant(label) })));",
@@ -1080,7 +1080,7 @@ const Extra = remote("test.extra", {
 /** A worker plugin `extra` serving `Extra`. */
 const EXTRA = {
 	"worker.ts": [
-		'import { constant, defineFacet, hostKind, remote, str } from "@earendil-works/chord";',
+		'import { constant, defineFacet, hostKind, remote, str } from "@smart-bot/chord";',
 		'const Session = hostKind("session", { id: str() });',
 		'const Extra = remote("test.extra", { version: 1, params: { id: str() }, hostAddress: ({ id }) => Session({ id }), state: { label: str() } });',
 		'export default defineFacet((host) => host.serve(Extra, () => ({ label: constant("extra") })));',
@@ -1090,7 +1090,7 @@ const EXTRA = {
 /** A worker plugin `broken` whose facet's setup throws: its host leaves it out. */
 const BROKEN = {
 	"worker.ts": [
-		'import { defineFacet } from "@earendil-works/chord";',
+		'import { defineFacet } from "@smart-bot/chord";',
 		'export default defineFacet(() => { throw new Error("setup failed"); });',
 	].join("\n"),
 };
@@ -1340,7 +1340,7 @@ describe("what a worker runs decides what a rollout ships", () => {
 			plugins: {
 				slow: {
 					"worker.ts": [
-						'import { defineFacet } from "@earendil-works/chord";',
+						'import { defineFacet } from "@smart-bot/chord";',
 						"export default defineFacet(() => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1500); });",
 					].join("\n"),
 				},

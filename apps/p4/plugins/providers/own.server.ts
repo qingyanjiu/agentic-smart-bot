@@ -21,8 +21,8 @@ import {
 	union,
 	unknown,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { AttemptId, FlowName } from "@earendil-works/p4/v1/auth";
+} from "@smart-bot/p4/v1";
+import { AttemptId, FlowName } from "@smart-bot/p4/v1/auth";
 import {
 	ListedProvider,
 	LoginSource,

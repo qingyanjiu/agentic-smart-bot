@@ -6,10 +6,10 @@
 // chip's, never the place, the name and the path.
 
 import { Chip } from "@earendil-works/elanor-react";
-import { lastName, pathParts } from "@earendil-works/p4/v1";
-import { ComputerIcon, UploadFileIcon, useMessages } from "@earendil-works/p4/v1/web";
-import { useMachines } from "@earendil-works/p4/v1/web/environments";
-import type { ChipProps } from "@earendil-works/p4/v1/web/mentions";
+import { lastName, pathParts } from "@smart-bot/p4/v1";
+import { ComputerIcon, UploadFileIcon, useMessages } from "@smart-bot/p4/v1/web";
+import { useMachines } from "@smart-bot/p4/v1/web/environments";
+import type { ChipProps } from "@smart-bot/p4/v1/web/mentions";
 import { UPLOADS_FOLDER } from "./contract.ts";
 import styles from "./file-chip.module.css";
 import { FileMention, type FileSubject } from "./file-mention.ts";

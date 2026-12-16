@@ -1,7 +1,7 @@
-// The chrome's web contract (`@earendil-works/p4/v1/web/chrome`, target §18): the components it offers others.
+// The chrome's web contract (`@smart-bot/p4/v1/web/chrome`, target §18): the components it offers others.
 // They are tokens; their implementations come with the chrome's web facet (`Components`).
 
-import { plugin } from "@earendil-works/p4/v1/web";
+import { plugin } from "@smart-bot/p4/v1/web";
 import { type ReactNode, useContext, useLayoutEffect } from "react";
 import { ChromeChoice } from "./chrome-choice.ts";
 

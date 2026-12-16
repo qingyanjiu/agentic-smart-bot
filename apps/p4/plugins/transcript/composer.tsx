@@ -14,11 +14,11 @@ import {
 	type ComposerSubmitDetails,
 	Notice,
 } from "@earendil-works/elanor-react";
-import { checkValue, type PersonId } from "@earendil-works/p4/v1";
-import type { MentionWhere } from "@earendil-works/p4/v1/mentions";
-import type { SendPart, WhenBusy } from "@earendil-works/p4/v1/sessions";
-import { useAction, useMe, useMessages, useMessageText, useRegistry } from "@earendil-works/p4/v1/web";
-import { MentionTypes } from "@earendil-works/p4/v1/web/mentions";
+import { checkValue, type PersonId } from "@smart-bot/p4/v1";
+import type { MentionWhere } from "@smart-bot/p4/v1/mentions";
+import type { SendPart, WhenBusy } from "@smart-bot/p4/v1/sessions";
+import { useAction, useMe, useMessages, useMessageText, useRegistry } from "@smart-bot/p4/v1/web";
+import { MentionTypes } from "@smart-bot/p4/v1/web/mentions";
 import {
 	memo,
 	type ReactNode,

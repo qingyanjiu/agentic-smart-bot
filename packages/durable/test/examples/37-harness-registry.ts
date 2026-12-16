@@ -18,10 +18,10 @@ import {
 	type RegistryTable,
 	sqliteBackend,
 	str,
-} from "@earendil-works/chord";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { createModels } from "@earendil-works/pi-ai";
+} from "@smart-bot/chord";
+import { BACKGROUND_CONTEXT } from "@smart-bot/chord/context";
+import { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
+import { createModels } from "@smart-bot/pi-ai";
 import {
 	createRegistry,
 	defineExtension,

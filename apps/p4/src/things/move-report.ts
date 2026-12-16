@@ -9,7 +9,7 @@
 // caller's share list there shows it; the rest are counted. The stored choices naming a lost thing are their plugins'
 // (`thing-references.ts`).
 
-import type { PartyKey, ThingId, ThingOrWorkspaceId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { PartyKey, ThingId, ThingOrWorkspaceId, WorkspaceId } from "@smart-bot/p4/v1";
 import type { Caller } from "./contract.ts";
 import { hereOf, type ListReads, shareRow } from "./list-rows.ts";
 import type { LostParty, LostThing, MovedUses } from "./moves.ts";

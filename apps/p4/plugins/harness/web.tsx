@@ -1,8 +1,8 @@
 // The harness plugin on the page: the cards of its agents' things tools (`open`, `rename`, `remove`) in the transcript,
 // and its texts.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { toolCard } from "@earendil-works/p4/v1/web/transcript";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { toolCard } from "@smart-bot/p4/v1/web/transcript";
 import { messages } from "./messages.ts";
 import { OPEN_CARD } from "./open-card.tsx";
 import { OPEN_TOOL } from "./open-shown.ts";

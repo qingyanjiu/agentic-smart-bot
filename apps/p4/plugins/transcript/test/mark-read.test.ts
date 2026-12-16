@@ -11,9 +11,9 @@ import {
 	MyMarks,
 	type P4Principal,
 	type SessionId,
-} from "@earendil-works/p4/v1";
-import { ReadAt } from "@earendil-works/p4/v1/sessions";
-import { ids, Place } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ReadAt } from "@smart-bot/p4/v1/sessions";
+import { ids, Place } from "@smart-bot/p4/v1/testing";
 import { type SessionsServer, sessionsServer } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { markRead } from "../mark-read.ts";

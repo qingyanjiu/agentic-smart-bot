@@ -15,7 +15,7 @@ import {
 	type P4Principal,
 	type Reference,
 	until,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type ConversationKey,
 	conversationId,
@@ -23,8 +23,8 @@ import {
 	INPUT_ENTRY,
 	type InputAuthor,
 	inputAuthor,
-} from "@earendil-works/p4/v1/harness";
-import type { AgentKind, ConversationInfo } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1/harness";
+import type { AgentKind, ConversationInfo } from "@smart-bot/p4/v1/sessions";
 import {
 	ids,
 	owner,
@@ -34,7 +34,7 @@ import {
 	testHarness,
 	testModelProvider,
 	testServer,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import {
 	type ConversationId,
 	type EntryRecord,
@@ -43,11 +43,11 @@ import {
 	fauxToolCall,
 	LiveDoc,
 	ROOT_CONVERSATION_ID,
-} from "@earendil-works/p4/v1/worker";
-import { SessionHarness, SessionSettings } from "@earendil-works/p4/v1/worker/harness";
-import { stopConversation } from "@earendil-works/p4/v1/worker/sessions";
-import type { AssistantMessage, FauxResponseFactory } from "@earendil-works/pi-ai";
-import { InboxDoc } from "@earendil-works/pi-durable";
+} from "@smart-bot/p4/v1/worker";
+import { SessionHarness, SessionSettings } from "@smart-bot/p4/v1/worker/harness";
+import { stopConversation } from "@smart-bot/p4/v1/worker/sessions";
+import type { AssistantMessage, FauxResponseFactory } from "@smart-bot/pi-ai";
+import { InboxDoc } from "@smart-bot/pi-durable";
 import { asAgents } from "../../../test/sessions-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { migrateCarrier } from "../legacy.ts";

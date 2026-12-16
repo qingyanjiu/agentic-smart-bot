@@ -1,13 +1,13 @@
 // The team plugin's group in the coding rail (`coding.tsx`, `TEAMS_SECTION`) on page stand-ins, over a level source the
 // test answers: the root's level refused says so (the host's words, else the base's `NotAvailable`), and failed says
-// its words, never an empty group that looks like no teams. Run with `node --import @earendil-works/p4/v1/testing/page
+// its words, never an empty group that looks like no teams. Run with `node --import @smart-bot/p4/v1/testing/page
 // --test ./test/teams-section.test.tsx` (the `.tsx`: page stand-ins' tests).
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import type { HeldLevel, LevelAnswer, LevelSource, RailModel } from "@earendil-works/p4/v1/web/coding";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import type { HeldLevel, LevelAnswer, LevelSource, RailModel } from "@smart-bot/p4/v1/web/coding";
 import { waitFor } from "@testing-library/dom";
 import { TEAMS_SECTION } from "../coding.tsx";
 

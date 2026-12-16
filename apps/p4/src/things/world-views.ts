@@ -38,7 +38,7 @@ import {
 	type ThingOrWorkspaceId,
 	type WorkspaceId,
 	type WorkspacePath,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { Caches, GroupLine, MarkLine, PlaceLine, RoleLine, ThingLine, WorkspaceLine } from "./caches.ts";
 import { asThing, asWorkspace, partyKey } from "./contract.ts";
 import { Expiries, type Expiry, type WorldClock } from "./expiries.ts";

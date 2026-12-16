@@ -5,7 +5,7 @@
 // calls), and its parts are memo components with stable props.
 
 import { Text } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/p4/v1";
+import type { SessionId } from "@smart-bot/p4/v1";
 import {
 	type Action,
 	ConfirmSheet,
@@ -16,9 +16,9 @@ import {
 	useMessages,
 	useNarrowViewport,
 	type ViewRoute,
-} from "@earendil-works/p4/v1/web";
-import { useMachines } from "@earendil-works/p4/v1/web/environments";
-import type { SidePartProps } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web";
+import { useMachines } from "@smart-bot/p4/v1/web/environments";
+import type { SidePartProps } from "@smart-bot/p4/v1/web/transcript";
 import { memo, useRef } from "react";
 import type { TerminalId } from "./contract.ts";
 import { EmptyPane } from "./empty-pane.tsx";

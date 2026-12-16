@@ -1,5 +1,5 @@
-import type { SystemMessage, Tool } from "@earendil-works/pi-ai";
-import { declarationsEqual, getCurrentTools, toToolDeclaration } from "@earendil-works/pi-ai/utils/transcript";
+import type { SystemMessage, Tool } from "@smart-bot/pi-ai";
+import { declarationsEqual, getCurrentTools, toToolDeclaration } from "@smart-bot/pi-ai/utils/transcript";
 import {
 	type ContextView,
 	type Conversation,
@@ -12,8 +12,8 @@ import {
 	SystemEntry,
 	type ToolRegistration,
 	wrapSection,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@smart-bot/pi-durable";
+import { obj } from "@smart-bot/pi-schema";
 import { describe, expect, it } from "vitest";
 import { resolveAgent, resolveSettings } from "../src/harness/agent.ts";
 import { planSystemEntry, renderSections, replaySections } from "../src/harness/prompt.ts";

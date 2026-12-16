@@ -6,7 +6,7 @@
 // through it: its hold in a `chord.hold` span until bound (shared work: a root on the host's adapter), each call in a
 // `chord.call` span, their carriers on the wire (slice 9).
 
-import type { TelemetryCarrier, TelemetryContext, TelemetrySpan } from "@earendil-works/pi-telemetry";
+import type { TelemetryCarrier, TelemetryContext, TelemetrySpan } from "@smart-bot/pi-telemetry";
 import { BACKGROUND_CONTEXT, type Context, withTelemetry } from "../context/index.ts";
 import type { Contract } from "../contracts/index.ts";
 import {

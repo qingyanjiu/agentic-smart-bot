@@ -1,8 +1,8 @@
 // `checkValue`: a value from outside checked against a schema at a plugin's own trust boundary, on every host (`/v1`).
 // Browser-safe: the validator compiles without `eval` and imports no Node module.
 
-import type { Schema } from "@earendil-works/chord";
-import { compile, type JsonSchema, type Validator } from "@earendil-works/pi-schema";
+import type { Schema } from "@smart-bot/chord";
+import { compile, type JsonSchema, type Validator } from "@smart-bot/pi-schema";
 
 /**
  * Why `value` does not have `schema`'s shape (its first error, with the JSON Pointer path), or `undefined` when it

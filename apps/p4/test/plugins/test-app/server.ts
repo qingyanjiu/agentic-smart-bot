@@ -1,8 +1,8 @@
 // The test app's server facet: its workspace kinds registered; `TestApp` and `TestNested` workspaces open with their
 // apps from their first commit (`making` answers `opensWith`).
 
-import { defineFacet } from "@earendil-works/p4/v1";
-import { workspaceServer } from "@earendil-works/p4/v1/server";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { workspaceServer } from "@smart-bot/p4/v1/server";
 import { TestApp, TestAppApp, TestChild, TestNested, TestNestedApp, TestOther } from "./contract.ts";
 
 export default defineFacet((host) => {

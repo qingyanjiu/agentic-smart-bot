@@ -1,7 +1,7 @@
 // The sessions plugin's web facet (target §5, §8, §20).
 // The session kind has no make form here: a new session starts on the coding app's start screen.
 
-import { agentTool, defineFacet, Translations } from "@earendil-works/p4/v1";
+import { agentTool, defineFacet, Translations } from "@smart-bot/p4/v1";
 import {
 	ChatBubbleIcon,
 	Components,
@@ -12,8 +12,8 @@ import {
 	SmartToyIcon,
 	thingPage,
 	workspacePage,
-} from "@earendil-works/p4/v1/web";
-import { type CardCall, type Label, toolCard } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web";
+import { type CardCall, type Label, toolCard } from "@smart-bot/p4/v1/web/transcript";
 import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "./contract.ts";
 import { FirstLogin, LocationPicker, SessionLocation, SessionMark } from "./contract.web.ts";
 import { DEFAULTS, DefaultsMake, DefaultsSettings } from "./defaults-form.tsx";

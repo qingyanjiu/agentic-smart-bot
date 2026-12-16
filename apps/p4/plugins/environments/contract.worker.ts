@@ -1,11 +1,11 @@
-// The environments plugin's contract for worker facets (`@earendil-works/p4/v1/worker/environments`, target §7, §19).
+// The environments plugin's contract for worker facets (`@smart-bot/p4/v1/worker/environments`, target §7, §19).
 // The owner's harness part asks the entry of a held machine's kind for its environment, so the part never names a kind;
 // a kind with no entry on this worker gives no environment. Of a kind contributed twice, the first by plugin name keeps
 // it; the second is reported.
 
-import type { Context, KindName, WorkspaceId } from "@earendil-works/p4/v1";
-import type { ExecutionEnv } from "@earendil-works/p4/v1/worker";
-import type { HarnessLocation } from "@earendil-works/p4/v1/worker/harness";
+import type { Context, KindName, WorkspaceId } from "@smart-bot/p4/v1";
+import type { ExecutionEnv } from "@smart-bot/p4/v1/worker";
+import type { HarnessLocation } from "@smart-bot/p4/v1/worker/harness";
 import type { MachineId } from "./contract.ts";
 import { environmentsPlugin } from "./plugin.ts";
 

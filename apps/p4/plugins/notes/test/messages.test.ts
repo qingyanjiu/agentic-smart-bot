@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { createLanguage, formatTime } from "@earendil-works/p4/v1";
+import { createLanguage, formatTime } from "@smart-bot/p4/v1";
 import { checkCatalog } from "../../../test/things/catalog.ts";
 import { messages } from "../messages.ts";
 

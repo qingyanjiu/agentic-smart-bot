@@ -12,7 +12,7 @@ import {
 	type P4Principal,
 	plugin,
 	type Writable,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { collected } from "../../../test/until.ts";
 import { againWhen } from "../again-when.ts";
 

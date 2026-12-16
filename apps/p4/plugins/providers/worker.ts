@@ -6,21 +6,9 @@
 // warmed keeps the worker alive, and its run ends at once when its provider stops warming or loses Use, or the harness
 // closes.
 
-import {
-	BACKGROUND_CONTEXT,
-	contribute,
-	defineFacet,
-	type Provider,
-	reportError,
-	withCancel,
-} from "@earendil-works/p4/v1";
-import { loadProvider, WorkerBusy } from "@earendil-works/p4/v1/worker";
-import {
-	type InterfaceHeld,
-	SessionHarness,
-	SessionSettings,
-	thingHarness,
-} from "@earendil-works/p4/v1/worker/harness";
+import { BACKGROUND_CONTEXT, contribute, defineFacet, type Provider, reportError, withCancel } from "@smart-bot/p4/v1";
+import { loadProvider, WorkerBusy } from "@smart-bot/p4/v1/worker";
+import { type InterfaceHeld, SessionHarness, SessionSettings, thingHarness } from "@smart-bot/p4/v1/worker/harness";
 import { CacheWarming } from "./cache-warming.ts";
 import { BUILT_IN_MODEL_PROVIDERS, ModelProviderV4, type ProviderTypeId } from "./contract.ts";
 import { ModelProviderCode, type ModelProviderRequests } from "./contract.worker.ts";

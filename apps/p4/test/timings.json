@@ -146,9 +146,6 @@
 	"./plugins/harness/test/open-card.test.tsx": {
 		"seconds": 2
 	},
-	"./plugins/home/test/intro-stand-ins.test.tsx": {
-		"seconds": 2.3
-	},
 	"./plugins/html-pages/test/page-view.stand-ins.test.tsx": {
 		"seconds": 1.9
 	},
@@ -2368,11 +2365,9 @@
 					"shows the About Radius card instead where the Radius plugin isn't installed (phone)": 11.7,
 					"shows the owner the Coding tile and the sign-in card, gone once a provider is in Pi (desktop)": 13.6,
 					"reads Pi's providers list for the card, never a provider's models (desktop)": 12.3,
-					"plays the Pi Roam intro on a new Pi, then draws home; a key skips it; none once a provider is in Pi (phone)": 10.6,
 					"shows the About Radius card instead where the Radius plugin isn't installed (desktop)": 11,
 					"shows the owner the Coding tile and the sign-in card, gone once a provider is in Pi (phone)": 14.4,
 					"gives a member the tiles and the owner's line, no owner's action (phone)": 13.4,
-					"plays the Pi Roam intro on a new Pi, then draws home; a key skips it; none once a provider is in Pi (desktop)": 9.3,
 					"reads Pi's providers list for the card, never a provider's models (phone)": 13.5,
 					"marks home's app as the one drawing in the switcher at home (phone)": 13.2,
 					"gives a member the tiles and the owner's line, no owner's action (desktop)": 14.5,
@@ -2380,9 +2375,6 @@
 				}
 			}
 		}
-	},
-	"plugins/home/test/intro-blocks.test.ts": {
-		"seconds": 0.2
 	},
 	"plugins/home/test/server.test.ts": {
 		"seconds": 2.2

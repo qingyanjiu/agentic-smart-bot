@@ -3,8 +3,8 @@
 // sheet is an entry of it (`useSheet`), nothing is kept besides.
 
 import { IconButton } from "@earendil-works/elanor-react";
-import type { PluginsStatus } from "@earendil-works/p4/v1/control";
-import { PersonIcon, useMe, useMessages, useSheet } from "@earendil-works/p4/v1/web";
+import type { PluginsStatus } from "@smart-bot/p4/v1/control";
+import { PersonIcon, useMe, useMessages, useSheet } from "@smart-bot/p4/v1/web";
 import { ConnectionStatus } from "./connection.tsx";
 import { messages } from "./messages.ts";
 import { AccountSheet } from "./page-sheets.tsx";

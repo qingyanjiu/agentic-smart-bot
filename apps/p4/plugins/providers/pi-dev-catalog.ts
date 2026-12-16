@@ -3,7 +3,7 @@
 // none of whose models is usable is a failure. pi.dev serves the newest catalog published for a minimum version at or
 // below `?pi-version=`: the coding agent's protocol (`scripts/model-catalog-protocol.ts`).
 
-import { type AnyModel, formatUserAgent, type ModelsStoreEntry, PI_AI_VERSION } from "@earendil-works/p4/v1/server";
+import { type AnyModel, formatUserAgent, type ModelsStoreEntry, SMART_BOT_AI_VERSION } from "@smart-bot/p4/v1/server";
 import { CATALOG_MODEL_TYPES, usableModels } from "./catalog-models.ts";
 import type { ProviderTypeId } from "./contract.ts";
 
@@ -73,7 +73,7 @@ export async function fetchPiDevCatalog(
 function catalogUrl(origin: string, providerType: ProviderTypeId): URL {
 	const url = new URL(`/api/models/providers/${encodeURIComponent(providerType)}`, origin);
 	url.searchParams.set("types", CATALOG_MODEL_TYPES.join(","));
-	url.searchParams.set("pi-version", PI_AI_VERSION);
+	url.searchParams.set("pi-version", SMART_BOT_AI_VERSION);
 	return url;
 }
 

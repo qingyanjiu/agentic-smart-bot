@@ -12,8 +12,8 @@ import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, obj, plugin, until } from "@earendil-works/p4/v1";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, obj, plugin, until } from "@smart-bot/p4/v1";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import {
 	createCodingTools,
 	fauxAssistantMessage,
@@ -22,9 +22,9 @@ import {
 	piEnvDaemons,
 	ROOT_CONVERSATION_ID,
 	type SubmissionId,
-} from "@earendil-works/p4/v1/worker";
-import type { OpenHarness } from "@earendil-works/p4/v1/worker/harness";
-import { type HeldThing, interfaceSlot } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker";
+import type { OpenHarness } from "@smart-bot/p4/v1/worker/harness";
+import { type HeldThing, interfaceSlot } from "@smart-bot/p4/v1/worker/harness";
 import {
 	FAUX,
 	type HarnessWorld,

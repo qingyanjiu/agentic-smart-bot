@@ -2,7 +2,7 @@
 // A plugin wanting another rail replaces this view (`componentOf(RailView, MyRail, { replaces: true })`).
 
 import { Heading } from "@earendil-works/elanor-react";
-import { AddIcon, AddThing, useMessages, useMessageText, useNarrowViewport } from "@earendil-works/p4/v1/web";
+import { AddIcon, AddThing, useMessages, useMessageText, useNarrowViewport } from "@smart-bot/p4/v1/web";
 import { useState } from "react";
 import { messages } from "./messages.ts";
 import styles from "./rail.module.css";

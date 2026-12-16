@@ -16,8 +16,8 @@ import {
 	useLocate,
 	useMessages,
 	useNames,
-} from "@earendil-works/p4/v1/web";
-import { type PageShown, useViewChoices } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { type PageShown, useViewChoices } from "@smart-bot/p4/v1/web/kit";
 import type { ReactElement } from "react";
 import { messages } from "./messages.ts";
 import styles from "./target-title.module.css";

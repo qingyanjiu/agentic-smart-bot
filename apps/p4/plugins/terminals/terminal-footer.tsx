@@ -3,7 +3,7 @@
 // itself (`FooterLine`) is a memo component, so an update of another's screen, or of this one's output, draws nothing.
 
 import { Button, Text } from "@earendil-works/elanor-react";
-import { useMessages, useNarrowViewport } from "@earendil-works/p4/v1/web";
+import { useMessages, useNarrowViewport } from "@smart-bot/p4/v1/web";
 import { memo } from "react";
 import { useLocationWords } from "./location-words.ts";
 import { messages } from "./messages.ts";

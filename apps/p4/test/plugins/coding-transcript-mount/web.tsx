@@ -1,9 +1,9 @@
 // A transcript replacing the transcript plugin's (`Components`, `replaces`) that reports an answer shown (at 4000) once,
 // as it mounts, so a page test sees the frame mark a session read from a report made in a mount effect.
 
-import { defineFacet, epochPlus, NO_TIME } from "@earendil-works/p4/v1";
-import { Components, componentOf } from "@earendil-works/p4/v1/web";
-import { Transcript, type TranscriptProps } from "@earendil-works/p4/v1/web/transcript";
+import { defineFacet, epochPlus, NO_TIME } from "@smart-bot/p4/v1";
+import { Components, componentOf } from "@smart-bot/p4/v1/web";
+import { Transcript, type TranscriptProps } from "@smart-bot/p4/v1/web/transcript";
 import { useEffect } from "react";
 
 /** The answer time it reports: a test plugin makes its own. */

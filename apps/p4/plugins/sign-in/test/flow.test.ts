@@ -15,9 +15,9 @@ import {
 	query,
 	type Reference,
 	type SignInId,
-} from "@earendil-works/p4/v1";
-import { PersonsRemoved } from "@earendil-works/p4/v1/server";
-import { ids, type TestThings, thingsStore } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { PersonsRemoved } from "@smart-bot/p4/v1/server";
+import { ids, type TestThings, thingsStore } from "@smart-bot/p4/v1/testing";
 import { world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";
 import { SignInFlow, SignIns } from "../contract.server.ts";

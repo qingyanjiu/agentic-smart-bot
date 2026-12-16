@@ -22,16 +22,10 @@ import {
 	ordered,
 	TargetNames,
 	Workspace,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import {
-	type PageStandIns,
-	pageStandIns,
-	type StandInList,
-	standIn,
-	standInRows,
-} from "@earendil-works/p4/v1/testing/page";
-import { useThing, type ViewRoute } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInList, standIn, standInRows } from "@smart-bot/p4/v1/testing/page";
+import { useThing, type ViewRoute } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { Note, type NoteId, NotesKind } from "../contract.ts";
 import { NOTES_READ, NotesScreen } from "../notes-view.tsx";
@@ -97,7 +91,7 @@ describe("the notes page's rows", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					things: [{ thing: notebook, kind: NotesKind.name, name: "Plans", ticks: ["read", "write"] }],
 				},
@@ -304,7 +298,7 @@ describe("the notes' agent authors", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					// A reader: no add box, no Edit or Delete, so a row's text is its note and its author.
 					things: [{ thing: notebook, kind: NotesKind.name, name: "Plans", ticks: ["read"] }],

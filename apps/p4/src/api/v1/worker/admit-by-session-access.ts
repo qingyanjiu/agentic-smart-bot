@@ -13,7 +13,7 @@ import {
 	deny,
 	type TickName,
 	ticksOf,
-} from "@earendil-works/chord";
+} from "@smart-bot/chord";
 import { callerKey, type P4Principal } from "../../../app.ts";
 import { SessionAccess } from "../shared/session-access.ts";
 import { WorkerRuntime } from "../worker.ts";

@@ -4,12 +4,12 @@
 // A's, read on the server: the bar never wakes the session's worker.
 
 import { Chip, Popover } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import type { SubagentRow } from "@earendil-works/p4/v1/sessions";
-import { useMessages, useNarrowViewport, usePopup } from "@earendil-works/p4/v1/web";
-import { SessionMark, useSessionAgent } from "@earendil-works/p4/v1/web/sessions";
-import { type OpenConversation, useOpenConversation } from "@earendil-works/p4/v1/web/transcript";
+import type { SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import type { SubagentRow } from "@smart-bot/p4/v1/sessions";
+import { useMessages, useNarrowViewport, usePopup } from "@smart-bot/p4/v1/web";
+import { SessionMark, useSessionAgent } from "@smart-bot/p4/v1/web/sessions";
+import { type OpenConversation, useOpenConversation } from "@smart-bot/p4/v1/web/transcript";
 import { memo, type RefObject, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AgentList, runStatus } from "./agent-list.tsx";
 import { byWork } from "./agents.ts";

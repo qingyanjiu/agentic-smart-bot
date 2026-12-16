@@ -1,7 +1,7 @@
 // Picking a destination in `MoveDialog` as a person does, in a browser (the move probe's dialog: things'
 // `move-dialog.test.ts`, sessions' `follow-folder.test.ts`): the dialog opens on the moved workspace's parent's level.
 
-import type { PageWorld } from "@earendil-works/p4/v1/testing";
+import type { PageWorld } from "@smart-bot/p4/v1/testing";
 
 /**
  * Picks a destination in the open dialog: Up `ups` times from the parent's level, into each of `into`'s levels (the

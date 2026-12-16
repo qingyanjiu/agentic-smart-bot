@@ -11,7 +11,7 @@
 // the first installed extension that brings it; a later one goes without that tool, reported, until the owner lets it
 // go.
 
-import type { Extension, Registry } from "@earendil-works/p4/v1/worker";
+import type { Extension, Registry } from "@smart-bot/p4/v1/worker";
 
 /**
  * The harness's own extensions: `before` the always-installed ones (code mode), `after` them and every kind's, moved

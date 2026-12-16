@@ -1,5 +1,5 @@
 import type { Models, MutableModels } from "../models.ts";
-import { PI_AI_VERSION } from "./version.ts";
+import { SMART_BOT_AI_VERSION } from "./version.ts";
 
 /**
  * The `User-Agent` sent to providers:
@@ -20,8 +20,12 @@ export interface ClientAttribution {
 	categories?: string[];
 }
 
-/** pi's attribution, used by pi-agent-core, pi-durable, and the coding agent. */
-export const PI_ATTRIBUTION: ClientAttribution = { name: "pi", url: "https://pi.dev", categories: ["cli-agent"] };
+/** SMART_BOT's attribution, used by pi-agent-core, pi-durable, and the coding agent. */
+export const SMART_BOT_ATTRIBUTION: ClientAttribution = {
+	name: "smart-bot",
+	url: "https://smart-bot.example",
+	categories: ["cli-agent"],
+};
 
 /**
  * How pi-ai identifies the calling app to providers. Every field is optional; absent fields use pi-ai's defaults:
@@ -60,7 +64,7 @@ export function mergeClientIdentity(...sources: (ClientIdentity | undefined)[]):
 
 /** The version in the detailed `User-Agent`. */
 export function getClientVersion(identity?: ClientIdentity): string {
-	return identity?.version ?? PI_AI_VERSION;
+	return identity?.version ?? SMART_BOT_AI_VERSION;
 }
 
 function runtimeDescription(): string | undefined {
@@ -75,8 +79,8 @@ function runtimeDescription(): string | undefined {
 export function formatUserAgent(identity?: ClientIdentity): string {
 	const mode = identity?.userAgent ?? "detailed";
 	if (typeof mode === "object") return mode.custom;
-	if (mode === "short") return "pi";
-	const product = `pi/${getClientVersion(identity)}`;
+	if (mode === "short") return "smart-bot";
+	const product = `smart-bot/${getClientVersion(identity)}`;
 	const runtime = runtimeDescription();
 	return runtime ? `${product} (${process.platform}; ${runtime}; ${process.arch})` : `${product} (browser)`;
 }

@@ -3,8 +3,8 @@
 // last first.
 
 import { IconButton, Tooltip } from "@earendil-works/elanor-react";
-import { SettingsIcon, TitleRow, useMessages } from "@earendil-works/p4/v1/web";
-import { TitleBarItem, TitleBarTitle } from "@earendil-works/p4/v1/web/chrome";
+import { SettingsIcon, TitleRow, useMessages } from "@smart-bot/p4/v1/web";
+import { TitleBarItem, TitleBarTitle } from "@smart-bot/p4/v1/web/chrome";
 import { createContext, type ReactNode, useContext } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

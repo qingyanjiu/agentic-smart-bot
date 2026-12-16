@@ -8,9 +8,9 @@
 // group's place and count, `useAllInviteLinks` with each link's place), unavailable to anyone else; a person
 // (`usePerson`: info and groups, Rename for themself) and a group (`Group`: info, members, the seed's ticks). The Pi's
 // people and groups change live (`setPiPeople`, `setGroups`) in every list showing them; `Locate` places a party by its
-// row of a place's Share list and a group at its home as itself (Pi's own id, never `PI_WORKSPACE`); a person the
+// row of a place's Share list and a group at its home as itself (Pi's own id, never `SMART_BOT_WORKSPACE`); a person the
 // Pi's people don't have is no `Person`, the signed-in one neither, and their own row is who `Me` says they are (a
-// seed naming them otherwise than `as` refused). Share's lists and the pickers take a place's id as given (`PI_WORKSPACE` refused, as the things layer's
+// seed naming them otherwise than `as` refused). Share's lists and the pickers take a place's id as given (`SMART_BOT_WORKSPACE` refused, as the things layer's
 // admissions look it up), the archive and `RolePlaces` resolve it; a thing's parties are seen from a place on its path
 // only (ERNDL-1738 review, Opus and Astra).
 
@@ -26,21 +26,16 @@ import {
 	type KindName,
 	type LinkRow,
 	type PersonId,
-	PI_WORKSPACE,
 	type PiPersonRow,
 	partyKey,
 	type ShareRow,
+	SMART_BOT_WORKSPACE,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, Place } from "@earendil-works/p4/v1/testing";
-import {
-	type PageStandIns,
-	pageStandIns,
-	type StandInGroup,
-	type StandInPlace,
-} from "@earendil-works/p4/v1/testing/page";
-import { useArchived, useHeld, useLocate, usePeople, usePerson, useRolePlaces } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { ids, Place } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInGroup, type StandInPlace } from "@smart-bot/p4/v1/testing/page";
+import { useArchived, useHeld, useLocate, usePeople, usePerson, useRolePlaces } from "@smart-bot/p4/v1/web";
 import {
 	useAgentsPicker,
 	useAllGroups,
@@ -48,7 +43,7 @@ import {
 	useAllPeople,
 	useInviteLinks,
 	usePicker,
-} from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { StandInRows } from "../src/api/v1/testing/page/sources.ts";
 import { useMe } from "../src/things/people-page.ts";
@@ -139,7 +134,7 @@ const ADMINS: StandInGroup = {
  */
 const TREE: StandInPlace = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	role: "editor",
 	children: [
@@ -553,7 +548,7 @@ describe("page stand-ins: the Pi's people and groups, live", () => {
 			located.kind === "ready" && located.placement === "group" ? `group ${located.row.name}` : located.kind;
 		function Located() {
 			const atPi = useLocate({ kind: "group", workspace: pi, group: admins });
-			const atMarker = useLocate({ kind: "group", workspace: PI_WORKSPACE, group: admins });
+			const atMarker = useLocate({ kind: "group", workspace: SMART_BOT_WORKSPACE, group: admins });
 			return <p data-shown="">{`${answer(atPi)} | ${answer(atMarker)}`}</p>;
 		}
 		page.render(<Located />);
@@ -564,7 +559,7 @@ describe("page stand-ins: the Pi's people and groups, live", () => {
 	it("takes a place's id as given in Share's lists and the pickers, and resolves Pi's for the archive and RolePlaces", async () => {
 		page = await pageStandIns({ tree: TREE }, context);
 		function AtPi() {
-			const at = PI_WORKSPACE;
+			const at = SMART_BOT_WORKSPACE;
 			const literal = [
 				usePeople(at),
 				useInviteLinks(at),

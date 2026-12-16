@@ -13,15 +13,15 @@ import {
 	deny,
 	type FacetHost,
 	type P4Principal,
-	PI_WORKSPACE,
 	type Reference,
+	SMART_BOT_WORKSPACE,
 	type Static,
 	type ThingId,
 	ticksOf,
 	type Watchable,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
 import { askerOfKey, callerOfKey, callerOfPrincipal, SERVER } from "./callers.ts";
 import { AccessHandles, attachToWorld, Gives, OnPath, type ThingRow, ThingsStore } from "./contract.server.ts";
 import type { Caller } from "./contract.ts";
@@ -84,7 +84,7 @@ function serverRow(
  */
 function holderLine(store: Reference<typeof ThingsStore>, workspace: WorkspaceId, self: AdmitSelf): Watchable<boolean> {
 	// Pi's alias names no stored line, and Pi is never removed.
-	if (workspace === PI_WORKSPACE) return constant(true);
+	if (workspace === SMART_BOT_WORKSPACE) return constant(true);
 	const line = self.liveQuery(store.workspaces.one, { workspace }, { first: 1 });
 	return self.derive([line], ([{ rows }]) => rows.length > 0);
 }

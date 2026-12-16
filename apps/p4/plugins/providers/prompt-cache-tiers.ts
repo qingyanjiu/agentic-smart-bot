@@ -16,8 +16,8 @@ import {
 	type Reference,
 	reportError,
 	type TableItem,
-} from "@earendil-works/p4/v1";
-import { Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { Things } from "@smart-bot/p4/v1/server";
 import { type ModelDefinitionSource, ModelDefinitions } from "./contract.server.ts";
 import {
 	type ModelInfo,

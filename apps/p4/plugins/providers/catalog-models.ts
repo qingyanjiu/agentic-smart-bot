@@ -2,8 +2,8 @@
 // One check for both trust boundaries, pi.dev's answer and the saved file. How many models were left out is logged,
 // never which: the rest of the catalog stays usable.
 
-import { checkValue } from "@earendil-works/p4/v1";
-import type { AnyModel, ModelType } from "@earendil-works/p4/v1/server";
+import { checkValue } from "@smart-bot/p4/v1";
+import type { AnyModel, ModelType } from "@smart-bot/p4/v1/server";
 import { ModelInfo } from "./contract.ts";
 
 /** The model types this pi-ai reads: pi.dev answers the typed catalog for them, the chat-only one without. */

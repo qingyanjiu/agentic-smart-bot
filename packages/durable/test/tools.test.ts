@@ -4,15 +4,10 @@ import { appendFileSync, mkdirSync, rmSync } from "node:fs";
 import { symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT, withAbortSignal } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type {
-	ToolDiagnostic,
-	ToolExecutionApi,
-	ToolExecutionResult,
-	ToolRegistration,
-} from "@earendil-works/pi-durable";
+import type { Context } from "@smart-bot/chord/context";
+import { BACKGROUND_CONTEXT, withAbortSignal } from "@smart-bot/chord/context";
+import type { JsonValue } from "@smart-bot/chord/json";
+import type { ToolDiagnostic, ToolExecutionApi, ToolExecutionResult, ToolRegistration } from "@smart-bot/pi-durable";
 import { applyPatch } from "diff";
 import { afterAll, describe, expect, it } from "vitest";
 import {
@@ -716,7 +711,7 @@ describe("durable tools", () => {
 		it("prepares command, cwd, and an explicit environment with the call's api", async () => {
 			const env = new NodeExecutionEnv({
 				cwd: createTempDir(),
-				shellEnv: { PI_BASH_PREPARE_INHERITED: "inherited" },
+				shellEnv: { SMART_BOT_BASH_PREPARE_INHERITED: "inherited" },
 			});
 			getOrThrow(await env.createDir("workspace", undefined, BACKGROUND_CONTEXT));
 			const workspace = `${env.cwd}/workspace`;
@@ -729,9 +724,9 @@ describe("durable tools", () => {
 					receivedEnv = api.env;
 					receivedSignal = callContext.abortSignal;
 					execution.cwd = workspace;
-					execution.env = { PI_BASH_PREPARE_EXPLICIT: "explicit" };
+					execution.env = { SMART_BOT_BASH_PREPARE_EXPLICIT: "explicit" };
 					execution.inheritEnv = false;
-					execution.command += `\n: > prepared-cwd\nprintf '%s:%s:%s' "$prefix" "\${PI_BASH_PREPARE_INHERITED-}" "$PI_BASH_PREPARE_EXPLICIT"`;
+					execution.command += `\n: > prepared-cwd\nprintf '%s:%s:%s' "$prefix" "\${SMART_BOT_BASH_PREPARE_INHERITED-}" "$SMART_BOT_BASH_PREPARE_EXPLICIT"`;
 					// Git Bash on Windows reports $PWD as an MSYS path, so only POSIX compares it.
 					if (process.platform !== "win32") execution.command += `\nprintf ':%s' "$PWD"`;
 				},

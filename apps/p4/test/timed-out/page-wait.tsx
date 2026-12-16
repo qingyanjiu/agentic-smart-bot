@@ -1,10 +1,10 @@
 // A page stand-in case that stops in a Testing Library wait (`test/timed-out.test.ts` runs this file under a
-// `node --import @earendil-works/p4/v1/testing/page --test` of its own).
+// `node --import @smart-bot/p4/v1/testing/page --test` of its own).
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT } from "@earendil-works/p4/v1";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT } from "@smart-bot/p4/v1";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 
 // The timeout is what the test is about: the case begins its wait at once.

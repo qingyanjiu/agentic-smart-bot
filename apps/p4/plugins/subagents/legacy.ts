@@ -4,15 +4,15 @@
 // past its delivery as this file does. Migrated by what the checkpoint holds: a pending one-shot, a settlement to read,
 // an ask, a report or a hand-over finishes here, a plain delivery on version 3's path.
 
-import { type Context, num, obj, until } from "@earendil-works/p4/v1";
-import { type ConversationKey, conversationId, conversationKey } from "@earendil-works/p4/v1/harness";
+import { type Context, num, obj, until } from "@smart-bot/p4/v1";
+import { type ConversationKey, conversationId, conversationKey } from "@smart-bot/p4/v1/harness";
 import {
 	defineSignal,
 	type SettledSubmissionRecord,
 	type SubmissionId,
 	type TaskId,
 	type Tx,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import { type Outcome, outcomeOf } from "./outcome.ts";
 import { subagentsPlugin } from "./plugin.ts";
 import {

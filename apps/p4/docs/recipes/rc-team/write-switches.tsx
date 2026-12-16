@@ -3,9 +3,9 @@
 // switch changes only the row it writes: where Write comes from elsewhere (a role from above, a higher row of their
 // own here) it shows on and can't be turned off here. A refused change says why below the switches.
 import { SelectionControlAndLabel, Stack, Switch } from "@earendil-works/elanor-react";
-import { participant, reaches, type ShareRow, type WorkspaceId } from "@earendil-works/p4/v1";
-import type { NotebookId } from "@earendil-works/p4/v1/notes";
-import { ErrorLine, useAction, useErrorText, usePeople, useWorkspace } from "@earendil-works/p4/v1/web";
+import { participant, reaches, type ShareRow, type WorkspaceId } from "@smart-bot/p4/v1";
+import type { NotebookId } from "@smart-bot/p4/v1/notes";
+import { ErrorLine, useAction, useErrorText, usePeople, useWorkspace } from "@smart-bot/p4/v1/web";
 
 /** The switches: on where the person's role on the notebook reaches Participant; drawn for Share holders only. */
 export function WriteSwitches({

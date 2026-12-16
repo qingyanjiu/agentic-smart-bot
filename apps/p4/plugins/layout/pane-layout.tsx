@@ -3,7 +3,7 @@
 // phone, so a grid nested in a narrow tab on a desktop still splits. Each layout's own id (`data-pane-layout`) scopes
 // its drops to its own groups.
 
-import { useNarrowViewport } from "@earendil-works/p4/v1/web";
+import { useNarrowViewport } from "@smart-bot/p4/v1/web";
 import { useId, useRef } from "react";
 import type { PaneLayoutProps } from "./contract.web.ts";
 import { PaneChips } from "./pane-chips.tsx";

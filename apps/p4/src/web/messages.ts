@@ -1,7 +1,7 @@
 // The base page's own texts (everything that reaches the page is a message): what it says signed out and in a browser
 // too old for it. Neither has a host, so no reader's language: they read the first catalog, English.
 
-import { defineMessages } from "@earendil-works/chord";
+import { defineMessages } from "@smart-bot/chord";
 
 /** The page's messages, by key. */
 export const messages = defineMessages("pi.page", {

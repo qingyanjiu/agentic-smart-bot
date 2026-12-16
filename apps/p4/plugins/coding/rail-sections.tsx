@@ -7,8 +7,8 @@
 // go through one hold per distinct place among the loaded rows, shared with the tree.
 
 import { Button, IconButton, SideNavigation, Text } from "@earendil-works/elanor-react";
-import type { ArchivedRow, WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import type { ArchivedRow, WorkspaceId } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	ArchiveIcon,
 	CalendarMonthIcon,
@@ -22,7 +22,7 @@ import {
 	useNames,
 	useNarrowViewport,
 	useWorkspace,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { type ComponentType, memo, type ReactNode, useState } from "react";
 import { type RailRow, RailRowView } from "./contract.web.ts";
 import { messages } from "./messages.ts";

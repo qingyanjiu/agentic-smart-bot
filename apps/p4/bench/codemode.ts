@@ -25,7 +25,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { type Context, BACKGROUND_CONTEXT as context, obj, str, untilAborted } from "@earendil-works/p4/v1";
+import { type Context, BACKGROUND_CONTEXT as context, obj, str, untilAborted } from "@smart-bot/p4/v1";
 import {
 	createModels,
 	createRegistry,
@@ -35,9 +35,9 @@ import {
 	fauxText,
 	fauxToolCall,
 	Harness,
-} from "@earendil-works/p4/v1/worker";
-import { defineTool } from "@earendil-works/p4/v1/worker/harness";
-import { openNodeSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite/node";
+} from "@smart-bot/p4/v1/worker";
+import { defineTool } from "@smart-bot/p4/v1/worker/harness";
+import { openNodeSqliteStorage } from "@smart-bot/pi-durable/storage/sqlite/node";
 import { sessionCodemode, workerSandbox } from "../plugins/harness/codemode.ts";
 import { COMMAND } from "../src/install.ts";
 import { benchCommand, Fleet } from "./support/fleet.ts";

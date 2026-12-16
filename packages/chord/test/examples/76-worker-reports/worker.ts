@@ -28,7 +28,7 @@ workerMain(
 		return {};
 	},
 	{
-		hostPackages: { "@earendil-works/chord": chord },
+		hostPackages: { "@smart-bot/chord": chord },
 		redact: (error) => ({ message: String(error) }),
 		onError: console.error,
 	},

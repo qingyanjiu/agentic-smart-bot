@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { BROWSER_SKIP, ids, type PageWorld, pageWorld } from "@earendil-works/p4/v1/testing";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { BROWSER_SKIP, ids, type PageWorld, pageWorld } from "@smart-bot/p4/v1/testing";
 import { pickDestination } from "../../../test/things/move-pick.ts";
 import { eventually } from "../../../test/until.ts";
 

@@ -1,8 +1,8 @@
 // How the page names kinds, things and workspaces: never by an id.
 // The root is named by its own word: its stored name, "Root", is for agents and logs.
 
-import { type KindName, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/p4/v1";
-import { DescriptionIcon, useMessages, useRegistry } from "@earendil-works/p4/v1/web";
+import { type KindName, SMART_BOT_WORKSPACE, type WorkspaceId } from "@smart-bot/p4/v1";
+import { DescriptionIcon, useMessages, useRegistry } from "@smart-bot/p4/v1/web";
 import { type ComponentType, useCallback, useMemo } from "react";
 import { messages } from "./messages.ts";
 import { useMessageText } from "./texts.ts";
@@ -45,7 +45,7 @@ export function useNames(): Names {
  */
 export function usePlaceAt(): (workspace: WorkspaceId, name: string) => string {
 	const names = useNames();
-	const hold = useWorkspace(PI_WORKSPACE, INFO);
+	const hold = useWorkspace(SMART_BOT_WORKSPACE, INFO);
 	const pi = hold.kind === "ready" ? hold.held.data.info.workspace : undefined;
 	return useCallback(
 		(workspace: WorkspaceId, name: string) => (workspace === pi ? names.place(Pi.name, name) : name),

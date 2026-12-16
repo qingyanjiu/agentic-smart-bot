@@ -2,7 +2,7 @@
 // store (`BackupProbe`), what the backup then uploads, as a person's message would; and a text a restore carries over
 // (`CarryProbe`).
 
-import { int, method, nul, obj, Session, SessionId, str, union } from "@earendil-works/p4/v1";
+import { int, method, nul, obj, Session, SessionId, str, union } from "@smart-bot/p4/v1";
 import { backupProbePlugin } from "./plugin.ts";
 
 /** Session `session`'s worker's writer (the server only): `write` commits row `n` to the session's store. */

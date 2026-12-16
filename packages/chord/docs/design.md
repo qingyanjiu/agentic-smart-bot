@@ -1,6 +1,6 @@
 # Chord v2: target design
 
-The design of Chord v2 (`packages/chord/src`, the package's root export `@earendil-works/chord`) and of how apps (the playground, p3) use it: **the one current statement of every rule** (owner,
+The design of Chord v2 (`packages/chord/src`, the package's root export `@smart-bot/chord`) and of how apps (the playground, p3) use it: **the one current statement of every rule** (owner,
 2026-10-24). Every decision is recorded in the decision log `packages/chord/docs/decisions.md` (the history and the
 reasons, kept complete) and folded into this document in the same commit. Where a rule is built, the slice is named
 (`slices.md`); the code follows this document. It replaces `apps/p2/docs/target-design.md`.
@@ -701,7 +701,7 @@ drops, folds or resets.
 - **JSON plus `Uint8Array` leaves**, with a bytes schema type, defined independently of the transport. Every link
   carries the same `Message` through its codec (section 22); parts are encoded at their origin; byte segments travel
   raw, never base64. Same-host calls (no link) pass values by reference.
-- Schemas are plain JSON Schema built with `@earendil-works/pi-schema` (decision "The schema switch") and must
+- Schemas are plain JSON Schema built with `@smart-bot/pi-schema` (decision "The schema switch") and must
   describe data (no callbacks, no native types, no runtime codecs); `format` is an annotation, never checked. Method arguments are
   validated at the provider for every caller against closed schemas (section 5, R7, Q12, Q15); results and state are
   never validated (section 30). Values are immutable by convention once handed over (Delta's rule): nobody mutates a
@@ -1951,7 +1951,7 @@ host.serve(DraftStore, (_, self) => {               // local, empty params: may 
   gains nothing SQL-specific. `deleteWhere`, an `updateWhere` of a column a read depends on, and a host data import
   or delete run every read of the table.
 - **A bound limit is `LIMIT +?` (D83, ERNDL-1297):** a statement whose limit is a parameter (a read's range, a page,
-  the engine's and the outbox's pages) writes it as `BOUND_LIMIT` (`@earendil-works/chord/sqlite`). SQLite's planner
+  the engine's and the outbox's pages) writes it as `BOUND_LIMIT` (`@smart-bot/chord/sqlite`). SQLite's planner
   reads a bare `LIMIT ?`'s value, so each bind expires the prepared statement and every run compiles it again (5 to
   18 µs a run, about 15 for a first page with an `exists`); the unary plus keeps one prepared statement per text, whatever
   the limit, and the planner plans without the limit's value. Every such statement Chord's and Durable's suites and
@@ -2030,7 +2030,7 @@ host.serve(DraftStore, (_, self) => {               // local, empty params: may 
   `listener` with the new `lastSeq` once commits are durable and adopted (a commit, a group, a series, an applied
   batch), in a microtask of its own, never inside a commit, once for however many commits it covers; a listener that
   throws is removed and its error handed to `onError`, never to the commit. Returns its removal.
-- **Session sync** (`@earendil-works/chord/sync`, experimental): uploads of a store's outbox batches to a remote, pulls
+- **Session sync** (`@smart-bot/chord/sync`, experimental): uploads of a store's outbox batches to a remote, pulls
   applied with `applyBatch` (one transaction per chunk), restores from an archive. A batch is applied with the host
   stopped (decision "Sync applies batches with the host stopped", 2026-11-02): `applyBatch` refuses (`invalid/args`)
   while an owner holds a claim on the store.
@@ -3133,7 +3133,7 @@ whoever read it in between. A throwing derive fails only its member (`broken`). 
   visits per change) sets the documented limit.
 - **The footgun:** a derive that builds new objects for unchanged data makes every commit cost O(size of the value),
   per view, because the diff must compare contents. Unchanged parts must be the same objects as last time.
-- **`mapShared(f)`** (from `@earendil-works/chord` state; it moves into Delta when v2 goes upstream): an identity cache per source element: `f` runs only for new or
+- **`mapShared(f)`** (from `@smart-bot/chord` state; it moves into Delta when v2 goes upstream): an identity cache per source element: `f` runs only for new or
   changed source elements, unchanged ones return their previous result object. With it a list derive costs pointer
   comparisons, not content comparisons:
 
@@ -4434,7 +4434,7 @@ The app kit's Node components (slice 10, `slice-10.md`, decision "Slice 10's poi
 `chord/workers` in `src/node/`; the web page host and the TUI are slice 11. Each is ordinary code on Chord's
 public API; nothing in the kernel depends on them.
 
-### HTTP (`@earendil-works/chord/http`)
+### HTTP (`@smart-bot/chord/http`)
 
 The core is one Web-standard handler built from the registry `Http` (decision "The HTTP core is a fetch handler"):
 
@@ -4531,7 +4531,7 @@ route's checks, never instead of them.
 - **Cost** (decision "a route's overhead accepted"): +20-21 µs per request over a plain Node handler (standard bench),
   +12-13 µs warmed. `ws` is an optional peer dependency (D7).
 
-### Workers (`@earendil-works/chord/workers`)
+### Workers (`@smart-bot/chord/workers`)
 
 `await createWorkers(host, Kind, { kind, entry, execArgv?, env?, authorize, admit?, principal, start, lock, idleMs?,
 store, plugins, onOutput?, onError }, ctx)` (`admit`: the route's admission, passed through, slice 14: no worker starts
@@ -4570,7 +4570,7 @@ without polling).
   and 50 MiB of a p2 session worker's heap for its life; stack traces name the bundle's files and functions, and an app
   that wants them mapped passes the flag in `execArgv`, at that cost. `execArgv` and `env` apply to every fork as before (modules an `--import` names load from disk at each fork).
   The files live in one private temporary directory (0700, written again into a new one when a cleaner removed one of
-  them), removed at `close`. The worker's side alone is `@earendil-works/chord/workers/child` (`workerMain`,
+  them), removed at `close`. The worker's side alone is `@smart-bot/chord/workers/child` (`workerMain`,
   `processLock`, `processLockState`, and what an app's own runner uses to work as the component does: the crossing of
   errors and reports over the control channel, `crossed`, `uncrossed`, `crossedReport`, `uncrossedReport`, and the
   rollout's comparison of what a worker runs with a set, `startSetOf`, `sameStart` (a starting worker by its start set,
@@ -5251,7 +5251,7 @@ revisions).
 
 ## 29. Telemetry
 
-Chord reports traces, events and metrics through `@earendil-works/pi-telemetry`; one adapter per host
+Chord reports traces, events and metrics through `@smart-bot/pi-telemetry`; one adapter per host
 (`createHost({ telemetry })`, NOOP by default) decides sampling, buffering, export and filtering.
 
 - **Types:** the adapter is a `TelemetryContext` (`startSpan` plus optional readonly `metrics` and `propagation`
@@ -5284,7 +5284,7 @@ Chord reports traces, events and metrics through `@earendil-works/pi-telemetry`;
   a message truncated to 500 characters; cancelling is not an error.
 - **A typed telemetry schema** ships with Chord, as pi-ai (`AI_TELEMETRY_SCHEMA`) and Durable
   (`DURABLE_TELEMETRY_SCHEMA`) have; call sites that only have a context use the generic `addEvent`.
-- **Storage and reading:** `@earendil-works/chord/telemetry-sqlite` over `chord/sqlite` (Node and Cloudflare): one
+- **Storage and reading:** `@smart-bot/chord/telemetry-sqlite` over `chord/sqlite` (Node and Cloudflare): one
   row per settled span (events and links inline), metrics aggregated per series per 10 s, a 1 s batched flush with
   retention (7 days), a bounded queue (dropped and counted). The shared read interface `TelemetryStore` (Jaeger
   style): `findTraces` (name, attributes, errors, time window, limit, cursor) returns complete traces, `getTrace`,
@@ -5380,7 +5380,7 @@ Chord reports traces, events and metrics through `@earendil-works/pi-telemetry`;
   share one file and a new store version would strand the rows already there.
 - **The server is the one place telemetry is stored** (decisions "Telemetry from browser pages", "The server is the
   one place telemetry is stored", "Who a span was for"; `src/telemetry-ingest/`, exported as
-  `@earendil-works/chord/telemetry-ingest` for an app with its own hosts): the server's store is the only
+  `@smart-bot/chord/telemetry-ingest` for an app with its own hosts): the server's store is the only
   writer of its file. Pages and workers record with Chord's in-memory `TelemetryRecorder` (the SQLite store records
   with it too: one carrier format, one bounded queue of settled spans and metric aggregates per 10 s) and send finished
   spans in batches over the link they already have to the server's `PageTelemetry` and `WorkerTelemetry`
@@ -5408,7 +5408,7 @@ Chord reports traces, events and metrics through `@earendil-works/pi-telemetry`;
   its results, any caching is the hook's own; the kit passes `startServer`'s and `startWorker`'s to their hosts, and
   the server stamps a page's spans with it for the link's principal. `Host` exposes `principalAttributes`,
   `incarnation` and `address` for the kit and the page recorder.
-- **Reading a shared file:** `openTelemetryStore(path)` (`@earendil-works/chord/telemetry-sqlite/node`) implements
+- **Reading a shared file:** `openTelemetryStore(path)` (`@smart-bot/chord/telemetry-sqlite/node`) implements
   `TelemetryStore` only, on a read-only SQLite connection (`openNodeSqliteDatabase(path, { mode: "read-only" })`:
   deferred transactions, nothing configured or checkpointed): it never writes, creates or migrates the file, and
   refuses one without a store or with a store of another version.

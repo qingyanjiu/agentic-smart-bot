@@ -1,21 +1,21 @@
-import type { Context } from "@earendil-works/chord/context";
-import { withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { Models } from "@earendil-works/pi-ai";
-import { cleanupSessionResources } from "@earendil-works/pi-ai/session-resources";
+import type { Context } from "@smart-bot/chord/context";
+import { withAbortSignal, withoutAbortSignal } from "@smart-bot/chord/context";
+import type { JsonValue } from "@smart-bot/chord/json";
+import type { Models } from "@smart-bot/pi-ai";
+import { cleanupSessionResources } from "@smart-bot/pi-ai/session-resources";
 import {
 	type ClientIdentity,
 	mergeClientIdentity,
-	PI_ATTRIBUTION,
+	SMART_BOT_ATTRIBUTION,
 	withClientIdentity,
-} from "@earendil-works/pi-ai/utils/identity";
+} from "@smart-bot/pi-ai/utils/identity";
 import {
 	createTypedMetrics,
 	NOOP_TELEMETRY_CONTEXT,
 	NOOP_TELEMETRY_METRICS,
 	type SpanAttributes,
 	type TelemetryContext,
-} from "@earendil-works/pi-telemetry";
+} from "@smart-bot/pi-telemetry";
 import { ResetEntry } from "../entries.ts";
 import type { ExecutionEnv } from "../env/index.ts";
 import { contained, SessionImpl } from "../session/session.ts";
@@ -191,7 +191,7 @@ class ConversationImpl<Tool extends ToolRegistration> implements Conversation {
 }
 
 /** Request identity of a Harness's model requests: pi-ai's defaults with provider attribution to pi. */
-export const DEFAULT_HARNESS_IDENTITY: ClientIdentity = { attribution: PI_ATTRIBUTION };
+export const DEFAULT_HARNESS_IDENTITY: ClientIdentity = { attribution: SMART_BOT_ATTRIBUTION };
 
 /**
  * `HarnessOptions.models` as a function with `HarnessOptions.identity` applied. A plain `Models` is wrapped once; a

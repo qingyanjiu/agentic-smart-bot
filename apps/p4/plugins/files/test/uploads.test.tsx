@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { type Context, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import type { FilesAccess } from "../machine-files.ts";
 import { type Uploads, useUploads } from "../uploads.ts";
@@ -75,7 +75,10 @@ describe("the Files pane's uploads", () => {
 	let page: PageStandIns;
 
 	beforeEach(async () => {
-		page = await pageStandIns({ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" } }, context);
+		page = await pageStandIns(
+			{ tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" } },
+			context,
+		);
 	});
 
 	afterEach(async () => {

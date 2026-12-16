@@ -1,8 +1,8 @@
 // Whether a model provider list (`SessionModels`, held by the caller as the server) offers a model (target §14).
 // The choice's thinking level is not checked: the harness clamps it at use.
 
-import { type Ctx, type P4Principal, type Reference, until } from "@earendil-works/p4/v1";
-import type { ModelChoice } from "@earendil-works/p4/v1/harness";
+import { type Ctx, type P4Principal, type Reference, until } from "@smart-bot/p4/v1";
+import type { ModelChoice } from "@smart-bot/p4/v1/harness";
 import type { SessionModels } from "./contract.ts";
 import { ModelProviderModels } from "./own.ts";
 

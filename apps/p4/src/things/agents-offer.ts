@@ -15,7 +15,7 @@
 // its own path (to the agent's first row above it, or the first Private place): one pass over the places' paths, then a
 // walk up per agent row, whatever the number of the agent's rows.
 
-import type { PartyKey, WorkspaceId } from "@earendil-works/p4/v1";
+import type { PartyKey, WorkspaceId } from "@smart-bot/p4/v1";
 import type { Offering } from "./access-rules.ts";
 import type { WorkspaceLine } from "./caches.ts";
 import type { ListReads } from "./list-rows.ts";

@@ -12,7 +12,7 @@ import type {
 	NodeExecutionEnv,
 	openProcess,
 	RemoteExecutionEnv,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import type { MachineProcess, MachineProcessOptions } from "./contract.worker.ts";
 import { NodeProcesses } from "./node-process.ts";
 

@@ -13,8 +13,8 @@ import {
 	type PersonId,
 	type TickName,
 	type Watchable,
-} from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
 import { OwnerAccess, ThingsStore } from "./contract.server.ts";
 import { messages } from "./messages.ts";
 import { Person } from "./person.ts";

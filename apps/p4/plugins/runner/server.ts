@@ -2,8 +2,8 @@
 // The runner is a native of its object, so its end (a reload of this plugin, the server's close) closes it and stops
 // every worker, and a successor's runner is contributed only after that close finished.
 
-import { contribute, defineFacet } from "@earendil-works/p4/v1";
-import { ServerRuntime, WorkerRunners } from "@earendil-works/p4/v1/server";
+import { contribute, defineFacet } from "@smart-bot/p4/v1";
+import { ServerRuntime, WorkerRunners } from "@smart-bot/p4/v1/server";
 import { LocalRunner } from "./local-runner.ts";
 import { runnerPlugin } from "./plugin.ts";
 

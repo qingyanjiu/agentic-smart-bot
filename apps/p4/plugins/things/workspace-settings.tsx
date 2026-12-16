@@ -16,7 +16,7 @@ import {
 	ThingKindsView,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type Access,
 	ActionRow,
@@ -56,7 +56,7 @@ import {
 	useWorkspace,
 	ValueRow,
 	VisibilityOffIcon,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import {
 	type KindGroup,
 	type More,
@@ -66,7 +66,7 @@ import {
 	type WorkspaceFaceShown,
 	WorkspacePages,
 	workspaceFaceOf,
-} from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web/kit";
 import { memo, type ReactNode, useContext, useMemo, useState } from "react";
 import { SettingsNavigation } from "./contract.web.ts";
 import { ErrorLine } from "./error-line.tsx";

@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Ctx, BACKGROUND_CONTEXT as context, isChordError, type P4Principal } from "@earendil-works/p4/v1";
+import { type Ctx, BACKGROUND_CONTEXT as context, isChordError, type P4Principal } from "@smart-bot/p4/v1";
 import { ChunkedRemote } from "../chunked-remote.ts";
 import { CHUNK_BYTES } from "../own.ts";
 

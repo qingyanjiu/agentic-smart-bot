@@ -11,16 +11,16 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, ids, PHONE, Place, type Viewport } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, ids, PHONE, Place, type Viewport } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
 	type StandInCall,
 	standIn,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { AddThing, Settings, ThingPart } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/testing/page";
+import { AddThing, Settings, ThingPart } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { CODING_TOOLS, type CodingTool, CodingToolsKind } from "../contract.ts";
 
@@ -58,7 +58,7 @@ async function open(
 			kinds: [CodingToolsKind],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				things: [{ thing: tools, kind: CodingToolsKind.name, name: "Coding tools", ticks }],
 				children: [{ workspace: team, kind: Place.name, name: "Team", makes: [CodingToolsKind.name] }],

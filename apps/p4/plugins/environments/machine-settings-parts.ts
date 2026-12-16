@@ -1,8 +1,8 @@
 // What other plugins add to every machine's Settings part (target §7): a registry of parts, drawn in plugin order.
 // A part holds what it shows itself and draws nothing for a person its own objects don't admit.
 
-import type { ComposeContext, RegistryTable, WorkspaceId } from "@earendil-works/p4/v1";
-import { useRegistry } from "@earendil-works/p4/v1/web";
+import type { ComposeContext, RegistryTable, WorkspaceId } from "@smart-bot/p4/v1";
+import { useRegistry } from "@smart-bot/p4/v1/web";
 import { type ComponentType, createElement, Fragment } from "react";
 import type { MachineId } from "./contract.ts";
 import { environmentsPlugin } from "./plugin.ts";

@@ -9,9 +9,9 @@ import { mkdir, mkdtemp, readdir, realpath, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { builtInPlugin, kindServer, pluginFacet, thingsStore, workerScripts } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, defineFacet } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { builtInPlugin, kindServer, pluginFacet, thingsStore, workerScripts } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../src/things/contract.server.ts";
 import { world } from "./things/world.ts";
 
@@ -36,14 +36,14 @@ it("pluginFacet names and builds a plugin as its root does: a scoped repository'
 		await mkdir(join(suite, "polls"), { recursive: true });
 		await mkdir(join(suite, "stats"));
 		await writeFile(join(suite, "package.json"), JSON.stringify({ chord: { plugins: ["polls", "stats"] } }));
-		await writeFile(join(suite, "shared.ts"), `export { defineFacet } from "@earendil-works/p4/v1";\n`);
+		await writeFile(join(suite, "shared.ts"), `export { defineFacet } from "@smart-bot/p4/v1";\n`);
 		await writeFile(
 			join(suite, "polls/worker.ts"),
 			`import { defineFacet } from "../shared.ts";\nexport default defineFacet(() => {});\n`,
 		);
 		await writeFile(
 			join(suite, "stats/worker.ts"),
-			`import { defineFacet } from "@earendil-works/p4/v1";\nexport default defineFacet(() => {});\n`,
+			`import { defineFacet } from "@smart-bot/p4/v1";\nexport default defineFacet(() => {});\n`,
 		);
 		const production = await workerScripts(root, context);
 		assert.deepEqual(

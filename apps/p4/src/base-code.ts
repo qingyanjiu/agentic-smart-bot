@@ -18,10 +18,10 @@
 // of the bases: `p4 restart` starts a new one.
 
 import { resolve } from "node:path";
-import { awaitWithContext, BACKGROUND_CONTEXT, type Context, withAbortSignal } from "@earendil-works/chord/context";
-import type { Plugins } from "@earendil-works/chord/plugins";
-import { editedSince, nodeBaseInputs, processConditions, type SurfaceBuilt } from "@earendil-works/chord/surfaces";
-import type { BaseComparison, EpochMs, ServerBase } from "@earendil-works/p4/v1";
+import { awaitWithContext, BACKGROUND_CONTEXT, type Context, withAbortSignal } from "@smart-bot/chord/context";
+import type { Plugins } from "@smart-bot/chord/plugins";
+import { editedSince, nodeBaseInputs, processConditions, type SurfaceBuilt } from "@smart-bot/chord/surfaces";
+import type { BaseComparison, EpochMs, ServerBase } from "@smart-bot/p4/v1";
 
 /** What p4 records of its bases. */
 export type BaseRecordsOptions = {

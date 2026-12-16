@@ -5,7 +5,7 @@
 // Served at its current version only, as a kind's stand-in serves its contract (`standIn`), and with no interface's
 // owner installed: a kind lists as implementing its interface, and `interfaces` names none.
 
-import type { AnyKind, KindName, WorkspaceKind } from "@earendil-works/p4/v1";
+import type { AnyKind, KindName, WorkspaceKind } from "@smart-bot/p4/v1";
 import type { RegisteredKind } from "../../../../things/contract.server.ts";
 import type { OwnerHistories } from "../../../../things/interface.ts";
 import { servedOf } from "../../../../things/interface-accepts.ts";

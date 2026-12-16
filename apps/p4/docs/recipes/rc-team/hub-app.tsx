@@ -7,7 +7,7 @@
 // Named where no place opening with it is above the target (the switcher's pick), it can't show the target and says so
 // (`AppCannotShow`).
 import { Button, Link, Stack, Text } from "@earendil-works/elanor-react";
-import { compareNames, type PathRow, type WorkspaceId } from "@earendil-works/p4/v1";
+import { compareNames, type PathRow, type WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	AppCannotShow,
 	type AppProps,
@@ -19,8 +19,8 @@ import {
 	useMessages,
 	useWorkspace,
 	type ViewRoute,
-} from "@earendil-works/p4/v1/web";
-import { TitleBarItem, TitleBarTitle } from "@earendil-works/p4/v1/web/chrome";
+} from "@smart-bot/p4/v1/web";
+import { TitleBarItem, TitleBarTitle } from "@smart-bot/p4/v1/web/chrome";
 import { useMemo } from "react";
 import { HubApp, Team } from "./contract.ts";
 import type { HubMode } from "./hub-route.ts";

@@ -5,19 +5,12 @@
 // that request, as the agent: Use taken back refuses the next request, and the value lives in memory for that request
 // only. A model no longer held is refused, never sent.
 // A request asks for the thing's prompt cache retention unless it asked for its own (a compaction's none), so the
-// setting rules and pi-ai's `PI_CACHE_RETENTION` fallback never applies in a session; each request is told to `sent`
+// setting rules and pi-ai's `SMART_BOT_CACHE_RETENTION` fallback never applies in a session; each request is told to `sent`
 // for cache warming.
 
-import {
-	type Api,
-	BACKGROUND_CONTEXT,
-	type KindName,
-	type Model,
-	PluginError,
-	type Provider,
-} from "@earendil-works/p4/v1";
-import { type AssistantMessageEventStream, lazyStream, type StreamOptions } from "@earendil-works/p4/v1/worker";
-import type { InterfaceHeld } from "@earendil-works/p4/v1/worker/harness";
+import { type Api, BACKGROUND_CONTEXT, type KindName, type Model, PluginError, type Provider } from "@smart-bot/p4/v1";
+import { type AssistantMessageEventStream, lazyStream, type StreamOptions } from "@smart-bot/p4/v1/worker";
+import type { InterfaceHeld } from "@smart-bot/p4/v1/worker/harness";
 import type { SentRequest } from "./cache-warming.ts";
 import type { ModelProviderV4, ProviderId } from "./contract.ts";
 import { NOT_OFFERED } from "./own.ts";

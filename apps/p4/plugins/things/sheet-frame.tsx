@@ -5,9 +5,9 @@
 // button are one path.
 
 import { Drawer, IconButton, Modal, Stack } from "@earendil-works/elanor-react";
-import { thingsMessages as messages } from "@earendil-works/p4/v1";
-import { CloseIcon, useMessageText, useNarrowViewport } from "@earendil-works/p4/v1/web";
-import type { SheetFrameProps } from "@earendil-works/p4/v1/web/kit";
+import { thingsMessages as messages } from "@smart-bot/p4/v1";
+import { CloseIcon, useMessageText, useNarrowViewport } from "@smart-bot/p4/v1/web";
+import type { SheetFrameProps } from "@smart-bot/p4/v1/web/kit";
 import type { ComponentType, ReactElement, ReactNode } from "react";
 import styles from "./sheet-frame.module.css";
 

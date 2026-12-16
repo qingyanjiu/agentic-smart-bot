@@ -2,15 +2,15 @@
 // one object across a change of the page's language (its rows and `more` with it, its search sent once), and a broken
 // hold answers failed in its words;
 // `useLocate` answers a broken hold as failed, in its words. The hooks against the real server in a browser:
-// `plugins/things/test/lists-page.test.ts`. Run with `node --import @earendil-works/p4/v1/testing/page`.
+// `plugins/things/test/lists-page.test.ts`. Run with `node --import @smart-bot/p4/v1/testing/page`.
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, Locate, plugin, Translations } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInAgent } from "@earendil-works/p4/v1/testing/page";
-import { type PagedHold, useLocate, useMessages } from "@earendil-works/p4/v1/web";
-import { useAgentsPicker } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT as context, defineFacet, Locate, plugin, Translations } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInAgent } from "@smart-bot/p4/v1/testing/page";
+import { type PagedHold, useLocate, useMessages } from "@smart-bot/p4/v1/web";
+import { useAgentsPicker } from "@smart-bot/p4/v1/web/kit";
 import { useLayoutEffect } from "react";
 import { type AgentPickRow, AgentsPicker } from "../../src/things/lists.ts";
 
@@ -39,7 +39,7 @@ function Probe() {
 function open(agents: readonly StandInAgent[] = []): Promise<PageStandIns> {
 	return pageStandIns(
 		{
-			tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+			tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 			language: "de",
 			facets: [{ name: "p4-lists-page-probe", facet }],
 			agents,
@@ -84,7 +84,10 @@ describe("useLocate", () => {
 
 	// The plan's base-things finding: a broken Locate was folded into "denied".
 	it("answers a broken hold as failed, in its words, not as unavailable", async () => {
-		page = await pageStandIns({ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" } }, context);
+		page = await pageStandIns(
+			{ tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" } },
+			context,
+		);
 		page.behavior.failHolds(Locate, "Locate is down.");
 		page.render(<Located />);
 		await page.screen.findByText(/failed: .*Locate is down\./);

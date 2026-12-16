@@ -1,9 +1,9 @@
-// The mcp plugin's contract for server code (`@earendil-works/p4/v1/server/mcp`): sign-in sources (`McpSignInSources`).
+// The mcp plugin's contract for server code (`@smart-bot/p4/v1/server/mcp`): sign-in sources (`McpSignInSources`).
 // A source is a sign-in Pi already has (another plugin's sign-in for its own MCP server). It fixes the address, so the
 // token never goes anywhere else; only its plugin's server code makes a server using it, whose address and sign-in
 // nobody changes.
 
-import type { Context, Ctx, MessageData, NativeWatchable, P4Principal, PluginName } from "@earendil-works/p4/v1";
+import type { Context, Ctx, MessageData, NativeWatchable, P4Principal, PluginName } from "@smart-bot/p4/v1";
 import type { McpServerId } from "./contract.ts";
 import { mcpPlugin } from "./plugin.ts";
 

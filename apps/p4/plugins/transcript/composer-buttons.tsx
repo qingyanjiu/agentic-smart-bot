@@ -4,9 +4,9 @@
 // words still select; the field's own controls have Elanor's): the More menu takes no focus either.
 
 import { Composer, IconButton, Popover } from "@earendil-works/elanor-react";
-import type { TableItem } from "@earendil-works/p4/v1";
-import type { MentionWhere } from "@earendil-works/p4/v1/mentions";
-import { MoreHorizIcon, useMessages, useNarrowViewport, usePopup, useRegistry } from "@earendil-works/p4/v1/web";
+import type { TableItem } from "@smart-bot/p4/v1";
+import type { MentionWhere } from "@smart-bot/p4/v1/mentions";
+import { MoreHorizIcon, useMessages, useNarrowViewport, usePopup, useRegistry } from "@smart-bot/p4/v1/web";
 import { type MouseEvent, useMemo } from "react";
 import type { MessageChip } from "./chips.tsx";
 import styles from "./composer.module.css";

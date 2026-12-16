@@ -25,7 +25,7 @@ import {
 	tickMapping,
 	ticksOf,
 	whileFollowed,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { type defineInterface, historyOf, plainMembers, sameIdentity } from "../../src/things/interface.ts";
 import { kindAccepts } from "../../src/things/interface-accepts.ts";
 

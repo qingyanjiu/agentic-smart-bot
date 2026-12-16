@@ -2,7 +2,7 @@
 // The things plugin's own views draw these directly, and `FoldRow`, which has no token.
 
 import { Checkbox, IconButton, Input, Menu, Switch } from "@earendil-works/elanor-react";
-import { QUERY_MAX } from "@earendil-works/p4/v1";
+import { QUERY_MAX } from "@smart-bot/p4/v1";
 import {
 	CheckIcon,
 	ChevronRightIcon,
@@ -11,7 +11,7 @@ import {
 	MoreHorizIcon,
 	useNarrowViewport,
 	usePopup,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import type {
 	ActionRowProps,
 	CheckRowProps,
@@ -27,7 +27,7 @@ import type {
 	SwitchRowProps,
 	TextRowProps,
 	ValueRowProps,
-} from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web/kit";
 import { type ComponentType, type CSSProperties, type ReactNode, useId, useState } from "react";
 import { SmallSheet } from "./row-sheet.tsx";
 import styles from "./rows.module.css";

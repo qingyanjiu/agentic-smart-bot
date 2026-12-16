@@ -18,17 +18,8 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import {
-	BROWSER_SKIP,
-	Browser,
-	DESKTOP,
-	ids,
-	type OpenedPage,
-	openPage,
-	PHONE,
-	SHOTS,
-} from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, Browser, DESKTOP, ids, type OpenedPage, openPage, PHONE, SHOTS } from "@smart-bot/p4/v1/testing";
 import { eventually } from "./until.ts";
 
 const PROBE = "test/plugins/page-probe";

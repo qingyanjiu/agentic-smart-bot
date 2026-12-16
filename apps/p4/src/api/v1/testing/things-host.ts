@@ -8,7 +8,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT,
 	type ChordStore,
@@ -23,9 +23,9 @@ import {
 	type PluginFacet,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/p4/v1";
-import { callerKey, createHttp, ServerRuntime } from "@earendil-works/p4/v1/server";
-import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@earendil-works/pi-telemetry";
+} from "@smart-bot/p4/v1";
+import { callerKey, createHttp, ServerRuntime } from "@smart-bot/p4/v1/server";
+import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@smart-bot/pi-telemetry";
 import thingsServer from "../../../things/server.ts";
 
 /** The things plugin as a host loads it. */

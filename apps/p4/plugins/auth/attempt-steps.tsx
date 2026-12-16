@@ -4,16 +4,8 @@
 // holds the steps only.
 
 import { Button, CopyButton, Input, Text } from "@earendil-works/elanor-react";
-import type { MessagesOf, Translator } from "@earendil-works/p4/v1";
-import {
-	ActionRow,
-	ErrorLine,
-	RowList,
-	RowNote,
-	useMessages,
-	useNarrowViewport,
-	ValueRow,
-} from "@earendil-works/p4/v1/web";
+import type { MessagesOf, Translator } from "@smart-bot/p4/v1";
+import { ActionRow, ErrorLine, RowList, RowNote, useMessages, useNarrowViewport, ValueRow } from "@smart-bot/p4/v1/web";
 import { type ReactNode, useMemo, useState } from "react";
 import type { Attempt, Failure, Notice, Prompt, PromptId, Said } from "./contract.ts";
 import { messages } from "./messages.ts";

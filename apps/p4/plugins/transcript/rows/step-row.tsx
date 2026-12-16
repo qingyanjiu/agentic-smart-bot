@@ -1,7 +1,7 @@
 // A call as a row of its own (detail 4): its step's line as the steps view shows it, on a Ticker of one item.
 
 import { Ticker } from "@earendil-works/elanor-react";
-import { ChevronRightIcon, useRegistry } from "@earendil-works/p4/v1/web";
+import { ChevronRightIcon, useRegistry } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { CallIcon, CallWords, Extra, useFailureWord } from "../call-words.tsx";
 import { callFailed, cardCallOf, toolCallOf } from "../cards.ts";

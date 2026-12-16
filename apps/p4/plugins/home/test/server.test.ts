@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, DefaultApp, withTicks } from "@earendil-works/p4/v1";
-import { ids, owner } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, DefaultApp, withTicks } from "@smart-bot/p4/v1";
+import { ids, owner } from "@smart-bot/p4/v1/testing";
 import { type World, world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";
 import { HomeApp } from "../contract.ts";

@@ -9,9 +9,9 @@
 // cases. Skipped without `P4_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PersonId, type WorkspaceId } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
+import { BACKGROUND_CONTEXT as context, type PersonId, type WorkspaceId } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
 import {
 	BROWSER_SKIP,
 	owner as machineOwner,
@@ -19,7 +19,7 @@ import {
 	pageWorld,
 	SHOTS,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 
 import { press, THINGS_PROBE } from "../../../test/page-tools.ts";
 

@@ -24,8 +24,8 @@ import {
 	uuidv7,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { checkValue } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { checkValue } from "@smart-bot/p4/v1/server";
 import type { Asks } from "./access-rules.ts";
 import type { Reads } from "./caches.ts";
 import type { Checked, Permission } from "./checks.ts";

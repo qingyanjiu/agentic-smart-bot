@@ -18,10 +18,10 @@
 
 import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type Source, sessionOf } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { type Browser, DESKTOP, ids, PHONE, pageWorld, type Viewport } from "@earendil-works/p4/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/p4/v1/worker";
+import { BACKGROUND_CONTEXT as context, type Source, sessionOf } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { type Browser, DESKTOP, ids, PHONE, pageWorld, type Viewport } from "@smart-bot/p4/v1/testing";
+import type { ConversationView, EntryRecord } from "@smart-bot/p4/v1/worker";
 import { viewMapper } from "../plugins/sessions/image-references.ts";
 import { TranscriptProbe } from "../test/plugins/transcript-probe/contract.ts";
 import { leaveTheEnd, loadAll } from "../test/transcript-page.ts";

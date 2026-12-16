@@ -3,9 +3,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import { BACKGROUND_CONTEXT as context, epochOf } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, epochOf } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { useLayoutEffect, useRef } from "react";
 import { TimeAgo } from "../time-ago.ts";
@@ -36,7 +36,7 @@ describe("how long ago", () => {
 	// Page audit round 2 (sessions-subagents-2 S1): with no clock running, the first frame read the time it last ran.
 	it("reads the time now in its first frame after a quiet spell", async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: ids.workspace("pi"), kind: ids.kind("pi.things.pi"), name: "Pi" } },
+			{ tree: { workspace: ids.workspace("pi"), kind: ids.kind("pi.things.smart-bot"), name: "Pi" } },
 			context,
 		);
 		// Two hours later, nothing shown meanwhile.

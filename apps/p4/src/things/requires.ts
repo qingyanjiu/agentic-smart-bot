@@ -4,14 +4,7 @@
 // code included (they are the workspace kind's own). A `check` requirement asks what no commit can read: run as the
 // server just before the commit.
 
-import {
-	type Context,
-	type Ctx,
-	forbidden,
-	type P4Principal,
-	type ThingId,
-	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+import { type Context, type Ctx, forbidden, type P4Principal, type ThingId, type WorkspaceId } from "@smart-bot/p4/v1";
 import type { Asks } from "./access-rules.ts";
 import type { Caller } from "./contract.ts";
 import { messages } from "./messages.ts";

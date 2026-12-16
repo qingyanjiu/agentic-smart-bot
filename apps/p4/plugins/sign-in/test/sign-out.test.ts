@@ -20,9 +20,9 @@ import {
 	SIGN_OUT_PATH,
 	type SignInId,
 	until,
-} from "@earendil-works/p4/v1";
-import { Authenticators, Http, type HttpRequest, type Router } from "@earendil-works/p4/v1/server";
-import { ids, person, testServer, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { Authenticators, Http, type HttpRequest, type Router } from "@smart-bot/p4/v1/server";
+import { ids, person, testServer, within } from "@smart-bot/p4/v1/testing";
 import { kindE2E } from "../../../test/things/kind-e2e.ts";
 import { SignIns } from "../contract.server.ts";
 import { issuedHere } from "../sign-ins.ts";

@@ -3,7 +3,7 @@
 // member and what its wait follows: ERNDL-1851), `onLive` (returning, retries, the backoff reset after a long run,
 // aborts), the drain and `host.close`, and what routines leave behind.
 
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+import { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { type Context, BACKGROUND_CONTEXT as context, withTelemetry } from "../../src/context/index.ts";
 import {

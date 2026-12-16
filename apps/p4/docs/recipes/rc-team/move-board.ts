@@ -8,8 +8,8 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import type { MoveOption } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import type { MoveOption } from "@smart-bot/p4/v1/web";
 import { BoardView, Team } from "./contract.ts";
 import { messages } from "./messages.ts";
 

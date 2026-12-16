@@ -14,9 +14,9 @@ import {
 	type P4Principal,
 	type Static,
 	str,
-} from "@earendil-works/p4/v1";
-import { type MachineId, Machines, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing, ServerCommands, ServerRuntime, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { type MachineId, Machines, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing, ServerCommands, ServerRuntime, Things } from "@smart-bot/p4/v1/server";
 import type { TargetChoice } from "./contract.ts";
 import { messages, ownMessage } from "./messages.ts";
 import { Onboarding } from "./onboarding.ts";

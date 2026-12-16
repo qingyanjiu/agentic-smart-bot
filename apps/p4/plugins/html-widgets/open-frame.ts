@@ -3,8 +3,8 @@
 // code it is asked to run into the frame once the bridge listens, each ask once; passes the bridge's answers back; and
 // says `closed` as the frame goes, so it leaves the list before its hold's linger ends.
 
-import { reportError, type WorkspaceId } from "@earendil-works/p4/v1";
-import { useAction, useHeld } from "@earendil-works/p4/v1/web";
+import { reportError, type WorkspaceId } from "@smart-bot/p4/v1";
+import { useAction, useHeld } from "@smart-bot/p4/v1/web";
 import { type RefObject, useCallback, useEffect, useEffectEvent, useMemo, useRef } from "react";
 import { type FrameAnswer, type FrameSeen, WidgetFrame, type WidgetId } from "./contract.ts";
 import { BRIDGE_CHANNEL, type ViewMessage } from "./own.ts";

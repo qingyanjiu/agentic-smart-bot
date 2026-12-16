@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
+import { type Context, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
 
 /**
  * A read whose statements are recorded: a query's page, a write that looks rows up. Only what it reads after `begin`

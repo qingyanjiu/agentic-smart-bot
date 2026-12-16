@@ -16,8 +16,8 @@ import {
 	usePopup,
 	useRegistry,
 	useSheet,
-} from "@earendil-works/p4/v1/web";
-import type { PageShown } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import type { PageShown } from "@smart-bot/p4/v1/web/kit";
 import { AccountItems } from "./account-menu.tsx";
 import styles from "./corner-button.module.css";
 import { messages } from "./messages.ts";

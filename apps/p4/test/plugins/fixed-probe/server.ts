@@ -1,8 +1,8 @@
 // The fixed things' page fixtures on the server: the crew and the bare workspace each name their badge as a fixed
 // thing, made in their own make commit.
 
-import { defineFacet } from "@earendil-works/p4/v1";
-import { thingServer, workspaceServer } from "@earendil-works/p4/v1/server";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { thingServer, workspaceServer } from "@smart-bot/p4/v1/server";
 import { BadgeKind, Bare, Crew } from "./contract.ts";
 
 export default defineFacet((host) => {

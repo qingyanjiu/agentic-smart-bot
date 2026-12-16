@@ -23,7 +23,7 @@ import {
 	type Session,
 	type SessionId,
 	TellingLink,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type FromWorker,
 	type PluginScript,
@@ -40,7 +40,7 @@ import {
 	type WorkerIncarnation,
 	workerControl,
 	workerMessage,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 
 /**
  * What the runner reads of the server's runtime (read at each use): where workers keep what they keep and how they

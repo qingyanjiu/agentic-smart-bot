@@ -7,10 +7,10 @@
 // picked from or named as another.
 
 import { Button, Stack, Text } from "@earendil-works/elanor-react";
-import { type FolderPath, type WorkspaceId, withAbortSignal } from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { Files } from "@earendil-works/p4/v1/files";
-import type { Location } from "@earendil-works/p4/v1/harness";
+import { type FolderPath, type WorkspaceId, withAbortSignal } from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { Files } from "@smart-bot/p4/v1/files";
+import type { Location } from "@smart-bot/p4/v1/harness";
 import {
 	CheckIcon,
 	ChevronLeftIcon,
@@ -28,9 +28,9 @@ import {
 	useHeld,
 	useMessages,
 	useThings,
-} from "@earendil-works/p4/v1/web";
-import { useMachines } from "@earendil-works/p4/v1/web/environments";
-import { FolderPicker } from "@earendil-works/p4/v1/web/files";
+} from "@smart-bot/p4/v1/web";
+import { useMachines } from "@smart-bot/p4/v1/web/environments";
+import { FolderPicker } from "@smart-bot/p4/v1/web/files";
 import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./location-picker.module.css";
 import { shortened, useHome } from "./location-words.tsx";

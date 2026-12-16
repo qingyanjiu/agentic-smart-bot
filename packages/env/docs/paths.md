@@ -59,7 +59,7 @@ lower case on Linux.
   `env` or `tools`.
 - **pi-env deployed over SSH** to another machine goes where that machine's system puts it: pi-env's probe reports
   the remote system, its home and (Windows) `LOCALAPPDATA`, and the column of that system applies. The binary is `pi-env-<content hash>` (`.exe` on Windows) in the Tools folder.
-- **Not in the layout yet:** the coding agent's `~/.pi/agent` and p4's files for the agents in `~/.pi/p4`
+- **Not in the layout yet:** the coding agent's `~/.smart-bot/agent` and p4's files for the agents in `~/.smart-bot/p4`
   (`AGENTS.md`, `mcp.json`, `skills/`, `prompts/`, read on every machine the agents work on) move later, under the same
   rules: the agents' files to the config family folder.
 - On macOS everything but the settings, logs and caches is one tree, `~/Library/Application Support/Pi/`. Time
@@ -82,6 +82,6 @@ path itself.
 
 ## Moving from the old layout
 
-The old places were `~/.pi/p4/<name>` (a Pi, every kind in one folder) and `~/.pi/env` (pi-env). A Pi of the old
-layout is moved by hand (p4's README). A machine enrolled with pi-env in `~/.pi/env` keeps it ([agent.md](agent.md)). The pi-env binaries under `~/.pi/mobile/tools` on remote machines are left; a deploy puts the
+The old places were `~/.smart-bot/p4/<name>` (a Pi, every kind in one folder) and `~/.smart-bot/env` (pi-env). A Pi of the old
+layout is moved by hand (p4's README). A machine enrolled with pi-env in `~/.smart-bot/env` keeps it ([agent.md](agent.md)). The pi-env binaries under `~/.smart-bot/mobile/tools` on remote machines are left; a deploy puts the
 next one in the Tools folder.

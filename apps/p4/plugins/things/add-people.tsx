@@ -6,8 +6,8 @@
 // the sheet says so before Add; while that is unknown, Add waits.
 
 import { Button, Text } from "@earendil-works/elanor-react";
-import type { PickerRow, Rung, ShareRow, ThingId, WorkspaceId } from "@earendil-works/p4/v1";
-import { RUNGS } from "@earendil-works/p4/v1";
+import type { PickerRow, Rung, ShareRow, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
+import { RUNGS } from "@smart-bot/p4/v1";
 import {
 	PickRow,
 	RowList,
@@ -18,8 +18,8 @@ import {
 	useNarrowViewport,
 	useWorkspace,
 	type WholeHold,
-} from "@earendil-works/p4/v1/web";
-import { useDialog } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { useDialog } from "@smart-bot/p4/v1/web/kit";
 import { type ReactNode, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { HoldError } from "./hold-error.tsx";

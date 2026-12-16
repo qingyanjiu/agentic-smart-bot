@@ -1,7 +1,7 @@
 // `againWhen` (target §6): how a part follows live state that isn't a grant (an MCP server's tools, a skills folder).
 // The part is called again only when a decision on a watched value changes.
 
-import { BACKGROUND_CONTEXT, type NativeWatchable, reportError, withCancel } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT, type NativeWatchable, reportError, withCancel } from "@smart-bot/p4/v1";
 import type { HarnessPart } from "./harness-part.ts";
 
 /**

@@ -17,7 +17,7 @@ import {
 	str,
 	ThingId,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { shareRowFields } from "./lists.ts";
 import { thingsPlugin } from "./plugin.ts";
 

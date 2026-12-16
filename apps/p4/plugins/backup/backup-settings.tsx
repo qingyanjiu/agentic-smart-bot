@@ -6,9 +6,9 @@
 // (`RecoveryKeyRow`).
 
 import { Button, Stack, Text } from "@earendil-works/elanor-react";
-import type { FolderPath, WorkspaceId } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import type { Location } from "@earendil-works/p4/v1/harness";
+import type { FolderPath, WorkspaceId } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import type { Location } from "@smart-bot/p4/v1/harness";
 import {
 	ActionRow,
 	ErrorLine,
@@ -28,9 +28,9 @@ import {
 	useSheet,
 	useTargetNames,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { RecoveryKeyRow } from "@earendil-works/p4/v1/web/secrets";
-import { LocationPicker } from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1/web";
+import { RecoveryKeyRow } from "@smart-bot/p4/v1/web/secrets";
+import { LocationPicker } from "@smart-bot/p4/v1/web/sessions";
 import { memo, useRef, useState } from "react";
 import styles from "./backup.module.css";
 import type { BackupId, BackupKind, BackupNow, BackupState, BackupTargetId, ChosenTarget, Counts } from "./contract.ts";

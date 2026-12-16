@@ -1,7 +1,7 @@
 // What a kind's and a workspace kind's server hooks get and answer (target §4, §8).
 // Types only, shared by the kind declarations and the server side, so a contract file never imports server code.
 
-import type { Ctx, P4Principal, ThingId, ThingOrWorkspaceId, ViewId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { Ctx, P4Principal, ThingId, ThingOrWorkspaceId, ViewId, WorkspaceId } from "@smart-bot/p4/v1";
 import type { OpensWith, Source } from "./contract.ts";
 import type { ThingKind } from "./kind.ts";
 import type { Requirement } from "./requires.ts";

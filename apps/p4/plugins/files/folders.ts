@@ -3,9 +3,9 @@
 // change holds each folder anew, which the server reads again). More widens the list's window, no read. A failed read
 // is never an empty folder.
 
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { type Hold, type PlainAccess, useHeldEach, usePageSlot, useScreenId } from "@earendil-works/p4/v1/web";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { type Hold, type PlainAccess, useHeldEach, usePageSlot, useScreenId } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { type FolderEntry, FolderListing } from "./contract.ts";
 import { useFailureText } from "./failure-text.ts";

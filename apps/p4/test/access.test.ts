@@ -17,7 +17,7 @@ import {
 	queries,
 	Server,
 	str,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { accessOf, type PlainAccess } from "../src/api/v1/web/access.ts";
 
 const Row = obj({ id: str() });

@@ -3,8 +3,8 @@
 // calling out: "browser", an address with instructions and the question repeating them ("bad" answers end it with an
 // error, "cancel" with words of its own that pi-ai's table has too); "device", a device code, its address and progress, then waiting; "key", a secret question ("bad" refused).
 
-import { defineFacet } from "@earendil-works/p4/v1";
-import { type CredentialFlow, CredentialFlows } from "@earendil-works/p4/v1/server/auth";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { type CredentialFlow, CredentialFlows } from "@smart-bot/p4/v1/server/auth";
 import { messages } from "./messages.ts";
 
 /** A method's label. */

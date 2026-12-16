@@ -1,7 +1,7 @@
 // The probe's worker facet: `BackupProbe` for the server only, over the probe's store, which commits one row per call
 // into the session's store.
 
-import { allow, constant, defineFacet, deny, int, method } from "@earendil-works/p4/v1";
+import { allow, constant, defineFacet, deny, int, method } from "@smart-bot/p4/v1";
 import { BackupProbe } from "./contract.ts";
 import { backupProbePlugin } from "./plugin.ts";
 

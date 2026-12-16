@@ -1,4 +1,4 @@
-// The sign-in plugin's contract (`@earendil-works/p4/v1/sign-in`, target §10): its page objects.
+// The sign-in plugin's contract (`@smart-bot/p4/v1/sign-in`, target §10): its page objects.
 // A sign-in shown to a page never carries its token or hash.
 
 import {
@@ -16,7 +16,7 @@ import {
 	SignInId,
 	type Static,
 	str,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { signInPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations-de`).

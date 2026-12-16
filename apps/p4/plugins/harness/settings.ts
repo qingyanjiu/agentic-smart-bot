@@ -16,7 +16,7 @@
 // conversation), so a move applies from the next run. A worker restart mid-run takes the location as it is then for
 // the rest of that run (accepted: rare).
 
-import { BACKGROUND_CONTEXT, type Context } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT, type Context } from "@smart-bot/p4/v1";
 import {
 	type AgentChange,
 	AgentDoc,
@@ -30,8 +30,8 @@ import {
 	type Models,
 	ROOT_CONVERSATION_ID,
 	type Tx,
-} from "@earendil-works/p4/v1/worker";
-import type { Registry, RegistrySnapshot } from "@earendil-works/pi-durable";
+} from "@smart-bot/p4/v1/worker";
+import type { Registry, RegistrySnapshot } from "@smart-bot/pi-durable";
 import { type ConversationKey, conversationId, conversationKey, type Location, type ModelChoice } from "./contract.ts";
 import type { KnownSettings, SessionSettings } from "./contract.worker.ts";
 import { isReplyExtension, replyExtension } from "./reply.ts";

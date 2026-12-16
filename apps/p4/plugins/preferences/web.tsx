@@ -1,6 +1,6 @@
 // Serves the registry of personal preference editors on the page.
 
-import { collectedByKey, defineFacet, Translations } from "@earendil-works/p4/v1";
+import { collectedByKey, defineFacet, Translations } from "@smart-bot/p4/v1";
 import { PreferenceViews } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 

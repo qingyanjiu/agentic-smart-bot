@@ -4,10 +4,10 @@
  * patterns end to end.
  */
 
-import type { Context } from "@earendil-works/chord/context";
-import type { Draft } from "@earendil-works/chord/delta";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { AssistantMessage, Models, ToolCall } from "@earendil-works/pi-ai";
+import type { Context } from "@smart-bot/chord/context";
+import type { Draft } from "@smart-bot/chord/delta";
+import type { JsonValue } from "@smart-bot/chord/json";
+import type { AssistantMessage, Models, ToolCall } from "@smart-bot/pi-ai";
 import {
 	type Conversation,
 	type ConversationId,
@@ -41,8 +41,8 @@ import {
 	type Tx,
 	type UserInput,
 	wrapTool,
-} from "@earendil-works/pi-durable";
-import { bool, obj, oneOf, str } from "@earendil-works/pi-schema";
+} from "@smart-bot/pi-durable";
+import { bool, obj, oneOf, str } from "@smart-bot/pi-schema";
 import { expect, expectTypeOf, it } from "vitest";
 import type { ExecutionEnv } from "../src/env/index.ts";
 import { CodingTools, createBashTool, createEditTool, createReadTool } from "../src/tools/index.ts";

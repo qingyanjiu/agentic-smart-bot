@@ -1,7 +1,7 @@
 // The login import's web facet: the component it offers (`ImportLogins`, the owner's import card) and its texts.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { Components, componentOf, pluginTitle, UploadFileIcon } from "@earendil-works/p4/v1/web";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { Components, componentOf, pluginTitle, UploadFileIcon } from "@smart-bot/p4/v1/web";
 import { ImportLogins } from "./contract.web.ts";
 import { ImportLoginsCard } from "./import-logins.tsx";
 import { messages } from "./messages.ts";

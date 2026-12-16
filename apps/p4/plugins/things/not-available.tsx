@@ -2,8 +2,8 @@
 // It names nothing: no name, kind or icon of the target reaches the page.
 
 import { EmptyState } from "@earendil-works/elanor-react";
-import { thingsMessages as messages } from "@earendil-works/p4/v1";
-import { LockIcon, useMessageText } from "@earendil-works/p4/v1/web";
+import { thingsMessages as messages } from "@smart-bot/p4/v1";
+import { LockIcon, useMessageText } from "@smart-bot/p4/v1/web";
 
 /** The neutral "Not available" state, with its lock. */
 export function NotAvailable() {

@@ -7,11 +7,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, ordered } from "@earendil-works/p4/v1";
-import type { SendPart } from "@earendil-works/p4/v1/sessions";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { insertText, type PageStandIns, type StandIn, standInRows } from "@earendil-works/p4/v1/testing/page";
-import { Composer, type ComposerProps } from "@earendil-works/p4/v1/web/transcript";
+import { allow, constant, BACKGROUND_CONTEXT as context, ordered } from "@smart-bot/p4/v1";
+import type { SendPart } from "@smart-bot/p4/v1/sessions";
+import { DESKTOP, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { insertText, type PageStandIns, type StandIn, standInRows } from "@smart-bot/p4/v1/testing/page";
+import { Composer, type ComposerProps } from "@smart-bot/p4/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { DRAFT, mentionsStandIns, WHERE } from "../../../test/mentions-stand-ins.ts";
 import { PlanMention } from "../../../test/plugins/mention-probe/contract.ts";

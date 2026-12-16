@@ -13,9 +13,9 @@ import {
 	type Reference,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type ExecutionEnv, makeThing, Things } from "@earendil-works/p4/v1/server";
-import { MachineConnections, type MachineHost, reachMachine } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import { type ExecutionEnv, makeThing, Things } from "@smart-bot/p4/v1/server";
+import { MachineConnections, type MachineHost, reachMachine } from "@smart-bot/p4/v1/server/environments";
 import {
 	ids,
 	owner as machineOwner,
@@ -25,14 +25,14 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import { withChordHost } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { withChordHost } from "@smart-bot/p4/v1/worker";
 import {
 	type MachineEnvironment,
 	MachineEnvs,
 	type MachineProcess,
 	type MachineProcessOptions,
-} from "@earendil-works/p4/v1/worker/environments";
+} from "@smart-bot/p4/v1/worker/environments";
 import { SshAccess } from "../access.ts";
 import { SshHost, type SshHostId, type SshHostInput } from "../contract.ts";
 import { SshDraft, type TestArgs, type TestRun } from "../own.ts";

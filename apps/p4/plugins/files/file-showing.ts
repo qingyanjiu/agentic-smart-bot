@@ -5,8 +5,8 @@
 // address and lets the browser save it through a download link, only while the file that asked still shows: one gone
 // meanwhile saves nothing, and an address that fails (the file gone since) never navigates Pi away.
 
-import type { Context } from "@earendil-works/p4/v1";
-import { useAction, useRegistry } from "@earendil-works/p4/v1/web";
+import type { Context } from "@smart-bot/p4/v1";
+import { useAction, useRegistry } from "@smart-bot/p4/v1/web";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FileEntry } from "./contract.ts";
 import { type FileViewer, FileViewers, type ViewedFile, type ViewerStatus } from "./contract.web.ts";

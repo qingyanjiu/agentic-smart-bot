@@ -1,9 +1,9 @@
 // The tools plugin's web facet: the coding tools' look, Settings part, make step and cards, and the coding app's Tools
 // settings section.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { BuildIcon, pluginTitle, TerminalIcon, thingPage } from "@earendil-works/p4/v1/web";
-import { toolCard } from "@earendil-works/p4/v1/web/transcript";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { BuildIcon, pluginTitle, TerminalIcon, thingPage } from "@smart-bot/p4/v1/web";
+import { toolCard } from "@smart-bot/p4/v1/web/transcript";
 import { CODING_CARDS } from "./coding-cards.tsx";
 import { CodingToolsKind } from "./contract.ts";
 import { messages } from "./messages.ts";

@@ -32,21 +32,13 @@ import {
 	until,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type MachineId, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { ModelProviderV2 } from "@earendil-works/p4/v1/providers";
-import { callerKey, OneThing, Things } from "@earendil-works/p4/v1/server";
-import { MachineHosts } from "@earendil-works/p4/v1/server/environments";
-import {
-	builtInPlugin,
-	ids,
-	Place,
-	pluginFacet,
-	refused,
-	testModelProvider,
-	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { type MachineId, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { ModelProviderV2 } from "@smart-bot/p4/v1/providers";
+import { callerKey, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { MachineHosts } from "@smart-bot/p4/v1/server/environments";
+import { builtInPlugin, ids, Place, pluginFacet, refused, testModelProvider, within } from "@smart-bot/p4/v1/testing";
 import { TestBox } from "../../../test/test-machine.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

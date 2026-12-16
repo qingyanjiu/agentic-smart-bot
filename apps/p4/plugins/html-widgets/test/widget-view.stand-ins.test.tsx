@@ -2,14 +2,14 @@
 // the refusal's words in the frame's place, at once and after a version that loaded (never the loading placeholder for
 // good, nor the version before under this version's label); a return to a version shown before waits for its own new
 // one-time address, never the one already used. The frame in a browser: `widget-view.test.ts`. Run with
-// `node --conditions=source --import @earendil-works/p4/v1/testing/page --test
+// `node --conditions=source --import @smart-bot/p4/v1/testing/page --test
 // plugins/html-widgets/test/widget-view.stand-ins.test.tsx`.
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { WidgetKind } from "../contract.ts";
 import { WidgetScreen } from "../widget-view.tsx";

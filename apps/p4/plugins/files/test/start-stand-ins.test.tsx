@@ -5,12 +5,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context, ordered, sessionOf } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { AgentKind, ConversationInfo, ConversationSetting, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, standIn, standInRows } from "@earendil-works/p4/v1/testing/page";
-import { useSessionAgent } from "@earendil-works/p4/v1/web/sessions";
+import { constant, BACKGROUND_CONTEXT as context, ordered, sessionOf } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { AgentKind, ConversationInfo, ConversationSetting, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn, standInRows } from "@smart-bot/p4/v1/testing/page";
+import { useSessionAgent } from "@smart-bot/p4/v1/web/sessions";
 import { waitFor } from "@testing-library/dom";
 import { ConversationStart, type FilesStart } from "../start.tsx";
 
@@ -73,7 +73,7 @@ describe("where Files starts in a conversation's view", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [
 						{

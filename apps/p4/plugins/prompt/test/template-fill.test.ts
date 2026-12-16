@@ -14,18 +14,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-	BACKGROUND_CONTEXT as context,
-	type FolderPath,
-	until,
-	uuidv7,
-	Workspace,
-	withTicks,
-} from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { INPUT_ENTRY, inputMentions, type PlacedMention } from "@earendil-works/p4/v1/harness";
-import type { MentionTypeName } from "@earendil-works/p4/v1/mentions";
-import { OneThing } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, type FolderPath, until, uuidv7, Workspace, withTicks } from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { INPUT_ENTRY, inputMentions, type PlacedMention } from "@smart-bot/p4/v1/harness";
+import type { MentionTypeName } from "@smart-bot/p4/v1/mentions";
+import { OneThing } from "@smart-bot/p4/v1/server";
 import {
 	owner,
 	ROOT_CONVERSATION,
@@ -35,9 +28,9 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import { type EntryRecord, fauxAssistantMessage } from "@earendil-works/p4/v1/worker";
-import { Expansion } from "@earendil-works/p4/v1/worker/mentions";
+} from "@smart-bot/p4/v1/testing";
+import { type EntryRecord, fauxAssistantMessage } from "@smart-bot/p4/v1/worker";
+import { Expansion } from "@smart-bot/p4/v1/worker/mentions";
 import { eventually } from "../../../test/until.ts";
 import { type TemplatesId, TemplatesKind } from "../contract.ts";
 import { SkillMention } from "../skill-mention.ts";
@@ -89,15 +82,15 @@ async function startSession(): Promise<void> {
 	);
 }
 
-/** Writes template `name` with `text` in `folder`: the working folder's `.pi/prompts` unless given. */
-async function putTemplate(name: string, text: string, folder = join(work, ".pi/prompts")): Promise<void> {
+/** Writes template `name` with `text` in `folder`: the working folder's `.smart-bot/prompts` unless given. */
+async function putTemplate(name: string, text: string, folder = join(work, ".smart-bot/prompts")): Promise<void> {
 	await mkdir(folder, { recursive: true });
 	await writeFile(join(folder, `${name}.md`), text);
 }
 
-/** Writes project skill `name` in the working folder's `.pi/skills` with `body`. */
+/** Writes project skill `name` in the working folder's `.smart-bot/skills` with `body`. */
 async function putSkill(name: string, body: string): Promise<void> {
-	const folder = join(work, ".pi/skills", name);
+	const folder = join(work, ".smart-bot/skills", name);
 	await mkdir(folder, { recursive: true });
 	await writeFile(join(folder, "SKILL.md"), `---\ndescription: Does ${name}.\n---\n${body}`);
 }
@@ -244,7 +237,7 @@ describe("which templates a send may use", () => {
 
 	it("the user's template of a name the project has too, once the project switch is off", async () => {
 		await putTemplate("review", "The project's review of $1.");
-		await putTemplate("review", "The user's review of $1.", join(t!.home, ".pi/p4/prompts"));
+		await putTemplate("review", "The user's review of $1.", join(t!.home, ".smart-bot/p4/prompts"));
 		assert.equal(said(await send(["/review auth.ts"])), "The project's review of auth.ts.", "the project's first");
 		const thing = await pis();
 		await (await t!.host.get(TemplatesStore, {}, context)).set({ thing, switches: { project: false } }, context);

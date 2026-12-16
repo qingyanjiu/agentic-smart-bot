@@ -29,9 +29,9 @@ import {
 	str,
 	type Tx,
 	union,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { Location } from "@earendil-works/p4/v1/harness";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { Location } from "@smart-bot/p4/v1/harness";
 import { TerminalId } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { CallKey, TerminalName, TerminalRow, TerminalRun } from "./own.ts";

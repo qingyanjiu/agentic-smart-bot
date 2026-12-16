@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type SessionId, sessionOf, type ThingId } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { BROWSER_SKIP, ids } from "@earendil-works/p4/v1/testing";
+import { type SessionId, sessionOf, type ThingId } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { BROWSER_SKIP, ids } from "@smart-bot/p4/v1/testing";
 import { closeChecked, type HooksWorld, hooksWorld } from "./hooks-world.ts";
 import { BY } from "./things/kind-server.ts";
 import { exportedHooks } from "./web-hooks.ts";

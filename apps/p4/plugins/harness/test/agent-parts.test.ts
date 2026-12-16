@@ -17,8 +17,8 @@ import {
 	type TableItem,
 	untilAborted,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import {
 	createModels,
 	createRegistry,
@@ -29,9 +29,9 @@ import {
 	hook,
 	type Registry,
 	ToolTask,
-} from "@earendil-works/p4/v1/worker";
-import { Harness, MemoryStorage } from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@smart-bot/p4/v1/worker";
+import { Harness, MemoryStorage } from "@smart-bot/pi-durable";
+import { obj } from "@smart-bot/pi-schema";
 import { collected } from "../../../test/until.ts";
 import {
 	AgentParts,

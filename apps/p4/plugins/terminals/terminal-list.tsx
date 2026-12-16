@@ -4,7 +4,7 @@
 // or marker it changed.
 
 import { FileTree, Text } from "@earendil-works/elanor-react";
-import { CloseIcon, useMessages } from "@earendil-works/p4/v1/web";
+import { CloseIcon, useMessages } from "@smart-bot/p4/v1/web";
 import { type CSSProperties, memo, useMemo, useRef } from "react";
 import type { TerminalId } from "./contract.ts";
 import { useListWidth } from "./list-width.ts";

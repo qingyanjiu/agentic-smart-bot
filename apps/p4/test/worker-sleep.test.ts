@@ -7,9 +7,9 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf } from "@earendil-works/p4/v1";
-import { WorkerRunners } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf } from "@smart-bot/p4/v1";
+import { WorkerRunners } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	callAnswer,
 	callsAnswer,
@@ -19,7 +19,7 @@ import {
 	testModelProvider,
 	testServer,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { Mailbox, WorkerSleepProbe } from "./plugins/worker-sleep/contract.ts";
 import { asAgents } from "./sessions-server.ts";
 import { alive } from "./support.ts";

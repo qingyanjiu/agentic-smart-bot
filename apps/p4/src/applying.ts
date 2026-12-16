@@ -18,10 +18,10 @@ import {
 	withAbortSignal,
 	withCancel,
 	withoutAbortSignal,
-} from "@earendil-works/chord/context";
-import type { AppliedChanges, Built, Plugins, RolloutHost, RolloutStep } from "@earendil-works/chord/plugins";
-import { type AppliedHost, type ApplyRecord, type BaseComparison, type EpochMs, epochNow } from "@earendil-works/p4/v1";
-import type { ApplyResult } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/chord/context";
+import type { AppliedChanges, Built, Plugins, RolloutHost, RolloutStep } from "@smart-bot/chord/plugins";
+import { type AppliedHost, type ApplyRecord, type BaseComparison, type EpochMs, epochNow } from "@smart-bot/p4/v1";
+import type { ApplyResult } from "@smart-bot/p4/v1/server";
 import type { ApplyRecords } from "./apply-records.ts";
 import type { Bases } from "./base-code.ts";
 import { failedPlugins, linesOf } from "./failure-lines.ts";

@@ -4,17 +4,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { pageStandIns, standIn } from "@earendil-works/p4/v1/testing/page";
-import {
-	type RouteShape,
-	ThingPart,
-	type ThingViewProps,
-	thingPage,
-	useLocate,
-	useThing,
-} from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, defineFacet } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { pageStandIns, standIn } from "@smart-bot/p4/v1/testing/page";
+import { type RouteShape, ThingPart, type ThingViewProps, thingPage, useLocate, useThing } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { BellKind, messages } from "../../../test/plugins/hooks-probe/contract.ts";
 
@@ -81,7 +74,7 @@ describe("ThingPart's embedded view", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					things: [first, second].map((thing) => ({ thing, kind: BellKind.name, name: thing, ticks: ["hear"] })),
 				},

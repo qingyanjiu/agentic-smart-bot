@@ -1,7 +1,7 @@
 // A model provider's prompt cache settings changed on the server (`ModelProviderV4`'s `setPromptCache`), for the
 // built-in kinds' store and for a kind that keeps them as a thing value.
 
-import type { Ctx, P4Principal, ThingValueAt } from "@earendil-works/p4/v1";
+import type { Ctx, P4Principal, ThingValueAt } from "@smart-bot/p4/v1";
 import type { PromptCache, PromptCacheChange } from "./contract.ts";
 
 /** `current` with `change`'s fields given, the others kept. */

@@ -5,8 +5,8 @@
 
 import { connect } from "node:net";
 import { join } from "node:path";
-import { contribute, defineFacet, plugin } from "@earendil-works/p4/v1";
-import { WorkerRuntime } from "@earendil-works/p4/v1/worker";
+import { contribute, defineFacet, plugin } from "@smart-bot/p4/v1";
+import { WorkerRuntime } from "@smart-bot/p4/v1/worker";
 
 /** The maker of the fixture's names. */
 const runnerTestGatedPlugin = plugin("p4-runner-test-gated");

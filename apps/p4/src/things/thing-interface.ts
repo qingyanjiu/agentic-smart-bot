@@ -12,7 +12,7 @@ import {
 	type P4Principal,
 	reportError,
 	type TableItem,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { INTERFACE_MISMATCH, INTERFACE_VERSION } from "./binding.ts";
 import { type InterfaceEntry, type RegisteredKind, ThingInterfaces, ThingKinds } from "./contract.server.ts";
 import { pluginOfName } from "./contract.ts";

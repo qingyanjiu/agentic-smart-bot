@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Brand, memberNames } from "@earendil-works/p4/v1";
-import type { AttemptId, FlowName, PromptId } from "@earendil-works/p4/v1/auth";
+import { type Brand, memberNames } from "@smart-bot/p4/v1";
+import type { AttemptId, FlowName, PromptId } from "@smart-bot/p4/v1/auth";
 import {
 	BUILT_IN_MODEL_PROVIDERS,
 	type ModelId,

@@ -12,8 +12,8 @@ import {
 	type PluginFacet,
 	type Watchable,
 	webSocketLink,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
+} from "@smart-bot/chord";
+import type { Context } from "@smart-bot/chord/context";
 import {
 	testPlugin as chordTestPlugin,
 	createPlugins,
@@ -21,8 +21,8 @@ import {
 	type PluginScript,
 	type PluginsState,
 	type TestedPlugin,
-} from "@earendil-works/chord/plugins";
-import { BuildMemo } from "@earendil-works/chord/surfaces";
+} from "@smart-bot/chord/plugins";
+import { BuildMemo } from "@smart-bot/chord/surfaces";
 import {
 	constant,
 	defineFacet,
@@ -32,10 +32,10 @@ import {
 	Server,
 	Session,
 	type SessionId,
-} from "@earendil-works/p4/v1";
-import type { ApplyResult, ServerRuntime, WorkerState } from "@earendil-works/p4/v1/server";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
-import type { ImageProcessor } from "@earendil-works/pi-durable/tools";
+} from "@smart-bot/p4/v1";
+import type { ApplyResult, ServerRuntime, WorkerState } from "@smart-bot/p4/v1/server";
+import { createNodePiImages } from "@smart-bot/pi-durable/images/pi-images/node";
+import type { ImageProcessor } from "@smart-bot/pi-durable/tools";
 import { WebSocket } from "ws";
 import { callerKey, KINDS, type P4Principal, SERVER, workerPrincipal } from "../../../app.ts";
 import { inOneDirectory, type PiDirs } from "../../../files.ts";
@@ -328,7 +328,7 @@ export type TestServerOptions = {
 	readonly idleMs?: number;
 	/**
 	 * Where its server fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`: a test's stand-in); none by
-	 * default, so no test reaches pi.dev: a provider's models are its shipped ones and its saved catalog.
+	 * default, as on a server without `P4_MODEL_CATALOG`: a provider's models are its shipped ones and its saved catalog.
 	 */
 	readonly modelCatalogOrigin?: string;
 };

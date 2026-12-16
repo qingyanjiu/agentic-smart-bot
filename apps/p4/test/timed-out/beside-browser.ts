@@ -3,7 +3,7 @@
 // wait as A's would describe and end it, and B's reload would wait for that description.
 
 import { after, before, describe, it } from "node:test";
-import { Browser } from "@earendil-works/p4/v1/testing";
+import { Browser } from "@smart-bot/p4/v1/testing";
 
 describe("a case that passed while another waits in the browser", { concurrency: true }, () => {
 	let page: Browser;

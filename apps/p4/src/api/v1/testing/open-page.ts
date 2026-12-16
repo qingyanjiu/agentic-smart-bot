@@ -3,9 +3,9 @@
 // signs in as p4's page does, by a sign-in token in its `localStorage` (no cookie), so the token is a real sign-in of
 // the sign-in plugin: the page's own check (`/_p4/signed-in`) and its link accept it.
 
-import type { Context } from "@earendil-works/chord/context";
-import { type P4Principal, SIGN_IN_STORAGE } from "@earendil-works/p4/v1";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
+import type { Context } from "@smart-bot/chord/context";
+import { type P4Principal, SIGN_IN_STORAGE } from "@smart-bot/p4/v1";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
 import { Browser, type Viewport } from "./browser.ts";
 import { type TestServer, testServer } from "./test-server.ts";
 

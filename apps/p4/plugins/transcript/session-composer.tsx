@@ -10,25 +10,20 @@
 // the feed is held with Send, so asking never starts a worker the feed hadn't.
 
 import { Composer as ElanorComposer, Notice } from "@earendil-works/elanor-react";
-import { type Context, type SessionId, uuidv7 } from "@earendil-works/p4/v1";
-import type { ModelChoice } from "@earendil-works/p4/v1/harness";
-import { Mentions, type MentionWhere } from "@earendil-works/p4/v1/mentions";
-import type { ProviderRows } from "@earendil-works/p4/v1/providers";
+import { type Context, type SessionId, uuidv7 } from "@smart-bot/p4/v1";
+import type { ModelChoice } from "@smart-bot/p4/v1/harness";
+import { Mentions, type MentionWhere } from "@smart-bot/p4/v1/mentions";
+import type { ProviderRows } from "@smart-bot/p4/v1/providers";
 import {
 	type AgentConversation,
 	type AgentKind,
 	ConversationChoice,
 	type SendPart,
 	type WhenBusy,
-} from "@earendil-works/p4/v1/sessions";
-import { type Access, ErrorLine, type Held, useHeld, useMe, useMessages } from "@earendil-works/p4/v1/web";
-import {
-	ModelPicker,
-	type ModelPickerHandle,
-	useModelNotice,
-	useSessionModels,
-} from "@earendil-works/p4/v1/web/providers";
-import { useSessionAgent } from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1/sessions";
+import { type Access, ErrorLine, type Held, useHeld, useMe, useMessages } from "@smart-bot/p4/v1/web";
+import { ModelPicker, type ModelPickerHandle, useModelNotice, useSessionModels } from "@smart-bot/p4/v1/web/providers";
+import { useSessionAgent } from "@smart-bot/p4/v1/web/sessions";
 import {
 	type ReactNode,
 	type RefObject,

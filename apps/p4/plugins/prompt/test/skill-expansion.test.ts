@@ -10,10 +10,10 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type EpochMs, type FolderPath, until } from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import type { ExpandedMention } from "@earendil-works/p4/v1/harness";
-import { OneThing } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, type EpochMs, type FolderPath, until } from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import type { ExpandedMention } from "@smart-bot/p4/v1/harness";
+import { OneThing } from "@smart-bot/p4/v1/server";
 import {
 	ROOT_CONVERSATION,
 	TEST_MODEL_PROVIDER,
@@ -22,8 +22,8 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import { Expansion } from "@earendil-works/p4/v1/worker/mentions";
+} from "@smart-bot/p4/v1/testing";
+import { Expansion } from "@smart-bot/p4/v1/worker/mentions";
 import { eventually } from "../../../test/until.ts";
 import { type SkillsId, SkillsKind } from "../contract.ts";
 import { NOT_FOUND } from "../skill-expansion.ts";
@@ -65,14 +65,14 @@ afterEach(async () => {
 });
 
 /**
- * Writes skill `name` with `frontmatter`'s lines and `body` in `skills`, the working folder's `.pi/skills` unless given;
+ * Writes skill `name` with `frontmatter`'s lines and `body` in `skills`, the working folder's `.smart-bot/skills` unless given;
  * its file's path.
  */
 async function putSkill(
 	name: string,
 	frontmatter: string,
 	body = "Do it.\n",
-	skills = join(work, ".pi/skills"),
+	skills = join(work, ".smart-bot/skills"),
 ): Promise<string> {
 	const path = join(skills, name, "SKILL.md");
 	await mkdir(dirname(path), { recursive: true });
@@ -125,7 +125,12 @@ describe("a mentioned skill", () => {
 
 	it("expands the user's skill of a name the project has too while the project switch is off", async () => {
 		await putSkill("review", "description: The project's review.", "The project's.\n");
-		await putSkill("review", "description: The user's review.", "The user's.\n", join(t!.home, ".pi/p4/skills"));
+		await putSkill(
+			"review",
+			"description: The user's review.",
+			"The user's.\n",
+			join(t!.home, ".smart-bot/p4/skills"),
+		);
 		assert.match(textOf(await expanded("review")), /The project's\./, "the project's first");
 		const one = await t!.host.get(OneThing, { kind: SkillsKind.name }, context);
 		// The seeded thing of the skills kind.

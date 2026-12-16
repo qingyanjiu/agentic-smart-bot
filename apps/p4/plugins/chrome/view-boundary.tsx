@@ -3,7 +3,7 @@
 // then puts its own items into the title bar over an app that placed them itself: they went with its view.
 
 import { CodeSnippet, Collapsible, EmptyState } from "@earendil-works/elanor-react";
-import { reportError } from "@earendil-works/p4/v1";
+import { reportError } from "@smart-bot/p4/v1";
 import { Component, type ReactNode } from "react";
 
 /** What the boundary shows and what it keeps: the code it renders with, and the error that threw (if any). */

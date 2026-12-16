@@ -14,17 +14,10 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { AgentConversation, AgentKind } from "@earendil-works/p4/v1/sessions";
-import {
-	owner,
-	ROOT_CONVERSATION,
-	SHOTS,
-	testModelProvider,
-	type Viewport,
-	within,
-} from "@earendil-works/p4/v1/testing";
-import type { ConversationView } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1";
+import { AgentConversation, AgentKind } from "@smart-bot/p4/v1/sessions";
+import { owner, ROOT_CONVERSATION, SHOTS, testModelProvider, type Viewport, within } from "@smart-bot/p4/v1/testing";
+import type { ConversationView } from "@smart-bot/p4/v1/worker";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { recordFrames } from "../../../test/page-tools.ts";
 import { pasteFiles, plainFile } from "../../../test/page-uploads.ts";
@@ -79,7 +72,7 @@ export async function madeSince(w: CodingWorld, before: readonly WorkspaceId[]):
 
 /** Session `session`'s uploads folder on This device, and the names in it (none while it isn't there). */
 export async function uploaded(w: CodingWorld, session: SessionId) {
-	const folder = join(await realpath(w.page.server.home), ".pi", "p4", "uploads", session);
+	const folder = join(await realpath(w.page.server.home), ".smart-bot", "p4", "uploads", session);
 	const names = await readdir(folder).catch(() => []);
 	return { folder, names: names.sort() };
 }
@@ -179,8 +172,8 @@ export async function apply(w: CodingWorld, dir: string): Promise<void> {
 }
 
 /** A test plugin's page facet: an `attach` part saying `loading` in a session (counted in `window.laterParts`). */
-export const LATER_PART = `import { defineFacet } from "@earendil-works/p4/v1";
-import { composerPart } from "@earendil-works/p4/v1/web/transcript";
+export const LATER_PART = `import { defineFacet } from "@smart-bot/p4/v1";
+import { composerPart } from "@smart-bot/p4/v1/web/transcript";
 import { useEffect } from "react";
 
 export function Later({ where, report }) {

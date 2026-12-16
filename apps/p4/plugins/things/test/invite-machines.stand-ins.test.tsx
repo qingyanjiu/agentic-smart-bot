@@ -7,10 +7,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { DESKTOP, ids } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { DESKTOP, ids } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { EditBox } from "../../../test/plugins/box-machine/contract.ts";
 import { invitePreviews, previewKey, shareRow } from "./share-stand-ins.ts";
@@ -66,7 +66,7 @@ describe("a session's invite sheet on stand-ins (desktop)", () => {
 			{
 				tree: {
 					workspace: PI,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [
 						{

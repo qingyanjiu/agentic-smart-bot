@@ -4,7 +4,7 @@
 // the facet's loader, so no `/v1` module can pass it on.
 
 import { readFile } from "node:fs/promises";
-import { pluginFile } from "@earendil-works/chord/plugins";
+import { pluginFile } from "@smart-bot/chord/plugins";
 import { Ghostty } from "./ghostty.ts";
 
 /** The plugin's wasm, relative to its folder. */

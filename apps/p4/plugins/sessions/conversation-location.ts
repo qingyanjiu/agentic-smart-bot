@@ -1,8 +1,8 @@
 // Where a session's conversation works, on the page (`useConversationLocation`), from the session's agent thing.
 // It reads A's choices, not its lists' rows, so it answers for an archived subagent too.
 
-import type { SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey, Location } from "@earendil-works/p4/v1/harness";
+import type { SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey, Location } from "@smart-bot/p4/v1/harness";
 import { useMemo } from "react";
 import { type NotReady, useSessionAgent } from "./session-agent.ts";
 

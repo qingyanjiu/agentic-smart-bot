@@ -4,12 +4,12 @@
 // the prompt renders every chip again when one changes identity.
 
 import { Chip, Composer, type ComposerValue } from "@earendil-works/elanor-react";
-import { arr, type JsonValue, lit, obj, type Static, str, union } from "@earendil-works/p4/v1";
-import type { SentMention } from "@earendil-works/p4/v1/harness";
-import { type MentionPart, type MentionWhere, PartyMention } from "@earendil-works/p4/v1/mentions";
-import type { SendPart } from "@earendil-works/p4/v1/sessions";
-import { DescriptionIcon, UploadFileIcon, useMessages } from "@earendil-works/p4/v1/web";
-import { MentionChip } from "@earendil-works/p4/v1/web/mentions";
+import { arr, type JsonValue, lit, obj, type Static, str, union } from "@smart-bot/p4/v1";
+import type { SentMention } from "@smart-bot/p4/v1/harness";
+import { type MentionPart, type MentionWhere, PartyMention } from "@smart-bot/p4/v1/mentions";
+import type { SendPart } from "@smart-bot/p4/v1/sessions";
+import { DescriptionIcon, UploadFileIcon, useMessages } from "@smart-bot/p4/v1/web";
+import { MentionChip } from "@smart-bot/p4/v1/web/mentions";
 import { createContext, type ReactNode, use, useSyncExternalStore } from "react";
 import styles from "./composer.module.css";
 import type { Quote } from "./contract.web.ts";

@@ -1,8 +1,8 @@
 // The prompt plugin's location lists on page stand-ins: a list's rows at each location a case asks for, each a list of
 // its own the case serves, the rows placed in their order (`position`).
 
-import type { OrderedMember, Schema, Static } from "@earendil-works/p4/v1";
-import { type StandInList, standInRows } from "@earendil-works/p4/v1/testing/page";
+import type { OrderedMember, Schema, Static } from "@smart-bot/p4/v1";
+import { type StandInList, standInRows } from "@smart-bot/p4/v1/testing/page";
 
 /** A list's rows at each of `folders` (`rowsOf`'s entries there, placed), and the list served at a folder asked. */
 export function listsByFolder<S extends Schema>(

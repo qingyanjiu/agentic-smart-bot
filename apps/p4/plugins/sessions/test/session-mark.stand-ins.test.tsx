@@ -15,10 +15,10 @@ import {
 	type P4Principal,
 	plugin,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPlace } from "@earendil-works/p4/v1/testing/page";
-import { Components, componentOf, useSelection, useWorkspace } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace } from "@smart-bot/p4/v1/testing/page";
+import { Components, componentOf, useSelection, useWorkspace } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { ReadAt, type SessionSummary, SessionWorkspace } from "../contract.ts";
 import { markOf, reasonOf, SessionMark } from "../contract.web.ts";
@@ -55,7 +55,7 @@ function session(
 /** Pi > Team > the five sessions, one per status (failed with and without a reason). */
 const TREE: StandInPlace = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [
 		{

@@ -18,10 +18,10 @@ import {
 	type SessionId,
 	type Static,
 	str,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { type FileError, FileSystemSyncRemote, placedFolder, Things } from "@earendil-works/p4/v1/server";
-import { MachineConnections, type MachineHost, reachMachine } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { type FileError, FileSystemSyncRemote, placedFolder, Things } from "@smart-bot/p4/v1/server";
+import { MachineConnections, type MachineHost, reachMachine } from "@smart-bot/p4/v1/server/environments";
 import { BackupDevice } from "./device.ts";
 import { messages } from "./messages.ts";
 import type { DeviceId } from "./own.ts";

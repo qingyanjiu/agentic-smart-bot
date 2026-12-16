@@ -13,10 +13,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/p4/v1/testing";
-import "@earendil-works/p4/v1";
-import type { KindName, PathRow } from "@earendil-works/p4/v1";
-import type { RegisteredApp, RegisteredApps } from "@earendil-works/p4/v1/web";
+import { ids } from "@smart-bot/p4/v1/testing";
+import "@smart-bot/p4/v1";
+import type { KindName, PathRow } from "@smart-bot/p4/v1";
+import type { RegisteredApp, RegisteredApps } from "@smart-bot/p4/v1/web";
 import type { RouteOf } from "../../src/api/v1/web/route.ts";
 import { appOfLink, arrivalOf, pickApp, pickHomeApp } from "../../src/things/app-order.ts";
 
@@ -59,7 +59,7 @@ const CODING = app("pi.coding.app");
 const BOARD = app("acme.board.app");
 const LAUNCHER = app("test.launcher");
 const APPS = registered(GLOBAL, CODING, BOARD, LAUNCHER);
-const PI = ids.kind("pi.things.pi");
+const PI = ids.kind("pi.things.smart-bot");
 const TEAM = ids.kind("acme.team.team");
 const PROJECT = ids.kind("pi.coding.project");
 const SESSION = ids.kind("pi.sessions.session");

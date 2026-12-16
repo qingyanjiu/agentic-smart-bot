@@ -15,7 +15,7 @@ table, query, list) mean what `packages/chord/docs/design.md` §2 says. A new wo
 | sign-in | one browser or device signed in as someone | session |
 | invite | a link that lets a person join | |
 | workspace | a place holding things, people and (unless a leaf) workspaces; the root is the top one. Not a thing | folder, space |
-| root | the one workspace with no parent (workspace kind `pi.things.pi`, `PI_WORKSPACE` in params): what applies everywhere lives there. Stored as "Root", the name agents and logs read; people read "Global" (below, "The root on the page") | Pi (as a place), home, top |
+| root | the one workspace with no parent (workspace kind `pi.things.pi`, `SMART_BOT_WORKSPACE` in params): what applies everywhere lives there. Stored as "Root", the name agents and logs read; people read "Global" (below, "The root on the page") | Pi (as a place), home, top |
 | workspace kind | what a workspace is (`<plugin>Plugin.workspace`: `pi.sessions.session`); every workspace's contract is `Workspace` | workspace type |
 | session | a session workspace: a leaf with one agent thing and its own worker | chat, thread |
 | thing | one record of a plugin's kind (a notebook, a login, a session's agent), with an id and a name, linked in one or more workspaces | resource, feature |

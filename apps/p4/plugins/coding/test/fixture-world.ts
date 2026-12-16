@@ -8,8 +8,8 @@ import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { owner as machineOwner, type OpenedPage, openPage, type Viewport } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { owner as machineOwner, type OpenedPage, openPage, type Viewport } from "@smart-bot/p4/v1/testing";
 
 /** The built-in plugins' folder. */
 const PLUGINS = fileURLToPath(new URL("../../", import.meta.url));

@@ -12,9 +12,9 @@ import {
 	type P4Principal,
 	type Watchable,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { callerOfPrincipal, givesTo } from "@earendil-works/p4/v1/server";
-import { machineAvailable } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import { callerOfPrincipal, givesTo } from "@smart-bot/p4/v1/server";
+import { machineAvailable } from "@smart-bot/p4/v1/server/environments";
 import { SshAccess } from "./access.ts";
 import { SshHost, type SshHostId } from "./contract.ts";
 import { messages } from "./messages.ts";

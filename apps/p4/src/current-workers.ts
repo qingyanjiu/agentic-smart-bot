@@ -4,7 +4,7 @@
 // replaced worker's late report carries its own): the sessions plugin's report fence compares with this record (target
 // §9). A close of an older link (it may come after a newer link was greeted) clears nothing.
 
-import type { Link } from "@earendil-works/p4/v1";
+import type { Link } from "@smart-bot/p4/v1";
 import type { SessionId } from "./api/v1/shared/ids.ts";
 import { ClosingLink } from "./closing-link.ts";
 

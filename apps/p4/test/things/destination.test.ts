@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/p4/v1/testing";
-import "@earendil-works/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import "@smart-bot/p4/v1";
 import { atPath } from "../../src/api/v1/web/route.ts";
 import { arrivalAt } from "../../src/things/destination.ts";
 

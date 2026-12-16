@@ -10,10 +10,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, type EpochMs } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { DESKTOP, ids, PHONE } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@earendil-works/p4/v1/testing/page";
+import { allow, constant, BACKGROUND_CONTEXT as context, type EpochMs } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { DESKTOP, ids, PHONE } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandIn, standInRows } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { MachineTerminalsPart } from "../machine-terminals-part.tsx";
 import { MachineTerminalOrder, type MachineTerminalRow, MachineTerminals } from "../own.ts";
@@ -50,7 +50,7 @@ describe("a machine's terminals in its Settings", () => {
 		};
 		page = await pageStandIns(
 			{
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				builtIns: ["things"],
 				serve: [rows, served],
 			},
@@ -111,7 +111,7 @@ describe("a kept terminal's session the reader can't see, on stand-ins (phone)",
 		};
 		page = await pageStandIns(
 			{
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				builtIns: ["things"],
 				serve: [rows, served],
 				viewport: PHONE,
@@ -179,7 +179,7 @@ describe("a machine's terminals in its Settings, on stand-ins (desktop)", () => 
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [
 						{

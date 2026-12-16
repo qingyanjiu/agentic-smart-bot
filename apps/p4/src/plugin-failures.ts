@@ -10,8 +10,8 @@
 //
 // The list is published only when it changed. The last apply's record is history and is never read here.
 
-import type { FailedPlugin, HostFailures, LoadReport, RunningHost } from "@earendil-works/p4/v1";
-import type { WorkerIncarnation, WorkerPluginsReport } from "@earendil-works/p4/v1/server";
+import type { FailedPlugin, HostFailures, LoadReport, RunningHost } from "@smart-bot/p4/v1";
+import type { WorkerIncarnation, WorkerPluginsReport } from "@smart-bot/p4/v1/server";
 import type { SessionId } from "./api/v1/shared/ids.ts";
 import { failedPlugins } from "./failure-lines.ts";
 import { FollowedValue } from "./followed-value.ts";

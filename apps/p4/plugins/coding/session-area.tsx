@@ -12,8 +12,8 @@
 // view tells the area once the order picked it (`Pane.keepMounted`).
 
 import { Skeleton } from "@earendil-works/elanor-react";
-import type { SessionId, ThingId } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
+import type { SessionId, ThingId } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
 import {
 	ChatBubbleIcon,
 	ErrorLine,
@@ -25,9 +25,9 @@ import {
 	useLocate,
 	useMessages,
 	useMessageText,
-} from "@earendil-works/p4/v1/web";
-import { useViewOrder } from "@earendil-works/p4/v1/web/kit";
-import { type Pane, type PaneId, PaneLayout } from "@earendil-works/p4/v1/web/layout";
+} from "@smart-bot/p4/v1/web";
+import { useViewOrder } from "@smart-bot/p4/v1/web/kit";
+import { type Pane, type PaneId, PaneLayout } from "@smart-bot/p4/v1/web/layout";
 import { memo, type ReactNode, useCallback, useEffect, useState } from "react";
 import { TRANSCRIPT, viewEntries } from "./area-grid.ts";
 import type { AreaActions, AreaMoves } from "./area-moves.ts";

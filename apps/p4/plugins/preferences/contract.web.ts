@@ -1,4 +1,4 @@
-// Preferences' page contract (`@earendil-works/p4/v1/web/preferences`): bindings and the registry of /me editors.
+// Preferences' page contract (`@smart-bot/p4/v1/web/preferences`): bindings and the registry of /me editors.
 
 import {
 	type Context,
@@ -8,8 +8,8 @@ import {
 	type JsonValue,
 	type MessageData,
 	type Preference,
-} from "@earendil-works/p4/v1";
-import { useHeld } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { useHeld } from "@smart-bot/p4/v1/web";
 import { type ComponentType, useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import { MyPreferences, readPreferenceValue } from "./contract.ts";
 import { messages } from "./messages.ts";

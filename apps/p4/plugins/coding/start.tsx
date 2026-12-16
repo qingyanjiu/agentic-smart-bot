@@ -2,10 +2,10 @@
 // No title and no gear in the window's title bar: the place is the Where pill already, Pi's Settings the rail foot's
 // ⚙, a place's its row's ⋯.
 
-import type { KindName, WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { useMessages } from "@earendil-works/p4/v1/web";
-import { PluginsPage } from "@earendil-works/p4/v1/web/chrome";
+import type { KindName, WorkspaceId } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { useMessages } from "@smart-bot/p4/v1/web";
+import { PluginsPage } from "@smart-bot/p4/v1/web/chrome";
 import { createContext, useContext, useMemo } from "react";
 import styles from "./coding.module.css";
 import { StartComposer } from "./contract.web.ts";

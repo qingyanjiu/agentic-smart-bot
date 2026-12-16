@@ -3,10 +3,10 @@
 // the server's own, before a look. The list admits by the machine rule, with the machine's kind as its admission: which
 // connector reaches it, and whether it is the server's own machine.
 
-import { type Admission, constant, deny, type FacetHost, KindName, type P4Principal } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { callerOfPrincipal, type ExecutionEnv } from "@earendil-works/p4/v1/server";
-import { MachineConnections } from "@earendil-works/p4/v1/server/environments";
+import { type Admission, constant, deny, type FacetHost, KindName, type P4Principal } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { callerOfPrincipal, type ExecutionEnv } from "@smart-bot/p4/v1/server";
+import { MachineConnections } from "@smart-bot/p4/v1/server/environments";
 import { foundFiles, type Where, watchTargets } from "./agents-files-found.ts";
 import { AgentsFilesList, FileOrder, type FoundFiles } from "./agents-files-list.ts";
 import { ListedFolder, ListedMachine } from "./listed-location.ts";

@@ -16,11 +16,11 @@ import {
 	resolvedPath,
 	type SessionId,
 	str,
-} from "@earendil-works/p4/v1";
-import type { Location, LocationInput } from "@earendil-works/p4/v1/harness";
-import { type ConversationId, chord, type TaskId, type ToolExecutionApi } from "@earendil-works/p4/v1/worker";
-import type { HarnessTool } from "@earendil-works/p4/v1/worker/harness";
-import { defineTool } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import type { Location, LocationInput } from "@smart-bot/p4/v1/harness";
+import { type ConversationId, chord, type TaskId, type ToolExecutionApi } from "@smart-bot/p4/v1/worker";
+import type { HarnessTool } from "@smart-bot/p4/v1/worker/harness";
+import { defineTool } from "@smart-bot/p4/v1/worker/harness";
 import type { TerminalId } from "./contract.ts";
 import { TerminalName, TerminalTools, type ToolRead, WindowName } from "./own.ts";
 import { CaptureAnswer, CloseAnswer, ListAnswer, ReadAnswer } from "./tool-answers.ts";

@@ -1,6 +1,6 @@
 // How an MCP server is reached, as rows a person fills in; shared by the Make form and the Settings part.
 
-import { InputRow, PickRow, RowList, RowNote, useMessages, ValueRow } from "@earendil-works/p4/v1/web";
+import { InputRow, PickRow, RowList, RowNote, useMessages, ValueRow } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import type { McpTransport } from "./contract.ts";
 import { messages } from "./messages.ts";

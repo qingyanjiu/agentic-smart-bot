@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BROWSER_SKIP, type Browser } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, type Browser } from "@smart-bot/p4/v1/testing";
 import { appBrowser, hostSays, NO_PAINTS, type Served, serveFixture } from "./fixture-pages.ts";
 import { HELLO, hostHello as hello, ready, signedOut } from "./page-messages.ts";
 

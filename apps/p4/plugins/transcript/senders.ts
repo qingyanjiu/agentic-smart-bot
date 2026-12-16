@@ -3,9 +3,9 @@
 // their new name; a person not in the list (gone, or a list the reader may not see) keeps the name the entry stored.
 // Every reader sees the names.
 
-import type { PersonId, WorkspaceId } from "@earendil-works/p4/v1";
-import type { InputAuthor } from "@earendil-works/p4/v1/harness";
-import { useMe, usePeople } from "@earendil-works/p4/v1/web";
+import type { PersonId, WorkspaceId } from "@smart-bot/p4/v1";
+import type { InputAuthor } from "@smart-bot/p4/v1/harness";
+import { useMe, usePeople } from "@smart-bot/p4/v1/web";
 import { createContext, useMemo } from "react";
 import type { MessageSender } from "./contract.web.ts";
 

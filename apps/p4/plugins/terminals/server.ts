@@ -1,7 +1,7 @@
 // The terminals plugin on the server: what it serves, and the page's permission to compile WebAssembly.
 
-import { contribute, defineFacet } from "@earendil-works/p4/v1";
-import { Http } from "@earendil-works/p4/v1/server";
+import { contribute, defineFacet } from "@smart-bot/p4/v1";
+import { Http } from "@smart-bot/p4/v1/server";
 import { serveAttach } from "./attach.ts";
 import { serveHost } from "./host.ts";
 import { serveMachineTerminals } from "./machine-terminals.ts";

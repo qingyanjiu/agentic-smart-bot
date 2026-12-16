@@ -19,9 +19,9 @@ import {
 	type Rung,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ServerRuntime } from "@earendil-works/p4/v1/server";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
+} from "@smart-bot/p4/v1";
+import { ServerRuntime } from "@smart-bot/p4/v1/server";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
 import {
 	DESKTOP,
 	ids,
@@ -33,7 +33,7 @@ import {
 	type TestThings,
 	thingsStore,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import {
 	gatedFrames,
 	gateFrames,

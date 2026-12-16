@@ -2,7 +2,7 @@
 // Composed by kind, the first in plugin order winning a kind. Page-only. A pick takes its caller's `instead` for the
 // kind first, else the entry's `open`, else the kind's make step.
 
-import type { KindName, WorkspaceId } from "@earendil-works/p4/v1";
+import type { KindName, WorkspaceId } from "@smart-bot/p4/v1";
 import { thingsPlugin } from "./plugin.ts";
 
 /** A kind whose "new" at a place opens `open(place)` instead of its make step. */

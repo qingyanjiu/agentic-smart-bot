@@ -14,8 +14,8 @@ import {
 	type TableItem,
 	type ThingOrWorkspaceId,
 	type Tx,
-} from "@earendil-works/p4/v1";
-import { checkValue } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { checkValue } from "@smart-bot/p4/v1/server";
 import type { Caches, Reads } from "./caches.ts";
 import { ThingMarks, ThingsStore } from "./contract.server.ts";
 import { type Mark, MyMarks } from "./marks.ts";

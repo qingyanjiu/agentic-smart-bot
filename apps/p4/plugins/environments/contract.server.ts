@@ -1,4 +1,4 @@
-// The environments plugin's contract for server code (`@earendil-works/p4/v1/server/environments`, target §7, §14).
+// The environments plugin's contract for server code (`@smart-bot/p4/v1/server/environments`, target §7, §14).
 // The machine rule is the one place that says who may use a machine: a person needs Use, an agent Work, the server
 // (trusted code) always may. The caller's answer lists every tick the given ones give, so a person let in only by a
 // kind's own tick (an SSH host's Edit) sees the machine but may not use it.
@@ -23,7 +23,7 @@ import {
 	type ThingId,
 	type Watchable,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type {
 	AttachTerminalOptions,
 	ExecutionEnv,
@@ -31,7 +31,7 @@ import type {
 	RemoteTerminal,
 	TerminalOptions,
 	Things,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import { type MachineId, type MachineStatus, MachineV1 } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { MachineKeeper } from "./own.server.ts";

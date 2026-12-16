@@ -26,8 +26,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { completeStaged, stagedDir, unmarkStaged } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/chord/context";
+import { completeStaged, stagedDir, unmarkStaged } from "@smart-bot/p4/v1/server";
 import {
 	DEFAULT_PORT,
 	dirsOf,
@@ -86,7 +86,7 @@ type PathsCase = {
 /** Where every Pi tool keeps its files, per platform: the cases p4 and pi-env are both checked against. */
 const PLATFORM_PATHS = JSON.parse(
 	readFileSync(
-		join(fileURLToPath(import.meta.resolve("@earendil-works/pi-env")), "..", "..", "docs", "platform-paths.json"),
+		join(fileURLToPath(import.meta.resolve("@smart-bot/pi-env")), "..", "..", "docs", "platform-paths.json"),
 		"utf8",
 	),
 ) as { readonly cases: readonly PathsCase[] };

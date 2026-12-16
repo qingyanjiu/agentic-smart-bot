@@ -1,8 +1,8 @@
 // A conversation's committed rows on the page, shared by every view building them at one detail level.
 // One build per change of the items, the cards or the detail, over one row cache, however many views show it.
 
-import type { SessionId, TableItem } from "@earendil-works/p4/v1";
-import type { TranscriptItem } from "@earendil-works/p4/v1/web";
+import type { SessionId, TableItem } from "@smart-bot/p4/v1";
+import type { TranscriptItem } from "@smart-bot/p4/v1/web";
 import { resultPlacement, standaloneTools } from "./cards.ts";
 import type { ToolCardEntry } from "./contract.web.ts";
 import type { ConversationModel } from "./conversation-model.ts";

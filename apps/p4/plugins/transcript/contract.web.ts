@@ -1,4 +1,4 @@
-// The transcript plugin's contract for web facets (`@earendil-works/p4/v1/web/transcript`, target §18, §19).
+// The transcript plugin's contract for web facets (`@smart-bot/p4/v1/web/transcript`, target §18, §19).
 // Each page component has its own token, so an app swaps each alone. An entry renderer's data is typed by Durable's
 // `defineEntry`, never checked. One entry per entry kind, tool name and part: the first by plugin name wins, a second
 // is reported. Tokens, types and registrations only (and the few lines by which `sidePart` hosts an entry): each
@@ -17,11 +17,11 @@ import type {
 	SessionId,
 	TableItem,
 	ThingId,
-} from "@earendil-works/p4/v1";
-import { collect } from "@earendil-works/p4/v1";
-import type { ConversationKey, InputAuthor, Location } from "@earendil-works/p4/v1/harness";
-import type { MentionAvailability, MentionScope, MentionTypeName, MentionWhere } from "@earendil-works/p4/v1/mentions";
-import type { ImageReference, SendPart, WhenBusy } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { collect } from "@smart-bot/p4/v1";
+import type { ConversationKey, InputAuthor, Location } from "@smart-bot/p4/v1/harness";
+import type { MentionAvailability, MentionScope, MentionTypeName, MentionWhere } from "@smart-bot/p4/v1/mentions";
+import type { ImageReference, SendPart, WhenBusy } from "@smart-bot/p4/v1/sessions";
 import {
 	type EntryRecord,
 	namedContext,
@@ -30,8 +30,8 @@ import {
 	type SidePartToken,
 	useHostedRoute,
 	type ViewRoute,
-} from "@earendil-works/p4/v1/web";
-import type { Found, MentionChip } from "@earendil-works/p4/v1/web/mentions";
+} from "@smart-bot/p4/v1/web";
+import type { Found, MentionChip } from "@smart-bot/p4/v1/web/mentions";
 import { type ComponentType, createElement, type ReactNode, type Ref, type RefObject, useContext } from "react";
 import { transcriptPlugin } from "./plugin.ts";
 import { transcriptWeb } from "./web-plugin.ts";

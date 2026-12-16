@@ -18,7 +18,7 @@ pi-env paths [--state DIR] [--json]
 ```
 
 `--state DIR` keeps every file of the agent in that one directory; without it they go to the platform's directories,
-or stay in `~/.pi/env` on a machine enrolled there ("Files" below).
+or stay in `~/.smart-bot/env` on a machine enrolled there ("Files" below).
 
 - `install` enrolls (below), copies the running binary to `<data>/bin/pi-env` (through a new file, so a running
   agent's binary is never written over), installs and starts the user service, and prints as its last stdout line
@@ -103,12 +103,12 @@ and another's `uninstall` remove nothing. An `XDG_DATA_HOME` or `XDG_STATE_HOME`
 elsewhere is named in a warning (stderr; the agent's log for the agent). macOS reads no variable, and Windows'
 `%LOCALAPPDATA%` is the user's own, the same in every process.
 
-A machine enrolled before these directories, with `~/.pi/env/agent.json` (Windows `%USERPROFILE%\.pi\env`), keeps
-that place: without `--state` pi-env uses `~/.pi/env` as if `--state ~/.pi/env` were given (every file in it, and
+A machine enrolled before these directories, with `~/.smart-bot/env/agent.json` (Windows `%USERPROFILE%\.pi\env`), keeps
+that place: without `--state` pi-env uses `~/.smart-bot/env` as if `--state ~/.smart-bot/env` were given (every file in it, and
 the service keeps passing `--state`), and `pi-env paths` prints it for both directories. Only machines enrolled anew
 use the platform's directories. An enrollment in the platform's data directory comes first: a machine enrolled there
-keeps it when an older pi-env later writes `~/.pi/env/agent.json`, so its service never switches to another
-enrollment at a restart. pi-env binaries deployed over SSH to `~/.pi/mobile/tools` stay there; a deployment
+keeps it when an older pi-env later writes `~/.smart-bot/env/agent.json`, so its service never switches to another
+enrollment at a restart. pi-env binaries deployed over SSH to `~/.smart-bot/mobile/tools` stay there; a deployment
 puts the next one in the Tools folder.
 
 ## Relay host
@@ -244,7 +244,7 @@ pi-env sessions through it with `Connection` and a small bridge (`test/fixtures/
 
 ```sh
 npx vitest --run test/agent.test.ts
-PI_ENV_TEST_LAUNCHD=1 npx vitest --run test/agent-launchd.test.ts   # macOS: loads and removes a real LaunchAgent
+SMART_BOT_ENV_TEST_LAUNCHD=1 npx vitest --run test/agent-launchd.test.ts   # macOS: loads and removes a real LaunchAgent
 ```
 
 The LaunchAgent test is opt-in because it registers a job in the user's launchd domain (macOS announces it as a new

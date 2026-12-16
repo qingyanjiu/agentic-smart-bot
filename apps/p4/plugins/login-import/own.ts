@@ -1,9 +1,9 @@
 // The login-import plugin's own names, which its facets share: not its public API (its contract files), so no other
 // plugin imports them.
 
-import { arr, lit, method, obj, oneOf, Server, type Static, str, union } from "@earendil-works/p4/v1";
-import { AttemptId } from "@earendil-works/p4/v1/auth";
-import { ProviderTypeId } from "@earendil-works/p4/v1/providers";
+import { arr, lit, method, obj, oneOf, Server, type Static, str, union } from "@smart-bot/p4/v1";
+import { AttemptId } from "@smart-bot/p4/v1/auth";
+import { ProviderTypeId } from "@smart-bot/p4/v1/providers";
 import { loginImportPlugin } from "./plugin.ts";
 
 /**

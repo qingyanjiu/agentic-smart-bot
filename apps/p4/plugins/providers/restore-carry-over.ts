@@ -29,11 +29,11 @@ import {
 	str,
 	type ThingId,
 	unknown,
-} from "@earendil-works/p4/v1";
-import { flowOf, type LoginSource } from "@earendil-works/p4/v1/auth";
-import { Gives, makeThing, Things } from "@earendil-works/p4/v1/server";
-import { CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { RestoreCarryOvers, restoreCarryOver } from "@earendil-works/p4/v1/server/backup";
+} from "@smart-bot/p4/v1";
+import { flowOf, type LoginSource } from "@smart-bot/p4/v1/auth";
+import { Gives, makeThing, Things } from "@smart-bot/p4/v1/server";
+import { CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { RestoreCarryOvers, restoreCarryOver } from "@smart-bot/p4/v1/server/backup";
 import { BUILT_IN_PROVIDERS, builtInKindOf, ModelProviderV1, ProviderId, ProviderTypeId } from "./contract.ts";
 import { type LoginPlace, ModelProviderStore } from "./own.server.ts";
 import { providersPlugin } from "./plugin.ts";

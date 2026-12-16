@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage, PHONE } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage, PHONE } from "@smart-bot/p4/v1/testing";
 import { messages } from "../src/web/messages.ts";
 
 /** What the page's notice `view` shows: its Elanor parts, its words, its colours and its width. */

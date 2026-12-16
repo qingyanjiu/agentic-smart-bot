@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPlace } from "@earendil-works/p4/v1/testing/page";
-import { Settings, ThingTitle } from "@earendil-works/p4/v1/web";
-import { ThingTitleScope, useThingTitleScope } from "@earendil-works/p4/v1/web/things";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace } from "@smart-bot/p4/v1/testing/page";
+import { Settings, ThingTitle } from "@smart-bot/p4/v1/web";
+import { ThingTitleScope, useThingTitleScope } from "@smart-bot/p4/v1/web/things";
 import { waitFor } from "@testing-library/dom";
 import { BellKind } from "../../../test/plugins/hooks-probe/contract.ts";
 
@@ -21,7 +21,7 @@ const gong = ids.thing("gong", BellKind);
 /** Pi > Team, holding a bell, the reader with every tick at Team (Rename, Move). */
 const TREE: StandInPlace = {
 	workspace: pi,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [
 		{

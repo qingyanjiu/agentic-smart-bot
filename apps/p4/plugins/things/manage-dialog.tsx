@@ -2,9 +2,9 @@
 // The open sheets are one history entry (target §21): a target opened from inside goes to the host the dialog was
 // opened in and takes that entry, so the history ends on the target with no sheet entry under it.
 
-import type { ThingId, WorkspaceId } from "@earendil-works/p4/v1";
-import { locatedThing, Share, SheetFrame, useLocate, useMessages, useNames } from "@earendil-works/p4/v1/web";
-import { useDialog } from "@earendil-works/p4/v1/web/kit";
+import type { ThingId, WorkspaceId } from "@smart-bot/p4/v1";
+import { locatedThing, Share, SheetFrame, useLocate, useMessages, useNames } from "@smart-bot/p4/v1/web";
+import { useDialog } from "@smart-bot/p4/v1/web/kit";
 import { page } from "./page-messages.ts";
 
 /** Share of `workspace` (of `thing` there, when given), in a sheet. */

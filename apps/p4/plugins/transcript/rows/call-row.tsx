@@ -2,7 +2,7 @@
 // It re-renders at the frames that change its own slot.
 
 import { Text } from "@earendil-works/elanor-react";
-import { useMessages, useMessageText, useRegistry } from "@earendil-works/p4/v1/web";
+import { useMessages, useMessageText, useRegistry } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { callFailed, callLabel, cardWords, shownOutput, toolCallOf } from "../cards.ts";
 import { type CallStatus, type ToolCall, type ToolCard, ToolCards } from "../contract.web.ts";

@@ -16,7 +16,7 @@ import {
 	plugin,
 	sortedSplices,
 	str,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	FILES_PAGE,
 	type FileEntry,
@@ -25,8 +25,8 @@ import {
 	FolderListing,
 	FolderRead,
 	type ReadFailure,
-} from "@earendil-works/p4/v1/files";
-import type { StandIn } from "@earendil-works/p4/v1/testing/page";
+} from "@smart-bot/p4/v1/files";
+import type { StandIn } from "@smart-bot/p4/v1/testing/page";
 
 /** The maker of this stand-in's own names. */
 const testNames = plugin("test");

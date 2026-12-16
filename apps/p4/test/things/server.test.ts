@@ -14,8 +14,8 @@ import {
 	type P4Principal,
 	ThingKindsView,
 	until,
-} from "@earendil-works/p4/v1";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { THINGS_PLUGIN } from "../../src/things/contract.ts";
 import { DEVICES, Device, Local, NO_REMOTE, REMOTE, Remote } from "./devices.ts";
 import { BOARD_PLUGIN, Board, TestArea } from "./kinds.ts";
@@ -64,11 +64,11 @@ describe("the things plugin on the server", () => {
 		const view = await w.host.get(ThingKindsView, {}, context);
 		const table = await until(
 			view.workspaceKinds,
-			(kinds) => kinds["pi.things.pi"] !== undefined && kinds[TestArea.name] !== undefined,
+			(kinds) => kinds["pi.things.smart-bot"] !== undefined && kinds[TestArea.name] !== undefined,
 			within("the workspace kinds", context),
 		);
 		assert.deepEqual(
-			[table["pi.things.pi"]?.plugin, table[TestArea.name]?.plugin, table[TestArea.name]?.leaf],
+			[table["pi.things.smart-bot"]?.plugin, table[TestArea.name]?.plugin, table[TestArea.name]?.leaf],
 			[THINGS_PLUGIN, BOARD_PLUGIN, false],
 		);
 		view.release();

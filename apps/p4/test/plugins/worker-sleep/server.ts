@@ -1,7 +1,7 @@
 // The worker sleep probe's server facet: the mailbox, one request per gated call's key, kept in memory on the server
 // (it outlives the workers, not the server; a real inbox stores its requests).
 
-import { allow, constant, defineFacet, deny } from "@earendil-works/p4/v1";
+import { allow, constant, defineFacet, deny } from "@smart-bot/p4/v1";
 import { Mailbox } from "./contract.ts";
 
 type Request = { request: string; closed: boolean; raises: number };

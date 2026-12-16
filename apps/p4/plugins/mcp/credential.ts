@@ -2,9 +2,9 @@
 // The state is read once; a refresh's rotated tokens are written back under the same token. Server code of this plugin
 // only.
 
-import type { Context, Reference } from "@earendil-works/p4/v1";
-import type { McpClientMetadataDocuments, McpOAuthServerStore, McpOAuthState } from "@earendil-works/p4/v1/server";
-import { type Secrets, withSecret } from "@earendil-works/p4/v1/server/secrets";
+import type { Context, Reference } from "@smart-bot/p4/v1";
+import type { McpClientMetadataDocuments, McpOAuthServerStore, McpOAuthState } from "@smart-bot/p4/v1/server";
+import { type Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
 import type { McpServerId } from "./contract.ts";
 
 /**
@@ -12,7 +12,7 @@ import type { McpServerId } from "./contract.ts";
  * `http://127.0.0.1/callback` and `http://localhost/callback` on any port, so a sign-in returning there may use them
  * where the authorization server takes them; elsewhere Pi registers itself (dynamic client registration).
  */
-const PI_DOCUMENTS: McpClientMetadataDocuments = {
+const SMART_BOT_DOCUMENTS: McpClientMetadataDocuments = {
 	baseUrl: "https://pi.dev/oauth",
 	listsRedirectUrl: (redirectUrl) => {
 		const url = new URL(redirectUrl);
@@ -25,7 +25,7 @@ const PI_DOCUMENTS: McpClientMetadataDocuments = {
 };
 
 /** How Pi names itself as an OAuth client, the same at a sign-in and at a refresh. */
-export const PI_CLIENT = { clientName: "Pi", clientMetadataDocuments: PI_DOCUMENTS } as const;
+export const SMART_BOT_CLIENT = { clientName: "Pi", clientMetadataDocuments: SMART_BOT_DOCUMENTS } as const;
 
 /** A finished sign-in's credential: the address it signed in at and pi-mcp's OAuth state there. */
 export type McpCredential = { readonly url: string; readonly state: McpOAuthState };

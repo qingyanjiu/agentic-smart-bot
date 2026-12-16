@@ -6,18 +6,18 @@
 // session there would work at); its sends are kept for the case to read and answer.
 
 import assert from "node:assert/strict";
-import { type Context, constant, ordered } from "@earendil-works/p4/v1";
-import { type MachineId, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
+import { type Context, constant, ordered } from "@smart-bot/p4/v1";
+import { type MachineId, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
 import {
 	AgentKind,
 	ConversationInfo,
 	ConversationSetting,
 	type SendPart,
 	type WhenBusy,
-} from "@earendil-works/p4/v1/sessions";
-import { ids, type Viewport } from "@earendil-works/p4/v1/testing";
-import { insertText, type PageStandIns, standIn, standInRows } from "@earendil-works/p4/v1/testing/page";
-import { Composer, type FilesAtSend } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/sessions";
+import { ids, type Viewport } from "@smart-bot/p4/v1/testing";
+import { insertText, type PageStandIns, standIn, standInRows } from "@smart-bot/p4/v1/testing/page";
+import { Composer, type FilesAtSend } from "@smart-bot/p4/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { mentionsStandIns, SESSION, SESSION_PLACE, TEAM } from "../../../test/mentions-stand-ins.ts";
 import type { FakeFiles } from "./files-stand-in.ts";

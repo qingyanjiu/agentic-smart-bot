@@ -3,7 +3,7 @@
 // placed at each connect as the paths compared with them are. Wholly through the daemon, a connect waits for its
 // `hello`, so a daemon that can't start makes This device unavailable. The keeper closes what a connect opened.
 
-import type { Context } from "@earendil-works/p4/v1";
+import type { Context } from "@smart-bot/p4/v1";
 import {
 	Connection,
 	type ExecutionEnv,
@@ -13,7 +13,7 @@ import {
 	placedFolder,
 	RemoteExecutionEnv,
 	type ServerRuntime,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import type { MachineConnection, MachineConnector, MachineHost } from "./contract.server.ts";
 import { ThisDevice } from "./contract.ts";
 import { keptTerminals } from "./kept-terminals.ts";

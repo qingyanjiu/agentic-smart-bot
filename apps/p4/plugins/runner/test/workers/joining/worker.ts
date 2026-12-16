@@ -5,9 +5,9 @@
 
 import { connect, type Socket } from "node:net";
 import { join } from "node:path";
-import { contribute, defineFacet, plugin, until, untilAborted } from "@earendil-works/p4/v1";
-import { defineExtension, defineTask, ROOT_CONVERSATION_ID, WorkerRuntime } from "@earendil-works/p4/v1/worker";
-import { HarnessPlugins, SessionHarness } from "@earendil-works/p4/v1/worker/harness";
+import { contribute, defineFacet, plugin, until, untilAborted } from "@smart-bot/p4/v1";
+import { defineExtension, defineTask, ROOT_CONVERSATION_ID, WorkerRuntime } from "@smart-bot/p4/v1/worker";
+import { HarnessPlugins, SessionHarness } from "@smart-bot/p4/v1/worker/harness";
 
 /** The maker of the fixture's names. */
 const runnerTestJoiningPlugin = plugin("p4-runner-test-joining");

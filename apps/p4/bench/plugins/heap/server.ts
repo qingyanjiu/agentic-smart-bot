@@ -6,8 +6,8 @@
 
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { contribute, defineFacet } from "@earendil-works/p4/v1";
-import { ServerCommands } from "@earendil-works/p4/v1/server";
+import { contribute, defineFacet } from "@smart-bot/p4/v1";
+import { ServerCommands } from "@smart-bot/p4/v1/server";
 
 export default defineFacet((host) => {
 	setFlagsFromString("--no-flush-bytecode");

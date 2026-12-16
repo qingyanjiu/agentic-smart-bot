@@ -1,4 +1,4 @@
-// The providers plugin's contract for server code (`@earendil-works/p4/v1/server/providers`).
+// The providers plugin's contract for server code (`@smart-bot/p4/v1/server/providers`).
 // A pi-ai credential a plugin stores in Secrets is refreshed under its row's lease, as the built-in kinds keep theirs.
 
 import type {
@@ -15,8 +15,8 @@ import type {
 	Reference,
 	TableItem,
 	ThingId,
-} from "@earendil-works/p4/v1";
-import type { Secrets } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1";
+import type { Secrets } from "@smart-bot/p4/v1/server/secrets";
 import type { ModelId, ProviderId, ProviderTypeId, SignInMethod } from "./contract.ts";
 import { providersPlugin } from "./plugin.ts";
 import type { CredentialChange } from "./stored-credential.ts";

@@ -10,12 +10,12 @@ import {
 	type ThingId,
 	type ThingListRow,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { overrideStateOf, useErrorText, useLocate, useThings } from "@earendil-works/p4/v1/web";
-import { useConversationLocation, useNearestDefaults } from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { overrideStateOf, useErrorText, useLocate, useThings } from "@smart-bot/p4/v1/web";
+import { useConversationLocation, useNearestDefaults } from "@smart-bot/p4/v1/web/sessions";
 import { type ComponentType, type ReactNode, useMemo } from "react";
 import type { AgentsFilesKind, SkillsKind, TemplatesKind } from "./contract.ts";
 import { HOME_FOLDER } from "./listed-location.ts";

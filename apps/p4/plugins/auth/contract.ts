@@ -1,4 +1,4 @@
-// The shared sign-in contract (`@earendil-works/p4/v1/auth`): attempt ids and the steps a person sees. A finished
+// The shared sign-in contract (`@smart-bot/p4/v1/auth`): attempt ids and the steps a person sees. A finished
 // attempt's credential stays on the server until its consumer adopts it.
 
 import {
@@ -19,7 +19,7 @@ import {
 	str,
 	ThingId,
 	union,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { authPlugin } from "./plugin.ts";
 

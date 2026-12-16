@@ -28,9 +28,9 @@ import {
 	sqliteBackend,
 	str,
 	union,
-} from "@earendil-works/p4/v1";
-import { callerKey, openNodeSqliteDatabase } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { callerKey, openNodeSqliteDatabase } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { McpServerId, McpServerKind } from "../contract.ts";
 import { mcpPlugin } from "../plugin.ts";
 import { McpStore, serveStore } from "../store.ts";

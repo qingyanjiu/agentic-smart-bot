@@ -3,10 +3,10 @@
 The workers component (slice 10 §3, §4, design §23, decision "Slice 10's points"): a forked worker process per address
 of one host kind, started on demand by the route it owns, stopped when idle, never restarted by itself; forked from the
 kind's worker base, bundled once by `build` (a start waits for it); its plugins are built by the server and shipped.
-`workerMain` is the worker's side. Node-only. Exported as `@earendil-works/chord/workers`; the worker's side alone
+`workerMain` is the worker's side. Node-only. Exported as `@smart-bot/chord/workers`; the worker's side alone
 (`workerMain`, `processLock`, and for an app's own runner the crossing of errors and reports, `crossed`, `uncrossed`,
 `crossedReport`, `uncrossedReport`, and the comparison of what a worker runs with a rollout's set, `startSetOf`,
-`sameStart`, `runsAll`) as `@earendil-works/chord/workers/child`, which loads no esbuild: a worker entry imports that.
+`sameStart`, `runsAll`) as `@smart-bot/chord/workers/child`, which loads no esbuild: a worker entry imports that.
 A runner's process link that tells who closed it is the root's `TellingLink`.
 
 ## For apps (`index.ts`)
@@ -33,14 +33,14 @@ await workers.retry(Session({ id }), ctx);      // a failed or suspended address
 await plugins.rollout([plugins.step("server", server), workers.step("workers")], built, ctx);
 await workers.close(ctx);
 
-// worker.ts (imports `workerMain` from "@earendil-works/chord/workers/child")
+// worker.ts (imports `workerMain` from "@smart-bot/chord/workers/child")
 workerMain(async ({ address, start, parent, plugins, onClose }, ctx) => {
 	const host = createHost({ address, principal: { kind: "worker" }, store, onError });
 	onClose((ctx) => host.close(ctx));                                    // closers run in reverse order
 	host.connect(parent, { principal: { kind: "server" }, trusted: true }, ctx);   // first: `started` goes out now
 	await plugins.load(host, { kind: "worker", core: [{ name: "@app/core", facet: core(start) }] }, ctx);
 	return { busy: harness.activeTasks };                                 // extra keep-alive counts
-}, { hostPackages: { "@earendil-works/chord": chord }, redact: (error) => ({ message: redacted(error) }), onError });
+}, { hostPackages: { "@smart-bot/chord": chord }, redact: (error) => ({ message: redacted(error) }), onError });
 ```
 
 - **The route:** `createWorkers` calls `host.route(Kind, …)` itself and keeps its `RouteHandle`. A failed address's

@@ -3,7 +3,7 @@
 // that change its own call's slot.
 
 import { Text } from "@earendil-works/elanor-react";
-import { useMessages, useMessageText, useRegistry } from "@earendil-works/p4/v1/web";
+import { useMessages, useMessageText, useRegistry } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { activityWords, nestedToolCall, toolCallOf } from "../cards.ts";
 import { type NestedCall, ToolCards } from "../contract.web.ts";

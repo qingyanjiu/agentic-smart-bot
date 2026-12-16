@@ -11,7 +11,7 @@ import {
 	obj,
 	type Reference,
 	ThingId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	newToken,
 	OneThing,
@@ -20,7 +20,7 @@ import {
 	ThingRecords,
 	thingInterface,
 	thingServer,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import { Secrets } from "./contract.server.ts";
 import { FileVaultKind, VaultV1 } from "./contract.ts";
 import { EncryptedValueStore, serveEncryptedValueStore } from "./encrypted-value-store.ts";

@@ -3,7 +3,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { withTelemetry } from "@earendil-works/chord/context";
+import { withTelemetry } from "@smart-bot/chord/context";
 import {
 	type AssistantMessage,
 	type FauxResponseStep,
@@ -11,7 +11,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	type Message,
-} from "@earendil-works/pi-ai";
+} from "@smart-bot/pi-ai";
 import {
 	AssistantEntry,
 	type Conversation,
@@ -25,9 +25,9 @@ import {
 	type SettledSubmissionRecord,
 	type Storage,
 	UserEntry,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@smart-bot/pi-durable";
+import { obj } from "@smart-bot/pi-schema";
+import { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { allEntries, type ChatSetup, chatSetup, openChat, textOf, unanswered, waitFor } from "./chat-support.ts";

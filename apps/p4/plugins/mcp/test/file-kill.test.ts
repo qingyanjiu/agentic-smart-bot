@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { piEnvDaemons } from "@earendil-works/p4/v1/worker";
+import { piEnvDaemons } from "@smart-bot/p4/v1/worker";
 import { eventually } from "../../../test/until.ts";
 
 /** The fake server as a program, and the stand-in worker. */
@@ -32,11 +32,11 @@ beforeEach(async () => {
 	pids = join(folder, "pids");
 	await mkdir(pids);
 	await mkdir(join(folder, "work"));
-	await mkdir(join(folder, "home/.pi/p4"), { recursive: true });
+	await mkdir(join(folder, "home/.smart-bot/p4"), { recursive: true });
 	await mkdir(join(folder, "no-daemons"));
 	await mkdir(join(folder, "tmp"));
 	const server = { command: process.execPath, args: [PROGRAM, "--pids", pids, "--lingering"] };
-	await writeFile(join(folder, "home/.pi/p4/mcp.json"), JSON.stringify({ mcpServers: { lingering: server } }));
+	await writeFile(join(folder, "home/.smart-bot/p4/mcp.json"), JSON.stringify({ mcpServers: { lingering: server } }));
 	hosts = [];
 });
 

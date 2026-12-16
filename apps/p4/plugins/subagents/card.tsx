@@ -2,9 +2,9 @@
 // A subagent's name in a call opens the conversation the call resolved (its result's details keep it), whoever has the
 // name later.
 
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { useMessages } from "@earendil-works/p4/v1/web";
-import { type ToolCall, type ToolCard, useOpenConversation } from "@earendil-works/p4/v1/web/transcript";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { useMessages } from "@smart-bot/p4/v1/web";
+import { type ToolCall, type ToolCard, useOpenConversation } from "@smart-bot/p4/v1/web/transcript";
 import { wordsOf } from "./card-words.ts";
 import { messages } from "./messages.ts";
 import styles from "./subagents.module.css";

@@ -1,9 +1,9 @@
 // The path reader of a shown conversation: the first mention type in plugin order with a `PathReader`,
 // rendered once beside the rows.
 
-import type { JsonValue } from "@earendil-works/p4/v1";
-import type { MentionWhere } from "@earendil-works/p4/v1/mentions";
-import type { PathRead } from "@earendil-works/p4/v1/web/mentions";
+import type { JsonValue } from "@smart-bot/p4/v1";
+import type { MentionWhere } from "@smart-bot/p4/v1/mentions";
+import type { PathRead } from "@smart-bot/p4/v1/web/mentions";
 import { useEffect, useMemo } from "react";
 import { useMentionTypes } from "./mention-chip.tsx";
 import type { PathMentions } from "./path-mentions.ts";

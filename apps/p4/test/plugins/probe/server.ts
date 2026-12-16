@@ -25,7 +25,7 @@ import {
 	sessionOf,
 	str,
 	until,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	createModels,
 	Http,
@@ -34,8 +34,8 @@ import {
 	ServerCommands,
 	ServerRuntime,
 	Things,
-} from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import { Probe, ProbeAgents } from "./contract.ts";
 import { bedrockPayload, oauthAsks } from "./late-loads.ts";
 import { probePlugin } from "./plugin.ts";

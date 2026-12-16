@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { ids, PHONE } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInPlace } from "@earendil-works/p4/v1/testing/page";
-import { useLocate } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { ids, PHONE } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInPlace } from "@smart-bot/p4/v1/testing/page";
+import { useLocate } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { PI, PLACE, TEAM, thingsProbe } from "./things-stand-ins.tsx";
 
@@ -45,7 +45,7 @@ function present(selector: string): Promise<HTMLElement> {
 function tree(atPi: StandInPlace["ticks"]): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		ticks: atPi,
 		things: [{ thing: groceries, kind: NotesKind.name, name: "Groceries", ticks: [] }],

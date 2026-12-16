@@ -5,7 +5,7 @@
 // folded, and when the viewport crosses the phone's width (its form's component goes, and with it its sheet or popup).
 
 import { IconButton, Popover } from "@earendil-works/elanor-react";
-import { MoreHorizIcon, SheetFrame, useMessages, usePopup, useSheet } from "@earendil-works/p4/v1/web";
+import { MoreHorizIcon, SheetFrame, useMessages, usePopup, useSheet } from "@smart-bot/p4/v1/web";
 import { type MouseEvent, useEffect } from "react";
 import { messages } from "./messages.ts";
 import styles from "./title-bar.module.css";

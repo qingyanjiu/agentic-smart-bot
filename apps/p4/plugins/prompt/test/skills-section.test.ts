@@ -11,9 +11,9 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type FolderPath, until } from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { makeThing, OneThing, Things } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, type FolderPath, until } from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { makeThing, OneThing, Things } from "@smart-bot/p4/v1/server";
 import {
 	TEST_MODEL_PROVIDER,
 	type TestHarness,
@@ -21,8 +21,8 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage } from "@smart-bot/p4/v1/worker";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { InstructionsKind, type SkillsId, SkillsKind } from "../contract.ts";
@@ -90,7 +90,7 @@ async function pis(): Promise<SkillsId> {
 
 describe("the skills in the agent's prompt", () => {
 	it("lists the skills where the conversation works, in pi's words, from the first request", async () => {
-		const review = await putSkill(work, ".pi/skills", "review", "description: Reviews code.");
+		const review = await putSkill(work, ".smart-bot/skills", "review", "description: Reviews code.");
 		const commit = await putSkill(t!.home, ".agents/skills", "commit", "name: commit\ndescription: Writes commits.");
 		h!.respond([fauxAssistantMessage("ok")]);
 		await h!.ask("hi", context);
@@ -121,13 +121,13 @@ describe("the skills in the agent's prompt", () => {
 		h!.respond([fauxAssistantMessage("ok")]);
 		await h!.ask("hi", context);
 		assert.equal(h!.sections().get("skills"), undefined, "no skill, no section");
-		await putSkill(work, ".pi/skills", "review", "description: Reviews code.");
+		await putSkill(work, ".smart-bot/skills", "review", "description: Reviews code.");
 		await sections((now) => now.get("skills")?.includes("<name>review</name>") === true);
 	});
 
 	it("drops the user's skills once their switch is off", async () => {
-		await putSkill(work, ".pi/skills", "review", "description: Reviews code.");
-		await putSkill(t!.home, ".pi/p4/skills", "commit", "description: Writes commits.");
+		await putSkill(work, ".smart-bot/skills", "review", "description: Reviews code.");
+		await putSkill(t!.home, ".smart-bot/p4/skills", "commit", "description: Writes commits.");
 		await sections((now) => now.get("skills")?.includes("<name>commit</name>") === true);
 		await (await t!.host.get(SkillsStore, {}, context)).set(
 			{ thing: await pis(), switches: { user: false } },
@@ -138,16 +138,16 @@ describe("the skills in the agent's prompt", () => {
 	});
 
 	it("lists only the project's skill of a name the user has too", async () => {
-		const project = await putSkill(work, ".pi/skills", "review", "description: Reviews as the project does.");
-		await putSkill(t!.home, ".pi/p4/skills", "review", "description: Reviews as the user does.");
+		const project = await putSkill(work, ".smart-bot/skills", "review", "description: Reviews as the project does.");
+		await putSkill(t!.home, ".smart-bot/p4/skills", "review", "description: Reviews as the user does.");
 		const now = await sections((value) => value.get("skills") !== undefined);
 		assert.ok(now.get("skills")!.includes(`<location>${project}</location>`), "the project's file");
 		assert.doesNotMatch(now.get("skills")!, /Reviews as the user does/);
 	});
 
 	it("lists the user's skill of a name the project has too while the project switch is off", async () => {
-		await putSkill(work, ".pi/skills", "review", "description: Reviews as the project does.");
-		const user = await putSkill(t!.home, ".pi/p4/skills", "review", "description: Reviews as the user does.");
+		await putSkill(work, ".smart-bot/skills", "review", "description: Reviews as the project does.");
+		const user = await putSkill(t!.home, ".smart-bot/p4/skills", "review", "description: Reviews as the user does.");
 		await (await t!.host.get(SkillsStore, {}, context)).set(
 			{ thing: await pis(), switches: { project: false } },
 			context,
@@ -158,15 +158,15 @@ describe("the skills in the agent's prompt", () => {
 	});
 
 	it("leaves out a skill whose file keeps it from the model", async () => {
-		await putSkill(work, ".pi/skills", "review", "description: Reviews code.");
-		await putSkill(work, ".pi/skills", "deploy", "description: Deploys.\ndisable-model-invocation: true");
+		await putSkill(work, ".smart-bot/skills", "review", "description: Reviews code.");
+		await putSkill(work, ".smart-bot/skills", "deploy", "description: Deploys.\ndisable-model-invocation: true");
 		const now = await sections((value) => value.get("skills") !== undefined);
 		assert.doesNotMatch(now.get("skills")!, /deploy/);
 	});
 
 	it("comes after the AGENTS.md files and the instructions", async () => {
 		await writeFile(join(work, "AGENTS.md"), "Use npm.");
-		await putSkill(work, ".pi/skills", "review", "description: Reviews code.");
+		await putSkill(work, ".smart-bot/skills", "review", "description: Reviews code.");
 		const { thing } = await t!.host.root(
 			async (ctx) =>
 				makeThing(

@@ -27,8 +27,8 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, refused, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, refused, within } from "@smart-bot/p4/v1/testing";
 import { messageKey } from "../../src/api/v1/testing/kind-server.ts";
 import { AccessRules } from "../../src/things/access-rules.ts";
 import { AccessHandles, GroupAccess, ThingsStore } from "../../src/things/contract.server.ts";

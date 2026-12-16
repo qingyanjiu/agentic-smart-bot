@@ -1,14 +1,14 @@
 // A test model provider kind (`/v1/testing`'s `testModelProvider`): two faux models answering what the test scripted,
 // so other plugins' tests get a session with models without a sign-in.
 
-import { arr, editor, type JsonObject, obj, opt, plugin, str } from "@earendil-works/p4/v1";
+import { arr, editor, type JsonObject, obj, opt, plugin, str } from "@smart-bot/p4/v1";
 import {
 	type ModelId,
 	ModelProviderV2,
 	ModelProviderV3,
 	ModelProviderV4,
 	type ProviderTypeId,
-} from "@earendil-works/p4/v1/providers";
+} from "@smart-bot/p4/v1/providers";
 
 /** The maker of the test model provider's names (its plugin name, target §2 "Names"). */
 export const fauxPlugin = plugin("pi.test-model-provider");

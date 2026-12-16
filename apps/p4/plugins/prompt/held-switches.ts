@@ -2,8 +2,8 @@
 // Both kinds are `override` kinds, so the nearest held applies. None held, or none the agents may read: no switches, so
 // nothing is offered.
 
-import { type NativeWatchable, type Reference, withTicks } from "@earendil-works/p4/v1";
-import type { Holding } from "@earendil-works/p4/v1/worker/harness";
+import { type NativeWatchable, type Reference, withTicks } from "@smart-bot/p4/v1";
+import type { Holding } from "@smart-bot/p4/v1/worker/harness";
 import type { SkillsKind, TemplatesKind } from "./contract.ts";
 import type { Switches } from "./offered.ts";
 

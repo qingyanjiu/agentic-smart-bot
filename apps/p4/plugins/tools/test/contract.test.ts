@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { memberNames, ticksOf } from "@earendil-works/p4/v1";
-import { createCodingTools } from "@earendil-works/p4/v1/worker";
+import { memberNames, ticksOf } from "@smart-bot/p4/v1";
+import { createCodingTools } from "@smart-bot/p4/v1/worker";
 import { CODING_TOOLS, CodingToolsKind } from "../contract.ts";
 
 describe("the coding tools kind", () => {

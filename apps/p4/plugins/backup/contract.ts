@@ -1,4 +1,4 @@
-// The backup plugin's contract (`@earendil-works/p4/v1/backup`, target §19): the one backup thing in Pi.
+// The backup plugin's contract (`@smart-bot/p4/v1/backup`, target §19): the one backup thing in Pi.
 // A session's row keeps only its state and changes only when that state changes: what changes on every upload stays in
 // the server's memory, since the server's store is backed up too and every write to it would start another upload.
 
@@ -22,7 +22,7 @@ import {
 	union,
 	unknown,
 	whileFollowed,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { backupPlugin } from "./plugin.ts";
 

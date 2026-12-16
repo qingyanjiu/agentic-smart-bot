@@ -4,14 +4,8 @@
 // Anyone but an owner sees nothing: the object admits only an owner, so nobody else holds it.
 
 import { Button, Heading, InlineCode, Stack, Text } from "@earendil-works/elanor-react";
-import {
-	type ApplyRecord,
-	appendedPath,
-	type PluginMarks,
-	type PluginPath,
-	type RunningHost,
-} from "@earendil-works/p4/v1";
-import type { ControlPlugins, FailingPlugin, ListedPlugin, PluginState } from "@earendil-works/p4/v1/control";
+import { type ApplyRecord, appendedPath, type PluginMarks, type PluginPath, type RunningHost } from "@smart-bot/p4/v1";
+import type { ControlPlugins, FailingPlugin, ListedPlugin, PluginState } from "@smart-bot/p4/v1/control";
 import {
 	ConfirmSheet,
 	ErrorLine,
@@ -29,8 +23,8 @@ import {
 	useSheet,
 	ValueRow,
 	WarningIcon,
-} from "@earendil-works/p4/v1/web";
-import { PluginTitles, useDialog } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { PluginTitles, useDialog } from "@smart-bot/p4/v1/web/kit";
 import { type ComponentType, useCallback, useState } from "react";
 import { messages } from "./messages.ts";
 import { PLUGINS_PAGE, useOwnerPlugins, usePluginsChip } from "./plugins-chip.tsx";

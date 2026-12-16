@@ -6,15 +6,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-	BACKGROUND_CONTEXT as context,
-	defineFacet,
-	method,
-	type P4Principal,
-	plugin,
-	str,
-} from "@earendil-works/p4/v1";
-import { ids, type TestedPlugin, testPlugin } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, defineFacet, method, type P4Principal, plugin, str } from "@smart-bot/p4/v1";
+import { ids, type TestedPlugin, testPlugin } from "@smart-bot/p4/v1/testing";
 
 const testNames = plugin("test");
 

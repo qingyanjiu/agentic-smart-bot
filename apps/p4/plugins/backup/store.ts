@@ -35,8 +35,8 @@ import {
 	union,
 	unknown,
 	uuidv7,
-} from "@earendil-works/p4/v1";
-import { Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { Things } from "@smart-bot/p4/v1/server";
 import { BackupState, BackupStatus, BackupTargetId, ChosenTarget, Counts, TargetChoice } from "./contract.ts";
 import { messages, stoppedMessage } from "./messages.ts";
 import { SessionBackupRow, StateKind } from "./own.ts";

@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP } from "@smart-bot/p4/v1/testing";
 import { LOOKS, MAIN, tallPage } from "./tall-page.ts";
 
 describe("a view's content in the main area (ERNDL-1186)", { skip: BROWSER_SKIP }, () => {

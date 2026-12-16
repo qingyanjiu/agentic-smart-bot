@@ -1,7 +1,7 @@
 // German catalog for pi.backup.
 
-import { formatTime, type MessagesOf, type Translation } from "@earendil-works/p4/v1";
-import type { messages } from "@earendil-works/p4/v1/backup";
+import { formatTime, type MessagesOf, type Translation } from "@smart-bot/p4/v1";
+import type { messages } from "@smart-bot/p4/v1/backup";
 
 /** How a time shows (a state's start, a backup's last one): one options object, so one formatter per language. */
 const WHEN: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };

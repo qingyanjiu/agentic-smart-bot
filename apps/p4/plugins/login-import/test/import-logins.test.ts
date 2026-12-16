@@ -13,8 +13,8 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type KindName, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/p4/v1";
-import { BUILT_IN_MODEL_PROVIDERS, BUILT_IN_PROVIDERS } from "@earendil-works/p4/v1/providers";
+import { BACKGROUND_CONTEXT as context, type KindName, SMART_BOT_WORKSPACE, type WorkspaceId } from "@smart-bot/p4/v1";
+import { BUILT_IN_MODEL_PROVIDERS, BUILT_IN_PROVIDERS } from "@smart-bot/p4/v1/providers";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -24,7 +24,7 @@ import {
 	PHONE,
 	person,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { standIn } from "./environment.ts";
 
 let dir: string;
@@ -33,9 +33,9 @@ let restore: () => void;
 before(async () => {
 	dir = await mkdtemp(join(tmpdir(), "p4-login-import-page-"));
 	const home = join(dir, "home");
-	await mkdir(join(home, ".pi", "agent"), { recursive: true });
+	await mkdir(join(home, ".smart-bot", "agent"), { recursive: true });
 	await writeFile(
-		join(home, ".pi", "agent", "auth.json"),
+		join(home, ".smart-bot", "agent", "auth.json"),
 		JSON.stringify({
 			openai: { type: "api_key", key: "sk-openai-5678" },
 			anthropic: { type: "oauth", access: "access", refresh: "refresh-oauth-7777", expires: 1 },
@@ -57,14 +57,14 @@ async function freshPi(
 	viewport: typeof DESKTOP,
 	who: "owner" | "member",
 ): Promise<{ readonly page: OpenedPage; readonly pi: WorkspaceId }> {
-	let pi = PI_WORKSPACE;
+	let pi = SMART_BOT_WORKSPACE;
 	const page = await openPage(
 		{
 			plugins: [],
 			viewport,
 			as: async (server, ctx) => {
 				const store = await thingsStore(server.host, ctx);
-				const top = (await store.children(PI_WORKSPACE, ctx))[0];
+				const top = (await store.children(SMART_BOT_WORKSPACE, ctx))[0];
 				assert.ok(top !== undefined, "Pi");
 				pi = top.workspace;
 				if (who === "owner")

@@ -38,9 +38,9 @@ import {
 	Session,
 	type SessionId,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { type PluginScript, processLock, type WorkerIncarnation } from "@earendil-works/p4/v1/server";
-import { ids, workerScripts } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { type PluginScript, processLock, type WorkerIncarnation } from "@smart-bot/p4/v1/server";
+import { ids, workerScripts } from "@smart-bot/p4/v1/testing";
 import { FORCED_EXIT_MS, WORKER } from "../../../test/base.ts";
 import { collected, eventually } from "../../../test/until.ts";
 import { LocalRunner, RECOVERY_MS, START_MS } from "../local-runner.ts";

@@ -7,10 +7,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type EpochMs, type LinkRow } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { DESKTOP, ids, PHONE } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInPlace } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, type EpochMs, type LinkRow } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { DESKTOP, ids, PHONE } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInPlace } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import agentKitWeb from "../../../test/plugins/agent-kit/web.tsx";
 import { sheetOf } from "./share-page.ts";
@@ -52,7 +52,7 @@ function present(selector: string): Promise<HTMLElement> {
 function tree(team: Partial<StandInPlace>): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		children: [{ workspace: TEAM, kind: PLACE, name: "Team", ticks: ["move", "rename", "hide", "share"], ...team }],
 	};

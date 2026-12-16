@@ -5,9 +5,9 @@
 // its id and mode, and mentions' expansions (up to 200 KB per input) go as empty blocks that keep their place
 // (`saidParts` reads by position) and say what they held, so the page's context estimate counts what the model got.
 
-import { invalid, type JsonValue, mapShared } from "@earendil-works/p4/v1";
-import { inputMentions } from "@earendil-works/p4/v1/harness";
-import type { ConversationView, EntryRecord } from "@earendil-works/p4/v1/worker";
+import { invalid, type JsonValue, mapShared } from "@smart-bot/p4/v1";
+import { inputMentions } from "@smart-bot/p4/v1/harness";
+import type { ConversationView, EntryRecord } from "@smart-bot/p4/v1/worker";
 import type { ImageRef, ImageReference } from "./contract.ts";
 import { imageSize } from "./image-size.ts";
 

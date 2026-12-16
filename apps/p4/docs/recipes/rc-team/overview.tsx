@@ -2,7 +2,7 @@
 // reader's topmost ones, each a link opening it in its own view; the overview adds the built-in Share (its people; a
 // Share holder's role menus, invites and links).
 import { ButtonLink, Stack, Text } from "@earendil-works/elanor-react";
-import { type ChildRow, compareNames, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/p4/v1";
+import { type ChildRow, compareNames, SMART_BOT_WORKSPACE, type WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	type AppProps,
 	ErrorLine,
@@ -11,7 +11,7 @@ import {
 	useMessages,
 	useWorkspace,
 	type WorkspaceViewProps,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { messages } from "./messages.ts";
 import { Unavailable } from "./unavailable.tsx";
@@ -34,10 +34,10 @@ export function Overview({ workspace, held }: WorkspaceViewProps<typeof CHILDREN
 
 /** Home (no path): the reader's topmost workspaces (Pi's children); elsewhere, the ones below the path's workspace. */
 export function TeamsHome({ path }: AppProps) {
-	return <Workspaces workspace={path.at(-1)?.workspace ?? PI_WORKSPACE} />;
+	return <Workspaces workspace={path.at(-1)?.workspace ?? SMART_BOT_WORKSPACE} />;
 }
 
-/** The workspaces right below `workspace` (`PI_WORKSPACE`: Pi), held here with their states said. */
+/** The workspaces right below `workspace` (`SMART_BOT_WORKSPACE`: Pi), held here with their states said. */
 function Workspaces({ workspace }: { readonly workspace: WorkspaceId }) {
 	const hold = useWorkspace(workspace, CHILDREN);
 	const { t } = useMessages(messages);

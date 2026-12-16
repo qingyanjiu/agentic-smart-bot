@@ -1,9 +1,9 @@
 // The model provider Make step, over Auth's shared sign-in form.
 
-import type { InputOf } from "@earendil-works/p4/v1";
-import type { AttemptId, FlowName } from "@earendil-works/p4/v1/auth";
-import { type MakeProps, useMakeState, useMessages } from "@earendil-works/p4/v1/web";
-import { SignInForm } from "@earendil-works/p4/v1/web/auth";
+import type { InputOf } from "@smart-bot/p4/v1";
+import type { AttemptId, FlowName } from "@smart-bot/p4/v1/auth";
+import { type MakeProps, useMakeState, useMessages } from "@smart-bot/p4/v1/web";
+import { SignInForm } from "@smart-bot/p4/v1/web/auth";
 import { type ComponentType, useState } from "react";
 import { messages } from "./messages.ts";
 import type { BuiltInModelProvider } from "./own.ts";

@@ -9,8 +9,8 @@ import {
 	type P4Principal,
 	type PluginPath,
 	Translations,
-} from "@earendil-works/p4/v1";
-import { FolderIcon, useHeld } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { FolderIcon, useHeld } from "@smart-bot/p4/v1/web";
 import { NO_READ } from "../api/v1/web/access.ts";
 import { serveApps } from "./apps.ts";
 import { collectedByKey, collectedByPlugin } from "./collect.ts";

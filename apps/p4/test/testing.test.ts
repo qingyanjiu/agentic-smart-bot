@@ -1,4 +1,4 @@
-// The helpers of a plugin's tests (`@earendil-works/p4/v1/testing`). `testPlugin`: a tested facet gets the base's facet
+// The helpers of a plugin's tests (`@smart-bot/p4/v1/testing`). `testPlugin`: a tested facet gets the base's facet
 // as its real host has it, and a directory of its own: a new temporary one per test (two tests of one session share
 // nothing), removed at its close. `testServer`: the plugins under test load beside the built-in ones (one that is
 // missing or fails fails the start, a relative one is the working directory's); without the chrome it serves the page's
@@ -23,10 +23,10 @@ import {
 	plugin as namesOf,
 	type P4Principal,
 	str,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { ServerCommands, ThingKinds } from "@earendil-works/p4/v1/server";
-import { ids, testPlugin, testServer, within, workerScripts } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { ServerCommands, ThingKinds } from "@smart-bot/p4/v1/server";
+import { ids, testPlugin, testServer, within, workerScripts } from "@smart-bot/p4/v1/testing";
 import { exchange, serverSocket } from "../src/local-socket.ts";
 import { Probe } from "./plugins/probe/contract.ts";
 import { AGENTS_PROBE, ANN, letIn, PROBE, WITHOUT_SESSIONS } from "./support.ts";
@@ -39,16 +39,16 @@ const Dir = namesOf("dir").local("dir", { version: 1, params: {}, members: { dir
 const PLUGIN = {
 	"package.json": JSON.stringify({ name: "dir", private: true, type: "module" }),
 	"server.ts": [
-		'import { constant, defineFacet, plugin, str } from "@earendil-works/p4/v1";',
-		'import { ServerRuntime } from "@earendil-works/p4/v1/server";',
+		'import { constant, defineFacet, plugin, str } from "@smart-bot/p4/v1";',
+		'import { ServerRuntime } from "@smart-bot/p4/v1/server";',
 		'const Dir = plugin("dir").local("dir", { version: 1, params: {}, members: { dir: str() } });',
 		"export default defineFacet((host) =>",
 		"	host.serve(Dir, (_params, self) => ({ dir: constant(self.registry(ServerRuntime).value.dataDir) })),",
 		");",
 	].join("\n"),
 	"worker.ts": [
-		'import { constant, defineFacet, plugin, str } from "@earendil-works/p4/v1";',
-		'import { WorkerRuntime } from "@earendil-works/p4/v1/worker";',
+		'import { constant, defineFacet, plugin, str } from "@smart-bot/p4/v1";',
+		'import { WorkerRuntime } from "@smart-bot/p4/v1/worker";',
 		'const Dir = plugin("dir").local("dir", { version: 1, params: {}, members: { dir: str() } });',
 		"export default defineFacet((host) =>",
 		"	host.serve(Dir, (_params, self) => ({ dir: constant(self.registry(WorkerRuntime).value.dir) })),",

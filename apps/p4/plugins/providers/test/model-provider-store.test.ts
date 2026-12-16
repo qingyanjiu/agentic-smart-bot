@@ -28,15 +28,15 @@ import {
 	until,
 	type WorkspaceId,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { flowOf, type LoginSource } from "@earendil-works/p4/v1/auth";
-import { FileVaultKind } from "@earendil-works/p4/v1/secrets";
-import { OneThing, openNodeSqliteDatabase, ThingRecords } from "@earendil-works/p4/v1/server";
-import { CredentialSignIns } from "@earendil-works/p4/v1/server/auth";
-import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@earendil-works/p4/v1/server/secrets";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { fauxProvider } from "@earendil-works/p4/v1/worker";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@smart-bot/p4/v1";
+import { flowOf, type LoginSource } from "@smart-bot/p4/v1/auth";
+import { FileVaultKind } from "@smart-bot/p4/v1/secrets";
+import { OneThing, openNodeSqliteDatabase, ThingRecords } from "@smart-bot/p4/v1/server";
+import { CredentialSignIns } from "@smart-bot/p4/v1/server/auth";
+import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { fauxProvider } from "@smart-bot/p4/v1/worker";
+import { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { RecordWrites, THINGS_STORE } from "../../../test/things/faults.ts";
 import { world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";

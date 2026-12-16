@@ -4,7 +4,7 @@
 // the promise settles. So the shared work completes a `Completion` once, and each caller's wait is a waiter it removes
 // when it leaves.
 
-import type { Context } from "@earendil-works/p4/v1";
+import type { Context } from "@smart-bot/p4/v1";
 
 /**
  * Something under way that callers wait for, completed once: each waiter detachable, so one that leaves is dropped at

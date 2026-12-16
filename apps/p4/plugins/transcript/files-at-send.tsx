@@ -6,8 +6,8 @@
 // send it started: an attempt under way ends with "the files didn't upload", and one begun after it is refused so,
 // before any part is asked (nothing would render them); a submit already out keeps its own outcome.
 
-import { awaitWithContext, withAbortSignal } from "@earendil-works/p4/v1";
-import type { MentionWhere } from "@earendil-works/p4/v1/mentions";
+import { awaitWithContext, withAbortSignal } from "@smart-bot/p4/v1";
+import type { MentionWhere } from "@smart-bot/p4/v1/mentions";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Attachers } from "./attachers.tsx";
 import { toParts } from "./chips.tsx";

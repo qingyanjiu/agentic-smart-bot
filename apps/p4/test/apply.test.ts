@@ -13,7 +13,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import type { ApplyAnswer } from "@earendil-works/p4/v1/server";
+import type { ApplyAnswer } from "@smart-bot/p4/v1/server";
 import { askServer, type ServerStatus } from "../src/local-socket.ts";
 import { type CopiedApp, copyApp } from "./copied.ts";
 import { homeEnv, type Launched, launch, PROBE } from "./support.ts";

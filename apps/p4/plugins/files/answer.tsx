@@ -1,17 +1,9 @@
 // What the plugin's panes show while they wait or can't: what a path names, a failure, a machine's `Files` as held.
 
 import { Button, Text } from "@earendil-works/elanor-react";
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import {
-	type Held,
-	type Hold,
-	NotAvailable,
-	type Read,
-	useAction,
-	useHeld,
-	useMessages,
-} from "@earendil-works/p4/v1/web";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { type Held, type Hold, NotAvailable, type Read, useAction, useHeld, useMessages } from "@smart-bot/p4/v1/web";
 import type { ReactNode } from "react";
 import { type FileEntry, FileShown, type Files } from "./contract.ts";
 import { useFailureText } from "./failure-text.ts";

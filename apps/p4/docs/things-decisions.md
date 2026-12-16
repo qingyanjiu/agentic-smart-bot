@@ -2411,7 +2411,7 @@ builds it.
        own naming), for any workspace id (one of no workspace is an empty view), sees every row (lines and things),
        and has no marks: a `marked`/`unread` condition reads every mark at its fallback. Rejected: a one-shot server
        query of a spec (two APIs for one question).
-     - **Params named for what they are:** `SelectionList { screen, selection, workspace }` (version 2); `PI_WORKSPACE`
+     - **Params named for what they are:** `SelectionList { screen, selection, workspace }` (version 2); `SMART_BOT_WORKSPACE`
        names Pi for every holder; `screen` never names the viewer, which is always the hold's principal.
      - **A time window instead of the screen's `since`:** `touchedWithin(ms, field?)` (`{ op: "within" }`) passes a row
        while its field is after `now - ms`; the World takes it out when the window ends. Time only turns a window
@@ -2577,8 +2577,8 @@ builds it.
      - **Two global files** (Armin and Mario): the server's, read by the worker on its own machine; the hands', read
        through the request's environment (`absolutePath("~…")` resolves on that machine). The hands' file is read only
        when the hands are another machine: on This device it is the server's file, and `serverGlobal` alone decides.
-     - **Global files at `~/.pi/p4/AGENTS.md`, temporary:** no tool shares a global location (`~/.codex`,
-       `~/.config/opencode`, `~/.pi/agent`, ...), so p4 has its own. To move when p4 moves to XDG
+     - **Global files at `~/.smart-bot/p4/AGENTS.md`, temporary:** no tool shares a global location (`~/.codex`,
+       `~/.config/opencode`, `~/.smart-bot/agent`, ...), so p4 has its own. To move when p4 moves to XDG
        ([ERNDL-1538](https://linear.app/earendil/issue/ERNDL-1538)), to what that issue decides.
      - **The walk and the names:** from `/` down to the working folder, as pi; in each folder `AGENTS.override.md`, else
        `AGENTS.md` (the override is Codex's and pi's, not the AGENTS.md spec's); no `CLAUDE.md`. A name that can't be
@@ -3047,7 +3047,7 @@ builds it.
      gives a heading section (`project_context`, "Project-specific instructions and guidelines:", or the one line "No
      AGENTS.md files apply here.") and one untagged section per file the worker's loads know at any place. A file read
      on This device (the server's machine) is keyed by its plain path; one read on another machine by `<machine
-     name>:<path>` (`gpu:/Users/david/.pi/p4/AGENTS.md`), the name people gave the machine, as the agents hold it (a
+     name>:<path>` (`gpu:/Users/david/.smart-bot/p4/AGENTS.md`), the name people gave the machine, as the agents hold it (a
      rename changes the keys: accepted). A request renders the sections of its conversation's files and leaves the
      others out. Why path keys: with numbered keys a file inserted in a middle folder shifted every later file into
      another section, re-sending them all; keyed by path, an edit or a new file sends only that file's section, and
@@ -3091,10 +3091,10 @@ builds it.
 ## The plugin API: contracts as entry points, the things layer in the base (ERNDL-1704, 2026-12-10)
 
 248. DECIDED (Mario, ERNDL-1704): **a plugin's public API is its contract files; built-ins and third-party plugins use
-     the same API, with no internal tier.** `@earendil-works/p4/v1`, `/v1/server`, `/v1/worker`, `/v1/web` and
+     the same API, with no internal tier.** `@smart-bot/p4/v1`, `/v1/server`, `/v1/worker`, `/v1/web` and
      `/v1/testing` export the base's own names and the package roots p4 pins (Chord's root less its raw definers,
      Durable's, pi-ai's and pi-schema's whole), one instance per process. A built-in plugin's `contract.ts` and
-     `contract.<facet>.ts` are `@earendil-works/p4/v1/<plugin>` and `/v1/<facet>/<plugin>`, through four `exports`
+     `contract.<facet>.ts` are `@smart-bot/p4/v1/<plugin>` and `/v1/<facet>/<plugin>`, through four `exports`
      patterns in `apps/p4/package.json`; nothing is generated. A plugin importing another's contract gets it bundled as
      a tracked copy (Chord's build resolves an API subpath that is no host package through the patterns), so an edit of
      a built-in's contract is a reload of its importers, never a restart. What must be one object across copies is
@@ -3157,9 +3157,9 @@ builds it.
      - **The kind:** `pi.prompt.skills` (`SkillsKind`, in the prompt plugin's contract, `/v1/prompt`, beside
        `AgentsFilesKind`), an `override` kind seeded in Pi, as AGENTS.md files: two switches, user skills and project
        skills, each on by default. It replaces the planned kind with one `folder` per thing.
-     - **From the session's machine only** (Mario, 2026-12-07: skills come from the env): `~/.pi/p4/skills` and
-       `~/.agents/skills` there; the working folder's `.pi/skills` and `.agents/skills` from it up to the git root. pi's
-       own `~/.pi/agent/skills`, other agents' folders, settings' paths and packages are not read, and no trust is
+     - **From the session's machine only** (Mario, 2026-12-07: skills come from the env): `~/.smart-bot/p4/skills` and
+       `~/.agents/skills` there; the working folder's `.smart-bot/skills` and `.agents/skills` from it up to the git root. pi's
+       own `~/.smart-bot/agent/skills`, other agents' folders, settings' paths and packages are not read, and no trust is
        asked. pi's discovery and frontmatter rules; project skills win a name, as in pi, but only among those the
        switches turn on: the server lists every skill either switch could give, several of one name too, and whoever
        holds the list (the page's `@` and Settings, the worker's section and mention) applies the switches first, then
@@ -3189,7 +3189,7 @@ builds it.
      - **The kind:** `pi.prompt.templates` (`TemplatesKind`, `/v1/prompt`), an `override` kind seeded in Pi ("Prompt
        templates"), two switches (user, project), each on by default; its store and server are the skills' own code
        (`switches-store.ts`: one store per kind, both kinds served by the same function).
-     - **From the session's machine only:** `~/.pi/p4/prompts` and the working folder's `.pi/prompts`; pi's rules
+     - **From the session's machine only:** `~/.smart-bot/p4/prompts` and the working folder's `.smart-bot/prompts`; pi's rules
        (direct `.md` children, the file's name, `description` else the first line, `argument-hint`); project templates
        win a name among those the switches turn on, settled by the holder after the switches, as for skills (257).
        Other agents' command folders are not read.

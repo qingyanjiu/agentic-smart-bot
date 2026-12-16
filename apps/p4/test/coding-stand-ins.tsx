@@ -21,18 +21,18 @@ import {
 	type ThingId,
 	ThingPlace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { CodingApp, Project } from "@earendil-works/p4/v1/coding";
+} from "@smart-bot/p4/v1";
+import { CodingApp, Project } from "@smart-bot/p4/v1/coding";
 import {
 	ControlPlugins,
 	FailingOrder,
 	ListedPluginOrder,
 	type PluginsStatus,
 	ProblemOrder,
-} from "@earendil-works/p4/v1/control";
-import { ListedProvider, type ProviderId, SessionModels } from "@earendil-works/p4/v1/providers";
-import { SessionPresence, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, type Viewport } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/control";
+import { ListedProvider, type ProviderId, SessionModels } from "@smart-bot/p4/v1/providers";
+import { SessionPresence, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, type Viewport } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
@@ -43,11 +43,11 @@ import {
 	type StandInValue,
 	standInRows,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { componentOf, useRegistry } from "@earendil-works/p4/v1/web";
-import { type ComponentEntry, PageRoot } from "@earendil-works/p4/v1/web/kit";
-import { SubagentsBar } from "@earendil-works/p4/v1/web/subagents";
-import { SessionComposer, Transcript } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/testing/page";
+import { componentOf, useRegistry } from "@smart-bot/p4/v1/web";
+import { type ComponentEntry, PageRoot } from "@smart-bot/p4/v1/web/kit";
+import { SubagentsBar } from "@smart-bot/p4/v1/web/subagents";
+import { SessionComposer, Transcript } from "@smart-bot/p4/v1/web/transcript";
 import { type AgentsStandIn, agentRow, agentsStandIn } from "./agent-stand-in.ts";
 import type { ConversationStandIn } from "./conversation-stand-in.ts";
 import { pathTo } from "./page-tools.ts";
@@ -79,7 +79,7 @@ const COMPONENTS: readonly ComponentEntry[] = [
 function tree(more: Extras): StandInPlace {
 	return {
 		workspace: PI,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		...(more.piOpensWith === null ? {} : { opensWith: more.piOpensWith ?? { kind: "app", app: CodingApp } }),
 		ticks: EDITOR,

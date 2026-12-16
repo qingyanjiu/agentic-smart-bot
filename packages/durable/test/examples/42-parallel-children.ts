@@ -2,11 +2,11 @@
 // process while they run. Each wake adds the ended calls to its checkpoint; the last one collects every result by key.
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/42-parallel-children.ts
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { ToolResultMessage } from "@earendil-works/pi-ai";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { obj, str } from "@earendil-works/pi-schema";
+import { BACKGROUND_CONTEXT } from "@smart-bot/chord/context";
+import type { ToolResultMessage } from "@smart-bot/pi-ai";
+import { createModels } from "@smart-bot/pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@smart-bot/pi-ai/providers/faux";
+import { obj, str } from "@smart-bot/pi-schema";
 import {
 	createRegistry,
 	defineExtension,

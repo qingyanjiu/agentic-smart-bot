@@ -1,7 +1,7 @@
 // The Session's document cache is bounded by use: unattached documents leave it after the retention period and load
 // from Storage again; documents with a watch or a document state never leave it.
 
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/pi-ai";
 import {
 	type ConversationId,
 	defineDoc,
@@ -11,8 +11,8 @@ import {
 	type LiveState,
 	MemoryStorage,
 	type StorageWrite,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@smart-bot/pi-durable";
+import { obj } from "@smart-bot/pi-schema";
 import { describe, expect, it, onTestFinished } from "vitest";
 import { SessionImpl, setDefaultDocumentRetention } from "../src/session/session.ts";
 import { chatSetup, openChat } from "./chat-support.ts";
@@ -72,9 +72,9 @@ const Failing = defineDoc<Counter>({
 
 /** The default retention of this run, as the setup file set it. */
 const defaultForRun =
-	process.env.PI_DURABLE_DOCUMENT_RETENTION_MS === undefined
+	process.env.SMART_BOT_DURABLE_DOCUMENT_RETENTION_MS === undefined
 		? 600_000
-		: Number(process.env.PI_DURABLE_DOCUMENT_RETENTION_MS);
+		: Number(process.env.SMART_BOT_DURABLE_DOCUMENT_RETENTION_MS);
 
 /** A conversation document any Harness test can read. */
 const TestDoc = defineDoc<Counter>({

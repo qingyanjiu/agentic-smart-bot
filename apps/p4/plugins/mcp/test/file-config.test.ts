@@ -116,7 +116,7 @@ describe("a machine's mcp.json", () => {
 	});
 });
 
-describe("a project's .pi/mcp.json", () => {
+describe("a project's .smart-bot/mcp.json", () => {
 	const machine = parseMachineFile(
 		file({ shared: { command: "shared-mcp" }, sleepy: { command: "s", enabled: false } }),
 	);

@@ -20,12 +20,12 @@ import {
 	until,
 	viewer,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, owner, person, type TestServer, testServer, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, owner, person, type TestServer, testServer, within } from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { HOME_FOLDER } from "../listed-location.ts";
@@ -87,8 +87,13 @@ afterEach(async () => {
 	}
 });
 
-/** Writes template `name` with `text` in `folder`'s templates folder `prompts` (`.pi/prompts`), answering its path. */
-async function putTemplate(folder: string, name: string, text = `The ${name} template.\n`, prompts = ".pi/prompts") {
+/** Writes template `name` with `text` in `folder`'s templates folder `prompts` (`.smart-bot/prompts`), answering its path. */
+async function putTemplate(
+	folder: string,
+	name: string,
+	text = `The ${name} template.\n`,
+	prompts = ".smart-bot/prompts",
+) {
 	const path = join(folder, prompts, `${name}.md`);
 	await mkdir(dirname(path), { recursive: true });
 	await writeFile(path, text);
@@ -128,7 +133,7 @@ describe("the prompt templates a location gives", () => {
 			"review",
 			'---\ndescription: Reviews.\nargument-hint: "[focus]"\n---\nGo.\n',
 		);
-		const user = await putTemplate(w!.t.home, "commit", "Writes commits.\n", ".pi/p4/prompts");
+		const user = await putTemplate(w!.t.home, "commit", "Writes commits.\n", ".smart-bot/p4/prompts");
 		const found = await listed(held(), (value) => value.templates.length === 2, "both templates");
 		assert.deepEqual(found.templates, [
 			{ name: "review", description: "Reviews.", argumentHint: "[focus]", path: project, source: "project" },
@@ -139,7 +144,7 @@ describe("the prompt templates a location gives", () => {
 
 	it("lists a project and a user template of one name both, for the holder to choose by its switches", async () => {
 		const project = await putTemplate(w!.work, "commit");
-		const user = await putTemplate(w!.t.home, "commit", undefined, ".pi/p4/prompts");
+		const user = await putTemplate(w!.t.home, "commit", undefined, ".smart-bot/p4/prompts");
 		const found = await listed(held(), (value) => value.templates.length === 2, "both files");
 		assert.deepEqual(
 			found.templates.map(({ path, source }) => [path, source]),
@@ -178,7 +183,7 @@ describe("the prompt templates a location gives", () => {
 
 	it("looks from the machine's home when no folder is given", async () => {
 		await putTemplate(w!.work, "review");
-		await putTemplate(w!.t.home, "commit", undefined, ".pi/p4/prompts");
+		await putTemplate(w!.t.home, "commit", undefined, ".smart-bot/p4/prompts");
 		const found = await listed(held(HOME_FOLDER), (value) => value.templates.length > 0, "the first look");
 		assert.deepEqual(names(found), ["commit"], "the home's templates, not the working folder's");
 	});

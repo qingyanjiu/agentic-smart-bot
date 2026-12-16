@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { MachineV1 } from "@earendil-works/p4/v1/environments";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { BROWSER_SKIP, ids, pageWorld, SHOTS, type Viewport } from "@earendil-works/p4/v1/testing";
+import { MachineV1 } from "@smart-bot/p4/v1/environments";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { BROWSER_SKIP, ids, pageWorld, SHOTS, type Viewport } from "@smart-bot/p4/v1/testing";
 import { press } from "../../../test/page-tools.ts";
 import { EditBox } from "../../../test/plugins/box-machine/contract.ts";
 

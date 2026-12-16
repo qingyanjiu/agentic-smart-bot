@@ -1,7 +1,7 @@
 // The dialogs a rail row's menu opens (target §20, "The rail"), each a sheet that Back closes first.
 // A refusal shows as the server words it, the sheet staying open.
 
-import { AddThing, ConfirmSheet, ManageDialog, MoveDialog, RowSheet, useMessages } from "@earendil-works/p4/v1/web";
+import { AddThing, ConfirmSheet, ManageDialog, MoveDialog, RowSheet, useMessages } from "@smart-bot/p4/v1/web";
 import { messages } from "./messages.ts";
 import type { RowHead } from "./rail-menu.tsx";
 import type { RailDialog } from "./rail-model.ts";

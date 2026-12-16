@@ -12,19 +12,10 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/p4/v1/server";
-import {
-	builtInPlugin,
-	ids,
-	owner,
-	person,
-	pluginFacet,
-	refused,
-	thingsStore,
-	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { makeWorkspace, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { builtInPlugin, ids, owner, person, pluginFacet, refused, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { type World, world } from "../../../../test/things/world.ts";
 import { eventually } from "../../../../test/until.ts";
 import { Hub, HubApp, MotdKind, Team } from "../contract.ts";

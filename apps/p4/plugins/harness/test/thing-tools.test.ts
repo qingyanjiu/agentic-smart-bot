@@ -16,7 +16,7 @@ import {
 	type P4Principal,
 	type PluginFacet,
 	str,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { Board, TestArea } from "../../../test/things/kinds.ts";
 import { workerBase } from "../../../test/things/worker-base.ts";
 import { defineTool, type SessionObjects } from "../harness-part.ts";

@@ -53,8 +53,8 @@ it such a data directory is refused). Every Pi but the default takes a free port
 A session that names no folder works in This device's home folder: the server user's home (`os.homedir()`, so `$HOME`
 on POSIX systems, `%USERPROFILE%` on Windows). Folders keep their machine's spelling (`/home/anna`, `C:\Users\anna`).
 
-A Pi of the earlier layout (`~/.pi/p4/<name>`) is not moved for you: stop it, then move `pi.json` and `plugins/` to its
-config directory, `logs/` to its state directory, the vault's key folders (`~/.pi/p4/.<name>.secrets-key-*`) beside
+A Pi of the earlier layout (`~/.smart-bot/p4/<name>`) is not moved for you: stop it, then move `pi.json` and `plugins/` to its
+config directory, `logs/` to its state directory, the vault's key folders (`~/.smart-bot/p4/.<name>.secrets-key-*`) beside
 its data directory, and the rest to its data directory itself, as `p4 paths --pi <name>` names them; its cache can
 go. The Mac app then signs in once more (it keeps its website data per data directory).
 
@@ -86,9 +86,9 @@ retry or an apply; a stopped session stays stopped until a retry, an apply inclu
 
 ## Plugins
 
-A plugin imports p4 only through its API: the base's entry points `@earendil-works/p4/v1` (every host kind),
+A plugin imports p4 only through its API: the base's entry points `@smart-bot/p4/v1` (every host kind),
 `/v1/server`, `/v1/worker`, `/v1/web` (with `/v1/web/kit` beside it for the base's component implementations), and the
-built-in plugins' contracts, `@earendil-works/p4/v1/<plugin>` and
+built-in plugins' contracts, `@smart-bot/p4/v1/<plugin>` and
 `/v1/<facet>/<plugin>` (`package.json`'s `exports` patterns onto `plugins/<plugin>/contract*.ts`), each bundled into
 its importer as a copy, so an edit of one is a reload; a web facet also the page's host packages, at p4's versions
 (`docs/plugins.md`); its
@@ -138,8 +138,8 @@ first apply; a release records none, its code changes by an upgrade).
   SSH host machine kind: its connections, keys, the owners' ssh aliases); `mcp` (the MCP server kind: a Model Context
   Protocol server Pi's server connects to over HTTP or as a program on This device, its status and tools, an HTTP
   server's OAuth sign-in kept in Secrets, its tools in the agents' code mode; the MCP files kind ("mcp.json" in
-  Settings): the stdio servers of `mcp.json` files, the session's machine's `~/.pi/p4/mcp.json` and the project's
-  `.pi/mcp.json`, run as programs where the agents work, by two switches, one seeded in Pi; a session's Settings lists
+  Settings): the stdio servers of `mcp.json` files, the session's machine's `~/.smart-bot/p4/mcp.json` and the project's
+  `.smart-bot/mcp.json`, run as programs where the agents work, by two switches, one seeded in Pi; a session's Settings lists
   them with their status, and the entries not loaded with why; for both, a server whose tools are still coming is
   listed as connecting, and a script's call to one waits for it); `radius`
   (the Pi's one sign-in to Radius by browser or device code, Settings → Radius, `RadiusAccess`; separate switches
@@ -159,7 +159,7 @@ first apply; a release records none, its code changes by an upgrade).
   at server startup and kept out of Radius backups);
   `layout` (the pane grid); `preferences` (versioned personal values and contributed editors); `chrome` (the page's
   frame, the app switcher and the app tiles, `/me`, personal appearance and language); `home` (the home app: a
-  fresh Pi's home, the Pi Roam intro, the app tiles and the first-start cards); `host-bridge` (the page's side of the channel to the desktop
+  fresh Pi's home, the app tiles and the first-start cards); `host-bridge` (the page's side of the channel to the desktop
   apps and the Radius shell, the script a page with no sign-in runs to tell its host, `signed-out.ts`, and the fixture
   every host's tests load, `spec/fixture/`); `coding` (the coding app and its workspace kinds);
   `translations-de` (German catalogs for the built-in plugins).

@@ -1,8 +1,8 @@
 // The person's own page, `/me` (target §10), on the Settings frame's rows. Only they see it.
 // "This browser" marks the sign-in of the token the page started with, wherever it falls in the server's order.
 
-import type { Context } from "@earendil-works/p4/v1";
-import { type MySignIn, MySignIns } from "@earendil-works/p4/v1/sign-in";
+import type { Context } from "@smart-bot/p4/v1";
+import { type MySignIn, MySignIns } from "@smart-bot/p4/v1/sign-in";
 import {
 	ActionRow,
 	ComputerIcon,
@@ -21,10 +21,10 @@ import {
 	useMessageText,
 	useRegistry,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { PersonName } from "@earendil-works/p4/v1/web/kit";
-import { PreferenceViews } from "@earendil-works/p4/v1/web/preferences";
-import { pageSignIn } from "@earendil-works/p4/v1/web/sign-in";
+} from "@smart-bot/p4/v1/web";
+import { PersonName } from "@smart-bot/p4/v1/web/kit";
+import { PreferenceViews } from "@smart-bot/p4/v1/web/preferences";
+import { pageSignIn } from "@smart-bot/p4/v1/web/sign-in";
 import { useState } from "react";
 import styles from "./me-page.module.css";
 import { messages } from "./messages.ts";

@@ -9,8 +9,8 @@ import {
 	type FacetHost,
 	type P4Principal,
 	type PluginFacet,
-} from "@earendil-works/p4/v1";
-import { InterfaceHarnessParts, KindTools, ThingHarnessParts } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import { InterfaceHarnessParts, KindTools, ThingHarnessParts } from "@smart-bot/p4/v1/worker/harness";
 
 /** Serves the parts' and the kind tools' registries on `host`. */
 export function serveHarnessParts(host: FacetHost<P4Principal>): void {

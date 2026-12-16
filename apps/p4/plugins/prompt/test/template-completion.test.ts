@@ -13,11 +13,11 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf, until, type WorkspaceId, withTicks } from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { BACKGROUND_CONTEXT as context, sessionOf, until, type WorkspaceId, withTicks } from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -28,19 +28,19 @@ import {
 	TEST_MODEL_PROVIDER,
 	type Viewport,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type TemplatesId, TemplatesKind } from "../contract.ts";
 import { matchingTemplates, offeredTemplates } from "../found-search.ts";
 import type { FoundTemplates, Template } from "../templates-list.ts";
 
-/** A template found in a project's `.pi/prompts` (`project`) or a home's (`user`). */
+/** A template found in a project's `.smart-bot/prompts` (`project`) or a home's (`user`). */
 const template = (name: string, description: string, argumentHint?: string, source: Template["source"] = "project") =>
 	({
 		name,
 		description,
 		...(argumentHint === undefined ? {} : { argumentHint }),
-		path: `/work/.pi/prompts/${name}.md`,
+		path: `/work/.smart-bot/prompts/${name}.md`,
 		source,
 	}) satisfies Template;
 
@@ -79,7 +79,7 @@ describe("which templates `/` lists", () => {
 	it("offers the user's template of a name the project has too while the project switch is off", () => {
 		const both = found(template("review", "The project's review"), {
 			...template("review", "The user's review", undefined, "user"),
-			path: "/home/.pi/p4/prompts/review.md",
+			path: "/home/.smart-bot/p4/prompts/review.md",
 		});
 		const hints = matchingTemplates(offeredTemplates(both.templates, { user: true, project: false }), "").map(
 			({ label, hint }) => [label, hint],
@@ -104,7 +104,7 @@ describe("which templates `/` lists", () => {
 	it("offers only the project's template of a name the user has too while both switches are on", () => {
 		const both = found(template("review", "The project's review"), {
 			...template("review", "The user's review", undefined, "user"),
-			path: "/home/.pi/p4/prompts/review.md",
+			path: "/home/.smart-bot/p4/prompts/review.md",
 		});
 		const hints = matchingTemplates(offeredTemplates(both.templates, { user: true, project: true }), "").map(
 			({ label, hint }) => [label, hint],
@@ -131,9 +131,9 @@ async function templateWorld(
 	field: string,
 ): Promise<TemplateWorld> {
 	const work = await realpath(await mkdtemp(join(tmpdir(), "p4-template-completion-")));
-	await mkdir(join(work, ".pi/prompts"), { recursive: true });
+	await mkdir(join(work, ".smart-bot/prompts"), { recursive: true });
 	await writeFile(
-		join(work, ".pi/prompts/review.md"),
+		join(work, ".smart-bot/prompts/review.md"),
 		'---\ndescription: Review the staged changes\nargument-hint: "[focus]"\n---\nReview the staged changes.\n',
 	);
 	const made = { path: [] as WorkspaceId[] };
@@ -178,8 +178,8 @@ async function templateWorld(
 		},
 		context,
 	);
-	await mkdir(join(page.server.home, ".pi/p4/prompts"), { recursive: true });
-	await writeFile(join(page.server.home, ".pi/p4/prompts/revise.md"), "Revise the last answer.\n");
+	await mkdir(join(page.server.home, ".smart-bot/p4/prompts"), { recursive: true });
+	await writeFile(join(page.server.home, ".smart-bot/p4/prompts/revise.md"), "Revise the last answer.\n");
 	await page.open(addressOf(made.path));
 	await page.browser.wait(`document.querySelector(${JSON.stringify(field)}) !== null`);
 	return {

@@ -16,7 +16,7 @@ import {
 	type Static,
 	str,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { ListedFolder, ListedMachine } from "./listed-location.ts";
 import { LookStatus } from "./look-status.ts";
 import { promptPlugin } from "./plugin.ts";

@@ -11,17 +11,17 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { allow, constant, BACKGROUND_CONTEXT as context, ordered, plugin } from "@earendil-works/p4/v1";
-import type { ModelChoice } from "@earendil-works/p4/v1/harness";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { allow, constant, BACKGROUND_CONTEXT as context, ordered, plugin } from "@smart-bot/p4/v1";
+import type { ModelChoice } from "@smart-bot/p4/v1/harness";
+import { ids } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
 	type StandIn,
 	type StandInList,
 	standInRows,
-} from "@earendil-works/p4/v1/testing/page";
-import { PageView, usePageView } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/testing/page";
+import { PageView, usePageView } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { createRef, type RefObject, useState } from "react";
 import pickerPage from "../../../test/plugins/providers-picker/web.tsx";
@@ -225,7 +225,7 @@ describe("the model picker on the picker page", () => {
 	const open = async () => {
 		page = await pageStandIns(
 			{
-				tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" },
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
 				// The providers plugin's page facet contributes to the mentions', the transcript's and the preferences'
 				// registries too.
 				builtIns: ["things", "mentions", "transcript", "preferences", "providers"],

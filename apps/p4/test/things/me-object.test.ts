@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, isChordError, type Reference, until } from "@earendil-works/p4/v1";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, isChordError, type Reference, until } from "@smart-bot/p4/v1";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { Me } from "../../src/things/me.ts";
 import { type World, world } from "./world.ts";

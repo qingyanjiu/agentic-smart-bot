@@ -1,8 +1,8 @@
 // Core only, side-effect free: no generated catalogs, no provider factories,
 // no api-registry, no OAuth implementations, no compat. Provider factories
-// live under "@earendil-works/pi-ai/providers/*", API implementations under
-// "@earendil-works/pi-ai/api/*", the old global API under
-// "@earendil-works/pi-ai/compat".
+// live under "@smart-bot/pi-ai/providers/*", API implementations under
+// "@smart-bot/pi-ai/api/*", the old global API under
+// "@smart-bot/pi-ai/compat".
 export type {
 	AnthropicEffort,
 	AnthropicMessagesSettings,
@@ -12,7 +12,6 @@ export type {
 export type { AzureOpenAIResponsesOptions } from "./api/azure-openai-responses.ts";
 export type { BedrockOptions, BedrockThinkingDisplay } from "./api/bedrock-converse-stream.ts";
 export type { GoogleOptions } from "./api/google-generative-ai.ts";
-export type { GoogleInteractionsOptions } from "./api/google-interactions.ts";
 export type { GoogleApiThinkingLevel, ResolvedGoogleThinkingLevel } from "./api/google-shared.ts";
 export type { GoogleVertexOptions } from "./api/google-vertex.ts";
 export * from "./api/lazy.ts";
@@ -53,4 +52,4 @@ export { contentText, getSystemMessageText, renderSystemMessageUpdate } from "./
 export * from "./utils/transcript.ts";
 export { uuidv7 } from "./utils/uuid.ts";
 export * from "./utils/validation.ts";
-export { PI_AI_VERSION } from "./utils/version.ts";
+export { SMART_BOT_AI_VERSION } from "./utils/version.ts";

@@ -1,7 +1,7 @@
 // German catalog for pi.files.
 
-import { formatBytes, type MessagesOf, type Translation } from "@earendil-works/p4/v1";
-import type { messages } from "@earendil-works/p4/v1/files";
+import { formatBytes, type MessagesOf, type Translation } from "@smart-bot/p4/v1";
+import type { messages } from "@smart-bot/p4/v1/files";
 
 export const catalog = {
 	namespace: "pi.files",

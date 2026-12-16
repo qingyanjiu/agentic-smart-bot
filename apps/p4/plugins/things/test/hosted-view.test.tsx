@@ -2,15 +2,15 @@
 // target's view; the generic Settings face for a thing whose order ends there (a kind with no view of its own); "Not
 // available" for a target the reader isn't present at; nothing while the order loads; a failed hold's words, for a
 // workspace and a bare row's workspace alike; the Settings face keyed by its target; with a view id asked that isn't
-// offered, "Not available" as before. Run with `node --import @earendil-works/p4/v1/testing/page`.
+// offered, "Not available" as before. Run with `node --import @smart-bot/p4/v1/testing/page`.
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, plugin, type ThingId, Workspace } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { componentOf, HostedView, Settings, type Target, useLocate, workspaceView } from "@earendil-works/p4/v1/web";
-import type { ComponentEntry } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT as context, defineFacet, plugin, type ThingId, Workspace } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { componentOf, HostedView, Settings, type Target, useLocate, workspaceView } from "@smart-bot/p4/v1/web";
+import type { ComponentEntry } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { type ComponentProps, useState } from "react";
 
@@ -44,7 +44,7 @@ function open(components: readonly ComponentEntry[] = []): Promise<PageStandIns>
 			components,
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				children: [
 					{

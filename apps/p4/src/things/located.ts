@@ -3,7 +3,7 @@
 // group, nothing listed. The contract (`locate.ts`) is shared through `/v1` with the page, so the computation lives
 // here, beside the lists' rows it reuses.
 
-import type { GroupId, PersonId, Static, ThingId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { GroupId, PersonId, Static, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
 import type { Who } from "./access-rules.ts";
 import type { GroupLine } from "./caches.ts";
 import { type Caller, type Party, partyKey } from "./contract.ts";

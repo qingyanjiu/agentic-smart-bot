@@ -2,11 +2,11 @@
 // The home is `Files`' followed `home` (it reaches the machine as the person holds it; one reference per page); a home
 // that can't be had leaves full paths, and says so where a choice depends on it.
 
-import { type FolderPath, fromHome, type WorkspaceId } from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { Files } from "@earendil-works/p4/v1/files";
-import { useHeld, useMessages, useMessageText, useThings } from "@earendil-works/p4/v1/web";
-import { useMachines } from "@earendil-works/p4/v1/web/environments";
+import { type FolderPath, fromHome, type WorkspaceId } from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { Files } from "@smart-bot/p4/v1/files";
+import { useHeld, useMessages, useMessageText, useThings } from "@smart-bot/p4/v1/web";
+import { useMachines } from "@smart-bot/p4/v1/web/environments";
 import { useMemo } from "react";
 import type { LocationPickerProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

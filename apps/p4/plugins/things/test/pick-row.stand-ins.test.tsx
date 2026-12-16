@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, ids } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, ids } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import testApp from "../../../test/plugins/test-app/web.tsx";
 import { PI, PLACE, TEAM, thingsProbe } from "./things-stand-ins.tsx";
@@ -44,7 +44,7 @@ describe("a pick row on stand-ins (desktop)", () => {
 			{
 				tree: {
 					workspace: PI,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					children: [{ workspace: TEAM, kind: PLACE, name: "Team", ticks: ["move", "rename", "hide"] }],
 				},

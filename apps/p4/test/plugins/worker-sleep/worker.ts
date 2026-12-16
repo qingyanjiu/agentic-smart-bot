@@ -3,7 +3,7 @@
 // raises its call's request in the server's mailbox (keyed by the call's task and label: idempotent on every pass) and
 // sleeps on the decision; and the probe the test drives the worker with.
 
-import { allow, bool, constant, defineFacet, deny, obj, opt, type PersonId, str, until } from "@earendil-works/p4/v1";
+import { allow, bool, constant, defineFacet, deny, obj, opt, type PersonId, str, until } from "@smart-bot/p4/v1";
 import {
 	defineExtension,
 	defineSignal,
@@ -14,8 +14,8 @@ import {
 	type TaskId,
 	ToolTask,
 	WorkerBusy,
-} from "@earendil-works/p4/v1/worker";
-import { defineTool, HarnessPlugins, SessionHarness } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker";
+import { defineTool, HarnessPlugins, SessionHarness } from "@smart-bot/p4/v1/worker/harness";
 import { Mailbox, WorkerSleepProbe } from "./contract.ts";
 import { workerSleepPlugin } from "./plugin.ts";
 

@@ -1,4 +1,4 @@
-// The mentions plugin's web contract (`@earendil-works/p4/v1/web/mentions`): how the page finds, shows, opens mentions.
+// The mentions plugin's web contract (`@smart-bot/p4/v1/web/mentions`): how the page finds, shows, opens mentions.
 // A `Source` is a component rendered while a query is typed: it reports what it found per query, never returns it.
 
 import {
@@ -21,10 +21,10 @@ import {
 	type TableItem,
 	union,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { SentMention } from "@earendil-works/p4/v1/harness";
-import type { Destination, Target } from "@earendil-works/p4/v1/web";
-import type { SessionSide } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1";
+import type { SentMention } from "@smart-bot/p4/v1/harness";
+import type { Destination, Target } from "@smart-bot/p4/v1/web";
+import type { SessionSide } from "@smart-bot/p4/v1/web/transcript";
 import type { ComponentType, ReactElement, ReactNode } from "react";
 import { LABEL_MAX, type MentionScope, type MentionType, MentionTypeName, type MentionWhere } from "./contract.ts";
 import { mentionsPlugin } from "./plugin.ts";

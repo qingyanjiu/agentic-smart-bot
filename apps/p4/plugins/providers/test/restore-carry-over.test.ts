@@ -15,11 +15,11 @@ import {
 	keyedEntries,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { flowOf } from "@earendil-works/p4/v1/auth";
-import { Things } from "@earendil-works/p4/v1/server";
-import { type RestoreCarryOver, RestoreCarryOvers } from "@earendil-works/p4/v1/server/backup";
-import { Secrets } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1";
+import { flowOf } from "@smart-bot/p4/v1/auth";
+import { Things } from "@smart-bot/p4/v1/server";
+import { type RestoreCarryOver, RestoreCarryOvers } from "@smart-bot/p4/v1/server/backup";
+import { Secrets } from "@smart-bot/p4/v1/server/secrets";
 import { BUILT_IN_MODEL_PROVIDERS, type ProviderId, type ProviderTypeId } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";
 import { holdProviderSignIn, type ProvidersServer, providersServer, storedProviderIds } from "./server-world.ts";

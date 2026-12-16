@@ -27,8 +27,8 @@ import {
 	type Presence,
 	str,
 	uuidv7,
-} from "@earendil-works/p4/v1";
-import { callerKey, callerOfPrincipal, Gives } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey, callerOfPrincipal, Gives } from "@smart-bot/p4/v1/server";
 import {
 	FrameAnswer,
 	FrameAsk,

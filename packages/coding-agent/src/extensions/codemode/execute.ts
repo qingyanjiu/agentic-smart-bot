@@ -3,7 +3,7 @@
  * execute.lazy.ts so the sandbox runtime only loads when a script runs.
  */
 
-import type { AgentTool, AgentToolCallOutcome, AgentToolResult } from "@earendil-works/pi-agent-core";
+import type { AgentTool, AgentToolCallOutcome, AgentToolResult } from "@smart-bot/pi-agent-core";
 import type {
 	AnyModel,
 	ClassifierContext,
@@ -14,7 +14,7 @@ import type {
 	ModelTypeMap,
 	TextContent,
 	Usage,
-} from "@earendil-works/pi-ai";
+} from "@smart-bot/pi-ai";
 import {
 	type CodemodeOutputItem,
 	type CodemodeResult,
@@ -25,14 +25,14 @@ import {
 	parseCodemodeSource,
 	pendingNamespaceOf,
 	renderToolSample,
-} from "@earendil-works/pi-codemode";
+} from "@smart-bot/pi-codemode";
 import {
 	DISCOVERY_GLOBALS,
 	type DiscoveryCatalog,
 	type DiscoveryNamespace,
 	discover,
 	namedNamespaces,
-} from "@earendil-works/pi-codemode/discovery";
+} from "@smart-bot/pi-codemode/discovery";
 import { getCodemodeWorkerSpecifier, getQuickJSWasmPath } from "../../config.ts";
 import type { ExtensionToolContext, PendingNamespace, ToolNamespace } from "../../core/extensions/types.ts";
 import type { SessionEntry } from "../../core/session-manager.ts";
@@ -66,9 +66,9 @@ const CODEMODE_MEMORY_LIMIT_BYTES = 256 * 1024 * 1024;
 // Shared across calls and sessions. Allow one replacement while a cancelled worker is still exiting.
 const DEFAULT_MAX_CODEMODE_WORKERS = 2;
 
-/** `PI_CODEMODE_MAX_WORKERS` if it is a positive integer. Read per call so SDK hosts can set it at runtime. */
+/** `SMART_BOT_CODEMODE_MAX_WORKERS` if it is a positive integer. Read per call so SDK hosts can set it at runtime. */
 function maxCodemodeWorkers(): number {
-	const value = Number(process.env.PI_CODEMODE_MAX_WORKERS);
+	const value = Number(process.env.SMART_BOT_CODEMODE_MAX_WORKERS);
 	return Number.isInteger(value) && value > 0 ? value : DEFAULT_MAX_CODEMODE_WORKERS;
 }
 /**

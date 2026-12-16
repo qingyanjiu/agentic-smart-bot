@@ -11,10 +11,10 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { conversationKey } from "@earendil-works/p4/v1/harness";
-import { OneThing } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { conversationKey } from "@smart-bot/p4/v1/harness";
+import { OneThing } from "@smart-bot/p4/v1/server";
 import {
 	TEST_MODEL_PROVIDER,
 	type TestHarness,
@@ -22,20 +22,20 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import {
 	defineTask,
 	fauxAssistantMessage,
 	fauxText,
 	fauxToolCall,
 	ROOT_CONVERSATION_ID,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 
 /** The control plugin's folder: its worker facet is the session's. */
 const CONTROL = fileURLToPath(new URL("../", import.meta.url));
 
 /** A plugin's server facet that builds and sets up nothing. */
-const SERVER_OK = 'import { defineFacet } from "@earendil-works/p4/v1";\nexport default defineFacet(() => {});\n';
+const SERVER_OK = 'import { defineFacet } from "@smart-bot/p4/v1";\nexport default defineFacet(() => {});\n';
 
 /** A server facet that does not build: a syntax error, which the build locates. */
 const SERVER_BROKEN = `${SERVER_OK}export const broken = ;\n`;

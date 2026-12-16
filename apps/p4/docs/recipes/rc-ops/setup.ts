@@ -9,12 +9,12 @@ import {
 	type SessionId,
 	sessionOf,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import type { ModelChoice } from "@earendil-works/p4/v1/harness";
-import { type NotebookId, NotesKind } from "@earendil-works/p4/v1/notes";
-import { makeThing, makeWorkspace, type Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import type { ModelChoice } from "@smart-bot/p4/v1/harness";
+import { type NotebookId, NotesKind } from "@smart-bot/p4/v1/notes";
+import { makeThing, makeWorkspace, type Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 
 /** Makes the project "Home" below Pi for person `owner`, working in `folder`, with the notebook "Groceries"; their ids. */
 export async function setUpHome(

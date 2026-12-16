@@ -13,9 +13,9 @@
  * parks no nested call (output, details, diagnostics, a call that starts or ends, other parts of the document) is
  * dropped after a look at its operations; one that may have parked one calls `changed`.
  */
-import type { Context } from "@earendil-works/chord/context";
-import type { Op } from "@earendil-works/chord/delta";
-import type { JsonValue } from "@earendil-works/chord/json";
+import type { Context } from "@smart-bot/chord/context";
+import type { Op } from "@smart-bot/chord/delta";
+import type { JsonValue } from "@smart-bot/chord/json";
 import { LiveDoc, type LiveState } from "../harness/live.ts";
 import type { ToolExecutionApi } from "../harness/types.ts";
 import type { DocumentWatch, TaskId } from "../types.ts";

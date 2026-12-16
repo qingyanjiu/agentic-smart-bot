@@ -1,8 +1,8 @@
 // Serves the owner's recovery key (`VaultRecovery`, `contract.ts`): the built-in file vault's key shown as text, for the
 // owner to keep and type on the restore card of a new Pi (`Secrets.stageRecoveryKey` checks it there).
 
-import type { FacetHost, P4Principal } from "@earendil-works/p4/v1";
-import { admitOwner } from "@earendil-works/p4/v1/server";
+import type { FacetHost, P4Principal } from "@smart-bot/p4/v1";
+import { admitOwner } from "@smart-bot/p4/v1/server";
 import { VaultRecovery } from "./contract.ts";
 import { EncryptedValueStore } from "./encrypted-value-store.ts";
 import { fileVaultOf } from "./file-vault.ts";

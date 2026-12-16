@@ -22,7 +22,7 @@ import {
 	type TickName,
 	tickMapping,
 	ticksOf,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { Remote, ThingRemoteContract, ThingRemoteInput } from "../api/v1/shared/plugin.ts";
 import { NO_KIND, THING_PARAMS, ThingAdmission, type TickFor } from "./contract.ts";
 import {

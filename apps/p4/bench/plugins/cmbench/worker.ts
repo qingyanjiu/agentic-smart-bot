@@ -20,10 +20,10 @@ import {
 	until,
 	uuidv7,
 	Workspace,
-} from "@earendil-works/p4/v1";
-import { conversationKey } from "@earendil-works/p4/v1/harness";
-import type { ModelId, ProviderId } from "@earendil-works/p4/v1/providers";
-import { AgentKind } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { conversationKey } from "@smart-bot/p4/v1/harness";
+import type { ModelId, ProviderId } from "@smart-bot/p4/v1/providers";
+import { AgentKind } from "@smart-bot/p4/v1/sessions";
 import {
 	type Conversation,
 	fauxAssistantMessage,
@@ -32,7 +32,7 @@ import {
 	fauxToolCall,
 	ROOT_CONVERSATION_ID,
 	WorkerRuntime,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import {
 	defineTool,
 	type HeldThing,
@@ -43,7 +43,7 @@ import {
 	SessionSettings,
 	thingHarness,
 	thingTools,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import { CmBench } from "./contract.ts";
 import { cmbenchPlugin } from "./plugin.ts";
 import { scriptGave, textOf } from "./result.ts";

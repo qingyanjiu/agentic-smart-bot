@@ -2,8 +2,8 @@
 // front beside the navigation, its poster the whole page), the tag's title and icon with no view (it opens in its Settings face), and a second view of a person and of a group (beside the test
 // app's one each), so their view choices are two.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { DescriptionIcon, groupView, personView, thingPage } from "@earendil-works/p4/v1/web";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { DescriptionIcon, groupView, personView, thingPage } from "@smart-bot/p4/v1/web";
 import { CardKind, label, TagKind } from "./contract.ts";
 import { chromeKindsPlugin } from "./plugin.ts";
 

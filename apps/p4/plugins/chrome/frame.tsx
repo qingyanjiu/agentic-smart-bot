@@ -7,16 +7,9 @@
 // for the page's life.
 
 import { EmptyState, Layout } from "@earendil-works/elanor-react";
-import {
-	Components,
-	PageView,
-	useMessages,
-	useNarrowViewport,
-	usePageView,
-	useRegistry,
-} from "@earendil-works/p4/v1/web";
-import { PageHolds, type PageShown, useDrawnPage, useRoute } from "@earendil-works/p4/v1/web/kit";
-import { ThingTitleScope, useThingTitleScope } from "@earendil-works/p4/v1/web/things";
+import { Components, PageView, useMessages, useNarrowViewport, usePageView, useRegistry } from "@smart-bot/p4/v1/web";
+import { PageHolds, type PageShown, useDrawnPage, useRoute } from "@smart-bot/p4/v1/web/kit";
+import { ThingTitleScope, useThingTitleScope } from "@smart-bot/p4/v1/web/things";
 import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AppSwitcherPart } from "./app-switcher.tsx";
 import { ChromeChoice } from "./chrome-choice.ts";

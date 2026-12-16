@@ -2,7 +2,7 @@
 // Download addresses are made only when the host asks. A later drag's offer replaces the files; `stop` (the visit's
 // end, or a host that stops speaking `fileDrag`) forgets them.
 
-import { checkValue } from "@earendil-works/p4/v1";
+import { checkValue } from "@smart-bot/p4/v1";
 import { DRAG_FILES_MAX, FileName, type PageMessage } from "./spec/schemas.ts";
 
 /** A file a drag carries: the name the host writes it as, and its download address, made when the host asks. */

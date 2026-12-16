@@ -39,17 +39,17 @@ import {
 	type P4Principal,
 	PartyKey,
 	PersonId,
-	PI_WORKSPACE,
 	type RolePlaceRow,
 	RolePlaces,
 	type Self,
+	SMART_BOT_WORKSPACE,
 	str,
 	ThingId,
 	ThingsList,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
 import { DENIED } from "./admission.ts";
 import type { ArchivedSource } from "./archived-lists.ts";
 import { callerOfKey, callerOfPrincipal } from "./callers.ts";
@@ -260,10 +260,10 @@ export function serveLists(host: FacetHost<P4Principal>): void {
 		rows: rowsOf(self, { list: "links", workspace, asker: callerOfKey(caller) }),
 	}));
 	host.serve(PiLinkRows, ({ callerKey: caller }, self) => ({
-		rows: rowsOf(self, { list: "allLinks", workspace: PI_WORKSPACE, asker: callerOfKey(caller) }),
+		rows: rowsOf(self, { list: "allLinks", workspace: SMART_BOT_WORKSPACE, asker: callerOfKey(caller) }),
 	}));
 	host.serve(PiGroupRows, ({ callerKey: caller }, self) => ({
-		rows: rowsOf(self, { list: "allGroups", workspace: PI_WORKSPACE, asker: callerOfKey(caller) }),
+		rows: rowsOf(self, { list: "allGroups", workspace: SMART_BOT_WORKSPACE, asker: callerOfKey(caller) }),
 	}));
 	host.serve(
 		AllInviteLinks,
@@ -280,7 +280,7 @@ export function serveLists(host: FacetHost<P4Principal>): void {
 		{ admit: admitOwner },
 	);
 	host.serve(PiPersonRows, ({ callerKey: caller }, self) => ({
-		rows: rowsOf(self, { list: "allPeople", workspace: PI_WORKSPACE, asker: callerOfKey(caller) }),
+		rows: rowsOf(self, { list: "allPeople", workspace: SMART_BOT_WORKSPACE, asker: callerOfKey(caller) }),
 	}));
 	host.serve(
 		AllPeople,
@@ -664,7 +664,7 @@ function servePreviews(host: FacetHost<P4Principal>): void {
 		{ admit: admitSharer },
 	);
 	host.serve(PersonRoleRows, ({ callerKey: caller, person }, self) => ({
-		rows: rowsOf(self, { list: "personRoles", workspace: PI_WORKSPACE, asker: callerOfKey(caller), person }),
+		rows: rowsOf(self, { list: "personRoles", workspace: SMART_BOT_WORKSPACE, asker: callerOfKey(caller), person }),
 	}));
 	host.serve(
 		PersonRoles,

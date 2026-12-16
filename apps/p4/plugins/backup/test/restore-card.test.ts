@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/p4/v1";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { BACKGROUND_CONTEXT as context, SMART_BOT_WORKSPACE, type WorkspaceId } from "@smart-bot/p4/v1";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -20,7 +20,7 @@ import {
 	person,
 	type TestServer,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 
 /** Who makes the test's session. */
 const BY = { kind: "plugin", plugin: ids.plugin("p4-test-restore-card") } as const;
@@ -30,14 +30,14 @@ async function freshPi(
 	viewport: typeof DESKTOP,
 	who: "owner" | "member",
 ): Promise<{ readonly page: OpenedPage; readonly pi: WorkspaceId }> {
-	let pi = PI_WORKSPACE;
+	let pi = SMART_BOT_WORKSPACE;
 	const page = await openPage(
 		{
 			plugins: [],
 			viewport,
 			as: async (server, ctx) => {
 				const store = await thingsStore(server.host, ctx);
-				const top = (await store.children(PI_WORKSPACE, ctx))[0];
+				const top = (await store.children(SMART_BOT_WORKSPACE, ctx))[0];
 				assert.ok(top !== undefined, "Pi");
 				pi = top.workspace;
 				if (who === "owner")

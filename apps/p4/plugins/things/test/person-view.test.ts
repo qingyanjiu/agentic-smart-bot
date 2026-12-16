@@ -10,10 +10,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type GroupId } from "@earendil-works/p4/v1";
-import { ServerRuntime } from "@earendil-works/p4/v1/server";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
-import { BROWSER_SKIP, ids, pageWorld } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type GroupId } from "@smart-bot/p4/v1";
+import { ServerRuntime } from "@smart-bot/p4/v1/server";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
+import { BROWSER_SKIP, ids, pageWorld } from "@smart-bot/p4/v1/testing";
 import {
 	EVERY_ROLE,
 	gatedFrames,

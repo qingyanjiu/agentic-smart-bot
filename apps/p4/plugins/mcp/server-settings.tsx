@@ -3,7 +3,7 @@
 // source offers Reconnect alone: its address and sign-in are the source's. One column, desktop and phone.
 
 import { Button, CodeSnippet, Collapsible, CopyButton, Stack, Text } from "@earendil-works/elanor-react";
-import type { Context, Problem } from "@earendil-works/p4/v1";
+import type { Context, Problem } from "@smart-bot/p4/v1";
 import {
 	type Access,
 	ActionRow,
@@ -21,8 +21,8 @@ import {
 	useSheet,
 	useWatch,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { SignInForm } from "@earendil-works/p4/v1/web/auth";
+} from "@smart-bot/p4/v1/web";
+import { SignInForm } from "@smart-bot/p4/v1/web/auth";
 import { memo, useMemo, useState } from "react";
 import type { McpServerId, McpServerKind, McpStatus, McpTool, McpTransport } from "./contract.ts";
 import { messages } from "./messages.ts";

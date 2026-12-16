@@ -3,7 +3,7 @@
 // a string or a comment on one side never colors the other's lines.
 
 import type { HighlightedLines } from "@earendil-works/elanor-react";
-import { type CodeColors, CodeLines, type ShownLines, useCodeColors } from "@earendil-works/p4/v1/web";
+import { type CodeColors, CodeLines, type ShownLines, useCodeColors } from "@smart-bot/p4/v1/web";
 import { type ReactNode, useCallback, useMemo, useState } from "react";
 import styles from "./code-block.module.css";
 

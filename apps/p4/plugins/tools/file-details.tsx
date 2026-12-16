@@ -1,8 +1,8 @@
 // The steps of edit and write opened in the steps view (their cards' `Detail`): an edit's Changes, a write's Content.
 // Never the tool's sentence of success ("Successfully replaced 1 block(s)"): the changes say it.
 
-import { useMessages } from "@earendil-works/p4/v1/web";
-import type { ToolCall } from "@earendil-works/p4/v1/web/transcript";
+import { useMessages } from "@smart-bot/p4/v1/web";
+import type { ToolCall } from "@smart-bot/p4/v1/web/transcript";
 import { CodeBlock } from "./code-block.tsx";
 import { editChanges, errorText, writtenContent } from "./coding-words.ts";
 import { messages } from "./messages.ts";

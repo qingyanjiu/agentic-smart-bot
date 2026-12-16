@@ -10,7 +10,7 @@
 // manage them.
 
 import { Button, Popover } from "@earendil-works/elanor-react";
-import type { ManagedRow, SessionId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { ManagedRow, SessionId, WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	ErrorLine,
 	HereRows,
@@ -24,8 +24,8 @@ import {
 	useSheet,
 	type ViewHost,
 	ViewHostProvider,
-} from "@earendil-works/p4/v1/web";
-import { useSessionSide } from "@earendil-works/p4/v1/web/transcript";
+} from "@smart-bot/p4/v1/web";
+import { useSessionSide } from "@smart-bot/p4/v1/web/transcript";
 import { useMemo } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

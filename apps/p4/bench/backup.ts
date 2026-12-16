@@ -13,7 +13,7 @@
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
 import {
 	type ChordStore,
 	BACKGROUND_CONTEXT as context,
@@ -29,16 +29,16 @@ import {
 	Server,
 	sqliteBackend,
 	str,
-} from "@earendil-works/p4/v1";
-import type { BackupStatus } from "@earendil-works/p4/v1/backup";
+} from "@smart-bot/p4/v1";
+import type { BackupStatus } from "@smart-bot/p4/v1/backup";
 import {
 	FileSyncStateStore,
 	FileSystemSyncRemote,
 	FlushScheduler,
 	NodeExecutionEnv,
 	uploadSession,
-} from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import type { DeviceId } from "../plugins/backup/own.ts";
 import { StreamedUpload } from "../plugins/backup/streamed-upload.ts";
 import { BackupUploader } from "../plugins/backup/uploader.ts";

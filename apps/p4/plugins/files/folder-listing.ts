@@ -24,10 +24,10 @@ import {
 	type Watchable,
 	WorkspaceId,
 	type Writable,
-} from "@earendil-works/p4/v1";
-import { MachineId } from "@earendil-works/p4/v1/environments";
-import { Things } from "@earendil-works/p4/v1/server";
-import { MachineConnections, type MachineHost, type MachineKeep } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import { MachineId } from "@smart-bot/p4/v1/environments";
+import { Things } from "@smart-bot/p4/v1/server";
+import { MachineConnections, type MachineHost, type MachineKeep } from "@smart-bot/p4/v1/server/environments";
 import {
 	FILES_PAGE,
 	FilePath,

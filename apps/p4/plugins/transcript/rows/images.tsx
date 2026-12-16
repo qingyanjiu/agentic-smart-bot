@@ -3,8 +3,8 @@
 // which the viewer steps through. Each is laid out at its size from the start.
 
 import { Button, ImageGrid, ImageViewer, type ImageViewerItem } from "@earendil-works/elanor-react";
-import type { ImageReference } from "@earendil-works/p4/v1/sessions";
-import { useAction, useMessages } from "@earendil-works/p4/v1/web";
+import type { ImageReference } from "@smart-bot/p4/v1/sessions";
+import { useAction, useMessages } from "@smart-bot/p4/v1/web";
 import { useCallback, useEffect, useEffectEvent, useMemo, useSyncExternalStore } from "react";
 import { messages } from "../messages.ts";
 import { useTranscript } from "../transcript-context.ts";

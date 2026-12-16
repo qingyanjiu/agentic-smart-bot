@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, ids, PHONE, thingsStore } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, ids, PHONE, thingsStore } from "@smart-bot/p4/v1/testing";
 import { paging } from "../../../test/test-app-page.ts";
 import { eventually } from "../../../test/until.ts";
 

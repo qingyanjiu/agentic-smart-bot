@@ -2,13 +2,7 @@
 // The frame follows new versions while the newest is shown.
 
 import { Button, IconButton, Text } from "@earendil-works/elanor-react";
-import {
-	ChevronLeftIcon,
-	ChevronRightIcon,
-	ErrorIcon,
-	type ThingViewProps,
-	useMessages,
-} from "@earendil-works/p4/v1/web";
+import { ChevronLeftIcon, ChevronRightIcon, ErrorIcon, type ThingViewProps, useMessages } from "@smart-bot/p4/v1/web";
 import type { WidgetKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { FramedWidget } from "./widget-frame.tsx";

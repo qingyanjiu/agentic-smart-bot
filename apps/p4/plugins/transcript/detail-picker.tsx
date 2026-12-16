@@ -1,8 +1,8 @@
 // The person's detail level editor on /me: how much of a turn the transcript shows.
 
 import { Dropdown, Stack } from "@earendil-works/elanor-react";
-import { ErrorLine, useAction, useMessages, usePopup } from "@earendil-works/p4/v1/web";
-import { usePreference } from "@earendil-works/p4/v1/web/preferences";
+import { ErrorLine, useAction, useMessages, usePopup } from "@smart-bot/p4/v1/web";
+import { usePreference } from "@smart-bot/p4/v1/web/preferences";
 import { type Detail, DetailLevel } from "./detail.ts";
 import { messages } from "./messages.ts";
 

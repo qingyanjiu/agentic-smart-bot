@@ -3,7 +3,7 @@
 // first or last lines (a 2,000-line diff draws 12).
 
 import { Button, CodeSnippet, CopyButton } from "@earendil-works/elanor-react";
-import { CodeText, useMessages } from "@earendil-works/p4/v1/web";
+import { CodeText, useMessages } from "@smart-bot/p4/v1/web";
 import { useMemo, useState } from "react";
 import styles from "./code-block.module.css";
 import { type DiffForm, DiffLines } from "./diff-lines.tsx";

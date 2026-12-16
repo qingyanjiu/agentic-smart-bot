@@ -3,15 +3,15 @@
 // turned on per place. The agents change the switches only at Admin: it changes what programs start. Data only: every
 // facet imports it.
 
-import { admin, bool, editor, type IdOf, method, obj, opt, type Static, str, viewer } from "@earendil-works/p4/v1";
+import { admin, bool, editor, type IdOf, method, obj, opt, type Static, str, viewer } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { mcpPlugin } from "./plugin.ts";
 
 /** An MCP files thing's switches, each saying whether its file's servers run. */
 const SWITCHES = {
-	/** The machine's own file, `~/.pi/p4/mcp.json` on the session's machine. */
+	/** The machine's own file, `~/.smart-bot/p4/mcp.json` on the session's machine. */
 	machineFile: bool(),
-	/** The project's file, `.pi/mcp.json` in the working folder. */
+	/** The project's file, `.smart-bot/mcp.json` in the working folder. */
 	projectFile: bool(),
 };
 

@@ -2,7 +2,7 @@
 // which its tooltip shows too; on a phone a full touch target around the icon.
 
 import { IconButton, Tooltip } from "@earendil-works/elanor-react";
-import { useNarrowViewport } from "@earendil-works/p4/v1/web";
+import { useNarrowViewport } from "@smart-bot/p4/v1/web";
 import type { ReactNode } from "react";
 import styles from "./files.module.css";
 

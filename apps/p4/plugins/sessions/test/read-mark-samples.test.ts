@@ -18,8 +18,8 @@ import {
 	type P4Principal,
 	type Reference,
 	type SessionId,
-} from "@earendil-works/p4/v1";
-import { ids, Place } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, Place } from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { ReadAt } from "../contract.ts";
 import { type SessionsServer, sessionsServer } from "./sessions.ts";

@@ -13,21 +13,16 @@ import {
 	type RegistryValue,
 	until,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { type ConversationKey, conversationId, inputAuthor, saidParts } from "@earendil-works/p4/v1/harness";
+} from "@smart-bot/p4/v1";
+import { type ConversationKey, conversationId, inputAuthor, saidParts } from "@smart-bot/p4/v1/harness";
 import {
 	type Conversation,
 	type ConversationView,
 	type EntryId,
 	type EntryRecord,
 	WorkerRuntime,
-} from "@earendil-works/p4/v1/worker";
-import {
-	type KnownSettings,
-	type OpenHarness,
-	SessionHarness,
-	SessionSettings,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker";
+import { type KnownSettings, type OpenHarness, SessionHarness, SessionSettings } from "@smart-bot/p4/v1/worker/harness";
 import { Followed } from "./agent-conversation.ts";
 import { OwnAgent } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";

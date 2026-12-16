@@ -15,9 +15,9 @@
 // upload the code before still runs keeps its progress shown. Each file's name is in its state, so code that never had
 // the file names it without reading the draft.
 
-import { awaitWithContext, type Context, type PersonId } from "@earendil-works/p4/v1";
-import { type SlotHandle, slotOf, useHost } from "@earendil-works/p4/v1/web";
-import type { MentionChip } from "@earendil-works/p4/v1/web/mentions";
+import { awaitWithContext, type Context, type PersonId } from "@smart-bot/p4/v1";
+import { type SlotHandle, slotOf, useHost } from "@smart-bot/p4/v1/web";
+import type { MentionChip } from "@smart-bot/p4/v1/web/mentions";
 import { isUpload, type Message, type MessageChip, type UploadChip } from "./chips.tsx";
 import type { Attach } from "./contract.web.ts";
 import type { DraftStore } from "./draft.ts";

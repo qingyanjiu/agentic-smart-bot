@@ -17,10 +17,10 @@ import {
 	sessionOf,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { ExpandedMention } from "@earendil-works/p4/v1/harness";
-import type { MentionTypeName } from "@earendil-works/p4/v1/mentions";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import type { ExpandedMention } from "@smart-bot/p4/v1/harness";
+import type { MentionTypeName } from "@smart-bot/p4/v1/mentions";
+import { makeThing, makeWorkspace, Things } from "@smart-bot/p4/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -34,9 +34,9 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/p4/v1/worker";
-import { Expansion } from "@earendil-works/p4/v1/worker/mentions";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/p4/v1/worker";
+import { Expansion } from "@smart-bot/p4/v1/worker/mentions";
 import { type WidgetId, WidgetKind } from "../contract.ts";
 
 /** The HTML widgets plugin's folder: its worker facet is the session's. */

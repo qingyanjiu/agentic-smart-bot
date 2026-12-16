@@ -5,11 +5,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context, type ThingId } from "@earendil-works/p4/v1";
-import { SkillsKind } from "@earendil-works/p4/v1/prompt";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, standIn } from "@earendil-works/p4/v1/testing/page";
-import { useOverriddenStart } from "@earendil-works/p4/v1/web";
+import { constant, BACKGROUND_CONTEXT as context, type ThingId } from "@smart-bot/p4/v1";
+import { SkillsKind } from "@smart-bot/p4/v1/prompt";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn } from "@smart-bot/p4/v1/testing/page";
+import { useOverriddenStart } from "@smart-bot/p4/v1/web";
 
 const pi = ids.workspace("pi");
 const skills = ids.thing("skills", SkillsKind);
@@ -38,7 +38,7 @@ describe("a form's start from the thing it overrides", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Pi",
 					things: [{ thing: skills, kind: SkillsKind.name, name: "Skills", ticks: ["read"] }],
 				},

@@ -5,8 +5,8 @@
 // text as the viewers that draw it load it (`useViewerText`: shown once read, failed for a file past what `Files.read`
 // answers as text); and a file's bytes as the viewers fetch them (`bytesOf`).
 
-import { type Context, withAbortSignal } from "@earendil-works/p4/v1";
-import { useAction, useMessages } from "@earendil-works/p4/v1/web";
+import { type Context, withAbortSignal } from "@smart-bot/p4/v1";
+import { useAction, useMessages } from "@smart-bot/p4/v1/web";
 import { useEffect, useEffectEvent, useState } from "react";
 import type { ViewedFile, ViewerStatus } from "./contract.web.ts";
 import { messages } from "./messages.ts";

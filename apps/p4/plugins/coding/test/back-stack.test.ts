@@ -11,8 +11,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, PHONE, Place, type Viewport } from "@earendil-works/p4/v1/testing";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, PHONE, Place, type Viewport } from "@smart-bot/p4/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { pathTo } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";

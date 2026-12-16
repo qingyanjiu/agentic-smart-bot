@@ -15,9 +15,9 @@ import {
 	type SessionId,
 	type Source,
 	sessionOf,
-} from "@earendil-works/p4/v1";
-import type { InputAuthor } from "@earendil-works/p4/v1/harness";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import type { InputAuthor } from "@smart-bot/p4/v1/harness";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -27,7 +27,7 @@ import {
 	pageWorld,
 	SHOTS,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { attributeValues, gateFrames, recordAttribute, releaseFrames } from "../../../test/page-tools.ts";
 import { TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";
 import {

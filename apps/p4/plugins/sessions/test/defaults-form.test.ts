@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/p4/v1";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import { BROWSER_SKIP, ids, type PageWorld, pageWorld, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@smart-bot/p4/v1";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { BROWSER_SKIP, ids, type PageWorld, pageWorld, within } from "@smart-bot/p4/v1/testing";
 import { THINGS_PROBE } from "../../../test/page-tools.ts";
 import { type SessionDefaults, SessionDefaultsKind } from "../contract.ts";
 import { DefaultsStore } from "../defaults.ts";

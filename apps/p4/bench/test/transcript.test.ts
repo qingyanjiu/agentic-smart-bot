@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP } from "@smart-bot/p4/v1/testing";
 import { declared, quickRun } from "./quick-run.ts";
 
 const RELATIVE = { kind: "relative", share: 0.1 } as const;

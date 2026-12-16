@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type KindName, Pi, type RolePlaceRow, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { FolderIcon } from "@earendil-works/p4/v1/web";
+import { type KindName, Pi, type RolePlaceRow, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { FolderIcon } from "@smart-bot/p4/v1/web";
 import { matchingPlaces, type Place, placesOf } from "../workspace-web.ts";
 
 const PI = ids.workspace("pi");

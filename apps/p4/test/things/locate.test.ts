@@ -25,18 +25,18 @@ import {
 	type P4Principal,
 	type Party,
 	type PersonId,
-	PI_WORKSPACE,
 	type Reference,
 	type Role,
 	type SessionId,
+	SMART_BOT_WORKSPACE,
 	type Source,
 	sessionOf,
 	type ThingId,
 	type Tx,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, within } from "@smart-bot/p4/v1/testing";
 import { ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { partyKey, sourceKey } from "../../src/things/contract.ts";
 import { type KeyedSource, shareList } from "../../src/things/list-rows.ts";
@@ -998,7 +998,11 @@ describe("a group at its home, computed over the World's caches", () => {
 		const { s, engine, pi } = await family(t);
 		const crew = await s.makeGroup({ name: "Crew", managedBy: { kind: "people" } }, context);
 		const server: Caller = { kind: "server" };
-		assert.deepEqual(at(engine, PI_WORKSPACE, crew, server), { kind: "denied" }, "no home at the empty marker");
+		assert.deepEqual(
+			at(engine, SMART_BOT_WORKSPACE, crew, server),
+			{ kind: "denied" },
+			"no home at the empty marker",
+		);
 		const placed = at(engine, pi, crew, server);
 		assert.equal(placed.kind === "ready" && placed.placement, "group");
 	});

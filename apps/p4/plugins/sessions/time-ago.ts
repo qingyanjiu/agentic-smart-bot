@@ -1,8 +1,8 @@
 // How long ago something happened, as session lists show it (`TimeAgo`, target §20 "Sessions in lists").
 // One minute clock keeps every shown time current; its timer runs only while one is shown.
 
-import { type EpochMs, NO_TIME } from "@earendil-works/p4/v1";
-import { useMessages } from "@earendil-works/p4/v1/web";
+import { type EpochMs, NO_TIME } from "@smart-bot/p4/v1";
+import { useMessages } from "@smart-bot/p4/v1/web";
 import { createElement, type HTMLAttributes, useSyncExternalStore } from "react";
 import { messages } from "./messages.ts";
 

@@ -5,8 +5,8 @@
 // never showed, by its line in its script's result. What had ended when the transcript came is never told (a reload
 // during a script reopens nothing). What it keeps is bounded by the calls running now.
 
-import type { JsonObject, JsonValue, SessionId } from "@earendil-works/p4/v1";
-import type { EntryRecord, TranscriptItem } from "@earendil-works/p4/v1/web";
+import type { JsonObject, JsonValue, SessionId } from "@smart-bot/p4/v1";
+import type { EntryRecord, TranscriptItem } from "@smart-bot/p4/v1/web";
 import { CODEMODE_TOOL } from "./cards.ts";
 import type { ArrivedCall } from "./contract.web.ts";
 import type { LiveNestedSlot, LiveSlot } from "./live-store.ts";

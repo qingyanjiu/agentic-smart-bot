@@ -1,7 +1,7 @@
 // Serves the preference registry and the signed-in person's effective value and writes.
 
-import { allow, checkValue, collectedByKey, constant, defineFacet, deny, type Preference } from "@earendil-works/p4/v1";
-import { isJsonValue } from "@earendil-works/p4/v1/server";
+import { allow, checkValue, collectedByKey, constant, defineFacet, deny, type Preference } from "@smart-bot/p4/v1";
+import { isJsonValue } from "@smart-bot/p4/v1/server";
 import { Preferences } from "./contract.server.ts";
 import { MyPreferences, PreferenceKey } from "./contract.ts";
 import { PreferenceStore, serveStore } from "./store.ts";

@@ -3,7 +3,7 @@
 // `P4_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@smart-bot/p4/v1/testing";
 import { chromePage } from "./chrome-page.ts";
 
 describe("the chrome's form by the viewport", { skip: BROWSER_SKIP }, () => {

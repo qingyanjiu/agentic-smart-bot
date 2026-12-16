@@ -13,10 +13,10 @@ import {
 	type Reference,
 	type ThingId,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { OneThing, ThingRecords } from "@earendil-works/p4/v1/server";
-import { ids, owner as machineOwner } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { OneThing, ThingRecords } from "@smart-bot/p4/v1/server";
+import { ids, owner as machineOwner } from "@smart-bot/p4/v1/testing";
 import { RecordWrites } from "../../../test/things/faults.ts";
 import { eventually } from "../../../test/until.ts";
 import { Secrets, withSecret } from "../contract.server.ts";

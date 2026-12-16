@@ -14,7 +14,7 @@
 // `test/conversation-figures.test.ts` pins them to the originals. The clean fix is Durable publishing its measure in
 // the conversation's view, which needs Mario's yes (a Durable change).
 
-import type { AssistantMessage, EntryRecord, TranscriptItem } from "@earendil-works/p4/v1/web";
+import type { AssistantMessage, EntryRecord, TranscriptItem } from "@smart-bot/p4/v1/web";
 
 /** pi-ai's `Usage`: tokens by kind and their cost in dollars. */
 export type Usage = AssistantMessage["usage"];

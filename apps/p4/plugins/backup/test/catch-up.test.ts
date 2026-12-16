@@ -39,9 +39,9 @@ import {
 	sqliteBackend,
 	str,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { callerKey, openNodeSqliteDatabase, ServerRuntime } from "@earendil-works/p4/v1/server";
-import { ids, thingsStore } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { callerKey, openNodeSqliteDatabase, ServerRuntime } from "@smart-bot/p4/v1/server";
+import { ids, thingsStore } from "@smart-bot/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { CatchUp, CaughtUp, CaughtUpV1, holdWorker, type WorkerHold, walkLiveSessions } from "../catch-up.ts";
 import type { BackupStatus, BackupTargetId } from "../contract.ts";

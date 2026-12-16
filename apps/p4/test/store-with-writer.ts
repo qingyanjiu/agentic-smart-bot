@@ -2,7 +2,7 @@
 // plugin's tests (the uploader's, the paused outbox's, the store uploads') and the `p4` command's restore cases.
 
 import assert from "node:assert/strict";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { openNodeSqliteDatabase } from "@smart-bot/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -15,7 +15,7 @@ import {
 	plugin,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 
 const backupTestPlugin = plugin("backup-test");
 

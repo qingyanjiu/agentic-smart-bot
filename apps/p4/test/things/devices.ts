@@ -24,8 +24,8 @@ import {
 	ThingId,
 	until,
 	viewer,
-} from "@earendil-works/p4/v1";
-import { thingInterface, thingServer } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { thingInterface, thingServer } from "@smart-bot/p4/v1/server";
 import { KindHooks } from "../../src/things/contract.server.ts";
 import type { World } from "./world.ts";
 

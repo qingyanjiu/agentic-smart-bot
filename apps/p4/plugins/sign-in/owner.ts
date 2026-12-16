@@ -4,8 +4,8 @@
 // link always signs in, whoever the browser is; a refused one answers the name the browser is still signed in as
 // (`linkRefused`), so its page offers Pi instead of a fresh link.
 
-import { contribute, type EpochMs, epochNow, epochPlus, type FacetHost, type P4Principal } from "@earendil-works/p4/v1";
-import { hashToken, matchesHash, newToken, People, ServerCommands, ServerRuntime } from "@earendil-works/p4/v1/server";
+import { contribute, type EpochMs, epochNow, epochPlus, type FacetHost, type P4Principal } from "@smart-bot/p4/v1";
+import { hashToken, matchesHash, newToken, People, ServerCommands, ServerRuntime } from "@smart-bot/p4/v1/server";
 import { browserLabel } from "./browser-label.ts";
 import { SIGN_IN_PREFIX, SignInFlow, SignInProviders } from "./contract.server.ts";
 import { linkAnswer, linkPage, linkRefused, linkStylesheet, signedInPerson } from "./link-page.ts";

@@ -6,9 +6,9 @@
 import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type ConnectionState, type Context, BACKGROUND_CONTEXT as context, forbidden } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { type ConnectionState, type Context, BACKGROUND_CONTEXT as context, forbidden } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { WebSocket as NodeWebSocket, WebSocketServer } from "ws";
 import { actionOverlap } from "../../../test/action-overlap.ts";
@@ -42,7 +42,10 @@ describe("the attach socket's loop", () => {
 	let page: PageStandIns;
 
 	beforeEach(async () => {
-		page = await pageStandIns({ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" } }, context);
+		page = await pageStandIns(
+			{ tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" } },
+			context,
+		);
 	});
 
 	afterEach(async () => {

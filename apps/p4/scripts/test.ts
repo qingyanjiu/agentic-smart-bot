@@ -98,7 +98,7 @@ const NODE_TEST = [
 ];
 
 /** A stand-in file's register, loaded before it (testing.md, "The page, stand-ins"). */
-const PAGE_REGISTER = ["--import", "@earendil-works/p4/v1/testing/page"];
+const PAGE_REGISTER = ["--import", "@smart-bot/p4/v1/testing/page"];
 
 const timings: Timings = readTimings(values.timings);
 const concurrency = pickConcurrency();

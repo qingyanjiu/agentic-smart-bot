@@ -15,11 +15,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { DESKTOP, ids, PHONE, Place, type Viewport } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { CodingToolsKind } from "@earendil-works/p4/v1/tools";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { DESKTOP, ids, PHONE, Place, type Viewport } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { CodingToolsKind } from "@smart-bot/p4/v1/tools";
 import { waitFor } from "@testing-library/dom";
 import { agentOf } from "../../../test/agent-stand-in.ts";
 import { at, codingStandIns, LOOSE, P3, PI, sessionPlace } from "../../../test/coding-stand-ins.tsx";

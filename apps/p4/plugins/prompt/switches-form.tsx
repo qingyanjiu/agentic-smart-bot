@@ -1,7 +1,7 @@
 // What the Settings parts of the prompt plugin's kinds with a user and a project switch (skills, templates) share.
 // The switch rows go project first, as the lists have them.
 
-import type { ThingId } from "@earendil-works/p4/v1";
+import type { ThingId } from "@smart-bot/p4/v1";
 import {
 	type MakeProps,
 	RowList,
@@ -10,7 +10,7 @@ import {
 	useMakeState,
 	useMessages,
 	useOverriddenStart,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useState } from "react";
 import type { SkillsKind, TemplatesKind } from "./contract.ts";
 import { messages } from "./messages.ts";

@@ -5,21 +5,8 @@
 // agents' `open` step by step (its run, its end, the script settled), as Durable writes them (its entries, and its live
 // slots in `pi.live`), or a script's call whose streamed output goes as it ends, or that waits.
 
-import {
-	allow,
-	arr,
-	bool,
-	constant,
-	int,
-	method,
-	obj,
-	oneOf,
-	opt,
-	Session,
-	SessionId,
-	str,
-} from "@earendil-works/p4/v1";
-import { ConversationKey, ExpandedMention, InputAuthor } from "@earendil-works/p4/v1/harness";
+import { allow, arr, bool, constant, int, method, obj, oneOf, opt, Session, SessionId, str } from "@smart-bot/p4/v1";
+import { ConversationKey, ExpandedMention, InputAuthor } from "@smart-bot/p4/v1/harness";
 import { transcriptAnswerPlugin } from "./plugin.ts";
 
 /** The answer writer on a session's worker (anyone may hold it: a test's). */

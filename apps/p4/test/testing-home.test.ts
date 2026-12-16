@@ -1,14 +1,14 @@
-// `testServer`'s home (`@earendil-works/p4/v1/testing`): This device's home is a folder in the server's own temporary
+// `testServer`'s home (`@smart-bot/p4/v1/testing`): This device's home is a folder in the server's own temporary
 // root, beside its data directory, never the real home; a session that names no folder starts there.
 
 import assert from "node:assert/strict";
 import { homedir } from "node:os";
 import { dirname } from "node:path";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf, until } from "@earendil-works/p4/v1";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, testServer } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, sessionOf, until } from "@smart-bot/p4/v1";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, testServer } from "@smart-bot/p4/v1/testing";
 import { asAgents } from "./sessions-server.ts";
 
 // Opus, round 1: nothing pinned that a test server's sessions never work in the real home.

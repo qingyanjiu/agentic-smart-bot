@@ -1,11 +1,11 @@
 // The host bridge's page facet: starts the signed-in bridge at once, with the theme this browser saw last.
 // A browser tab has no host.
 
-import { contribute, defineFacet } from "@earendil-works/p4/v1";
-import { MyPreferences, readPreferenceValue } from "@earendil-works/p4/v1/preferences";
-import { LinkBase } from "@earendil-works/p4/v1/web";
-import { rememberedTheme, Theme } from "@earendil-works/p4/v1/web/chrome";
-import { MentionTypes } from "@earendil-works/p4/v1/web/mentions";
+import { contribute, defineFacet } from "@smart-bot/p4/v1";
+import { MyPreferences, readPreferenceValue } from "@smart-bot/p4/v1/preferences";
+import { LinkBase } from "@smart-bot/p4/v1/web";
+import { rememberedTheme, Theme } from "@smart-bot/p4/v1/web/chrome";
+import { MentionTypes } from "@smart-bot/p4/v1/web/mentions";
 import { dragData, dragFiles } from "./drag-files.ts";
 import { hostBridgePlugin } from "./plugin.ts";
 import { removeSafeAreas } from "./safe-areas.ts";

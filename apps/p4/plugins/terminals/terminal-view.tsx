@@ -3,8 +3,8 @@
 // elsewhere, a refusal) leave it alone.
 
 import { Text } from "@earendil-works/elanor-react";
-import type { ConnectionState } from "@earendil-works/p4/v1";
-import { ErrorLine, type PlainAccess, useAction, useErrorText, useMessages } from "@earendil-works/p4/v1/web";
+import type { ConnectionState } from "@smart-bot/p4/v1";
+import { ErrorLine, type PlainAccess, useAction, useErrorText, useMessages } from "@smart-bot/p4/v1/web";
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { TerminalId } from "./contract.ts";
 import { KeyRow, NONE, useTouchScreen } from "./key-row.tsx";

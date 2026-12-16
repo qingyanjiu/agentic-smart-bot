@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, obj, plugin, str } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context, defineFacet, obj, plugin, str } from "@smart-bot/p4/v1";
 import {
 	type ConversationId,
 	defineExtension,
@@ -14,7 +14,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	ROOT_CONVERSATION_ID,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import { HarnessPlugins } from "../contract.worker.ts";
 import { defineTool } from "../harness-part.ts";
 import { installedTool } from "../installed-tool.ts";

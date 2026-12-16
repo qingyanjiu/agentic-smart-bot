@@ -40,7 +40,7 @@ import {
 	union,
 	type ViewId,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { ATTENTION, ManagedBy, Party, RowMarks, RowSummary } from "./contract.ts";
 import type { InviteId } from "./people.ts";
 import { thingsPlugin } from "./plugin.ts";
@@ -445,7 +445,7 @@ export const ManagedThingsList = thingsPlugin.remote("managed-things-list", {
 });
 
 /**
- * Every live workspace at or below `under` (`PI_WORKSPACE`: Pi) where the caller is present (a rung other than none),
+ * Every live workspace at or below `under` (`SMART_BOT_WORKSPACE`: Pi) where the caller is present (a rung other than none),
  * of workspace kind `kind` (`""`: every kind), with `containers` only those of a registered kind holding workspaces
  * (the server's catalog decides, live as kinds come and go), and with `makes` (a kind's name; `""`: none asked) only
  * where the caller may make that kind (`mayMakeKind` over their role there, inherited or their own: the make commit's
@@ -684,7 +684,7 @@ export const ArchivedList = thingsPlugin.remote("archived-list", {
 
 /**
  * One screen's list of a registered Selection (`useSelection`; target §14, "Selections"): `selection` its registered
- * name, `workspace` the workspace it runs under (`PI_WORKSPACE`: Pi), `screen` whose paging window it is (never whose
+ * name, `workspace` the workspace it runs under (`SMART_BOT_WORKSPACE`: Pi), `screen` whose paging window it is (never whose
  * eyes: the viewer is the caller), paged. The viewer is a person present in `workspace` (a Selection of thing kinds an
  * owner's only), or the server (present everywhere, every row, no marks); an unknown name is denied.
  */

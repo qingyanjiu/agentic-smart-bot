@@ -1,20 +1,9 @@
 // The machines (target §7, §14): the machine interface (`MachineV1`) and This device, the machine p4 runs on.
 // Use (people) and Work (agents) give no member. A new link starts with Use for everyone there and Work for the agents;
 // a share's guests get nothing.
-// Data only (`@earendil-works/p4/v1/environments`): every facet imports it.
+// Data only (`@smart-bot/p4/v1/environments`): every facet imports it.
 
-import {
-	bool,
-	type IdOf,
-	listOf,
-	obj,
-	oneOf,
-	participant,
-	Server,
-	str,
-	viewer,
-	WorkspaceId,
-} from "@earendil-works/p4/v1";
+import { bool, type IdOf, listOf, obj, oneOf, participant, Server, str, viewer, WorkspaceId } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { environmentsPlugin } from "./plugin.ts";
 

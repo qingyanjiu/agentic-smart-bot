@@ -11,10 +11,10 @@
 // language change asks nothing again; several paths are asked together). The transcript keeps the answers per path
 // (`path-mentions.ts`).
 
-import { checkValue, isFullPath, type Reference } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import type { Action } from "@earendil-works/p4/v1/web";
-import type { PathRead } from "@earendil-works/p4/v1/web/mentions";
+import { checkValue, isFullPath, type Reference } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import type { Action } from "@smart-bot/p4/v1/web";
+import type { PathRead } from "@smart-bot/p4/v1/web/mentions";
 import type { Files } from "./contract.ts";
 import { FileSubject } from "./file-mention.ts";
 import { filePath, folderLabel } from "./file-open.ts";

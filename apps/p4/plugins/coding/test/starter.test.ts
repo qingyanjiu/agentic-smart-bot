@@ -12,7 +12,7 @@ import {
 	type Facet,
 	type OpensWith,
 	type P4Principal,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	BROWSER_SKIP,
 	builtInPlugin,
@@ -23,7 +23,7 @@ import {
 	PHONE,
 	pluginFacet,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { type SessionsServer, sessionsServer, withMachines, withModels } from "../../../test/sessions-server.ts";
 import { opensWithOf, starterOpensWith } from "../../../test/starter-coding.ts";
 import { eventually } from "../../../test/until.ts";

@@ -13,8 +13,8 @@ import {
 	type PiLinkRow,
 	type PiPersonRow,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { PersonSignIns } from "@earendil-works/p4/v1/sign-in";
+} from "@smart-bot/p4/v1";
+import type { PersonSignIns } from "@smart-bot/p4/v1/sign-in";
 import {
 	GroupIcon,
 	LinkIcon,
@@ -28,8 +28,8 @@ import {
 	useMessages,
 	useWorkspace,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
-import { useAllGroups, useAllInviteLinks, useAllPeople, useDialog, usePlaceAt } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { useAllGroups, useAllInviteLinks, useAllPeople, useDialog, usePlaceAt } from "@smart-bot/p4/v1/web/kit";
 import { useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import styles from "./link-rows.module.css";

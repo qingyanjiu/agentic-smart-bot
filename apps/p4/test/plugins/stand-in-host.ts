@@ -3,9 +3,9 @@
 // `placedFolder` reads), so a location on such a machine is placed at its write; no other member of `ExecutionEnv` is
 // called.
 
-import type { FolderPath } from "@earendil-works/p4/v1";
-import type { ExecutionEnv } from "@earendil-works/p4/v1/server";
-import type { MachineConnection } from "@earendil-works/p4/v1/server/environments";
+import type { FolderPath } from "@smart-bot/p4/v1";
+import type { ExecutionEnv } from "@smart-bot/p4/v1/server";
+import type { MachineConnection } from "@smart-bot/p4/v1/server/environments";
 
 /** The stand-in connection, its home `/home/box`. */
 export const STAND_IN_CONNECTION: MachineConnection = {

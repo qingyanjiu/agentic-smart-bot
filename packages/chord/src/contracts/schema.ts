@@ -18,9 +18,9 @@ import {
 	str as strSchema,
 	union as unionSchema,
 	unknown as unknownSchema,
-} from "@earendil-works/pi-schema";
+} from "@smart-bot/pi-schema";
 
-export { Optional, opt, type Schema, type Static } from "@earendil-works/pi-schema";
+export { Optional, opt, type Schema, type Static } from "@smart-bot/pi-schema";
 
 import type { HostKind, KindShape } from "./host-kind.ts";
 import type { Params } from "./params.ts";

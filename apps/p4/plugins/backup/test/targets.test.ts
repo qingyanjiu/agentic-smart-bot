@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, contribute, defineFacet, obj } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context, contribute, defineFacet, obj } from "@smart-bot/p4/v1";
 import { BackupTargets, openChoice } from "../targets.ts";
 import { withBackup } from "./backup-world.ts";
 

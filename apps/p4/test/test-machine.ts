@@ -15,9 +15,9 @@ import {
 	plugin,
 	str,
 	type Writable,
-} from "@earendil-works/p4/v1";
-import { type MachineId, MachineV1 } from "@earendil-works/p4/v1/environments";
-import { thingServer } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { type MachineId, MachineV1 } from "@smart-bot/p4/v1/environments";
+import { thingServer } from "@smart-bot/p4/v1/server";
 import {
 	type MachineConnection,
 	type MachineConnector,
@@ -25,10 +25,10 @@ import {
 	MachineHosts,
 	machineGone,
 	machineStatus,
-} from "@earendil-works/p4/v1/server/environments";
-import { ids } from "@earendil-works/p4/v1/testing";
-import type { ExecutionEnv } from "@earendil-works/p4/v1/worker";
-import { MachineEnvs } from "@earendil-works/p4/v1/worker/environments";
+} from "@smart-bot/p4/v1/server/environments";
+import { ids } from "@smart-bot/p4/v1/testing";
+import type { ExecutionEnv } from "@smart-bot/p4/v1/worker";
+import { MachineEnvs } from "@smart-bot/p4/v1/worker/environments";
 
 const testNames = plugin("test");
 

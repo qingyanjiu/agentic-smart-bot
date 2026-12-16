@@ -13,8 +13,8 @@ import {
 	Skeleton,
 	Text,
 } from "@earendil-works/elanor-react";
-import { map, num, type WorkspaceId } from "@earendil-works/p4/v1";
-import { type ModelChoice, THINKING_LEVELS } from "@earendil-works/p4/v1/harness";
+import { map, num, type WorkspaceId } from "@smart-bot/p4/v1";
+import { type ModelChoice, THINKING_LEVELS } from "@smart-bot/p4/v1/harness";
 import {
 	AddThing,
 	CheckIcon,
@@ -25,7 +25,7 @@ import {
 	usePopup,
 	ValueRow,
 	WarningIcon,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { memo, type ReactNode, type Ref, useCallback, useImperativeHandle, useMemo, useState } from "react";
 import type { ProviderId, ProviderRows } from "./contract.ts";
 import { ModelProviderV4 } from "./contract.ts";

@@ -24,9 +24,9 @@ import {
 	PAGE_SIGN_IN_STORAGE,
 	SIGN_IN_STORAGE,
 	type SignInId,
-} from "@earendil-works/p4/v1";
-import { SignIns } from "@earendil-works/p4/v1/server/sign-in";
-import { BROWSER_SKIP, ids, type OpenedPage, openPage, SHOTS } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { SignIns } from "@smart-bot/p4/v1/server/sign-in";
+import { BROWSER_SKIP, ids, type OpenedPage, openPage, SHOTS } from "@smart-bot/p4/v1/testing";
 import { transform } from "esbuild";
 import { SIGNED_IN_PATH } from "../src/app.ts";
 
@@ -62,13 +62,13 @@ async function page(
 	const forgot: string[] = [];
 	const element = (type: unknown, props: Record<string, unknown>) => ({ type, props });
 	const modules: Record<string, unknown> = {
-		"@earendil-works/chord/web": {
+		"@smart-bot/chord/web": {
 			startPage: (options: { canRetry: () => Promise<boolean>; render: (host: object) => void }) => {
 				retry = options.canRetry;
 				draw = options.render;
 			},
 		},
-		"@earendil-works/chord/react": { HostProvider: "HostProvider" },
+		"@smart-bot/chord/react": { HostProvider: "HostProvider" },
 		"../api/v1/web/route.ts": { startPageHistory: () => {} },
 		"@earendil-works/elanor-react": { CSPProvider: "CSPProvider" },
 		"@earendil-works/elanor-markdown/react": { MarkdownEnginesProvider: "MarkdownEnginesProvider" },

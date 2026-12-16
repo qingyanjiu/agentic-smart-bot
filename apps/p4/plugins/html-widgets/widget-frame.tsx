@@ -4,9 +4,9 @@
 // text goes once per frame, in batches. The frame loaded now is linked to the server while it is open (`open-frame.ts`);
 // a value the widget sends (`pi.send`) goes to the widget's `send`, and the bridge is told whether it was delivered.
 
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { reportError } from "@earendil-works/p4/v1";
-import { type Access, ErrorLine, useAction, useMessages } from "@earendil-works/p4/v1/web";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { reportError } from "@smart-bot/p4/v1";
+import { type Access, ErrorLine, useAction, useMessages } from "@smart-bot/p4/v1/web";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { bridgeMessage, withinSend } from "./bridge-message.ts";
 import { ERRORS_MAX, type ErrorReport, type WidgetId, type WidgetKind } from "./contract.ts";

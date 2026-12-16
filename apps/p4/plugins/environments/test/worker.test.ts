@@ -31,9 +31,9 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import { ids, type KindServer, kindServer, type TestedPlugin, testPlugin, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { ids, type KindServer, kindServer, type TestedPlugin, testPlugin, within } from "@smart-bot/p4/v1/testing";
 import {
 	type ConversationId,
 	type ExecutionEnv,
@@ -41,7 +41,7 @@ import {
 	NodeExecutionEnv,
 	piEnvDaemons,
 	RemoteExecutionEnv,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import {
 	type HarnessLocation,
 	type HarnessPart,
@@ -51,7 +51,7 @@ import {
 	SessionHarness,
 	type SessionObjects,
 	ThingHarnessParts,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import { serveHarnessParts } from "../../../test/harness-parts.ts";
 import { talked } from "../../../test/program.ts";
 import { BOX_ENVS, BOXES, type BoxEnv, boxEnvs, TestBox } from "../../../test/test-machine.ts";

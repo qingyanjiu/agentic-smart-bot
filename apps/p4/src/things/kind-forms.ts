@@ -11,7 +11,7 @@ import {
 	reportError,
 	type TableItem,
 	ticksOf,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { type KindInfo, tickFor } from "./kind.ts";
 import { sameReach } from "./rungs.ts";
 import type { SummaryForm } from "./summary.ts";

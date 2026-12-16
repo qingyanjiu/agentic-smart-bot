@@ -9,11 +9,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/p4/v1";
-import { BACKGROUND_CONTEXT as context, defineFacet, Translations } from "@earendil-works/p4/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { componentOf, navigate } from "@earendil-works/p4/v1/web";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
+import { BACKGROUND_CONTEXT as context, defineFacet, Translations } from "@smart-bot/p4/v1";
+import { DESKTOP, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { componentOf, navigate } from "@smart-bot/p4/v1/web";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { act, useMemo, useState } from "react";
 import { type RailAction, RailRowView } from "../contract.web.ts";

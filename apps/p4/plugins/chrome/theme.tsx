@@ -1,9 +1,9 @@
 // The personal theme editor and its page-wide appearance follower.
 
 import { Dropdown, Stack } from "@earendil-works/elanor-react";
-import { MyPreferences, readPreferenceValue } from "@earendil-works/p4/v1/preferences";
-import { ErrorLine, useAction, useHeld, useMessages, usePopup } from "@earendil-works/p4/v1/web";
-import { usePreference } from "@earendil-works/p4/v1/web/preferences";
+import { MyPreferences, readPreferenceValue } from "@smart-bot/p4/v1/preferences";
+import { ErrorLine, useAction, useHeld, useMessages, usePopup } from "@smart-bot/p4/v1/web";
+import { usePreference } from "@smart-bot/p4/v1/web/preferences";
 import { useLayoutEffect, useState } from "react";
 import { messages } from "./messages.ts";
 import { Theme } from "./preferences.ts";

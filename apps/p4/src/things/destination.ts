@@ -1,7 +1,7 @@
 // Where a link or a move to a target goes (target §18, §21): a `Destination` and its arrival address (`arrivalAt`).
 // Pure, in the base's page code (`/v1/web`).
 
-import type { ViewId } from "@earendil-works/p4/v1";
+import type { ViewId } from "@smart-bot/p4/v1";
 import type { Face, RouteOf, Target } from "../api/v1/web/route.ts";
 
 /**

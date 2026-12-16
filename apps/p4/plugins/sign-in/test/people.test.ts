@@ -4,14 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	isChordError,
-	type P4Principal,
-	type PersonId,
-	until,
-} from "@earendil-works/p4/v1";
-import { owner, person } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, isChordError, type P4Principal, type PersonId, until } from "@smart-bot/p4/v1";
+import { owner, person } from "@smart-bot/p4/v1/testing";
 import { SignIns } from "../contract.server.ts";
 import { PeopleSignIns } from "../contract.ts";
 import { signInWorld } from "./support.ts";

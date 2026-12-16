@@ -1,7 +1,7 @@
 // A target's identity (target §21): one text per target, for a Map of targets and for the key a view host renders its
 // view under, so a host showing another target remounts its view. Data only, in the base's page code (`/v1/web`).
 
-import type { Target } from "@earendil-works/p4/v1/web";
+import type { Target } from "@smart-bot/p4/v1/web";
 
 /** `target`'s key: its kind and ids, joined by `/` (no id holds one). */
 export function targetKey(target: Target): string {

@@ -10,13 +10,7 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import {
-	type Ctx,
-	BACKGROUND_CONTEXT as context,
-	defineFacet,
-	type P4Principal,
-	withCancel,
-} from "@earendil-works/p4/v1";
+import { type Ctx, BACKGROUND_CONTEXT as context, defineFacet, type P4Principal, withCancel } from "@smart-bot/p4/v1";
 import { CLEANUP_RERUNS, RunningCalls, ThingCalls, untilQuiet } from "../../src/things/calls.ts";
 import { eventually } from "../until.ts";
 import { BOARD_PATH } from "./kinds.ts";

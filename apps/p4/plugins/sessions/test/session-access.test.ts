@@ -25,9 +25,9 @@ import {
 	viewer,
 	type Workspace,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { callerKey, SessionAccess, thingServer } from "@earendil-works/p4/v1/server";
-import { ids, Place, within } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { callerKey, SessionAccess, thingServer } from "@smart-bot/p4/v1/server";
+import { ids, Place, within } from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { BOARD, Board } from "../../../test/things/kinds.ts";
 import { collected } from "../../../test/until.ts";

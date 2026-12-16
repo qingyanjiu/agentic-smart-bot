@@ -4,10 +4,10 @@
 // main one.
 
 import { Collapsible, IconButton, Menu } from "@earendil-works/elanor-react";
-import { matchesWords, NO_TIME, type SessionId } from "@earendil-works/p4/v1";
-import type { ConversationKey, ModelChoice } from "@earendil-works/p4/v1/harness";
-import type { ProviderRows } from "@earendil-works/p4/v1/providers";
-import type { ConversationInfo } from "@earendil-works/p4/v1/sessions";
+import { matchesWords, NO_TIME, type SessionId } from "@smart-bot/p4/v1";
+import type { ConversationKey, ModelChoice } from "@smart-bot/p4/v1/harness";
+import type { ProviderRows } from "@smart-bot/p4/v1/providers";
+import type { ConversationInfo } from "@smart-bot/p4/v1/sessions";
 import {
 	ChevronRightIcon,
 	ErrorLine,
@@ -17,15 +17,15 @@ import {
 	useAction,
 	useMessages,
 	usePopup,
-} from "@earendil-works/p4/v1/web";
-import { useSessionModels } from "@earendil-works/p4/v1/web/providers";
+} from "@smart-bot/p4/v1/web";
+import { useSessionModels } from "@smart-bot/p4/v1/web/providers";
 import {
 	type SessionAgent,
 	SessionMark,
 	type SessionStatus,
 	TimeAgo,
 	useSessionAgent,
-} from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1/web/sessions";
 import { memo, useMemo, useState } from "react";
 import { byWork } from "./agents.ts";
 import { messages } from "./messages.ts";

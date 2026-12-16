@@ -31,7 +31,7 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	type Writable,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	callerKey,
 	callerOfPrincipal,
@@ -39,7 +39,7 @@ import {
 	NEW_AGENTS,
 	ServerRuntime,
 	SessionAccess,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import { ModelDefinitions } from "./contract.server.ts";
 import {
 	type ListedProvider,

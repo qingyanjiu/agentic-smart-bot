@@ -12,10 +12,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, ids, PHONE } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, standIn } from "@earendil-works/p4/v1/testing/page";
-import { CodingToolsKind } from "@earendil-works/p4/v1/tools";
+import { constant, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, ids, PHONE } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, standIn } from "@smart-bot/p4/v1/testing/page";
+import { CodingToolsKind } from "@smart-bot/p4/v1/tools";
 import { waitFor } from "@testing-library/dom";
 import { at, codingStandIns, DEPLOY_FIX, LOOSE, P3, PI } from "../../../test/coding-stand-ins.tsx";
 import { pathTo } from "../../../test/page-tools.ts";

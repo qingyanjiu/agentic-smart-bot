@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type P4Principal } from "@earendil-works/p4/v1";
-import { ids, refused } from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage } from "@earendil-works/p4/v1/worker";
-import type { EntryRecord } from "@earendil-works/pi-durable";
+import { BACKGROUND_CONTEXT as context, type P4Principal } from "@smart-bot/p4/v1";
+import { ids, refused } from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage } from "@smart-bot/p4/v1/worker";
+import type { EntryRecord } from "@smart-bot/pi-durable";
 import { eventually } from "../../../test/until.ts";
 import { drawnInput, INPUT_ENTRY, type InputAuthor, inputAuthor, SessionInputs } from "../contract.ts";
 import type { OpenHarness } from "../contract.worker.ts";

@@ -6,10 +6,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, epochOf, type Reference, sessionOf } from "@earendil-works/p4/v1";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, openPage, owner, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, epochOf, type Reference, sessionOf } from "@smart-bot/p4/v1";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, openPage, owner, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
 import { PatternCache, pageEngines } from "../src/web/engines.ts";
 import { TranscriptProbe } from "./plugins/transcript-probe/contract.ts";
 

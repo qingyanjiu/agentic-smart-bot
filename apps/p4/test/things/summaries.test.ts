@@ -14,8 +14,8 @@ import {
 	opt,
 	type SummaryDeclaration,
 	str,
-} from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { FormRecorder } from "../../src/things/kind-forms.ts";
 import { Summaries } from "../../src/things/summaries.ts";
 import { eventually } from "../until.ts";

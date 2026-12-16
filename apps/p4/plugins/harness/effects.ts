@@ -2,7 +2,7 @@
 // Nothing that asks for progress (a submission comes without its wait): a submit or a wait enables Durable's
 // scheduling, and effects run before work resumes.
 
-import type { Harness } from "@earendil-works/p4/v1/worker";
+import type { Harness } from "@smart-bot/p4/v1/worker";
 import type { HarnessEffects } from "./harness-part.ts";
 
 /** `durable`'s effects for the parts. */

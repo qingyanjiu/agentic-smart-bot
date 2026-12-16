@@ -13,7 +13,7 @@ import {
 	useMessages,
 	useSheet,
 	ValueRow,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useEffect, useState } from "react";
 import { VaultRecovery } from "./contract.ts";
 import { messages } from "./messages.ts";

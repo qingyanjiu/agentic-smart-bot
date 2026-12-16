@@ -24,12 +24,12 @@ import {
 	uuidv7,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { Files, FolderListing } from "@earendil-works/p4/v1/files";
-import type { LocationInput, ModelChoice } from "@earendil-works/p4/v1/harness";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/p4/v1/server";
-import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+} from "@smart-bot/p4/v1";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { Files, FolderListing } from "@smart-bot/p4/v1/files";
+import type { LocationInput, ModelChoice } from "@smart-bot/p4/v1/harness";
+import { makeWorkspace, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { AgentConversation, AgentKind, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	callAnswer,
 	ids,
@@ -41,8 +41,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/testing";
+import type { ConversationView, EntryRecord } from "@smart-bot/p4/v1/web";
 
 /** This machine's system, as its paths are spelled. */
 const SYSTEM = process.platform === "win32" ? "windows" : "posix";

@@ -11,8 +11,8 @@
 // shown path (`[data-link-probe-open-up]`). Bump renders it again (`data-link-probe-bumps` counts the renders it
 // caused).
 
-import { defineFacet, type ThingId, Translations, type ViewId, type WorkspaceId } from "@earendil-works/p4/v1";
-import { type AppProps, appView, FolderIcon, type RouteShape, useLinks } from "@earendil-works/p4/v1/web";
+import { defineFacet, type ThingId, Translations, type ViewId, type WorkspaceId } from "@smart-bot/p4/v1";
+import { type AppProps, appView, FolderIcon, type RouteShape, useLinks } from "@smart-bot/p4/v1/web";
 import { useLayoutEffect, useRef, useState } from "react";
 import { appLinkProbePlugin } from "./plugin.ts";
 

@@ -36,7 +36,7 @@ import {
 	untilAborted,
 	type Writable,
 	withCancel,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type McpTransport as ClientTransport,
 	createMcpAuthProvider,
@@ -55,11 +55,11 @@ import {
 	STATELESS_PROTOCOL_VERSION,
 	StdioTransport,
 	StreamableHttpTransport,
-} from "@earendil-works/p4/v1/server";
-import { Secrets } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1/server";
+import { Secrets } from "@smart-bot/p4/v1/server/secrets";
 import { type McpSignInSource, McpSignInSources } from "./contract.server.ts";
 import { McpServerId, McpStatus, McpTool, McpToolCall } from "./contract.ts";
-import { PI_CLIENT, SecretOAuthStore } from "./credential.ts";
+import { SecretOAuthStore, SMART_BOT_CLIENT } from "./credential.ts";
 import { FIRST_PAUSE_MS, followTools, type ListedTool, type Listing, owned, pauseAfter } from "./mcp-session.ts";
 import { messages } from "./messages.ts";
 import { sameTransport, statusProblem } from "./own.ts";
@@ -438,7 +438,7 @@ class Attempts {
 					serverUrl: url,
 					store: this.#credential,
 					settings: () => ({}),
-					...PI_CLIENT,
+					...SMART_BOT_CLIENT,
 					onChallenge: (challenge) => {
 						this.#challenge = challenge;
 					},

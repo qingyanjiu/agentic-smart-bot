@@ -14,10 +14,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { type Contract, BACKGROUND_CONTEXT as context, defineFacet, Workspace } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { type Hold, pageHold, useHeld, useHeldEach, useWorkspace } from "@earendil-works/p4/v1/web";
+import { type Contract, BACKGROUND_CONTEXT as context, defineFacet, Workspace } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { type Hold, pageHold, useHeld, useHeldEach, useWorkspace } from "@smart-bot/p4/v1/web";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { type ReactNode, StrictMode, useEffect, useState } from "react";
 import { heldOf, RESOURCE } from "../src/api/v1/web/access.ts";
@@ -149,7 +149,7 @@ function opened(strict = false, facets: readonly (typeof HOLDING)[] = []): Promi
 			facets,
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				children: [{ workspace: team, kind: ids.kind("pi.test-places.place"), name: "Team" }],
 			},

@@ -4,7 +4,7 @@
 // hold text (a page's source); a file past what `read` answers as text (too large, not UTF-8) says it can't be shown
 // here.
 
-import { CodeText, codeLanguage } from "@earendil-works/p4/v1/web";
+import { CodeText, codeLanguage } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import type { FileViewer, FileViewerProps } from "./contract.web.ts";
 import styles from "./files.module.css";

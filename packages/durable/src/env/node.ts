@@ -21,7 +21,7 @@ import {
 import { homedir, constants as osConstants, tmpdir } from "node:os";
 import { basename, isAbsolute, join, resolve, win32 } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@smart-bot/chord/context";
 import { StreamDecoder } from "./decode.ts";
 import {
 	type BinaryReader,
@@ -220,7 +220,7 @@ interface ShellConfig {
 	commandTransport?: "argv" | "stdin" | "env";
 }
 
-const SHELL_COMMAND_ENV_VAR = "PI_BASH_COMMAND";
+const SHELL_COMMAND_ENV_VAR = "SMART_BOT_BASH_COMMAND";
 
 // Keep in sync with packages/coding-agent/src/utils/shell.ts.
 function isLegacyWslBashPath(path: string): boolean {

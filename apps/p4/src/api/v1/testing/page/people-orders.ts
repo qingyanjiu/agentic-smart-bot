@@ -2,7 +2,7 @@
 // group, by person. The real lists are whole queries ordered by group (person) then source, a second source a second
 // row; a stand-in seeds one row per group (person), keyed by it, so a case about a second source stays in the browser.
 
-import { GroupMember, ordered, PersonGroup } from "@earendil-works/p4/v1";
+import { GroupMember, ordered, PersonGroup } from "@smart-bot/p4/v1";
 
 /** A person's groups, by group. */
 export const PersonGroupOrder = ordered(PersonGroup, { key: ["group"] });

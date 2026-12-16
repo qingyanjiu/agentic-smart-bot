@@ -2,7 +2,7 @@
 // A gap's failed load waits for Retry: the list draws the gap again at every frame it stays in range.
 
 import { Button, Text } from "@earendil-works/elanor-react";
-import { useAction, useMessages } from "@earendil-works/p4/v1/web";
+import { useAction, useMessages } from "@smart-bot/p4/v1/web";
 import { useEffect, useEffectEvent, useSyncExternalStore } from "react";
 import { messages } from "../messages.ts";
 import type { Gap } from "../rows.ts";

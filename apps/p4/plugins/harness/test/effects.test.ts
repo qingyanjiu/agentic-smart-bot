@@ -3,9 +3,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { createModels, createRegistry, ROOT_CONVERSATION_ID, type SubmissionId } from "@earendil-works/p4/v1/worker";
-import { Harness, MemoryStorage } from "@earendil-works/pi-durable";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { createModels, createRegistry, ROOT_CONVERSATION_ID, type SubmissionId } from "@smart-bot/p4/v1/worker";
+import { Harness, MemoryStorage } from "@smart-bot/pi-durable";
 import { effectsOf } from "../effects.ts";
 
 let durable: Harness | undefined;

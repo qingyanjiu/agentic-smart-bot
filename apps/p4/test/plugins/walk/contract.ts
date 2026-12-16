@@ -3,8 +3,8 @@
 // agent through (`Walk`), and a gate on the server a script's `walk__wait` call waits at (`WalkGate`), so a test changes
 // a tick while the script waits.
 
-import { arr, bool, method, obj, Server, Session, SessionId, str } from "@earendil-works/p4/v1";
-import type { NotebookId } from "@earendil-works/p4/v1/notes";
+import { arr, bool, method, obj, Server, Session, SessionId, str } from "@smart-bot/p4/v1";
+import type { NotebookId } from "@smart-bot/p4/v1/notes";
 import { walkPlugin } from "./plugin.ts";
 
 /** A model provider for the walk: the agents use it. */

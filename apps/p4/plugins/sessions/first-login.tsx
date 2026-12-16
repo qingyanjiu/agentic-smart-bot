@@ -3,9 +3,9 @@
 // built-in drawing it (the coding app's start, a project's view, Home).
 
 import { Button, Card, EmptyState, Heading, Stack, Text } from "@earendil-works/elanor-react";
-import { ThingKindsView, type WorkspaceId } from "@earendil-works/p4/v1";
-import { ModelProviderV4, SessionModels } from "@earendil-works/p4/v1/providers";
-import { AddThing, ErrorLine, useHeld, useMessages, useWatch, useWorkspace } from "@earendil-works/p4/v1/web";
+import { ThingKindsView, type WorkspaceId } from "@smart-bot/p4/v1";
+import { ModelProviderV4, SessionModels } from "@smart-bot/p4/v1/providers";
+import { AddThing, ErrorLine, useHeld, useMessages, useWatch, useWorkspace } from "@smart-bot/p4/v1/web";
 import { type ReactNode, useState } from "react";
 import styles from "./first-login.module.css";
 import { messages } from "./messages.ts";

@@ -4,15 +4,8 @@
 // machine spells it. Its `deleted` also runs when the session's make was refused after A's `making`: it stops the
 // session's worker and deletes what it kept, runs the plugins' cleanup, then deletes A's rows.
 
-import {
-	type Caller,
-	type FacetHost,
-	type ListOf,
-	type P4Principal,
-	type PersonId,
-	sessionOf,
-} from "@earendil-works/p4/v1";
-import { ServerRuntime, thingServer } from "@earendil-works/p4/v1/server";
+import { type Caller, type FacetHost, type ListOf, type P4Principal, type PersonId, sessionOf } from "@smart-bot/p4/v1";
+import { ServerRuntime, thingServer } from "@smart-bot/p4/v1/server";
 import { checkModel, placedMove } from "./choice-checks.ts";
 import { AgentKind, type ConversationInfo, type SubagentRow } from "./contract.ts";
 import { withPlacedLocation } from "./placed-fields.ts";

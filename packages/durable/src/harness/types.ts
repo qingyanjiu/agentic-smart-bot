@@ -1,6 +1,6 @@
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { WatchHandle } from "@earendil-works/chord/watch";
+import type { Context } from "@smart-bot/chord/context";
+import type { JsonValue } from "@smart-bot/chord/json";
+import type { WatchHandle } from "@smart-bot/chord/watch";
 import type {
 	Api,
 	AssistantMessage,
@@ -17,9 +17,9 @@ import type {
 	Transport,
 	Usage,
 	UserMessage,
-} from "@earendil-works/pi-ai";
-import type { Static } from "@earendil-works/pi-schema";
-import type { TelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@smart-bot/pi-ai";
+import type { Static } from "@smart-bot/pi-schema";
+import type { TelemetryContext } from "@smart-bot/pi-telemetry";
 import type { ExecutionEnv, ShellOutputSkip, ShellOutputWindow } from "../env/index.ts";
 import type { SignalKey, SignalResult, SignalState, SignalToken } from "../signals.ts";
 import type {
@@ -854,7 +854,7 @@ export type HarnessOptions<Tool extends ToolRegistration = ToolRegistration> = {
 	readonly models: Models | (() => Models);
 	/**
 	 * How model requests identify the app to providers, merged field by field over `DEFAULT_HARNESS_IDENTITY`
-	 * (`{ attribution: PI_ATTRIBUTION }`, provider attribution to pi). It applies to every request through the Harness's
+	 * (`{ attribution: SMART_BOT_ATTRIBUTION }`, provider attribution to pi). It applies to every request through the Harness's
 	 * models, including hooks and tools, and overrides the identity the `Models` was created with; a request's own
 	 * `identity` overrides it. Pass `{ attribution: null }` to send no attribution headers.
 	 */

@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import "@earendil-works/p4/v1";
-import type { RouteShape } from "@earendil-works/p4/v1/web";
+import "@smart-bot/p4/v1";
+import type { RouteShape } from "@smart-bot/p4/v1/web";
 import { parsePiece, sameSegments } from "../../src/things/hosted-route.ts";
 
 /** A tab name, then what its pane shows: `["t1", ...]`; a name is `t` and digits. */

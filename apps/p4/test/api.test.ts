@@ -7,8 +7,8 @@
 import assert from "node:assert/strict";
 import { describe, it, mock } from "node:test";
 import { fileURLToPath } from "node:url";
-import { createHost } from "@earendil-works/chord";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { createHost } from "@smart-bot/chord";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/chord/context";
 import {
 	ChordError,
 	constant,
@@ -23,7 +23,7 @@ import {
 	type Writable,
 	withAbortSignal,
 	withCancel,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { build, type Metafile } from "esbuild";
 
 const testNames = plugin("test");
@@ -227,7 +227,7 @@ async function p4InputsOf(entry: string): Promise<Metafile["inputs"]> {
 				name: "p4-only",
 				setup: (on) =>
 					on.onResolve({ filter: /^[^./]/ }, ({ path }) =>
-						path.startsWith("@earendil-works/p4/") ? undefined : { path, external: true },
+						path.startsWith("@smart-bot/p4/") ? undefined : { path, external: true },
 					),
 			},
 		],
@@ -273,7 +273,7 @@ describe("the API's module graphs", () => {
 			[],
 		);
 		assert.deepEqual(
-			externalImports(inputs).filter((path) => path.startsWith("@earendil-works/chord/http")),
+			externalImports(inputs).filter((path) => path.startsWith("@smart-bot/chord/http")),
 			[],
 		);
 	});

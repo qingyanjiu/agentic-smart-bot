@@ -31,9 +31,9 @@ import {
 	str,
 	ThingId,
 	union,
-} from "@earendil-works/p4/v1";
-import { ServerRuntime, uuidv7 } from "@earendil-works/p4/v1/server";
-import { RestoreCarryOvers, restoreCarryOver } from "@earendil-works/p4/v1/server/backup";
+} from "@smart-bot/p4/v1";
+import { ServerRuntime, uuidv7 } from "@smart-bot/p4/v1/server";
+import { RestoreCarryOvers, restoreCarryOver } from "@smart-bot/p4/v1/server/backup";
 import { FileVaultKind } from "./contract.ts";
 import { EncryptedValueStore } from "./encrypted-value-store.ts";
 import { fileVaultOf } from "./file-vault.ts";

@@ -3,9 +3,9 @@
 import assert from "node:assert/strict";
 import { tmpdir } from "node:os";
 import { it } from "node:test";
-import { uuidv7 } from "@earendil-works/p4/v1";
-import { closeTerminal, listTerminals, openTerminal } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { uuidv7 } from "@smart-bot/p4/v1";
+import { closeTerminal, listTerminals, openTerminal } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { daemonConnection } from "../../../test/kept-terminals.ts";
 import { closeTerminalTest, keptOf, scopeOf } from "./kept-terminals.ts";
 

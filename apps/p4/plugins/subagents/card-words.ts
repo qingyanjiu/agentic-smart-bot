@@ -2,8 +2,8 @@
 // A script's nested call's arguments are cut when long (code mode keeps them cut for display), so a cut call's action
 // and name are read from the start of its JSON, where they are.
 
-import type { MessageData } from "@earendil-works/p4/v1";
-import type { CardCall } from "@earendil-works/p4/v1/web/transcript";
+import type { MessageData } from "@smart-bot/p4/v1";
+import type { CardCall } from "@smart-bot/p4/v1/web/transcript";
 import { messages } from "./messages.ts";
 
 /** The card's words for a call's action, and the agent it names (none: `list`, or a call it can't read). */

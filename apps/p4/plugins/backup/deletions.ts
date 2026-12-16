@@ -16,7 +16,7 @@ import {
 	sessionOf,
 	type TableItem,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { CatchUp } from "./catch-up.ts";
 import { backupPlugin } from "./plugin.ts";
 import { BackupStore } from "./store.ts";

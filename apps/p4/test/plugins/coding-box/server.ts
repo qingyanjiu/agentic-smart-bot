@@ -1,9 +1,9 @@
 // The coding box on the server (test code): its kind, always ready, reached through a stand-in connection that places
 // a folder as it is asked (a location on a box is placed at its write).
 
-import { constant, contribute, defineFacet } from "@earendil-works/p4/v1";
-import { thingServer } from "@earendil-works/p4/v1/server";
-import { MachineHosts } from "@earendil-works/p4/v1/server/environments";
+import { constant, contribute, defineFacet } from "@smart-bot/p4/v1";
+import { thingServer } from "@smart-bot/p4/v1/server";
+import { MachineHosts } from "@smart-bot/p4/v1/server/environments";
 import { STAND_IN_CONNECTION } from "../stand-in-host.ts";
 import { CodingBox } from "./contract.ts";
 import { codingBoxPlugin } from "./plugin.ts";

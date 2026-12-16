@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, SHOTS } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, DESKTOP, SHOTS } from "@smart-bot/p4/v1/testing";
 import { address } from "../../../test/coding-area.ts";
 import { drop, filesWorld, holdCall, lists, noErrors, piece, showing } from "./files-world.ts";
 

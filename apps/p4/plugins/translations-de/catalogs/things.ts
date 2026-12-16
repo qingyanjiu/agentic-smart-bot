@@ -1,6 +1,6 @@
 // German catalog for pi.things.
 
-import type { MessagesOf, thingsMessages as messages, Translation } from "@earendil-works/p4/v1";
+import type { MessagesOf, thingsMessages as messages, Translation } from "@smart-bot/p4/v1";
 
 export const catalog = {
 	namespace: "pi.things",

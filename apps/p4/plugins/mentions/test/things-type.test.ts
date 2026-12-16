@@ -21,9 +21,9 @@ import {
 	uuidv7,
 	Workspace,
 	withTicks,
-} from "@earendil-works/p4/v1";
-import { INPUT_ENTRY, type InputAuthor, inputMentions } from "@earendil-works/p4/v1/harness";
-import { makeThing, Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { INPUT_ENTRY, type InputAuthor, inputMentions } from "@smart-bot/p4/v1/harness";
+import { makeThing, Things } from "@smart-bot/p4/v1/server";
 import {
 	ids,
 	owner,
@@ -33,9 +33,9 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/p4/v1/testing";
-import { type EntryRecord, fauxAssistantMessage } from "@earendil-works/p4/v1/worker";
-import { HeldThings } from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/testing";
+import { type EntryRecord, fauxAssistantMessage } from "@smart-bot/p4/v1/worker";
+import { HeldThings } from "@smart-bot/p4/v1/worker/harness";
 import { CardKind, PinKind } from "../../../test/plugins/mention-kind/contract.ts";
 import { Mentions, type MentionTypeName } from "../contract.ts";
 import { Expansion } from "../contract.worker.ts";

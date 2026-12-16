@@ -10,18 +10,12 @@ import { existsSync } from "node:fs";
 import { copyFile, mkdir, mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
-import {
-	BACKGROUND_CONTEXT as context,
-	type JsonValue,
-	type Reference,
-	type ThingId,
-	until,
-} from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@earendil-works/p4/v1/server";
-import { RestoreCarryOvers } from "@earendil-works/p4/v1/server/backup";
-import { owner, type TestServer, testServer, thingsStore, within } from "@earendil-works/p4/v1/testing";
+import { encodeSnapshot } from "@smart-bot/chord/sync";
+import { BACKGROUND_CONTEXT as context, type JsonValue, type Reference, type ThingId, until } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@smart-bot/p4/v1/server";
+import { RestoreCarryOvers } from "@smart-bot/p4/v1/server/backup";
+import { owner, type TestServer, testServer, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { restoreServerStore } from "../../../test/server-restore.ts";
 import { type Sealed, Secrets, withSecret } from "../contract.server.ts";
 import { FileVaultKind, VaultRecovery } from "../contract.ts";

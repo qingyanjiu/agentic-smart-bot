@@ -1,5 +1,5 @@
-import { type AssistantMessage, type Model, type Models, normalizeContext, uuidv7 } from "@earendil-works/pi-ai";
-import { builtinModels } from "@earendil-works/pi-ai/providers/all";
+import { type AssistantMessage, type Model, type Models, normalizeContext, uuidv7 } from "@smart-bot/pi-ai";
+import { builtinModels } from "@smart-bot/pi-ai/providers/all";
 import {
 	AssistantEntry,
 	type ConversationId,
@@ -8,15 +8,15 @@ import {
 	Harness,
 	MemoryStorage,
 	ProviderDoc,
-} from "@earendil-works/pi-durable";
+} from "@smart-bot/pi-durable";
 import { describe, expect, it } from "vitest";
 import { streamSimple as streamSimpleOpenAICodexResponses } from "../../ai/src/api/openai-codex-responses.ts";
 import { resolveApiKey } from "../../ai/test/oauth.ts";
 import { context } from "./session-support.ts";
 
-// A live, paid call: only when asked (PI_LIVE_E2E=1), never because credentials happen to be in ~/.pi/agent/auth.json
+// A live, paid call: only when asked (SMART_BOT_LIVE_E2E=1), never because credentials happen to be in ~/.smart-bot/agent/auth.json
 // (a suite run on a machine with them called the provider; ERNDL-1412).
-const codexToken = process.env.PI_LIVE_E2E === "1" ? await resolveApiKey("openai-codex") : undefined;
+const codexToken = process.env.SMART_BOT_LIVE_E2E === "1" ? await resolveApiKey("openai-codex") : undefined;
 
 function cacheProbe(nonce: string): string {
 	const lines = [
@@ -46,7 +46,7 @@ function cacheHitRate(usage: AssistantMessage["usage"]): number {
 }
 
 describe("Durable provider session cache e2e", () => {
-	// Live regression coverage for #10424; runs with PI_LIVE_E2E=1 and credentials in ~/.pi/agent/auth.json.
+	// Live regression coverage for #10424; runs with SMART_BOT_LIVE_E2E=1 and credentials in ~/.smart-bot/agent/auth.json.
 	it.skipIf(!codexToken)(
 		"reuses the Codex prompt cache across Durable turns",
 		{ retry: 2, timeout: 120_000 },

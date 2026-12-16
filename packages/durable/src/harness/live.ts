@@ -1,6 +1,6 @@
-import type { Draft } from "@earendil-works/chord/delta";
-import type { JsonRepresentation, JsonValue } from "@earendil-works/chord/json";
-import type { AssistantMessage, Usage } from "@earendil-works/pi-ai";
+import type { Draft } from "@smart-bot/chord/delta";
+import type { JsonRepresentation, JsonValue } from "@smart-bot/chord/json";
+import type { AssistantMessage, Usage } from "@smart-bot/pi-ai";
 import { defineDoc } from "../documents.ts";
 import type { Transaction } from "../session/transaction.ts";
 import type {

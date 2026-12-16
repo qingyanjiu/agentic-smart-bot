@@ -26,9 +26,9 @@ import {
 	uuidv7,
 	type Writable,
 	withAbortSignal,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import type { LocationInput } from "@earendil-works/p4/v1/harness";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import type { LocationInput } from "@smart-bot/p4/v1/harness";
 import {
 	callerKey,
 	type FileError,
@@ -36,14 +36,14 @@ import {
 	type RemoteTerminal,
 	SessionAccess,
 	Things,
-} from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1/server";
 import {
 	type KeptTerminals,
 	MachineConnections,
 	type MachineHost,
 	type MachineKeep,
 	reachMachine,
-} from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1/server/environments";
 import type { TerminalId } from "./contract.ts";
 import type { Ghostty } from "./ghostty.ts";
 import { loadGhostty } from "./ghostty-wasm.ts";

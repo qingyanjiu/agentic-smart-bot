@@ -1,7 +1,7 @@
 // German catalog for pi.mcp.
 
-import type { MessagesOf, Translation } from "@earendil-works/p4/v1";
-import type { messages } from "@earendil-works/p4/v1/mcp";
+import type { MessagesOf, Translation } from "@smart-bot/p4/v1";
+import type { messages } from "@smart-bot/p4/v1/mcp";
 
 export const catalog = {
 	namespace: "pi.mcp",
@@ -68,8 +68,8 @@ export const catalog = {
 		filesTickEdit: "Ändern, welche Dateien ihre Server starten",
 		filesNote:
 			"Startet die MCP-Server aus mcp.json-Dateien dort, wo die Agenten arbeiten, als Programme auf dem Rechner der Sitzung.",
-		machineFile: "Die Datei des Rechners (~/.pi/p4/mcp.json)",
-		projectFile: "Die Datei des Projekts (.pi/mcp.json)",
+		machineFile: "Die Datei des Rechners (~/.smart-bot/p4/mcp.json)",
+		projectFile: "Die Datei des Projekts (.smart-bot/mcp.json)",
 		filesHidden: "Hier deaktiviert: Hier und darunter laufen keine mcp.json-Server.",
 		noMachine: "Die Agenten dürfen hier nicht auf diesem Rechner arbeiten, daher kann sein Programm nicht starten.",
 		filesReading: "Wird gelesen…",

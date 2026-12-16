@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, type OpenedPage, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, type OpenedPage, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
 import { at, chromePage, pathTo } from "./chrome-page.ts";
 
 const NESTED = "p4-test-app.nested";

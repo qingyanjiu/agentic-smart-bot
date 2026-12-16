@@ -17,8 +17,8 @@ import {
 	partyKey,
 	type Source,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { ids, type TestThings, thingsStore } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { ids, type TestThings, thingsStore } from "@smart-bot/p4/v1/testing";
 import { TestArea } from "../../../test/things/kinds.ts";
 import { SignIns } from "../contract.server.ts";
 import { request, SIGN_IN, type SignInWorld, signInWorld } from "./support.ts";

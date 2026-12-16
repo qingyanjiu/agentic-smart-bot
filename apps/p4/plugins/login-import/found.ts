@@ -2,8 +2,8 @@
 // Keys are compared by value, in memory: nothing is hashed or stored. The login shell's variable comes first, so a key
 // found there is imported as following its variable wherever else it was too.
 
-import type { JsonValue } from "@earendil-works/p4/v1";
-import type { ProviderTypeId } from "@earendil-works/p4/v1/providers";
+import type { JsonValue } from "@smart-bot/p4/v1";
+import type { ProviderTypeId } from "@smart-bot/p4/v1/providers";
 import type { FoundRow, FoundSource } from "./own.ts";
 
 /** A key read: its provider, where it was, the key that tells it apart and the credential (pi-ai's API key). */

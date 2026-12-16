@@ -14,8 +14,8 @@ import {
 	type P4Principal,
 	type SessionId,
 	type Watchable,
-} from "@earendil-works/p4/v1";
-import { callerKey, Gives, ServerRuntime } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { callerKey, Gives, ServerRuntime } from "@smart-bot/p4/v1/server";
 import type { AgentThingId } from "./contract.ts";
 import { FactsPublisher } from "./facts.ts";
 import { nameSession } from "./first-message-name.ts";

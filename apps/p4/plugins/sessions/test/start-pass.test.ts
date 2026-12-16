@@ -21,7 +21,7 @@ import {
 	Server,
 	Session,
 	type SessionId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	callerKey,
 	ServerRuntime,
@@ -29,8 +29,8 @@ import {
 	WorkerRunners,
 	type WorkerRunnerWrap,
 	WorkerRunnerWraps,
-} from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { admitRoute, startWorker, usedRunner } from "../../../test/base.ts";
 import { sessionsServer as sharedServer } from "../../../test/sessions-server.ts";
 import { eventually } from "../../../test/until.ts";

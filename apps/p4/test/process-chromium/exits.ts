@@ -3,7 +3,7 @@
 // fails once that process exited, not waiting on for a port it never writes, and its profile is removed.
 
 import assert from "node:assert/strict";
-import { Browser } from "@earendil-works/p4/v1/testing";
+import { Browser } from "@smart-bot/p4/v1/testing";
 
 await assert.rejects(Browser.start(), /Chromium exited before it answered on DevTools/);
 console.log("a start whose Chromium exited: failed");

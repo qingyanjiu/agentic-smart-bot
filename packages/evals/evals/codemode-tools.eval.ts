@@ -3,13 +3,13 @@
 // integer cents), among eleven namespaces of tools that do not matter. Both loadouts get the same tools and a list of
 // the namespaces; compare correctness and the usage each run reports. A third variant moves the paging and slug
 // contract from the tool's description into its parameters' descriptions.
-//   PI_PROVIDER=anthropic PI_MODEL=claude-opus-5-5 npx vitest run --config vitest.evals.config.ts --project host \
+//   SMART_BOT_PROVIDER=anthropic SMART_BOT_MODEL=claude-opus-5-5 npx vitest run --config vitest.evals.config.ts --project host \
 //     evals/codemode-tools.eval.ts
 import {
 	createCodemodeExtension,
 	createToolSearchExtension,
 	type ToolDefinition,
-} from "@earendil-works/pi-coding-agent";
+} from "@smart-bot/pi-coding-agent";
 import { describeEval, StructuredOutputJudge } from "vitest-evals";
 import { createPiCodingAgentHarness } from "../src/harness.ts";
 

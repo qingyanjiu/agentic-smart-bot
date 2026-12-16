@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, ids, type OpenedPage } from "@earendil-works/p4/v1/testing";
+import { BROWSER_SKIP, ids, type OpenedPage } from "@smart-bot/p4/v1/testing";
 
 import { at, pathTo } from "../../../test/page-tools.ts";
 import { paging } from "../../../test/test-app-page.ts";

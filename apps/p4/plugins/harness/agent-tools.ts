@@ -42,11 +42,11 @@ import {
 	oneOf,
 	opt,
 	type P4Principal,
-	PI_WORKSPACE,
 	type Reference,
 	type RolePlaceRow,
 	RolePlaces,
 	Rung,
+	SMART_BOT_WORKSPACE,
 	type Static,
 	str,
 	ThingId,
@@ -57,7 +57,7 @@ import {
 	type Watchable,
 	Workspace,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type Agent,
 	CODEMODE_TOOL_NAME,
@@ -66,7 +66,7 @@ import {
 	namespacesOf,
 	section,
 	WorkerRuntime,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import { kindWord, noPlace, WORKSPACE_FROM } from "./agent-make.ts";
 import { HarnessPlugins, SessionHarness, shownText } from "./contract.worker.ts";
 import { unlessNotGiven } from "./get-thing.ts";
@@ -396,7 +396,7 @@ async function placesBelow(
 	kind: string | undefined,
 	ctx: Ctx<P4Principal>,
 ): Promise<PlaceRow[]> {
-	const root = under ?? PI_WORKSPACE;
+	const root = under ?? SMART_BOT_WORKSPACE;
 	const named = kind === undefined ? "" : await workspaceKindNamed(kind, ctx);
 	const list = await unlessNotGiven(ctx.get(RolePlaces, { under: root, kind: named, containers: false, makes: "" }));
 	if (list === undefined) throw noPlace(root);

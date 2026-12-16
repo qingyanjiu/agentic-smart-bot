@@ -14,7 +14,7 @@ import {
 	queries,
 	query,
 	union,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { CounterId } from "./contract.ts";
 import { harnessProbePlugin } from "./plugin.ts";
 

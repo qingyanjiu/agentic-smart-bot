@@ -1,7 +1,7 @@
 // What the rules read about one workspace and one person, from the things store's caches.
 // A workspace's entries are three keyed reads (its line, the things living there and its switches).
 
-import type { ItemKey, KindName, PartyKey, PersonId, ThingId, WorkspaceId } from "@earendil-works/p4/v1";
+import type { ItemKey, KindName, PartyKey, PersonId, ThingId, WorkspaceId } from "@smart-bot/p4/v1";
 import type { Reads } from "./caches.ts";
 import { partyKey } from "./contract.ts";
 import type { WorkspaceEntries } from "./rules.ts";

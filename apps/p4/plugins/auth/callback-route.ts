@@ -3,8 +3,8 @@
 // received the reply (the flow's exchange is still ahead), or that it couldn't finish.
 
 import { createHash } from "node:crypto";
-import type { FacetSelf } from "@earendil-works/p4/v1";
-import { Http, type HttpResponse } from "@earendil-works/p4/v1/server";
+import type { FacetSelf } from "@smart-bot/p4/v1";
+import { Http, type HttpResponse } from "@smart-bot/p4/v1/server";
 import { OAUTH_CALLBACK_PATH, type OAuthReturnHandler } from "./contract.server.ts";
 
 /** Serves the callback; it runs for nobody, even when the browser is signed in. */

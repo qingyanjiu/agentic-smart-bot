@@ -33,7 +33,7 @@ import {
 	unknown,
 	until,
 	withTicks,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type ConversationKey,
 	conversationId,
@@ -41,7 +41,7 @@ import {
 	type InputAuthor,
 	ModelChoice,
 	ToolsAllowlist,
-} from "@earendil-works/p4/v1/harness";
+} from "@smart-bot/p4/v1/harness";
 import {
 	CODEMODE_TOOL_NAME,
 	type ConversationId,
@@ -52,7 +52,7 @@ import {
 	type TaskId,
 	type ToolExecutionApi,
 	type Tx,
-} from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -61,8 +61,8 @@ import {
 	type OpenHarness,
 	type SessionObjects,
 	topLevel,
-} from "@earendil-works/p4/v1/worker/harness";
-import { PlaceInput, placeOf } from "@earendil-works/p4/v1/worker/sessions";
+} from "@smart-bot/p4/v1/worker/harness";
+import { PlaceInput, placeOf } from "@smart-bot/p4/v1/worker/sessions";
 import { MAIN_NAME, REPLY_TOOL, SUBAGENT_TOOL } from "./names.ts";
 import { answeredAt, ended, type Outcome } from "./outcome.ts";
 import {

@@ -12,11 +12,11 @@
 import {
 	type FacetSelf,
 	type KindName,
-	PI_WORKSPACE,
 	type RolePlaceRow,
+	SMART_BOT_WORKSPACE,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { FolderIcon, type Names, useErrorText, useKindIcon, useNames, useRolePlaces } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { FolderIcon, type Names, useErrorText, useKindIcon, useNames, useRolePlaces } from "@smart-bot/p4/v1/web";
 import { type ComponentType, createElement, useEffect, useMemo } from "react";
 import { WorkspaceMention, type WorkspaceSubject } from "./contract.ts";
 import { mentionType, type SourceItem, type SourceProps } from "./contract.web.ts";
@@ -57,7 +57,7 @@ export function WorkspaceSource(props: SourceProps<WorkspaceSubject>) {
 
 /** The workspaces holding workspaces the person has a role in matching the query, the composer's own place left out. */
 function Places({ query, where, report }: SourceProps<WorkspaceSubject>) {
-	const held = useRolePlaces(PI_WORKSPACE, CONTAINERS);
+	const held = useRolePlaces(SMART_BOT_WORKSPACE, CONTAINERS);
 	const rows = held.kind === "ready" ? held.rows : undefined;
 	const names = useNames();
 	const iconOf = useKindIcon();

@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, partyKey, type ShareRow } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import type { PageStandIns, StandInGroup, StandInPlace } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, partyKey, type ShareRow } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import type { PageStandIns, StandInGroup, StandInPlace } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { PI, PLACE, TEAM, thingsProbe } from "./things-stand-ins.tsx";
 
@@ -44,7 +44,7 @@ const KIDS_IN_TEAM: ShareRow = {
 /** Pi > Team, where the owner Anna is and Kids has a row. */
 const TREE: StandInPlace = {
 	workspace: PI,
-	kind: ids.kind("pi.things.pi"),
+	kind: ids.kind("pi.things.smart-bot"),
 	name: "Root",
 	children: [{ workspace: TEAM, kind: PLACE, name: "Team", people: [KIDS_IN_TEAM] }],
 };

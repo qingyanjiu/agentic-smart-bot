@@ -1,8 +1,8 @@
 // The mcp plugin's web facet: the MCP server's and MCP files' looks, make forms and Settings parts, and its texts.
 // The MCP server has no view of its own.
 
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { DataObjectIcon, LanIcon, pluginTitle, thingPage } from "@earendil-works/p4/v1/web";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { DataObjectIcon, LanIcon, pluginTitle, thingPage } from "@smart-bot/p4/v1/web";
 import { McpServerKind } from "./contract.ts";
 import { McpFilesKind } from "./files-kind.ts";
 import { McpFilesMake, McpFilesSettings } from "./files-settings.tsx";

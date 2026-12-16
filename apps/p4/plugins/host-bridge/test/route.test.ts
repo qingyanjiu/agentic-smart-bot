@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { after, before, beforeEach, describe, it } from "node:test";
-import { checkValue, BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, type Browser, DESKTOP } from "@earendil-works/p4/v1/testing";
+import { checkValue, BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, type Browser, DESKTOP } from "@smart-bot/p4/v1/testing";
 import { WITHHOLD_TRAVERSALS } from "../../../test/held-traversals.ts";
 import { PageMessage } from "../spec/schemas.ts";
 import { VERSION } from "../spec/wire.ts";

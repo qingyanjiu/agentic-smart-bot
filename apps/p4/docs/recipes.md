@@ -37,7 +37,7 @@ rc-counter/
 // rc-counter/contract.ts
 // The counter kind (`acme.counter.counter`): a number. Read sees it; Write adds one and includes Read. An Editor of a
 // place may make one there. Data only: every facet imports it.
-import { editor, int, method, participant, viewer } from "@earendil-works/p4/v1";
+import { editor, int, method, participant, viewer } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { counterPlugin } from "./plugin.ts";
 
@@ -81,8 +81,8 @@ export const messages = counterPlugin.messages({
 // rc-counter/server.ts
 // The counter kind on the server: its count, a value per counter that the base stores, versions and retires with the
 // counter, and what a counter is for one caller (the things layer admits; nothing here checks a caller).
-import { defineFacet, int } from "@earendil-works/p4/v1";
-import { thingServer } from "@earendil-works/p4/v1/server";
+import { defineFacet, int } from "@smart-bot/p4/v1";
+import { thingServer } from "@smart-bot/p4/v1/server";
 import { CounterKind } from "./contract.ts";
 import { counterPlugin } from "./plugin.ts";
 
@@ -108,8 +108,8 @@ export default defineFacet((host) => {
 // The counter on the page: the kind's title and icon, its one view (the count, and +1 for those who may count), its
 // texts.
 import { Button, Stack, Text } from "@earendil-works/elanor-react";
-import { defineFacet, Translations } from "@earendil-works/p4/v1";
-import { AddIcon, ErrorLine, type ThingViewProps, thingPage, useAction, useMessages } from "@earendil-works/p4/v1/web";
+import { defineFacet, Translations } from "@smart-bot/p4/v1";
+import { AddIcon, ErrorLine, type ThingViewProps, thingPage, useAction, useMessages } from "@smart-bot/p4/v1/web";
 import { CounterKind, CounterView } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -168,8 +168,8 @@ function CounterScreen({ held }: ThingViewProps<typeof CounterKind, ["count"]>) 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/p4/v1";
-import { type KindServer, kindServer, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@smart-bot/p4/v1";
+import { type KindServer, kindServer, within } from "@smart-bot/p4/v1/testing";
 import { CounterKind } from "../contract.ts";
 import { counterPlugin } from "../plugin.ts";
 import counterServer from "../server.ts";
@@ -216,7 +216,7 @@ is the whole kind; the next recipes take its ticks, its input and its event one 
 
 ```ts
 // rc-tally/contract.ts
-import { int, method, obj, opt } from "@earendil-works/p4/v1";
+import { int, method, obj, opt } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { tallyPlugin } from "./plugin.ts";
 
@@ -246,7 +246,7 @@ export const TallyKind = tallyPlugin.thing("tally", {
 
 ```ts
 // rc-tally/store.ts
-import { eq, type FacetHost, int, type P4Principal, query } from "@earendil-works/p4/v1";
+import { eq, type FacetHost, int, type P4Principal, query } from "@smart-bot/p4/v1";
 import { TallyId } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 
@@ -281,8 +281,8 @@ export function serveStore(host: FacetHost<P4Principal>): void {
 ```ts
 // rc-tally/server.ts
 // The tally kind on the server: its store, its shared counting, its mark, and what a tally is for one caller.
-import { defineFacet } from "@earendil-works/p4/v1";
-import { serveMarks, thingServer } from "@earendil-works/p4/v1/server";
+import { defineFacet } from "@smart-bot/p4/v1";
+import { serveMarks, thingServer } from "@smart-bot/p4/v1/server";
 import { SeenAt, TallyKind } from "./contract.ts";
 import { serveCounting, TallyCounting } from "./counting.ts";
 import { serveStore, TallyStore } from "./store.ts";
@@ -388,8 +388,8 @@ import { TallyStore } from "./store.ts";
 ```ts
 // rc-tally/test/server.test.ts
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until, Workspace } from "@earendil-works/p4/v1";
-import { within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, until, Workspace } from "@smart-bot/p4/v1";
+import { within } from "@smart-bot/p4/v1/testing";
 import { TallyKind } from "../contract.ts";
 
   it("starts at the make's start, made by an Editor (its make)", async () => {
@@ -421,7 +421,7 @@ by Edit (people only); the Settings part shows it and offers the field where Edi
 ```tsx
 // rc-tally/tally-settings.tsx
 import { Input, Stack, Text } from "@earendil-works/elanor-react";
-import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@earendil-works/p4/v1/web";
+import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@smart-bot/p4/v1/web";
 import { useState } from "react";
 import type { TallyKind } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -501,7 +501,7 @@ until it is made.
 
 ```ts
 // rc-team/contract.ts
-import { editor, method, obj, str, viewer } from "@earendil-works/p4/v1";
+import { editor, method, obj, str, viewer } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { teamPlugin } from "./plugin.ts";
 
@@ -534,7 +534,7 @@ method that changes state emits after its write committed.
 
 ```ts
 // rc-tally/counting.ts
-import { event, type FacetHost, int, method, obj, type P4Principal } from "@earendil-works/p4/v1";
+import { event, type FacetHost, int, method, obj, type P4Principal } from "@smart-bot/p4/v1";
 import { Counted, TallyId } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 import { TallyStore } from "./store.ts";
@@ -602,7 +602,7 @@ they know changed.
 
 ```ts
 // rc-tally/contract-v2.ts
-import { editor, obj } from "@earendil-works/p4/v1";
+import { editor, obj } from "@smart-bot/p4/v1";
 import { TallyKind as TallyKindV1 } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -631,7 +631,7 @@ contract the interface's members merged with its own.
 
 ```ts
 // rc-gauge/contract.ts
-import { editor, type IdOf, int, method, obj, participant, str, viewer } from "@earendil-works/p4/v1";
+import { editor, type IdOf, int, method, obj, participant, str, viewer } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { gaugePlugin } from "./plugin.ts";
 
@@ -669,8 +669,8 @@ export const ManualMeter = gaugePlugin.thing("manual", {
 
 ```ts
 // rc-gauge/alarm.ts
-import { type FacetHost, type P4Principal } from "@earendil-works/p4/v1";
-import { thingAs } from "@earendil-works/p4/v1/server";
+import { type FacetHost, type P4Principal } from "@smart-bot/p4/v1";
+import { thingAs } from "@smart-bot/p4/v1/server";
 import { MeterV1 } from "./contract.ts";
 
 export function serveAlarm(host: FacetHost<P4Principal>): void {
@@ -692,14 +692,14 @@ export function serveAlarm(host: FacetHost<P4Principal>): void {
 
 ```ts
 // rc-gauge/server.ts
-import { thingInterface } from "@earendil-works/p4/v1/server";
+import { thingInterface } from "@smart-bot/p4/v1/server";
 import { MeterV1 } from "./contract.ts";
 
   thingInterface(host, MeterV1); // one owner per interface: its history
 ```
 ```tsx
 // rc-gauge/web.tsx
-import { BuildIcon, interfaceHeading, thingPage } from "@earendil-works/p4/v1/web";
+import { BuildIcon, interfaceHeading, thingPage } from "@smart-bot/p4/v1/web";
 import { ManualMeter, MeterV1 } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -708,7 +708,7 @@ import { messages } from "./messages.ts";
 ```
 ```ts
 // rc-gauge/worker.ts
-import { thingHarness } from "@earendil-works/p4/v1/worker/harness";
+import { thingHarness } from "@smart-bot/p4/v1/worker/harness";
 import { ManualMeter } from "./contract.ts";
 
   thingHarness(self, ManualMeter);
@@ -736,7 +736,7 @@ in, and `makes` lists what they may make there.
 
 ```ts
 // rc-team/contract.ts
-import { bool, editor, obj, opt } from "@earendil-works/p4/v1";
+import { bool, editor, obj, opt } from "@smart-bot/p4/v1";
 import { teamPlugin } from "./plugin.ts";
 
 /** A team's board (`acme.team.board`), the team kind's own view. */
@@ -752,7 +752,7 @@ export const Team = teamPlugin.workspace("team", {
 ```
 ```ts
 // rc-team/server.ts
-import { workspaceServer } from "@earendil-works/p4/v1/server";
+import { workspaceServer } from "@smart-bot/p4/v1/server";
 import { Team } from "./contract.ts";
 import { TeamStore } from "./store.ts";
 
@@ -773,7 +773,7 @@ import { TeamStore } from "./store.ts";
 ```
 ```tsx
 // rc-team/web.tsx
-import { GroupIcon, workspacePage } from "@earendil-works/p4/v1/web";
+import { GroupIcon, workspacePage } from "@smart-bot/p4/v1/web";
 import { BoardView, Team } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { TeamBoard } from "./team-board.tsx";
@@ -808,7 +808,7 @@ per level](#i-want-a-settings-screen-per-level-in-my-app)).
 
 ```ts
 // rc-team/contract.ts
-import { editor, obj } from "@earendil-works/p4/v1";
+import { editor, obj } from "@smart-bot/p4/v1";
 import { teamPlugin } from "./plugin.ts";
 
 /** The hub: it opens with the hub app (`server.ts`), so it and its teams below draw in it. */
@@ -820,7 +820,7 @@ export const Hub = teamPlugin.workspace("hub", {
 ```
 ```ts
 // rc-team/server.ts
-import { workspaceServer } from "@earendil-works/p4/v1/server";
+import { workspaceServer } from "@smart-bot/p4/v1/server";
 import { Hub, HubApp } from "./contract.ts";
 
   /** A hub opens with the hub app from its first commit: it and the teams below draw in it (Settings may change it). */
@@ -828,7 +828,7 @@ import { Hub, HubApp } from "./contract.ts";
 ```
 ```tsx
 // rc-team/web.tsx
-import { appView, GroupIcon, workspacePage } from "@earendil-works/p4/v1/web";
+import { appView, GroupIcon, workspacePage } from "@smart-bot/p4/v1/web";
 import { Hub, HubApp } from "./contract.ts";
 import { HubAppView } from "./hub-app.tsx";
 import { hubRoute } from "./hub-route.ts";
@@ -846,7 +846,7 @@ import { messages } from "./messages.ts";
 ```tsx
 // rc-team/hub-app.tsx
 import { Stack, Text } from "@earendil-works/elanor-react";
-import { AppCannotShow, type AppProps, useMessages } from "@earendil-works/p4/v1/web";
+import { AppCannotShow, type AppProps, useMessages } from "@smart-bot/p4/v1/web";
 import { HubApp } from "./contract.ts";
 import type { HubMode } from "./hub-route.ts";
 import { messages } from "./messages.ts";
@@ -864,7 +864,7 @@ export function HubAppView({ root, path, focus, route }: AppProps<HubMode>) {
 ```
 ```tsx
 // rc-team/hub-app.tsx
-import { HostedView, type Target, type ViewRoute } from "@earendil-works/p4/v1/web";
+import { HostedView, type Target, type ViewRoute } from "@smart-bot/p4/v1/web";
 
 /** The focus's own view by the order (a team's board, a notebook's view), hosted; its Settings face if it has none. */
 function Focused({ target, route }: { readonly target: Target; readonly route: ViewRoute<HubMode> }) {
@@ -1028,7 +1028,7 @@ face opened while it draws in its own main area instead of the base's full page.
 
 ```ts
 // rc-team/hub-route.ts
-import type { RouteShape } from "@earendil-works/p4/v1/web";
+import type { RouteShape } from "@smart-bot/p4/v1/web";
 
 /** The app's piece: none is its main area, `~settings` the focused level's screen. */
 export const hubRoute: RouteShape<HubMode> = {
@@ -1208,10 +1208,10 @@ server](#i-want-to-test-against-a-real-server-with-a-model); commands: [`testing
 
 ```ts
 // rc-ops/setup.ts
-import { type Context, type FolderPath, type PersonId, type Reference, type WorkspaceId } from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type NotebookId, NotesKind } from "@earendil-works/p4/v1/notes";
-import { makeThing, makeWorkspace, type Things } from "@earendil-works/p4/v1/server";
+import { type Context, type FolderPath, type PersonId, type Reference, type WorkspaceId } from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type NotebookId, NotesKind } from "@smart-bot/p4/v1/notes";
+import { makeThing, makeWorkspace, type Things } from "@smart-bot/p4/v1/server";
 
 /** Makes the project "Home" below Pi for person `owner`, working in `folder`, with the notebook "Groceries"; their ids. */
 export async function setUpHome(
@@ -1246,7 +1246,7 @@ export async function setUpHome(
 
 ```ts
 // rc-ops/test/ops.test.ts
-import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal } from "@earendil-works/p4/v1";
+import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal } from "@smart-bot/p4/v1";
 
 /** Runs `fn` as trusted server code. */
 function asServer<T>(fn: (ctx: Ctx<P4Principal>) => Promise<T>): Promise<T> {
@@ -1262,7 +1262,7 @@ async function as<T>(who: PagePerson, fn: (ctx: Ctx<P4Principal>) => Promise<T>)
 ```
 ```ts
 // rc-ops/test/ops.test.ts
-import { callerKey, Things } from "@earendil-works/p4/v1/server";
+import { callerKey, Things } from "@smart-bot/p4/v1/server";
 
 /** The ticks a principal (its `callerKey`) has on `thing` in `workspace` now; none: not let in. */
 function ticksOf(workspace: WorkspaceId, thing: ThingOrWorkspaceId, callerKey: CallerKey): Promise<readonly string[] | undefined> {
@@ -1282,9 +1282,9 @@ same checks as the add dialog. Offer it only while the workspace's `makes` offer
 
 ```tsx
 // rc-team/new-notebook.tsx
-import { mayMake, type WorkspaceId } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { useWorkspace } from "@earendil-works/p4/v1/web";
+import { mayMake, type WorkspaceId } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { useWorkspace } from "@smart-bot/p4/v1/web";
 
 /** What the button reads of the workspace: what the reader may make there. */
 const MAKES = ["makes"] as const;
@@ -1331,8 +1331,8 @@ by the tick.
 // rc-ops/test/ops.test.ts
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { INVITE_PATH, Workspace, withTicks } from "@earendil-works/p4/v1";
-import { callerKey } from "@earendil-works/p4/v1/server";
+import { INVITE_PATH, Workspace, withTicks } from "@smart-bot/p4/v1";
+import { callerKey } from "@smart-bot/p4/v1/server";
 
 describe("people", () => {
   const ANN = () => ({ kind: "person", person: ann.person }) as const;
@@ -1420,7 +1420,7 @@ persons and groups. A plugin adds another view of them with `personView` or `gro
 
 ```tsx
 // rc-team/web.tsx
-import { personView } from "@earendil-works/p4/v1/web";
+import { personView } from "@smart-bot/p4/v1/web";
 import { Badge } from "./badge.tsx";
 import { BadgeView } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -1469,7 +1469,7 @@ server are denied.
 
 ```ts
 // rc-team/team-settings.ts
-import { bool, method, obj, Server } from "@earendil-works/p4/v1";
+import { bool, method, obj, Server } from "@smart-bot/p4/v1";
 import { teamPlugin } from "./plugin.ts";
 
 export const TeamSettings = teamPlugin.remote("settings", {
@@ -1483,7 +1483,7 @@ export const TeamSettings = teamPlugin.remote("settings", {
 ```
 ```ts
 // rc-team/team-settings.ts
-import { admitOwner } from "@earendil-works/p4/v1/server";
+import { admitOwner } from "@smart-bot/p4/v1/server";
 
     { admit: admitOwner },
 ```
@@ -1507,8 +1507,8 @@ caller's answer there: `givesTo(self, workspace, caller)` live, declared in the 
 
 ```ts
 // rc-gauge/server.ts
-import { forbidden, isChordError } from "@earendil-works/p4/v1";
-import { thingAs } from "@earendil-works/p4/v1/server";
+import { forbidden, isChordError } from "@smart-bot/p4/v1";
+import { thingAs } from "@smart-bot/p4/v1/server";
 import { type MeterId, MeterV1 } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { GaugeStore } from "./store.ts";
@@ -1563,9 +1563,9 @@ commit) and `removeThing` (removing is deleting: its kind's `deleted` runs).
 ```ts
 // rc-ops/test/ops.test.ts
 import { it } from "node:test";
-import { Workspace, withTicks } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { callerKey } from "@earendil-works/p4/v1/server";
+import { Workspace, withTicks } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { callerKey } from "@smart-bot/p4/v1/server";
 
   it("moves a thing below in one commit, and deletes it", async () => {
     const { thing: list } = await as(owner, async (ctx) => {
@@ -1600,9 +1600,9 @@ moves; a row's Move to opens it, on a desktop and a phone alike.
 // rc-ops/test/ops.test.ts
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { MovePreview, Workspace, withTicks } from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
+import { MovePreview, Workspace, withTicks } from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { makeWorkspace, Things } from "@smart-bot/p4/v1/server";
 
   it("moves Work under another workspace, after a report of what stops coming down", async () => {
     const away = await asServer(async (ctx) => {
@@ -1627,8 +1627,8 @@ import { makeWorkspace, Things } from "@earendil-works/p4/v1/server";
 ```tsx
 // rc-team/team-rows.tsx
 import { Button, Stack } from "@earendil-works/elanor-react";
-import type { ChildRow, WorkspaceId } from "@earendil-works/p4/v1";
-import { ErrorLine, MoveDialog, useMessages, useWorkspace } from "@earendil-works/p4/v1/web";
+import type { ChildRow, WorkspaceId } from "@smart-bot/p4/v1";
+import { ErrorLine, MoveDialog, useMessages, useWorkspace } from "@smart-bot/p4/v1/web";
 import { useState } from "react";
 import { messages } from "./messages.ts";
 import { Unavailable } from "./unavailable.tsx";
@@ -1701,8 +1701,8 @@ import {
   Workspace,
   type WorkspaceId,
   withTicks,
-} from "@earendil-works/p4/v1";
-import type { MoveOption } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import type { MoveOption } from "@smart-bot/p4/v1/web";
 import { BoardView, Team } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -1765,8 +1765,8 @@ asks `Things.archivedOf({ workspaces })`.
 // rc-ops/test/ops.test.ts
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { Workspace, withTicks } from "@earendil-works/p4/v1";
-import { Things } from "@earendil-works/p4/v1/server";
+import { Workspace, withTicks } from "@smart-bot/p4/v1";
+import { Things } from "@smart-bot/p4/v1/server";
 
   it("archives Work with everything in it, and restores it", async () => {
     const archive = (archived: boolean) =>
@@ -1806,8 +1806,8 @@ asking the same list shares one.
 ```tsx
 // rc-team/team-board.tsx
 import { ButtonLink, IconButton, Stack, Text } from "@earendil-works/elanor-react";
-import { compareNames, type ThingListRow } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
+import { compareNames, type ThingListRow } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
 import {
   ErrorLine,
   SettingsIcon,
@@ -1816,7 +1816,7 @@ import {
   useNarrowViewport,
   useThings,
   type WorkspaceViewProps,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { memo, useMemo } from "react";
 import { InviteButton } from "./invite-button.tsx";
 import { messages } from "./messages.ts";
@@ -1898,7 +1898,7 @@ See: target [§14](target-api.md#14-lists-finding-things).
 A workspace's hold has its level: `useWorkspace(workspace, ["children"])`'s `held.data.children`, the workspaces right
 below that the reader is present in or on their way through (inert: a level that opens nothing), whole and live; the
 hold reads it from its first answer ([`page.md`](page.md)).
-`useWorkspace(PI_WORKSPACE, ["children"])` holds Pi, whose children are the reader's topmost places. A workspace's view
+`useWorkspace(SMART_BOT_WORKSPACE, ["children"])` holds Pi, whose children are the reader's topmost places. A workspace's view
 needs no hold of its own: registered with `read: ["children"]`, it gets the workspace held (`held`), its host drawing
 loading, unavailable and failed (`Overview` below). Archived ones are their own list, every one below that a restore
 brings back: `useArchived(workspace)`.
@@ -1906,7 +1906,7 @@ brings back: `useArchived(workspace)`.
 ```tsx
 // rc-team/overview.tsx
 import { ButtonLink, Stack, Text } from "@earendil-works/elanor-react";
-import { type ChildRow, compareNames, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/p4/v1";
+import { type ChildRow, compareNames, SMART_BOT_WORKSPACE, type WorkspaceId } from "@smart-bot/p4/v1";
 import {
   type AppProps,
   ErrorLine,
@@ -1915,7 +1915,7 @@ import {
   useMessages,
   useWorkspace,
   type WorkspaceViewProps,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { messages } from "./messages.ts";
 import { Unavailable } from "./unavailable.tsx";
@@ -1938,10 +1938,10 @@ export function Overview({ workspace, held }: WorkspaceViewProps<typeof CHILDREN
 
 /** Home (no path): the reader's topmost workspaces (Pi's children); elsewhere, the ones below the path's workspace. */
 export function TeamsHome({ path }: AppProps) {
-  return <Workspaces workspace={path.at(-1)?.workspace ?? PI_WORKSPACE} />;
+  return <Workspaces workspace={path.at(-1)?.workspace ?? SMART_BOT_WORKSPACE} />;
 }
 
-/** The workspaces right below `workspace` (`PI_WORKSPACE`: Pi), held here with their states said. */
+/** The workspaces right below `workspace` (`SMART_BOT_WORKSPACE`: Pi), held here with their states said. */
 function Workspaces({ workspace }: { readonly workspace: WorkspaceId }) {
   const hold = useWorkspace(workspace, CHILDREN);
   const { t } = useMessages(messages);
@@ -2016,7 +2016,7 @@ is kept and written once the marks are held ([`sessions.md`](sessions.md) "Footg
 
 ```ts
 // rc-tally/contract.ts
-import { int } from "@earendil-works/p4/v1";
+import { int } from "@smart-bot/p4/v1";
 import { tallyPlugin } from "./plugin.ts";
 
 /** The last count a person has seen on a tally, per person and tally: it only rises. */
@@ -2024,15 +2024,15 @@ export const SeenAt = tallyPlugin.mark("seen-at", int({ min: 0 }), 0, { rises: t
 ```
 ```ts
 // rc-tally/server.ts
-import { serveMarks } from "@earendil-works/p4/v1/server";
+import { serveMarks } from "@smart-bot/p4/v1/server";
 import { SeenAt } from "./contract.ts";
 
   serveMarks(host, [SeenAt]);
 ```
 ```ts
 // rc-tally/seen.ts
-import { isChordError, MyMarks, type WorkspaceId } from "@earendil-works/p4/v1";
-import { messageOf, useAction, useHeld } from "@earendil-works/p4/v1/web";
+import { isChordError, MyMarks, type WorkspaceId } from "@smart-bot/p4/v1";
+import { messageOf, useAction, useHeld } from "@smart-bot/p4/v1/web";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SeenAt, type TallyId } from "./contract.ts";
 
@@ -2089,7 +2089,7 @@ sessions.
 
 ```ts
 // rc-team/contract.ts
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import { teamPlugin } from "./plugin.ts";
 
 /** The sessions right in a workspace, each row with its marks (unread among them), newest first. */
@@ -2102,7 +2102,7 @@ export const TeamSessions = teamPlugin.selection("sessions", {
 ```tsx
 // rc-team/sessions.tsx
 import { Button, ButtonLink, Stack } from "@earendil-works/elanor-react";
-import type { SelectionRow } from "@earendil-works/p4/v1";
+import type { SelectionRow } from "@smart-bot/p4/v1";
 import {
   ErrorLine,
   useAction,
@@ -2110,8 +2110,8 @@ import {
   useMessages,
   useSelection,
   type WorkspaceViewProps,
-} from "@earendil-works/p4/v1/web";
-import { markOf, reasonOf, SessionMark } from "@earendil-works/p4/v1/web/sessions";
+} from "@smart-bot/p4/v1/web";
+import { markOf, reasonOf, SessionMark } from "@smart-bot/p4/v1/web/sessions";
 import { memo } from "react";
 import { TeamSessions } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -2188,10 +2188,10 @@ import {
   type SessionId,
   sessionOf,
   type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { type ModelChoice } from "@earendil-works/p4/v1/harness";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { makeWorkspace, type Things } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { type ModelChoice } from "@smart-bot/p4/v1/harness";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { makeWorkspace, type Things } from "@smart-bot/p4/v1/server";
 
 /** Makes session `name` in `workspace` for person `owner`, its agents on `model`; its id. */
 export async function startSession(
@@ -2213,10 +2213,10 @@ export async function startSession(
 // rc-ops/test/ops.test.ts
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { idOf, ThingsList, until, uuidv7, Workspace, withTicks } from "@earendil-works/p4/v1";
-import { AgentConversation, AgentKind } from "@earendil-works/p4/v1/sessions";
-import type { ConversationView, EntryRecord } from "@earendil-works/p4/v1/web";
-import { within } from "@earendil-works/p4/v1/testing";
+import { idOf, ThingsList, until, uuidv7, Workspace, withTicks } from "@smart-bot/p4/v1";
+import { AgentConversation, AgentKind } from "@smart-bot/p4/v1/sessions";
+import type { ConversationView, EntryRecord } from "@smart-bot/p4/v1/web";
+import { within } from "@smart-bot/p4/v1/testing";
 
 describe("a session", () => {
   it("takes Ann's input and answers; she reads the answer in its transcript", async () => {
@@ -2269,7 +2269,7 @@ plugin's own), `model` (the messages they add to the model's context) and `data`
 
 ```ts
 // rc-ops/test/ops.test.ts
-import type { ConversationView } from "@earendil-works/p4/v1/web";
+import type { ConversationView } from "@smart-bot/p4/v1/web";
 
 /** Whether a conversation's window holds an answer. */
 function answered(view: ConversationView | null): boolean {
@@ -2278,7 +2278,7 @@ function answered(view: ConversationView | null): boolean {
 ```
 ```ts
 // rc-ops/test/ops.test.ts
-import type { EntryRecord } from "@earendil-works/p4/v1/web";
+import type { EntryRecord } from "@smart-bot/p4/v1/web";
 
 /** An answer's text: its message's text parts, joined. */
 function textOf(entry: EntryRecord | undefined): string | undefined {
@@ -2313,11 +2313,11 @@ after; `replace` and `remove` change it. The secret goes with its thing.
 // rc-ops/test/ops.test.ts
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { until } from "@earendil-works/p4/v1";
-import { FileVaultKind } from "@earendil-works/p4/v1/secrets";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import { Secrets, withSecret } from "@earendil-works/p4/v1/server/secrets";
-import { within } from "@earendil-works/p4/v1/testing";
+import { until } from "@smart-bot/p4/v1";
+import { FileVaultKind } from "@smart-bot/p4/v1/secrets";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { Secrets, withSecret } from "@smart-bot/p4/v1/server/secrets";
+import { within } from "@smart-bot/p4/v1/testing";
 
 describe("a secret", () => {
   it("keeps a value for a thing: read in a callback, gone once removed", async () => {
@@ -2378,11 +2378,11 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { until, withTicks } from "@earendil-works/p4/v1";
-import { BackupKind } from "@earendil-works/p4/v1/backup";
-import { ThisDevice } from "@earendil-works/p4/v1/environments";
-import { OneThing, Things } from "@earendil-works/p4/v1/server";
-import { within } from "@earendil-works/p4/v1/testing";
+import { until, withTicks } from "@smart-bot/p4/v1";
+import { BackupKind } from "@smart-bot/p4/v1/backup";
+import { ThisDevice } from "@smart-bot/p4/v1/environments";
+import { OneThing, Things } from "@smart-bot/p4/v1/server";
+import { within } from "@smart-bot/p4/v1/testing";
 
 describe("the backup", () => {
   it("is given a folder on this device as its target by the owner", async () => {
@@ -2435,8 +2435,8 @@ named by its verb and installed under the kind's agent form (`acme__tally__tally
 
 ```ts
 // rc-tally/worker.ts
-import { agentTool, bool, defineFacet, int, obj, opt, str, Workspace, WorkspaceId } from "@earendil-works/p4/v1";
-import { chord, defineSignal, hook, ToolTask } from "@earendil-works/p4/v1/worker";
+import { agentTool, bool, defineFacet, int, obj, opt, str, Workspace, WorkspaceId } from "@smart-bot/p4/v1";
+import { chord, defineSignal, hook, ToolTask } from "@smart-bot/p4/v1/worker";
 import {
   answered,
   defineTool,
@@ -2446,7 +2446,7 @@ import {
   type SessionObjects,
   thingTools,
   WORKSPACE_FROM,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1/worker/harness";
 import { ADD_TOOL, TallyId, TallyKind } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 
@@ -2584,9 +2584,9 @@ export const ADD_TOOL = agentTool(TallyKind.name, "add");
 ```
 ```ts
 // rc-tally/worker.ts
-import { bool, defineFacet, obj } from "@earendil-works/p4/v1";
-import { defineSignal, hook, ToolTask } from "@earendil-works/p4/v1/worker";
-import { thingTools } from "@earendil-works/p4/v1/worker/harness";
+import { bool, defineFacet, obj } from "@smart-bot/p4/v1";
+import { defineSignal, hook, ToolTask } from "@smart-bot/p4/v1/worker";
+import { thingTools } from "@smart-bot/p4/v1/worker/harness";
 import { ADD_TOOL, TallyKind } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 
@@ -2647,7 +2647,7 @@ with `route.go` (a history step) or `route.replace`; it never writes the address
 
 ```tsx
 // rc-tally/web.tsx
-import { BuildIcon, pluginTitle, thingPage } from "@earendil-works/p4/v1/web";
+import { BuildIcon, pluginTitle, thingPage } from "@smart-bot/p4/v1/web";
 import { TallyKind, TallyView } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { tallyPlugin } from "./plugin.ts";
@@ -2674,7 +2674,7 @@ import { TALLY_READ, TallyScreen } from "./tally-view.tsx";
 ```
 ```ts
 // rc-tally/tally-route.ts
-import type { RouteShape } from "@earendil-works/p4/v1/web";
+import type { RouteShape } from "@smart-bot/p4/v1/web";
 
 /** The view's piece: no segment (the count) or `goal`; nothing is hosted below it. */
 export const TallyRoute: RouteShape<TallyMode> = {
@@ -2688,7 +2688,7 @@ export const TallyRoute: RouteShape<TallyMode> = {
 ```tsx
 // rc-tally/tally-view.tsx
 import { Button, Stack, Text } from "@earendil-works/elanor-react";
-import { ErrorLine, type ThingViewProps, useAction, useEvents, useMessages } from "@earendil-works/p4/v1/web";
+import { ErrorLine, type ThingViewProps, useAction, useEvents, useMessages } from "@smart-bot/p4/v1/web";
 import { useState } from "react";
 import type { TallyKind } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -2770,8 +2770,8 @@ loading, unavailable and failed, as `thingPage` does for a kind's view.
 
 ```tsx
 // rc-team/web.tsx
-import { Pi } from "@earendil-works/p4/v1";
-import { workspaceView } from "@earendil-works/p4/v1/web";
+import { Pi } from "@smart-bot/p4/v1";
+import { workspaceView } from "@smart-bot/p4/v1/web";
 import { OverviewView, SessionsView } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { CHILDREN, Overview } from "./overview.tsx";
@@ -2804,7 +2804,7 @@ also draws anywhere the address names it.
 
 ```tsx
 // rc-team/web.tsx
-import { appView, GroupIcon } from "@earendil-works/p4/v1/web";
+import { appView, GroupIcon } from "@smart-bot/p4/v1/web";
 import { TeamsHomeApp } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { TeamsHome } from "./overview.tsx";
@@ -2813,12 +2813,12 @@ import { TeamsHome } from "./overview.tsx";
 ```
 ```tsx
 // rc-team/overview.tsx
-import { PI_WORKSPACE } from "@earendil-works/p4/v1";
-import { type AppProps } from "@earendil-works/p4/v1/web";
+import { SMART_BOT_WORKSPACE } from "@smart-bot/p4/v1";
+import { type AppProps } from "@smart-bot/p4/v1/web";
 
 /** Home (no path): the reader's topmost workspaces (Pi's children); elsewhere, the ones below the path's workspace. */
 export function TeamsHome({ path }: AppProps) {
-  return <Workspaces workspace={path.at(-1)?.workspace ?? PI_WORKSPACE} />;
+  return <Workspaces workspace={path.at(-1)?.workspace ?? SMART_BOT_WORKSPACE} />;
 }
 ```
 
@@ -2865,7 +2865,7 @@ hub app at the hub itself:
 ```tsx
 // rc-team/hub-app.tsx
 import { Button, Text } from "@earendil-works/elanor-react";
-import { TitleBarItem, TitleBarTitle } from "@earendil-works/p4/v1/web/chrome";
+import { TitleBarItem, TitleBarTitle } from "@smart-bot/p4/v1/web/chrome";
 
 	if (focus === null) {
 		const name = path.at(-1)?.name ?? "";
@@ -2988,7 +2988,7 @@ export const messages = gaugePlugin.messages({
 
 ```tsx
 // rc-gauge/web.tsx
-import { Translations } from "@earendil-works/p4/v1";
+import { Translations } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 
   self.contribute(Translations, messages.translations);
@@ -2998,7 +2998,7 @@ import { messages } from "./messages.ts";
 // rc-gauge/test/messages.test.ts
 // The gauge plugin's texts: every key has a text, and a second catalog renders in its place.
 import { it } from "node:test";
-import "@earendil-works/p4/v1";
+import "@smart-bot/p4/v1";
 import { checkCatalog } from "../../../../test/things/catalog.ts";
 import { messages } from "../messages.ts";
 
@@ -3016,7 +3016,7 @@ run's line takes the same words for the call's step (its `kind` picks the icon) 
 
 ```tsx
 // rc-tally/web.tsx
-import { toolCard } from "@earendil-works/p4/v1/web/transcript";
+import { toolCard } from "@smart-bot/p4/v1/web/transcript";
 import { ADD_TOOL } from "./contract.ts"; // the add tool's installed name, as nested script calls carry it
 import { messages } from "./messages.ts";
 
@@ -3059,7 +3059,7 @@ export const TallyNote = tallyPlugin.entry<{ from: string; text: string }>("note
 ```
 ```tsx
 // rc-tally/web.tsx
-import { entryRenderer } from "@earendil-works/p4/v1/web/transcript";
+import { entryRenderer } from "@smart-bot/p4/v1/web/transcript";
 import { TallyNote } from "./contract.ts";
 
   entryRenderer(self, TallyNote, ({ entry }) => <p>{`${entry.data.from}: ${entry.data.text}`}</p>);
@@ -3086,9 +3086,9 @@ the transcript draws it as the author's message with your renderer's body:
 
 ```ts
 // acme-ci/server.ts
-import { type Ctx, type P4Principal, type SessionId } from "@earendil-works/p4/v1";
-import { SessionInputs } from "@earendil-works/p4/v1/harness";
-import { type ServerRuntime } from "@earendil-works/p4/v1/server";
+import { type Ctx, type P4Principal, type SessionId } from "@smart-bot/p4/v1";
+import { SessionInputs } from "@smart-bot/p4/v1/harness";
+import { type ServerRuntime } from "@smart-bot/p4/v1/server";
 import { CiRun } from "./contract.ts"; // ciPlugin.entry<{ status: string; url: string }>("run")
 import { ciPlugin } from "./plugin.ts";
 
@@ -3132,8 +3132,8 @@ model gets the thing's id and kind only).
 
 ```tsx
 // rc-tally/web.tsx
-import { BuildIcon } from "@earendil-works/p4/v1/web";
-import { thingMention } from "@earendil-works/p4/v1/web/mentions";
+import { BuildIcon } from "@smart-bot/p4/v1/web";
+import { thingMention } from "@smart-bot/p4/v1/web/mentions";
 import { TallyKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -3142,8 +3142,8 @@ import { messages } from "./messages.ts";
 ```
 ```ts
 // rc-tally/worker.ts
-import { withTicks } from "@earendil-works/p4/v1";
-import { thingMention } from "@earendil-works/p4/v1/worker/mentions";
+import { withTicks } from "@smart-bot/p4/v1";
+import { thingMention } from "@smart-bot/p4/v1/worker/mentions";
 import { TallyKind } from "./contract.ts";
 
   // A tally mentioned in an input: what the model reads of it, within the mention's budget (a line here).
@@ -3184,9 +3184,9 @@ targets take (target §18, "Mentions on a drag"):
 
 ```tsx
 // rc-tally/tally-row.tsx (a row of your list)
-import { mentionPart, thingMentionType } from "@earendil-works/p4/v1/mentions";
-import { useLinks } from "@earendil-works/p4/v1/web";
-import { dragMentions } from "@earendil-works/p4/v1/web/mentions";
+import { mentionPart, thingMentionType } from "@smart-bot/p4/v1/mentions";
+import { useLinks } from "@smart-bot/p4/v1/web";
+import { dragMentions } from "@smart-bot/p4/v1/web/mentions";
 import { TallyKind } from "./contract.ts";
 
   const links = useLinks();
@@ -3217,8 +3217,8 @@ composer that takes the slot, in plugin order; it gets where the composer writes
 ```tsx
 // rc-tally/web.tsx
 import { IconButton } from "@earendil-works/elanor-react";
-import { HowToVoteIcon, useMessages } from "@earendil-works/p4/v1/web";
-import { type ComposerButtonProps, composerPart } from "@earendil-works/p4/v1/web/transcript";
+import { HowToVoteIcon, useMessages } from "@smart-bot/p4/v1/web";
+import { type ComposerButtonProps, composerPart } from "@smart-bot/p4/v1/web/transcript";
 import { messages } from "./messages.ts";
 import { tallyPlugin } from "./plugin.ts";
 
@@ -3269,8 +3269,8 @@ things layer's core facet on a counted host: make people and things, give roles
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until, Workspace } from "@earendil-works/p4/v1";
-import { type KindServer, kindServer, refused, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, until, Workspace } from "@smart-bot/p4/v1";
+import { type KindServer, kindServer, refused, within } from "@smart-bot/p4/v1/testing";
 import { TallyKind } from "../contract.ts";
 import { tallyPlugin } from "../plugin.ts";
 import tallyServer from "../server.ts";
@@ -3288,8 +3288,8 @@ afterEach(() => k.close());
 // rc-tally/test/server.test.ts
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { until } from "@earendil-works/p4/v1";
-import { within } from "@earendil-works/p4/v1/testing";
+import { until } from "@smart-bot/p4/v1";
+import { within } from "@smart-bot/p4/v1/testing";
 
 describe("counting", () => {
   it("counts up for Count and shows the count to Read", async () => {
@@ -3317,17 +3317,17 @@ See: [`testing.md`](testing.md).
 
 Page stand-ins (`/v1/testing/page`) render your page code, unchanged, in jsdom on a real page host against a server
 you seed: milliseconds a case. Test files are `*.test.tsx`, run with the register loaded first:
-`node --conditions=source --import @earendil-works/p4/v1/testing/page --test ./test/counter-view.test.tsx` (a plugin
+`node --conditions=source --import @smart-bot/p4/v1/testing/page --test ./test/counter-view.test.tsx` (a plugin
 outside p4 installs `jsdom`, `@testing-library/dom` and `@testing-library/user-event`, p4's optional peers).
 
 ```tsx
 // rc-counter/test/counter-view.test.tsx
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, standIn, standInValue } from "@earendil-works/p4/v1/testing/page";
-import { PageView, usePageView } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn, standInValue } from "@smart-bot/p4/v1/testing/page";
+import { PageView, usePageView } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { CounterKind, CounterView } from "../contract.ts";
 import counterWeb from "../web.tsx";
@@ -3348,7 +3348,7 @@ beforeEach(async () => {
     {
       tree: {
         workspace: pi,
-        kind: ids.kind("pi.things.pi"),
+        kind: ids.kind("pi.things.smart-bot"),
         name: "Root",
         things: [{ thing: counter, kind: CounterKind.name, name: "Visits", ticks: ["read", "write"] }],
       },
@@ -3428,15 +3428,15 @@ model's next answers (a `codemode` call runs a script), `h.ask` sends an input a
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
 import {
   TEST_MODEL_PROVIDER,
   type TestHarness,
   type TestServer,
   testHarness,
   testServer,
-} from "@earendil-works/p4/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/p4/v1/worker";
+} from "@smart-bot/p4/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@smart-bot/p4/v1/worker";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 
@@ -3509,8 +3509,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FolderPath } from "@earendil-works/p4/v1";
-import { callerKey, Things } from "@earendil-works/p4/v1/server";
+import { BACKGROUND_CONTEXT as context, type FolderPath } from "@smart-bot/p4/v1";
+import { callerKey, Things } from "@smart-bot/p4/v1/server";
 import {
   ids,
   owner as machineOwner,
@@ -3520,7 +3520,7 @@ import {
   type TestServer,
   testModelProvider,
   testServer,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { setUpHome, startSession } from "../setup.ts";
 
 let t: TestServer;

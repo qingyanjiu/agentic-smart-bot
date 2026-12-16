@@ -16,8 +16,8 @@ import {
 	opt,
 	checkValue as serverCheckValue,
 	str,
-} from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@smart-bot/p4/v1/testing";
 import { collected } from "./until.ts";
 
 const Note = obj({ text: str({ max: 5 }), tags: opt(arr(obj({ name: str(), weight: int() }))) });

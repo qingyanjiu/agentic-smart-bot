@@ -9,12 +9,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { DESKTOP, ids, PHONE, targetPath, type Viewport } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, type StandInPlace } from "@earendil-works/p4/v1/testing/page";
-import { redirect, useSheet } from "@earendil-works/p4/v1/web";
-import type { ChromeVariant } from "@earendil-works/p4/v1/web/chrome";
-import { useRoute } from "@earendil-works/p4/v1/web/kit";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { DESKTOP, ids, PHONE, targetPath, type Viewport } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, type StandInPlace } from "@smart-bot/p4/v1/testing/page";
+import { redirect, useSheet } from "@smart-bot/p4/v1/web";
+import type { ChromeVariant } from "@smart-bot/p4/v1/web/chrome";
+import { useRoute } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { at, codingStandIns, DEPLOY_FIX, P3, PI } from "../../../test/coding-stand-ins.tsx";
@@ -30,7 +30,7 @@ const APP = { kind: "app", app: CodingApp } as const;
 function tree(ticks: StandInPlace["ticks"]): StandInPlace {
 	return {
 		workspace: pi,
-		kind: ids.kind("pi.things.pi"),
+		kind: ids.kind("pi.things.smart-bot"),
 		name: "Root",
 		ticks,
 		children: [{ workspace: p3, kind: Project.name, name: "p3", ticks: [] }],

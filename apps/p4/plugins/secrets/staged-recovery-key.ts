@@ -11,17 +11,8 @@
 import { createHash } from "node:crypto";
 import { open, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import {
-	type Context,
-	checkValue,
-	findDocument,
-	loadContent,
-	obj,
-	type Static,
-	str,
-	ThingId,
-} from "@earendil-works/p4/v1";
-import { openNodeSqliteDatabase } from "@earendil-works/p4/v1/server";
+import { type Context, checkValue, findDocument, loadContent, obj, type Static, str, ThingId } from "@smart-bot/p4/v1";
+import { openNodeSqliteDatabase } from "@smart-bot/p4/v1/server";
 import { EncryptedValueStore } from "./encrypted-value-store.ts";
 import type { FileVaultBackend } from "./file-vault.ts";
 import { secretsPlugin } from "./plugin.ts";

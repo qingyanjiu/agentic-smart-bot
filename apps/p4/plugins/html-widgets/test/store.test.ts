@@ -23,9 +23,9 @@ import {
 	Server,
 	sqliteBackend,
 	str,
-} from "@earendil-works/p4/v1";
-import { callerKey, openNodeSqliteDatabase } from "@earendil-works/p4/v1/server";
-import { ids } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { callerKey, openNodeSqliteDatabase } from "@smart-bot/p4/v1/server";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { WidgetId, WidgetKind } from "../contract.ts";
 import { htmlWidgetsPlugin } from "../plugin.ts";
 import { ErrorsV1, serveStore, WidgetsStore } from "../store.ts";

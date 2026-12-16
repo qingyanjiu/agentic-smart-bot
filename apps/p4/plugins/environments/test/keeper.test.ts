@@ -16,16 +16,9 @@ import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	contribute,
-	defineFacet,
-	plugin,
-	until,
-	withCancel,
-} from "@earendil-works/p4/v1";
-import { makeThing, OneThing, Things } from "@earendil-works/p4/v1/server";
-import { ids, thingsStore, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, contribute, defineFacet, plugin, until, withCancel } from "@smart-bot/p4/v1";
+import { makeThing, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { ids, thingsStore, within } from "@smart-bot/p4/v1/testing";
 import { deviceRuntime } from "../../../test/device-runtime.ts";
 import { BOX_HOME, BoxConnects, connectedBoxes, TestBox } from "../../../test/test-machine.ts";
 import { BY } from "../../../test/things/kind-server.ts";

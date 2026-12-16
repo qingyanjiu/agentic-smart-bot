@@ -5,8 +5,8 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { contribute, defineFacet, type KindName, type PluginName, plugin } from "@earendil-works/p4/v1";
-import { ServerCommands, ServerRuntime, Things } from "@earendil-works/p4/v1/server";
+import { contribute, defineFacet, type KindName, type PluginName, plugin } from "@smart-bot/p4/v1";
+import { ServerCommands, ServerRuntime, Things } from "@smart-bot/p4/v1/server";
 
 /** The test model provider's kind (`/v1/testing`'s `TEST_MODEL_PROVIDER`), by its name. */
 const FAUX = "pi.test-model-provider.faux" as KindName;

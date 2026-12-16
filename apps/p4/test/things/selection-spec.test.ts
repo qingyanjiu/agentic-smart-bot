@@ -24,7 +24,7 @@ import {
 	str,
 	touchedWithin,
 	unread,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { Device } from "./devices.ts";
 import { TestSession } from "./kinds.ts";
 

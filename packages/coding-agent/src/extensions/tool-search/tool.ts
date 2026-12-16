@@ -8,9 +8,9 @@
  * like any other tool change and survives `/tree`, resume, and fork on that branch.
  */
 
-import type { CodemodeJsonSchema } from "@earendil-works/pi-codemode";
-import { searchCatalog } from "@earendil-works/pi-codemode/discovery";
-import { isMcpInputSchemaDeclarable } from "@earendil-works/pi-mcp";
+import type { CodemodeJsonSchema } from "@smart-bot/pi-codemode";
+import { searchCatalog } from "@smart-bot/pi-codemode/discovery";
+import { isMcpInputSchemaDeclarable } from "@smart-bot/pi-mcp";
 import { type Static, Type } from "typebox";
 import type { ExtensionAPI, ToolDefinition, ToolExposure } from "../../core/extensions/types.ts";
 

@@ -8,7 +8,7 @@
 // fingerprint, an unrehearsed factory's error at its activation, a decision change while its old attempt drains or its
 // successor opens a native).
 
-import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT, NOOP_TELEMETRY_METRICS } from "@earendil-works/pi-telemetry";
+import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT, NOOP_TELEMETRY_METRICS } from "@smart-bot/pi-telemetry";
 import { describe, expect, it, vi } from "vitest";
 import {
 	awaitWithContext,

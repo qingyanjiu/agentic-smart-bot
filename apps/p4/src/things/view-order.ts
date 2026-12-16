@@ -1,7 +1,7 @@
 // Which view opens for a target when no app draws it (target §21, "Which view opens"): the order, first match wins.
 // A pure function of what the hooks gathered (`use-view-order.ts`), so each rule is one test.
 
-import type { KindName, OpensWith, ViewId } from "@earendil-works/p4/v1";
+import type { KindName, OpensWith, ViewId } from "@smart-bot/p4/v1";
 import type { HostedThingProps } from "./thing-page.ts";
 import type { GroupEntry, HostedEntry, PersonEntry, RegisteredWorkspaceViews, WorkspaceEntry } from "./views.ts";
 

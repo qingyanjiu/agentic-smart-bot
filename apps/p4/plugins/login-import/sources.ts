@@ -9,7 +9,7 @@
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join, sep } from "node:path";
-import type { ProviderTypeId } from "@earendil-works/p4/v1/providers";
+import type { ProviderTypeId } from "@smart-bot/p4/v1/providers";
 import { apiKeyVariables } from "./env-variables.ts";
 import type { Candidate } from "./found.ts";
 
@@ -53,12 +53,12 @@ async function loginShellValues(
 }
 
 /**
- * Pi's agent directory by pi's rule (`getAgentDir`): `$PI_CODING_AGENT_DIR` when set and not empty, a leading `~` the
- * home; else `~/.pi/agent`.
+ * Pi's agent directory by pi's rule (`getAgentDir`): `$SMART_BOT_CODING_AGENT_DIR` when set and not empty, a leading `~` the
+ * home; else `~/.smart-bot/agent`.
  */
 function agentDir(): string {
-	const set = process.env.PI_CODING_AGENT_DIR;
-	if (set === undefined || set === "") return join(homedir(), ".pi", "agent");
+	const set = process.env.SMART_BOT_CODING_AGENT_DIR;
+	if (set === undefined || set === "") return join(homedir(), ".smart-bot", "agent");
 	if (set === "~" || set.startsWith("~/") || set.startsWith(`~${sep}`)) return join(homedir(), set.slice(1));
 	return set;
 }

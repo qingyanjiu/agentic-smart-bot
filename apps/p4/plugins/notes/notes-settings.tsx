@@ -8,7 +8,7 @@ import {
 	useAction,
 	useMessages,
 	useWatch,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import type { NotesKind, NotesOrder } from "./contract.ts";
 import { messages } from "./messages.ts";
 

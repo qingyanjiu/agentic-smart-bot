@@ -4,16 +4,8 @@
 // never in it (two objects, two transactions): idempotent, so a kind publishes again the facts of the rows it
 // reconciles at its start, and a crash between the two leaves the old facts only until then.
 
-import {
-	ChordError,
-	type ColumnsOf,
-	invalid,
-	type KindName,
-	type RowOf,
-	type Static,
-	type Tx,
-} from "@earendil-works/p4/v1";
-import { checkValue, isJsonValue } from "@earendil-works/p4/v1/server";
+import { ChordError, type ColumnsOf, invalid, type KindName, type RowOf, type Static, type Tx } from "@smart-bot/p4/v1";
+import { checkValue, isJsonValue } from "@smart-bot/p4/v1/server";
 import type { Caches } from "./caches.ts";
 import type { RowFactsArgs } from "./contract.server.ts";
 import { asThing, asWorkspace } from "./contract.ts";

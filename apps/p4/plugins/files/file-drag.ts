@@ -2,8 +2,8 @@
 // Its single-use download address is made only when the host asks, through `Files` held as the person in the workspace
 // the drag started in (the machine rule judged there) for that one call. A folder's carries only its text.
 
-import { type Ctx, lastName, type P4Principal, type WorkspaceId } from "@earendil-works/p4/v1";
-import type { DragFile } from "@earendil-works/p4/v1/web/mentions";
+import { type Ctx, lastName, type P4Principal, type WorkspaceId } from "@smart-bot/p4/v1";
+import type { DragFile } from "@smart-bot/p4/v1/web/mentions";
 import { Files } from "./contract.ts";
 import type { FileSubject } from "./file-mention.ts";
 

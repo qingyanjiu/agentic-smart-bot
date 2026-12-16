@@ -2,20 +2,20 @@
 // answers after its sheet closed acts on no later opening; Invite makes one link per press and says why one was
 // refused; a team row's line holds nothing; the "may write" switch is changeable only where its own row gives Write; the
 // message of the day writes a text typed back to it while the write before is out.
-// Run with `node --conditions=source --import @earendil-works/p4/v1/testing/page --test ./test/team-page.test.tsx`.
+// Run with `node --conditions=source --import @smart-bot/p4/v1/testing/page --test ./test/team-page.test.tsx`.
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, invalid, type ShareRow, Workspace } from "@earendil-works/p4/v1";
-import { NotesKind } from "@earendil-works/p4/v1/notes";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, invalid, type ShareRow, Workspace } from "@smart-bot/p4/v1";
+import { NotesKind } from "@smart-bot/p4/v1/notes";
+import { ids } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
 	type StandInAnswers,
 	standIn,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { useThing } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/testing/page";
+import { useThing } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { ReactNode } from "react";
 import { TEAM_ROWS } from "../coding.tsx";
@@ -38,7 +38,7 @@ async function opened(node: ReactNode, answers: StandInAnswers): Promise<PageSta
 			builtIns: ["things"],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				children: [{ workspace: team, kind: Team.name, name: "Crew", ticks: ["share"], makes: [NotesKind.name] }],
 			},
@@ -190,7 +190,7 @@ describe("the message of the day", () => {
 				builtIns: ["things"],
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Pi",
 					children: [
 						{

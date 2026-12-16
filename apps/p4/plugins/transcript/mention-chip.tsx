@@ -4,16 +4,16 @@
 // tooltip (`ChipsProvider`): a long transcript mounts no tooltip per chip.
 
 import { Chip, Tooltip, type TooltipHandle } from "@earendil-works/elanor-react";
-import { checkValue, type JsonValue, type TableItem } from "@earendil-works/p4/v1";
-import { type MentionTypeName, type MentionWhere, mentionPart } from "@earendil-works/p4/v1/mentions";
-import { useLinks, useMessages, useMessageText, useRegistry } from "@earendil-works/p4/v1/web";
+import { checkValue, type JsonValue, type TableItem } from "@smart-bot/p4/v1";
+import { type MentionTypeName, type MentionWhere, mentionPart } from "@smart-bot/p4/v1/mentions";
+import { useLinks, useMessages, useMessageText, useRegistry } from "@smart-bot/p4/v1/web";
 import {
 	type ChipProps,
 	dragMentions,
 	type MentionOutcome,
 	type MentionTypeEntry,
 	MentionTypes,
-} from "@earendil-works/p4/v1/web/mentions";
+} from "@smart-bot/p4/v1/web/mentions";
 import {
 	cloneElement,
 	createContext,

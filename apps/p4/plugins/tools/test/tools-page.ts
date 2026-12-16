@@ -2,9 +2,9 @@
 // server, and what the switches on the page show.
 
 import assert from "node:assert/strict";
-import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@earendil-works/p4/v1";
-import { OneThing } from "@earendil-works/p4/v1/server";
-import { ids, type PageWorld, within } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@smart-bot/p4/v1";
+import { OneThing } from "@smart-bot/p4/v1/server";
+import { ids, type PageWorld, within } from "@smart-bot/p4/v1/testing";
 import { CODING_TOOLS, type CodingTool, type CodingToolsId, CodingToolsKind } from "../contract.ts";
 import { CodingToolsStore } from "../server.ts";
 

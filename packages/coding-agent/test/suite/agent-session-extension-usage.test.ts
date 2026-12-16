@@ -1,6 +1,6 @@
 // Usage an extension records with pi.appendUsage() must count in the session's totals. appendUsage only
 // writes the entry; the counting happens in the stats and breakdown code, which must not filter by `kind`.
-import type { Usage } from "@earendil-works/pi-ai";
+import type { Usage } from "@smart-bot/pi-ai";
 import { afterEach, describe, expect, it } from "vitest";
 import type { ExtensionAPI } from "../../src/core/extensions/types.ts";
 import { getUsageCostBreakdown } from "../../src/core/usage-totals.ts";

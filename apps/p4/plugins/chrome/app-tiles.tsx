@@ -4,8 +4,8 @@
 // hold, so it fetches nothing of its own.
 
 import { Card, Grid, Text } from "@earendil-works/elanor-react";
-import { Apps, useMessageText, useRegistry } from "@earendil-works/p4/v1/web";
-import type { PageShown } from "@earendil-works/p4/v1/web/kit";
+import { Apps, useMessageText, useRegistry } from "@smart-bot/p4/v1/web";
+import type { PageShown } from "@smart-bot/p4/v1/web/kit";
 import { useContext } from "react";
 import styles from "./app-tiles.module.css";
 import { ShownPage } from "./shown-page.ts";

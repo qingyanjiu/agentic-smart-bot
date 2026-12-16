@@ -3,8 +3,8 @@
 // They are rendered too where a send outside a session uploads its files (`FilesAtSend`); a part reports `none` with
 // why where nothing attaches, so such a send fails rather than waits.
 
-import type { MentionWhere } from "@earendil-works/p4/v1/mentions";
-import { useMessages, useRegistry } from "@earendil-works/p4/v1/web";
+import type { MentionWhere } from "@smart-bot/p4/v1/mentions";
+import { useMessages, useRegistry } from "@smart-bot/p4/v1/web";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { type AttacherProps, type AttachReport, type ComposerPart, ComposerParts } from "./contract.web.ts";
 import { messages } from "./messages.ts";

@@ -2,8 +2,8 @@
 // the developer's own keys set aside; the login shell a stand-in read): the login shell's key as pi takes it, asked by
 // pi-ai's names only, named by its variable, then the server's own environment's as a place of their own (another key
 // there too, never as the login shell's), a shell that can't be read giving none, never a proxy's bearer token for
-// Anthropic's; pi's API keys in its auth.json as copies, never a subscription, `$PI_CODING_AGENT_DIR` before
-// `~/.pi/agent` (a leading ~ the home, empty the default), an entry naming only environment variables, a missing file
+// Anthropic's; pi's API keys in its auth.json as copies, never a subscription, `$SMART_BOT_CODING_AGENT_DIR` before
+// `~/.smart-bot/agent` (a leading ~ the home, empty the default), an entry naming only environment variables, a missing file
 // and a malformed one giving nothing.
 
 import assert from "node:assert/strict";
@@ -11,7 +11,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BUILT_IN_PROVIDERS, providerTypeOf } from "@earendil-works/p4/v1/providers";
+import { BUILT_IN_PROVIDERS, providerTypeOf } from "@smart-bot/p4/v1/providers";
 import { type ReadShell, readLogins } from "../sources.ts";
 import { standIn } from "./environment.ts";
 
@@ -37,7 +37,7 @@ const shell: ReadShell = async (names) => {
 beforeEach(async () => {
 	dir = await mkdtemp(join(tmpdir(), "p4-login-import-"));
 	home = join(dir, "home");
-	await mkdir(join(home, ".pi", "agent"), { recursive: true });
+	await mkdir(join(home, ".smart-bot", "agent"), { recursive: true });
 	shellHas = {};
 	asked = [];
 });
@@ -54,8 +54,8 @@ function environment(variables: Readonly<Record<string, string>> = {}): void {
 	restore = standIn({ HOME: home, ...variables });
 }
 
-/** Writes pi's `auth.json` under `agentDir` (default: the home's `~/.pi/agent`). */
-async function authJson(entries: object, agentDir = join(home, ".pi", "agent")): Promise<void> {
+/** Writes pi's `auth.json` under `agentDir` (default: the home's `~/.smart-bot/agent`). */
+async function authJson(entries: object, agentDir = join(home, ".smart-bot", "agent")): Promise<void> {
 	await mkdir(agentDir, { recursive: true });
 	await writeFile(join(agentDir, "auth.json"), JSON.stringify(entries));
 }
@@ -155,9 +155,9 @@ describe("pi's auth.json", () => {
 		);
 	});
 
-	it("is read from $PI_CODING_AGENT_DIR when it is set", async () => {
+	it("is read from $SMART_BOT_CODING_AGENT_DIR when it is set", async () => {
 		const moved = join(dir, "elsewhere");
-		environment({ PI_CODING_AGENT_DIR: moved });
+		environment({ SMART_BOT_CODING_AGENT_DIR: moved });
 		await authJson({ openai: { type: "api_key", key: "sk-moved-0000" } }, moved);
 		assert.deepEqual(
 			(await readLogins(PROVIDERS, shell)).map(({ secret }) => secret),
@@ -166,27 +166,27 @@ describe("pi's auth.json", () => {
 		);
 	});
 
-	it("takes $PI_CODING_AGENT_DIR as pi does: a leading ~ is the home, an empty value the default", async () => {
-		environment({ PI_CODING_AGENT_DIR: "~/elsewhere" });
+	it("takes $SMART_BOT_CODING_AGENT_DIR as pi does: a leading ~ is the home, an empty value the default", async () => {
+		environment({ SMART_BOT_CODING_AGENT_DIR: "~/elsewhere" });
 		await authJson({ openai: { type: "api_key", key: "sk-tilde-0000" } }, join(home, "elsewhere"));
 		assert.deepEqual(
 			(await readLogins(PROVIDERS, shell)).map(({ secret }) => secret),
 			["sk-tilde-0000"],
 			"~ expanded to the home",
 		);
-		environment({ PI_CODING_AGENT_DIR: "" });
+		environment({ SMART_BOT_CODING_AGENT_DIR: "" });
 		await authJson({ openai: { type: "api_key", key: "sk-default-0000" } });
 		assert.deepEqual(
 			(await readLogins(PROVIDERS, shell)).map(({ secret }) => secret),
 			["sk-default-0000"],
-			"empty: ~/.pi/agent",
+			"empty: ~/.smart-bot/agent",
 		);
 	});
 
 	it("gives nothing for a missing file or a malformed one", async () => {
 		environment();
 		assert.deepEqual(await readLogins(PROVIDERS, shell), [], "no auth.json");
-		await writeFile(join(home, ".pi", "agent", "auth.json"), "{ not json");
+		await writeFile(join(home, ".smart-bot", "agent", "auth.json"), "{ not json");
 		assert.deepEqual(await readLogins(PROVIDERS, shell), [], "a malformed auth.json");
 	});
 });

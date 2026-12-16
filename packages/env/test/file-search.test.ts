@@ -1,8 +1,8 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { type FileSearch, getOrThrow } from "@earendil-works/pi-durable/env";
+import { BACKGROUND_CONTEXT } from "@smart-bot/chord/context";
+import { type FileSearch, getOrThrow } from "@smart-bot/pi-durable/env";
 import { afterAll, describe, expect, it } from "vitest";
 import { Connection } from "../src/connection.ts";
 import { LocalExecutionEnv } from "../src/list-files.ts";

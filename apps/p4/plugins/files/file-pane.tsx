@@ -6,9 +6,9 @@
 // that names a folder (an address written by hand) says so and offers it in the Files pane, and no spot says no file is
 // open. What the spot names is followed (`FileShown`): an upload replacing the file shows its new size and content.
 import { Button, Text } from "@earendil-works/elanor-react";
-import { lastName, type SessionId } from "@earendil-works/p4/v1";
-import { useMessages } from "@earendil-works/p4/v1/web";
-import { type SidePartProps, useSessionSide } from "@earendil-works/p4/v1/web/transcript";
+import { lastName, type SessionId } from "@smart-bot/p4/v1";
+import { useMessages } from "@smart-bot/p4/v1/web";
+import { type SidePartProps, useSessionSide } from "@smart-bot/p4/v1/web/transcript";
 import { HeldPart, Spot } from "./answer.tsx";
 import { FilesPane } from "./contract.web.ts";
 import { FileView, LoadingFile } from "./file-view.tsx";

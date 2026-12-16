@@ -2,7 +2,7 @@
 // another machine, its menu offers every place a terminal may open.
 
 import { Menu } from "@earendil-works/elanor-react";
-import { AddIcon, KeyboardArrowDownIcon, useMessages, usePopup } from "@earendil-works/p4/v1/web";
+import { AddIcon, KeyboardArrowDownIcon, useMessages, usePopup } from "@smart-bot/p4/v1/web";
 import { memo } from "react";
 import { HOME_WORDS, type MachineRows, type PlaceWords, useLocationWords } from "./location-words.ts";
 import { messages } from "./messages.ts";

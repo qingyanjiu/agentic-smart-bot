@@ -13,9 +13,9 @@ import {
 	checkValue,
 	resolvedPath,
 	withCancel,
-} from "@earendil-works/p4/v1";
-import { rankLabel } from "@earendil-works/p4/v1/mentions";
-import type { MachineHost } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import { rankLabel } from "@smart-bot/p4/v1/mentions";
+import type { MachineHost } from "@smart-bot/p4/v1/server/environments";
 import type { FilesCompleted } from "./contract.ts";
 import { dotted } from "./dotted.ts";
 import { PlacedFilePath } from "./file-mention.ts";

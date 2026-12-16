@@ -17,8 +17,8 @@ import {
 	type SignInId,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { Http, type HttpRequest, type HttpResponse, People, type Spent } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { Http, type HttpRequest, type HttpResponse, People, type Spent } from "@smart-bot/p4/v1/server";
 import { browserLabel } from "./browser-label.ts";
 import { SignInFlow, SignInProviders, SignIns } from "./contract.server.ts";
 import { inviteLinkPage, linkAnswer, linkRefused, linkStylesheet, signedInPerson } from "./link-page.ts";

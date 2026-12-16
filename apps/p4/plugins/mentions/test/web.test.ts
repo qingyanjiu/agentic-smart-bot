@@ -12,8 +12,8 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP } from "@smart-bot/p4/v1/testing";
 import {
 	closing,
 	fieldReads,
@@ -189,8 +189,8 @@ async function writeLate(root: string, generation: string): Promise<void> {
 	await mkdir(join(root, "late"), { recursive: true });
 	await writeFile(
 		join(root, "late", "web.tsx"),
-		`import { defineFacet, plugin, Translations } from "@earendil-works/p4/v1";
-import { composerPart, type TextSourceProps } from "@earendil-works/p4/v1/web/transcript";
+		`import { defineFacet, plugin, Translations } from "@smart-bot/p4/v1";
+import { composerPart, type TextSourceProps } from "@smart-bot/p4/v1/web/transcript";
 import { useEffect } from "react";
 
 const late = plugin("p4-test-late");

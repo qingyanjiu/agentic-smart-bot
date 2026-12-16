@@ -23,10 +23,10 @@ import {
 	type TranslationIndex,
 	Translations,
 	translationsFacet,
-} from "@earendil-works/p4/v1";
-import { messages } from "@earendil-works/p4/v1/notes";
-import { BROWSER_SKIP } from "@earendil-works/p4/v1/testing";
-import { messageOf } from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1";
+import { messages } from "@smart-bot/p4/v1/notes";
+import { BROWSER_SKIP } from "@smart-bot/p4/v1/testing";
+import { messageOf } from "@smart-bot/p4/v1/web";
 import { messageText } from "../../src/things/texts.ts";
 
 import { closeChecked, type HooksWorld, hooksWorld, takeMessageReports } from "../hooks-world.ts";

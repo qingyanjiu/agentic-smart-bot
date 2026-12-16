@@ -4,7 +4,7 @@
 // effect at the place as the reader sees it: under another thing (a nearer one overrides it), one line says so.
 
 import { Stack } from "@earendil-works/elanor-react";
-import type { ThingId } from "@earendil-works/p4/v1";
+import type { ThingId } from "@smart-bot/p4/v1";
 import {
 	ErrorLine,
 	type MakeProps,
@@ -18,7 +18,7 @@ import {
 	useMakeState,
 	useMessages,
 	useOverriddenStart,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { memo, useState } from "react";
 import { AgentsFilesList, applied } from "./agents-files-list.ts";
 import { AgentsFilesKind, type AgentsFilesSwitches } from "./contract.ts";

@@ -3,10 +3,10 @@
 // themselves (and the mentions prompt section asks for), never guessing: a label after `@` only by that exact label,
 // a path only as the mention type that reads paths decides.
 
-import { fileUrlPath, isFullPath, type PersonId } from "@earendil-works/p4/v1";
-import { inputMentions } from "@earendil-works/p4/v1/harness";
-import { type MentionTypeName, PartyMention } from "@earendil-works/p4/v1/mentions";
-import type { TranscriptItem } from "@earendil-works/p4/v1/web";
+import { fileUrlPath, isFullPath, type PersonId } from "@smart-bot/p4/v1";
+import { inputMentions } from "@smart-bot/p4/v1/harness";
+import { type MentionTypeName, PartyMention } from "@smart-bot/p4/v1/mentions";
+import type { TranscriptItem } from "@smart-bot/p4/v1/web";
 
 /** A mention an answer may name by its label: its type, what it names, and the label. */
 export type Known = { readonly type: MentionTypeName; readonly subject: unknown; readonly label: string };

@@ -3,8 +3,8 @@
 // row of the group's. Used in is left out for a reader not present where the group is seen from (a member at its
 // home): they can't see that place's people.
 
-import type { Context, GroupId, PathRow, PersonId, Rung, WorkspaceId } from "@earendil-works/p4/v1";
-import { Group, type GroupMember, type ManagedBy, RUNGS } from "@earendil-works/p4/v1";
+import type { Context, GroupId, PathRow, PersonId, Rung, WorkspaceId } from "@smart-bot/p4/v1";
+import { Group, type GroupMember, type ManagedBy, RUNGS } from "@smart-bot/p4/v1";
 import {
 	ActionRow,
 	AddIcon,
@@ -29,8 +29,8 @@ import {
 	useMessages,
 	useNames,
 	useWorkspace,
-} from "@earendil-works/p4/v1/web";
-import { useDialog } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/web";
+import { useDialog } from "@smart-bot/p4/v1/web/kit";
 import { useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { Invite } from "./invite-dialog.tsx";

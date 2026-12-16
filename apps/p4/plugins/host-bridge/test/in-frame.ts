@@ -2,7 +2,7 @@
 // frame of another origin, so DevTools evaluates in an isolated world of the frame (its DOM, not its scripts' globals).
 
 import assert from "node:assert/strict";
-import type { Browser } from "@earendil-works/p4/v1/testing";
+import type { Browser } from "@smart-bot/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
 
 /** The value of `expression` in the tab's first frame. */

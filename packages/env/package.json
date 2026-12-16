@@ -1,5 +1,5 @@
 {
-	"name": "@earendil-works/pi-env",
+	"name": "@smart-bot/pi-env",
 	"version": "1.10.0",
 	"description": "Remote execution environments for Pi Durable: a small daemon deployed over SSH and its ExecutionEnv client",
 	"type": "module",
@@ -45,8 +45,8 @@
 		"node": ">=22.19.0"
 	},
 	"dependencies": {
-		"@earendil-works/chord": "1.10.0",
-		"@earendil-works/pi-durable": "1.10.0"
+		"@smart-bot/chord": "1.10.0",
+		"@smart-bot/pi-durable": "1.10.0"
 	},
 	"devDependencies": {
 		"vitest": "4.1.12"

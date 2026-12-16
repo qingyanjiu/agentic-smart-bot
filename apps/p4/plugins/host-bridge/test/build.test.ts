@@ -5,8 +5,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { after, before, describe, it } from "node:test";
-import { num, checkValue as pageCheck } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, type Browser } from "@earendil-works/p4/v1/testing";
+import { num, checkValue as pageCheck } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, type Browser } from "@smart-bot/p4/v1/testing";
 import { SIGNED_OUT_SCRIPT } from "../signed-out.generated.ts";
 import { HOST_MESSAGES, PAGE_MESSAGES, ROUTE_KEYS, TRACES, WINDOW_TRACES } from "../spec/conformance.ts";
 import { fixtureFiles } from "../spec/fixture/build.ts";

@@ -1,4 +1,4 @@
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@smart-bot/chord/context";
 import {
 	createModels,
 	type FauxProviderHandle,
@@ -7,7 +7,7 @@ import {
 	type Message,
 	type Models,
 	type RegisterFauxProviderOptions,
-} from "@earendil-works/pi-ai";
+} from "@smart-bot/pi-ai";
 import {
 	type Conversation,
 	createRegistry,
@@ -19,7 +19,7 @@ import {
 	type ReportInfo,
 	type Storage,
 	type ToolRegistration,
-} from "@earendil-works/pi-durable";
+} from "@smart-bot/pi-durable";
 import type { ExecutionEnv } from "../src/env/index.ts";
 import { context } from "./session-support.ts";
 
@@ -27,7 +27,7 @@ import { context } from "./session-support.ts";
  * Whether the harness tests run on Durable's storage on Chord's store (`vitest.store.config.ts`): a test that edits or reads
  * `SqliteStorage`'s own tables with raw SQL skips there.
  */
-export const ON_STORE_STORAGE = process.env.PI_DURABLE_TEST_STORAGE === "store";
+export const ON_STORE_STORAGE = process.env.SMART_BOT_DURABLE_TEST_STORAGE === "store";
 
 /** Models and registry that survive a close/reopen, like a host process's own objects. */
 export type ChatSetup = {

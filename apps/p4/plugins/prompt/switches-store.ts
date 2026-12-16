@@ -14,8 +14,8 @@ import {
 	type Static,
 	type StringSchema,
 	type ThingKind,
-} from "@earendil-works/p4/v1";
-import { thingServer } from "@earendil-works/p4/v1/server";
+} from "@smart-bot/p4/v1";
+import { thingServer } from "@smart-bot/p4/v1/server";
 import {
 	SkillsId,
 	SkillsKind,

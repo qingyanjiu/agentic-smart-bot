@@ -6,9 +6,9 @@
 // top-level call ends with its result entry (its details), not before; only the tools asked for are followed.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { SessionId } from "@earendil-works/p4/v1";
-import type { InputAuthor } from "@earendil-works/p4/v1/harness";
-import type { EntryRecord, TranscriptItem } from "@earendil-works/p4/v1/web";
+import type { SessionId } from "@smart-bot/p4/v1";
+import type { InputAuthor } from "@smart-bot/p4/v1/harness";
+import type { EntryRecord, TranscriptItem } from "@smart-bot/p4/v1/web";
 import { Arrivals } from "../arrivals.ts";
 import type { ArrivedCall } from "../contract.web.ts";
 import type { LiveNestedSlot, LiveSlot } from "../live-store.ts";

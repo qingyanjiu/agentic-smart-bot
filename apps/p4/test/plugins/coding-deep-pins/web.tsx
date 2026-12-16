@@ -4,10 +4,10 @@
 // while it is folded), each through `RailRowView`, so each opens and has its menu also while that place is folded or
 // the tree is hidden. It holds what it draws itself. Test code: `data-` hooks.
 
-import { type ChildRow, defineFacet, type ManagedRow, type WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { useManagedThings, useWorkspace } from "@earendil-works/p4/v1/web";
-import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@earendil-works/p4/v1/web/coding";
+import { type ChildRow, defineFacet, type ManagedRow, type WorkspaceId } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { useManagedThings, useWorkspace } from "@smart-bot/p4/v1/web";
+import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@smart-bot/p4/v1/web/coding";
 
 export default defineFacet((_host, self) => {
 	self.contribute(CodingRailSections, [{ id: "p4-test-deep-pins.pinned", order: 30, section: DeepPins }]);

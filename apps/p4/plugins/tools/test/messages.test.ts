@@ -1,7 +1,7 @@
 // The tools plugin's messages: every key of its catalog has a text, and a second catalog renders in their place.
 
 import { describe, it } from "node:test";
-import "@earendil-works/p4/v1";
+import "@smart-bot/p4/v1";
 import { checkCatalog } from "../../../test/things/catalog.ts";
 import { messages } from "../messages.ts";
 

@@ -3,7 +3,7 @@
 // apart, a design token's length measured on the page, and whether an app fills the main area below the bar
 // (ERNDL-1186). The rules are stated as relations to the area: what each app sends is that app's own test's.
 
-import type { Browser } from "@earendil-works/p4/v1/testing";
+import type { Browser } from "@smart-bot/p4/v1/testing";
 import { PAINTED } from "./page-tools.ts";
 
 /** A titlebar area, as the host bridge sets it: CSS pixels of the viewport. */

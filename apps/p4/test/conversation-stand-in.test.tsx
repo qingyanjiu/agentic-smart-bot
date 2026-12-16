@@ -10,12 +10,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf, until, withTicks } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import { AgentConversation } from "@earendil-works/p4/v1/sessions";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { type ConversationView, type LiveState, useAction, useHeld } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, sessionOf, until, withTicks } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import { AgentConversation } from "@smart-bot/p4/v1/sessions";
+import { ids, ROOT_CONVERSATION } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { type ConversationView, type LiveState, useAction, useHeld } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { type ConversationStandIn, conversationStandIn } from "./conversation-stand-in.ts";
 

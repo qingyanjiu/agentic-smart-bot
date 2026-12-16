@@ -14,8 +14,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { ids, PHONE } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { ids, PHONE } from "@smart-bot/p4/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import type { ProbeWrites } from "../../../test/plugins/transcript-probe/writes.ts";
 import {

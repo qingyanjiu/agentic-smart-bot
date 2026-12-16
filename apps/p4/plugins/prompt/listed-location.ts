@@ -1,8 +1,8 @@
 // A location as the prompt plugin's server lists take it in params, and its key for the worker's per-location maps.
 
-import { PLACED_PATH_PATTERN, str } from "@earendil-works/p4/v1";
-import { MachineId } from "@earendil-works/p4/v1/environments";
-import type { Location } from "@earendil-works/p4/v1/harness";
+import { PLACED_PATH_PATTERN, str } from "@smart-bot/p4/v1";
+import { MachineId } from "@smart-bot/p4/v1/environments";
+import type { Location } from "@smart-bot/p4/v1/harness";
 
 /** A location's machine in params: its thing's id (the machine's own id schema). */
 export const ListedMachine = MachineId;

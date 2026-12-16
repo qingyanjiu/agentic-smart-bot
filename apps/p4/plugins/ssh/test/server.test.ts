@@ -28,10 +28,10 @@ import {
 	type SessionId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { FileVaultKind } from "@earendil-works/p4/v1/secrets";
-import { OneThing, ServerRuntime } from "@earendil-works/p4/v1/server";
-import { Secrets } from "@earendil-works/p4/v1/server/secrets";
+} from "@smart-bot/p4/v1";
+import { FileVaultKind } from "@smart-bot/p4/v1/secrets";
+import { OneThing, ServerRuntime } from "@smart-bot/p4/v1/server";
+import { Secrets } from "@smart-bot/p4/v1/server/secrets";
 import {
 	builtInPlugin,
 	ids,
@@ -40,7 +40,7 @@ import {
 	owner as machineOwner,
 	pluginFacet,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { hostKeyAlias, SshAccess } from "../access.ts";
 import { agentPaths } from "../agent.ts";

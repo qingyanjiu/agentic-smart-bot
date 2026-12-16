@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP } from "@smart-bot/p4/v1/testing";
 import { answerWorld, MENTION_LOOKS } from "../../../test/mentions-world.ts";
 import { KnownPath } from "../../../test/plugins/answer-paths/contract.ts";
 import { TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";

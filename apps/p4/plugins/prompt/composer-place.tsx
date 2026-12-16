@@ -2,10 +2,10 @@
 // Only in the composer's own place. A source reports what the server lists there, held as the person (the machine rule
 // decides), kept by the switches of the kind's thing in effect at the place (none in effect: nothing).
 
-import { type IdOf, idOf, type JsonValue, type WorkspaceId } from "@earendil-works/p4/v1";
-import type { MentionScope, MentionWhere } from "@earendil-works/p4/v1/mentions";
-import { useErrorText, useThing } from "@earendil-works/p4/v1/web";
-import type { Found } from "@earendil-works/p4/v1/web/mentions";
+import { type IdOf, idOf, type JsonValue, type WorkspaceId } from "@smart-bot/p4/v1";
+import type { MentionScope, MentionWhere } from "@smart-bot/p4/v1/mentions";
+import { useErrorText, useThing } from "@smart-bot/p4/v1/web";
+import type { Found } from "@smart-bot/p4/v1/web/mentions";
 import { type ComponentType, type ReactNode, useEffect, useMemo } from "react";
 import type { SkillsKind, TemplatesKind } from "./contract.ts";
 import type { LookStatus } from "./look-status.ts";

@@ -4,10 +4,10 @@
 // app's life (a phone's drawer keeps it while closed), so a drawer reopened sends nothing; it tells
 // `window.pinnedHeld` the count it holds. Test code: `data-` hooks.
 
-import { type ChildRow, defineFacet, type WorkspaceId } from "@earendil-works/p4/v1";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { useWorkspace } from "@earendil-works/p4/v1/web";
-import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@earendil-works/p4/v1/web/coding";
+import { type ChildRow, defineFacet, type WorkspaceId } from "@smart-bot/p4/v1";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { useWorkspace } from "@smart-bot/p4/v1/web";
+import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@smart-bot/p4/v1/web/coding";
 import { useEffect } from "react";
 
 export default defineFacet((_host, self) => {

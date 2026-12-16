@@ -12,7 +12,7 @@
 // link runs before this file is told (`ClosingLink`). The long-lived link callbacks keep only the start's record and
 // its own `opened`: a wrap's refusal-only resources go with the route's handling.
 
-import type { Address, Link, RouteHandle, Session } from "@earendil-works/p4/v1";
+import type { Address, Link, RouteHandle, Session } from "@smart-bot/p4/v1";
 import { ClosingLink } from "./closing-link.ts";
 
 /** What a start gives the route, as far as recovery reads it: the link, and what to tell at its handshake. */

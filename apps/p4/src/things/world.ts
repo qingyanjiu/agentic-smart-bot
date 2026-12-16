@@ -51,7 +51,7 @@ import {
 	type ThingOrWorkspaceId,
 	type WorkspaceId,
 	type WorkspacePath,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	AccessRules,
 	computeAccess,
@@ -1321,7 +1321,7 @@ export class World {
 		observer: FollowObserver<unknown>,
 	): Promise<FollowAttachment<readonly unknown[]> | undefined> {
 		if (!this.open) return undefined;
-		// A Pi-wide list names Pi by `PI_WORKSPACE`: filed at Pi's own id.
+		// A Pi-wide list names Pi by `SMART_BOT_WORKSPACE`: filed at Pi's own id.
 		const piWide =
 			source.list === "allLinks" ||
 			source.list === "allGroups" ||
@@ -2258,7 +2258,7 @@ export class World {
 		return this.#pi;
 	}
 
-	/** The workspace `workspace` names for `Workspace`'s sources: itself, or Pi for `""` (`PI_WORKSPACE`). */
+	/** The workspace `workspace` names for `Workspace`'s sources: itself, or Pi for `""` (`SMART_BOT_WORKSPACE`). */
 	#resolved(workspace: WorkspaceId): WorkspaceId {
 		return workspace === "" ? this.pi : workspace;
 	}

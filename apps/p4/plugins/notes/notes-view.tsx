@@ -8,7 +8,7 @@
 // object, so a note added renders one row.
 
 import { Button, Form, IconButton, Text, TextArea } from "@earendil-works/elanor-react";
-import type { EpochMs, SessionId } from "@earendil-works/p4/v1";
+import type { EpochMs, SessionId } from "@smart-bot/p4/v1";
 import {
 	type Access,
 	DeleteIcon,
@@ -18,7 +18,7 @@ import {
 	useAction,
 	useMessages,
 	useTargetNames,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { memo, useMemo, useState } from "react";
 import type { Author, Note, NotesKind } from "./contract.ts";
 import { messages } from "./messages.ts";

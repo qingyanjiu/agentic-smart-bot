@@ -1,6 +1,6 @@
 // `openFileSearch` through the daemon (`searchOpen`, `searchQuery`, docs/protocol.md): the walk and the ranking run in
 // the daemon, next to the files; only the best matches of each query cross the connection.
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@smart-bot/chord/context";
 import {
 	err,
 	FileError,
@@ -10,7 +10,7 @@ import {
 	type FileSearchResult,
 	ok,
 	type Result,
-} from "@earendil-works/pi-durable/env";
+} from "@smart-bot/pi-durable/env";
 import type { Connection } from "./connection.ts";
 import { abortResult, toFileError } from "./errors.ts";
 

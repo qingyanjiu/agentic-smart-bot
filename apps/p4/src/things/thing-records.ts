@@ -15,7 +15,7 @@ import {
 	type TableOf,
 	type ThingId,
 	type Tx,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import {
 	type RecordCommitResult,
 	type RecordReserveResult,

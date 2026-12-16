@@ -14,7 +14,7 @@ import { Greeting, Session } from "./plugins/sessions/contract.ts";
 const plugins = createPlugins(
 	{
 		roots: [fileURLToPath(new URL("./plugins/", import.meta.url))],
-		kinds: { worker: { platform: "node", hostPackages: ["@earendil-works/chord"] } },
+		kinds: { worker: { platform: "node", hostPackages: ["@smart-bot/chord"] } },
 		onError: console.error,
 	},
 	context,

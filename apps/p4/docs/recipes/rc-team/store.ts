@@ -1,6 +1,6 @@
 // The team store: the message of the day's text (keyed by its thing) and the install's team settings (one row), which
 // server code reads as state (`quietByDefault`: the team kind's `making`, the owners' `TeamSettings`).
-import { bool, eq, type FacetHost, method, obj, type P4Principal, queries, query, str } from "@earendil-works/p4/v1";
+import { bool, eq, type FacetHost, method, obj, type P4Principal, queries, query, str } from "@smart-bot/p4/v1";
 import { MotdId } from "./contract.ts";
 import { teamPlugin } from "./plugin.ts";
 

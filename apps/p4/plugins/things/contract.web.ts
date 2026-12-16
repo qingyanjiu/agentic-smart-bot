@@ -1,7 +1,7 @@
 // How a host supplies navigation around the built-in Settings face, and the scope where a thing's title it draws meets
 // the face's Rename row.
 
-import { namedContext } from "@earendil-works/p4/v1/web";
+import { namedContext } from "@smart-bot/p4/v1/web";
 import { useCallback, useMemo, useState } from "react";
 import { thingsPlugin } from "./plugin.ts";
 

@@ -3,8 +3,8 @@
 // as their answers once they come in); this names it for the page: per thing the reader's things list shows, its
 // kind's ticks the answer holds, lowest rung first ("Plan: Read, Write"). Data only.
 
-import type { ThingId, ThingListRow } from "@earendil-works/p4/v1";
-import { type KindView, RUNGS } from "@earendil-works/p4/v1";
+import type { ThingId, ThingListRow } from "@smart-bot/p4/v1";
+import { type KindView, RUNGS } from "@smart-bot/p4/v1";
 
 /** One previewed thing: its row and the ticks (with their labels) the newcomer would have on it. */
 export type PreviewLine = {

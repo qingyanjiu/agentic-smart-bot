@@ -1,12 +1,6 @@
 // A machine's kept terminals (`KeptTerminals`): pi-env's kept terminal calls bound to one pi-env connection.
 
-import {
-	attachTerminal,
-	type Connection,
-	closeTerminal,
-	listTerminals,
-	openTerminal,
-} from "@earendil-works/p4/v1/server";
+import { attachTerminal, type Connection, closeTerminal, listTerminals, openTerminal } from "@smart-bot/p4/v1/server";
 import type { KeptTerminals } from "./contract.server.ts";
 
 /** The kept terminals of the machine behind `connection`. */

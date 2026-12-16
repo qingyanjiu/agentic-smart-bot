@@ -8,11 +8,11 @@
 // plugin brings one); this lets a plugin's end-to-end test reach the server as a page does. Never part of a Pi's own
 // server: only `testServer` passes it.
 
-import { defineFacet, type Facet } from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { Authenticators, type HttpRequest } from "@earendil-works/chord/http";
-import type { P4Principal, PluginName, Rung, SignInId, WorkspaceId } from "@earendil-works/p4/v1";
-import { newToken } from "@earendil-works/p4/v1/server";
+import { defineFacet, type Facet } from "@smart-bot/chord";
+import type { Context } from "@smart-bot/chord/context";
+import { Authenticators, type HttpRequest } from "@smart-bot/chord/http";
+import type { P4Principal, PluginName, Rung, SignInId, WorkspaceId } from "@smart-bot/p4/v1";
+import { newToken } from "@smart-bot/p4/v1/server";
 import { ThingsStore } from "../../../things/contract.server.ts";
 import type { PagePerson } from "./open-page.ts";
 import type { TestServer } from "./test-server.ts";

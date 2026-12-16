@@ -2,7 +2,7 @@
 // Its removal is `Workspace.removeGroup`'s: a removal ends every hold of the group, so a call over one couldn't answer.
 // Data only: every host imports it, and `/v1` promises `Group`.
 
-import { bool, GroupId, listOf, method, obj, PersonId, Server, type Static, str } from "@earendil-works/p4/v1";
+import { bool, GroupId, listOf, method, obj, PersonId, Server, type Static, str } from "@smart-bot/p4/v1";
 import { ManagedBy, Source } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { thingsPlugin } from "./plugin.ts";

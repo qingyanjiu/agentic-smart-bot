@@ -2,7 +2,7 @@
 // While the script runs it re-renders at the frames that change its live nested slots.
 
 import { Text } from "@earendil-works/elanor-react";
-import { useMessageText, useRegistry } from "@earendil-works/p4/v1/web";
+import { useMessageText, useRegistry } from "@smart-bot/p4/v1/web";
 import { useMemo } from "react";
 import { callStatus, cardWords, liveNested, toolCallOf } from "../cards.ts";
 import { type NestedCall, ToolCards } from "../contract.web.ts";

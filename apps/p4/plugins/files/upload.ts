@@ -19,10 +19,10 @@ import {
 	type Reference,
 	reportError,
 	uuidv7,
-} from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import { Http, type HttpRequest, type HttpResponse, Things } from "@earendil-works/p4/v1/server";
-import { MachineConnections, type MachineHost, type MachineKeep } from "@earendil-works/p4/v1/server/environments";
+} from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import { Http, type HttpRequest, type HttpResponse, Things } from "@smart-bot/p4/v1/server";
+import { MachineConnections, type MachineHost, type MachineKeep } from "@smart-bot/p4/v1/server/environments";
 import { FILES_UPLOAD_MAX } from "./contract.ts";
 import { FileChanges } from "./folder-listing.ts";
 import { UPLOAD_PATH } from "./own.ts";

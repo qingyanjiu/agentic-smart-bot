@@ -12,8 +12,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import type { AuthEvent, AuthPrompt } from "@earendil-works/p4/v1";
-import { loadProvider } from "@earendil-works/p4/v1/server";
+import type { AuthEvent, AuthPrompt } from "@smart-bot/p4/v1";
+import { loadProvider } from "@smart-bot/p4/v1/server";
 import type { Said } from "../contract.ts";
 import {
 	FAILURES,

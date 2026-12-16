@@ -20,16 +20,11 @@ import {
 	ordered,
 	plugin,
 	sessionOf,
-} from "@earendil-works/p4/v1";
-import {
-	messages as environmentsMessages,
-	type MachineId,
-	MachineRow,
-	Machines,
-} from "@earendil-works/p4/v1/environments";
-import { Files } from "@earendil-works/p4/v1/files";
-import { AgentKind, ConversationInfo, ConversationSetting, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1";
+import { messages as environmentsMessages, type MachineId, MachineRow, Machines } from "@smart-bot/p4/v1/environments";
+import { Files } from "@smart-bot/p4/v1/files";
+import { AgentKind, ConversationInfo, ConversationSetting, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { DESKTOP, ids, PHONE, type Viewport } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
@@ -37,10 +32,10 @@ import {
 	standIn,
 	standInRows,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { ChoiceRow, componentOf, ErrorLine, PickerShell, RowList, useHeld } from "@earendil-works/p4/v1/web";
-import { FolderPicker, type PickerProps } from "@earendil-works/p4/v1/web/files";
-import type { ChoiceRowProps, PickerShellProps, RowListProps } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/testing/page";
+import { ChoiceRow, componentOf, ErrorLine, PickerShell, RowList, useHeld } from "@smart-bot/p4/v1/web";
+import { FolderPicker, type PickerProps } from "@smart-bot/p4/v1/web/files";
+import type { ChoiceRowProps, PickerShellProps, RowListProps } from "@smart-bot/p4/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { type ComponentType, useState } from "react";
 import { servedFolders } from "../../../test/folder-stand-in.ts";
@@ -226,7 +221,7 @@ function opened(
 			},
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Root",
 				children: [
 					{

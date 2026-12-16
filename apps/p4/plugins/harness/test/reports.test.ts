@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { ids } from "@smart-bot/p4/v1/testing";
 import { Reports } from "../reports.ts";
 
 let errors: string[];

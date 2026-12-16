@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId } from "@earendil-works/p4/v1";
-import type { EntriesPage } from "@earendil-works/p4/v1/sessions";
-import { pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, type SessionId } from "@smart-bot/p4/v1";
+import type { EntriesPage } from "@smart-bot/p4/v1/sessions";
+import { pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import { actionOverlap } from "../../../test/action-overlap.ts";

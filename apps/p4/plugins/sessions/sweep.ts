@@ -2,8 +2,8 @@
 // Each deletion is reported as it goes: nothing of a Pi's data goes silently. The start pass runs it; a start never
 // touches what it deletes (`start-pass.ts`).
 
-import { type Context, type Reference, reportError, type SessionId } from "@earendil-works/p4/v1";
-import type { WorkerRunner } from "@earendil-works/p4/v1/server";
+import { type Context, type Reference, reportError, type SessionId } from "@smart-bot/p4/v1";
+import type { WorkerRunner } from "@smart-bot/p4/v1/server";
 import type { AgentStore } from "./store.ts";
 
 /**

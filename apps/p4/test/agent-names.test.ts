@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import * as v1 from "@earendil-works/p4/v1";
-import { agentKind, agentTool, kindOfAgent, toolOfAgent } from "@earendil-works/p4/v1";
-import * as notes from "@earendil-works/p4/v1/notes";
-import { toCodemodeIdentifier } from "@earendil-works/pi-codemode";
+import * as v1 from "@smart-bot/p4/v1";
+import { agentKind, agentTool, kindOfAgent, toolOfAgent } from "@smart-bot/p4/v1";
+import * as notes from "@smart-bot/p4/v1/notes";
+import { toCodemodeIdentifier } from "@smart-bot/pi-codemode";
 
 /** Declared names and their agent forms. */
 const TABLE: readonly (readonly [string, string])[] = [
@@ -66,7 +66,9 @@ describe("the agent form", () => {
 			.map(({ name }) => name)
 			.filter((name) => typeof name === "string" && name.startsWith("pi."));
 		assert.ok(
-			names.includes("pi.notes.notes") && names.includes("pi.things.workspace") && names.includes("pi.things.pi"),
+			names.includes("pi.notes.notes") &&
+				names.includes("pi.things.workspace") &&
+				names.includes("pi.things.smart-bot"),
 		);
 		for (const name of names) {
 			assert.equal(kindOfAgent(agentKind(name)), name, name);

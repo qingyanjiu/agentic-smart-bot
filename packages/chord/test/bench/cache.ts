@@ -38,7 +38,7 @@
 // `extra` is a comma list of the sections to run besides the first three: entries, whole, records, parts, costs,
 // archive (default: all). The first line names the commit measured and whether `src` is unchanged from it.
 import { execSync } from "node:child_process";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+import { InMemoryTelemetryContext } from "@smart-bot/pi-telemetry";
 import { BACKGROUND_CONTEXT as context, withTelemetry } from "../../src/context/index.ts";
 import { bool, byEq, byPrefix, int, local, method, obj, opt, str } from "../../src/contracts/index.ts";
 import { createHost, defineFacet } from "../../src/host/index.ts";

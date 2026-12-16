@@ -3,7 +3,7 @@
 // Where New opens is the footer's (`OpensFooter`), as a terminal's place is.
 
 import { Button, EmptyState, Menu } from "@earendil-works/elanor-react";
-import { AddIcon, TerminalIcon, useMessages, useNarrowViewport, usePopup } from "@earendil-works/p4/v1/web";
+import { AddIcon, TerminalIcon, useMessages, useNarrowViewport, usePopup } from "@smart-bot/p4/v1/web";
 import { messages } from "./messages.ts";
 import { MachineItems, openHere } from "./new-terminal.tsx";
 import styles from "./pane.module.css";

@@ -2,7 +2,7 @@
 // Sections and actions sort by `order`, ties in plugin order; an id or kind two contributions name is reported and the
 // first in plugin order kept.
 
-import type { ComposeContext, KindName, RegistryTable } from "@earendil-works/p4/v1";
+import type { ComposeContext, KindName, RegistryTable } from "@smart-bot/p4/v1";
 import type { CodingRailRow, CodingRailSection, RailAction } from "./contract.web.ts";
 
 /** The rail's sections (see the file's head). */

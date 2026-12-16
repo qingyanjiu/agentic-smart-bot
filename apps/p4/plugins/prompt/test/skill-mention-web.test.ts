@@ -11,11 +11,11 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf, until, type WorkspaceId } from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/p4/v1/server";
-import { SessionWorkspace } from "@earendil-works/p4/v1/sessions";
+import { BACKGROUND_CONTEXT as context, sessionOf, until, type WorkspaceId } from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
+import { type MachineId, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@smart-bot/p4/v1/server";
+import { SessionWorkspace } from "@smart-bot/p4/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -26,16 +26,16 @@ import {
 	TEST_MODEL_PROVIDER,
 	type Viewport,
 	within,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { matchingSkills, offeredSkills } from "../found-search.ts";
 import type { FoundSkills, Skill } from "../skills-list.ts";
 
-/** A skill found in a project's `.pi/skills` (`project`) or a home's (`user`). */
+/** A skill found in a project's `.smart-bot/skills` (`project`) or a home's (`user`). */
 const skill = (name: string, description: string, source: Skill["source"] = "project"): Skill => ({
 	name,
 	description,
-	path: `/work/.pi/skills/${name}/SKILL.md`,
+	path: `/work/.smart-bot/skills/${name}/SKILL.md`,
 	source,
 	disableModelInvocation: false,
 });
@@ -77,7 +77,7 @@ describe("which skills `@` lists", () => {
 	it("offers the user's skill of a name the project has too while the project switch is off", () => {
 		const both = found(skill("review", "The project's review."), {
 			...skill("review", "The user's review.", "user"),
-			path: "/home/.pi/p4/skills/review/SKILL.md",
+			path: "/home/.smart-bot/p4/skills/review/SKILL.md",
 		});
 		const hints = matchingSkills(offeredSkills(both.skills, { user: true, project: false }), "").map(
 			({ label, hint }) => [label, hint],
@@ -121,9 +121,9 @@ async function mentionWorld(
 ): Promise<MentionWorld> {
 	const work = await realpath(await mkdtemp(join(tmpdir(), "p4-skill-mention-")));
 	// Its folder named apart from it: the files' source would find a folder named like the query, and might be first.
-	await mkdir(join(work, ".pi/skills/rv"), { recursive: true });
+	await mkdir(join(work, ".smart-bot/skills/rv"), { recursive: true });
 	await writeFile(
-		join(work, ".pi/skills/rv/SKILL.md"),
+		join(work, ".smart-bot/skills/rv/SKILL.md"),
 		"---\nname: review\ndescription: Reviews code for bugs.\n---\n",
 	);
 	const made = { path: [] as WorkspaceId[] };

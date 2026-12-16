@@ -1,8 +1,8 @@
 // A test relay (as the Radius plugin's): a forwarded request carrying `x-relay-probe: <SECRET>` is admitted as relayed
 // from `ORIGIN`, framed by `SHELL`, so a case sees what a route answers inside a shell's frame.
 
-import { contribute, defineFacet } from "@earendil-works/p4/v1";
-import { Http } from "@earendil-works/p4/v1/server";
+import { contribute, defineFacet } from "@smart-bot/p4/v1";
+import { Http } from "@smart-bot/p4/v1/server";
 import { relayProbePlugin } from "./plugin.ts";
 
 /** The header and value a relayed request carries. */

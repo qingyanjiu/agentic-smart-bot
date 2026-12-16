@@ -1,4 +1,4 @@
-// The MCP server's contract (`@earendil-works/p4/v1/mcp`): the kind `pi.mcp.server`, an MCP server Pi's server reaches.
+// The MCP server's contract (`@smart-bot/p4/v1/mcp`): the kind `pi.mcp.server`, an MCP server Pi's server reaches.
 // A stdio one is made only while the maker may use This device: it runs code there. A make hands over the transport,
 // never a secret. No view: opened anywhere, its Settings face shows its Settings part.
 
@@ -22,8 +22,8 @@ import {
 	union,
 	unknown,
 	viewer,
-} from "@earendil-works/p4/v1";
-import { AttemptId } from "@earendil-works/p4/v1/auth";
+} from "@smart-bot/p4/v1";
+import { AttemptId } from "@smart-bot/p4/v1/auth";
 import { messages } from "./messages.ts";
 import { mcpPlugin } from "./plugin.ts";
 

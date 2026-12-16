@@ -2,13 +2,7 @@
 // choices in the one picker frame (`PickerShell`). Read-only without `onChange`: the words alone.
 
 import { Button } from "@earendil-works/elanor-react";
-import {
-	ChevronRightIcon,
-	ComputerIcon,
-	KeyboardArrowDownIcon,
-	PickerShell,
-	useMessages,
-} from "@earendil-works/p4/v1/web";
+import { ChevronRightIcon, ComputerIcon, KeyboardArrowDownIcon, PickerShell, useMessages } from "@smart-bot/p4/v1/web";
 import type { LocationPickerProps } from "./contract.web.ts";
 import styles from "./location-picker.module.css";
 import { LocationChoices } from "./location-sheet.tsx";

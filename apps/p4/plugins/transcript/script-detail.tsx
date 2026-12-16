@@ -2,7 +2,7 @@
 // A call's output lives only while it runs: an opened call over without one says it isn't kept.
 
 import { Text } from "@earendil-works/elanor-react";
-import { useMessages, useRegistry } from "@earendil-works/p4/v1/web";
+import { useMessages, useRegistry } from "@smart-bot/p4/v1/web";
 import { memo, useMemo } from "react";
 import { CallImages, type CallPart, CallParts, DescriptionWords, OUTPUT_PART, StepEnd } from "./call-parts.tsx";
 import { stepInput, stepOutput, timelineStatus } from "./call-step.ts";

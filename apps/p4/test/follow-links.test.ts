@@ -12,8 +12,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage } from "@earendil-works/p4/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage } from "@smart-bot/p4/v1/testing";
 import { hrefIs } from "./plugins/framing-host/href-is.ts";
 import { LINK_BASE } from "./plugins/framing-host/link-base.ts";
 

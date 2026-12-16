@@ -3,9 +3,9 @@
 // reads no preference. The chrome is required on every page, so it serves the language; a test server that leaves it
 // out serves `LocaleChoice` with no pick in its place (`/v1/testing`).
 
-import { constant, defineFacet, forbidden, LocaleChoice } from "@earendil-works/p4/v1";
-import { MyPreferences, readPreferenceValue } from "@earendil-works/p4/v1/preferences";
-import { Preferences } from "@earendil-works/p4/v1/server/preferences";
+import { constant, defineFacet, forbidden, LocaleChoice } from "@smart-bot/p4/v1";
+import { MyPreferences, readPreferenceValue } from "@smart-bot/p4/v1/preferences";
+import { Preferences } from "@smart-bot/p4/v1/server/preferences";
 import { Language } from "./language-preference.ts";
 import { Theme } from "./preferences.ts";
 

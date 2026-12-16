@@ -3,7 +3,7 @@
 // The base declares it because it consumes it; the sessions plugin serves it. Until a plugin serves it, no page or
 // person reaches a session's worker.
 
-import { arr, nul, obj, remote, str, union } from "@earendil-works/chord";
+import { arr, nul, obj, remote, str, union } from "@smart-bot/chord";
 import { Server } from "../index.ts";
 import { CallerKey, SessionId, ThingId } from "./ids.ts";
 

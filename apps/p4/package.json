@@ -1,5 +1,5 @@
 {
-	"name": "@earendil-works/p4",
+	"name": "@smart-bot/p4",
 	"version": "0.0.1",
 	"private": true,
 	"description": "p4: one Pi per person (the server, its command `p4`, and the API plugins import)",
@@ -87,7 +87,7 @@
 		"test": "node --disable-warning=ExperimentalWarning scripts/test.ts",
 		"test:page": "node --disable-warning=ExperimentalWarning scripts/test.ts --page",
 		"test:timings": "node --disable-warning=ExperimentalWarning scripts/test.ts --record",
-		"test:recipes": "node --conditions=source --disable-warning=ExperimentalWarning --test --test-timeout=120000 --test-force-exit --test-reporter=dot \"docs/recipes/*/test/*.test.ts\" && node --conditions=source --disable-warning=ExperimentalWarning --import @earendil-works/p4/v1/testing/page --test --test-timeout=120000 --test-force-exit --test-reporter=dot \"docs/recipes/*/test/*.test.tsx\"",
+		"test:recipes": "node --conditions=source --disable-warning=ExperimentalWarning --test --test-timeout=120000 --test-force-exit --test-reporter=dot \"docs/recipes/*/test/*.test.ts\" && node --conditions=source --disable-warning=ExperimentalWarning --import @smart-bot/p4/v1/testing/page --test --test-timeout=120000 --test-force-exit --test-reporter=dot \"docs/recipes/*/test/*.test.tsx\"",
 		"test:bench": "node --conditions=source --disable-warning=ExperimentalWarning --test --test-timeout=120000 --test-force-exit --test-reporter=dot \"bench/test/*.test.ts\""
 	},
 	"engines": {
@@ -95,20 +95,20 @@
 	},
 	"dependencies": {
 		"@base-ui/react": "1.9.0",
-		"@earendil-works/chord": "1.10.0",
+		"@smart-bot/chord": "1.10.0",
 		"@earendil-works/design-tokens": "0.2.0",
 		"@earendil-works/elanor-code-themes": "0.1.1",
 		"@earendil-works/elanor-fonts": "0.2.1",
 		"@earendil-works/elanor-icons-react": "0.1.0",
 		"@earendil-works/elanor-markdown": "0.1.0",
 		"@earendil-works/elanor-react": "0.2.0",
-		"@earendil-works/pi-ai": "1.10.0",
-		"@earendil-works/pi-codemode": "1.10.0",
-		"@earendil-works/pi-durable": "1.10.0",
-		"@earendil-works/pi-env": "1.10.0",
+		"@smart-bot/pi-ai": "1.10.0",
+		"@smart-bot/pi-codemode": "1.10.0",
+		"@smart-bot/pi-durable": "1.10.0",
+		"@smart-bot/pi-env": "1.10.0",
 		"@earendil-works/pi-images": "0.1.1",
-		"@earendil-works/pi-mcp": "1.10.0",
-		"@earendil-works/pi-schema": "1.10.0",
+		"@smart-bot/pi-mcp": "1.10.0",
+		"@smart-bot/pi-schema": "1.10.0",
 		"@types/react": "19.2.14",
 		"@types/react-dom": "19.2.3",
 		"esbuild": "0.28.2",
@@ -138,7 +138,7 @@
 		}
 	},
 	"devDependencies": {
-		"@earendil-works/pi-telemetry": "1.10.0",
+		"@smart-bot/pi-telemetry": "1.10.0",
 		"@testing-library/dom": "10.4.2",
 		"@testing-library/user-event": "14.6.14",
 		"@types/jsdom": "30.0.0",

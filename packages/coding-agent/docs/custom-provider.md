@@ -22,7 +22,7 @@ Call `pi.registerProvider()` from the extension factory. Pi waits for asynchrono
 
 There are two registration forms:
 
-- Register a complete `Provider` from `@earendil-works/pi-ai` for native authentication, filtering, discovery, refresh, and streaming behavior.
+- Register a complete `Provider` from `@smart-bot/pi-ai` for native authentication, filtering, discovery, refresh, and streaming behavior.
 - Register a provider name with `ProviderConfig` for the legacy configuration form used by existing extensions.
 
 Prefer a complete provider for new integrations that own more than static endpoint and model metadata. Pi composes `models.json` overrides above a registered native provider.
@@ -34,7 +34,7 @@ Registering only `baseUrl` or `headers` for an existing provider preserves its b
 Register only the fields that should change. This keeps the provider's built-in catalog, authentication, API implementation, and compatibility settings:
 
 ```typescript
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@smart-bot/pi-coding-agent";
 
 export default function (pi: ExtensionAPI) {
   pi.registerProvider("anthropic", {
@@ -53,7 +53,7 @@ Use this form for a proxy or gateway that preserves the upstream protocol. Do no
 When a service implements a supported protocol but has its own model catalog, register the endpoint and only the models the service actually exposes:
 
 ```typescript
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@smart-bot/pi-coding-agent";
 
 export default function (pi: ExtensionAPI) {
   pi.registerProvider("acme", {
@@ -134,7 +134,7 @@ Static providers can resolve an API key from a literal, environment interpolatio
 
 Use native provider authentication when the integration needs stored credentials, custom resolution, provider-scoped environment, or multiple login methods.
 
-An OAuth provider supplies a display name, login flow, token refresh, and access-token resolution. After registration it appears in `/login`, and Pi stores returned credentials in `~/.pi/agent/auth.json`.
+An OAuth provider supplies a display name, login flow, token refresh, and access-token resolution. After registration it appears in `/login`, and Pi stores returned credentials in `~/.smart-bot/agent/auth.json`.
 
 OAuth callbacks are UI-neutral. They can open an authorization URL, show a device code, report progress, request input, or ask the user to choose a login method. Honor cancellation and the supplied abort signal during network requests.
 

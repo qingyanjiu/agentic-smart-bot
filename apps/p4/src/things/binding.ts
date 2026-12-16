@@ -9,7 +9,7 @@ import {
 	type PluginName,
 	type PluginPath,
 	type TableItem,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { InterfaceEntry, ServedBinding } from "./contract.server.ts";
 import { pluginOfName } from "./contract.ts";
 import { contradicts, type InterfaceIdentity } from "./interface.ts";

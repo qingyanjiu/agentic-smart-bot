@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context, ordered } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
+import { constant, BACKGROUND_CONTEXT as context, ordered } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	pageStandIns,
@@ -15,9 +15,9 @@ import {
 	standIn,
 	standInRows,
 	standInValue,
-} from "@earendil-works/p4/v1/testing/page";
-import { componentOf, useThing } from "@earendil-works/p4/v1/web";
-import { MachineSettingsExtras } from "@earendil-works/p4/v1/web/environments";
+} from "@smart-bot/p4/v1/testing/page";
+import { componentOf, useThing } from "@smart-bot/p4/v1/web";
+import { MachineSettingsExtras } from "@smart-bot/p4/v1/web/environments";
 import { waitFor } from "@testing-library/dom";
 import { KeyFacts, type SignInView, type SshAddress, SshHost } from "../contract.ts";
 import { messages } from "../messages.ts";
@@ -70,7 +70,7 @@ async function opened({
 			builtIns: ["things"],
 			tree: {
 				workspace: pi,
-				kind: ids.kind("pi.things.pi"),
+				kind: ids.kind("pi.things.smart-bot"),
 				name: "Pi",
 				things: [{ thing: box, kind: SshHost.name, name: "Build box", ticks: ["read", "use", "edit"] }],
 			},

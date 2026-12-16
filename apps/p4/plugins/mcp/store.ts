@@ -19,7 +19,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { McpServerId, McpTransport } from "./contract.ts";
 import { mcpPlugin } from "./plugin.ts";
 

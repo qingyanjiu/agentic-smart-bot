@@ -6,8 +6,8 @@
  * as expandable custom entries.
  */
 
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Box, Text } from "@earendil-works/pi-tui";
+import type { ExtensionAPI } from "@smart-bot/pi-coding-agent";
+import { Box, Text } from "@smart-bot/pi-tui";
 
 const ENTRY_TYPE = "debug-provider-events";
 const STATUS_KEY = "debug-provider";

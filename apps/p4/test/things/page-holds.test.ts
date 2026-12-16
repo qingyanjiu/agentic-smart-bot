@@ -12,9 +12,9 @@ import {
 	type Host,
 	type P4Principal,
 	translationsFacet,
-} from "@earendil-works/p4/v1";
-import { pageHold } from "@earendil-works/p4/v1/web";
-import { PageHolds } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1";
+import { pageHold } from "@smart-bot/p4/v1/web";
+import { PageHolds } from "@smart-bot/p4/v1/web/kit";
 import { servePageRegistries } from "../../src/things/page-registries.ts";
 
 /** Components standing in for holds (never rendered here). */

@@ -23,9 +23,9 @@ import {
 	TypedPath,
 	union,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
-import { MachineId } from "@earendil-works/p4/v1/environments";
-import { Location, LocationInput } from "@earendil-works/p4/v1/harness";
+} from "@smart-bot/p4/v1";
+import { MachineId } from "@smart-bot/p4/v1/environments";
+import { Location, LocationInput } from "@smart-bot/p4/v1/harness";
 import { TerminalId } from "./contract.ts";
 import { terminalsPlugin } from "./plugin.ts";
 

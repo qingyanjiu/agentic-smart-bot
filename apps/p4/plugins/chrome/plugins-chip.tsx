@@ -4,8 +4,8 @@
 // A person who isn't an owner never holds the object (the frame's page hold asks only for an owner).
 
 import { Chip, Link } from "@earendil-works/elanor-react";
-import { CodingApp } from "@earendil-works/p4/v1/coding";
-import { ControlPlugins, type PluginsStatus } from "@earendil-works/p4/v1/control";
+import { CodingApp } from "@smart-bot/p4/v1/coding";
+import { ControlPlugins, type PluginsStatus } from "@smart-bot/p4/v1/control";
 import {
 	ErrorIcon,
 	type Hold,
@@ -16,7 +16,7 @@ import {
 	useMe,
 	useMessages,
 	WarningIcon,
-} from "@earendil-works/p4/v1/web";
+} from "@smart-bot/p4/v1/web";
 import { messages } from "./messages.ts";
 
 /**

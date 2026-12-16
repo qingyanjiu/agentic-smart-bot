@@ -1,7 +1,7 @@
-// The secrets plugin's contract (`@earendil-works/p4/v1/secrets`): the vault interface, Pi's built-in file-vault kind,
+// The secrets plugin's contract (`@smart-bot/p4/v1/secrets`): the vault interface, Pi's built-in file-vault kind,
 // and the owner's recovery key (`VaultRecovery`: shown in Settings, typed on a new Pi's restore card).
 
-import { method, obj, Server, str } from "@earendil-works/p4/v1";
+import { method, obj, Server, str } from "@smart-bot/p4/v1";
 import { secretsPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations-de`).

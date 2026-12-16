@@ -1,9 +1,9 @@
 // Where the Files pane shows, as its piece of the address (`~side/pi.files.pane/<machine>/<path…>`).
 // No piece is the pane's start (the session's location, else This device's home), never written into the address.
 
-import { checkValue, fileUrlPath, isFullPath, pathSegments, resolvedPath, segmentsPath } from "@earendil-works/p4/v1";
-import { MachineId } from "@earendil-works/p4/v1/environments";
-import type { RouteShape } from "@earendil-works/p4/v1/web";
+import { checkValue, fileUrlPath, isFullPath, pathSegments, resolvedPath, segmentsPath } from "@smart-bot/p4/v1";
+import { MachineId } from "@smart-bot/p4/v1/environments";
+import type { RouteShape } from "@smart-bot/p4/v1/web";
 
 /** A machine and a full path on it: where the pane shows. */
 export type FilesSpot = { readonly machine: MachineId; readonly path: string };

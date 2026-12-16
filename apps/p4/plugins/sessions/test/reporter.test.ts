@@ -7,10 +7,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { setImmediate } from "node:timers/promises";
-import { BACKGROUND_CONTEXT as context, type Reference, type RegistryValue } from "@earendil-works/p4/v1";
-import type { ConversationKey } from "@earendil-works/p4/v1/harness";
-import type { ConversationView, LiveState, WatchCall } from "@earendil-works/p4/v1/worker";
-import type { OpenHarness, SessionSettings } from "@earendil-works/p4/v1/worker/harness";
+import { BACKGROUND_CONTEXT as context, type Reference, type RegistryValue } from "@smart-bot/p4/v1";
+import type { ConversationKey } from "@smart-bot/p4/v1/harness";
+import type { ConversationView, LiveState, WatchCall } from "@smart-bot/p4/v1/worker";
+import type { OpenHarness, SessionSettings } from "@smart-bot/p4/v1/worker/harness";
 import type { OwnAgent, Report } from "../own.ts";
 import { Reporter } from "../reporter.ts";
 

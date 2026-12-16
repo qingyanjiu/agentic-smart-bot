@@ -10,13 +10,13 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { constant, BACKGROUND_CONTEXT as context, ordered, sessionOf } from "@earendil-works/p4/v1";
-import { type MachineId, MachineV1, ThisDevice } from "@earendil-works/p4/v1/environments";
-import { AgentKind, ConversationInfo, ConversationSetting, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns, standIn, standInRows } from "@earendil-works/p4/v1/testing/page";
-import type { ViewRoute } from "@earendil-works/p4/v1/web";
-import { type SessionSide, SessionSideProvider, type SideOpenOptions } from "@earendil-works/p4/v1/web/transcript";
+import { constant, BACKGROUND_CONTEXT as context, ordered, sessionOf } from "@smart-bot/p4/v1";
+import { type MachineId, MachineV1, ThisDevice } from "@smart-bot/p4/v1/environments";
+import { AgentKind, ConversationInfo, ConversationSetting, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns, standIn, standInRows } from "@smart-bot/p4/v1/testing/page";
+import type { ViewRoute } from "@smart-bot/p4/v1/web";
+import { type SessionSide, SessionSideProvider, type SideOpenOptions } from "@smart-bot/p4/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { useMemo, useState } from "react";
 import { FILES_PAGE, Files } from "../contract.ts";
@@ -81,7 +81,7 @@ describe("the Files pane on stand-ins", () => {
 			{
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					things: [
 						{

@@ -1,6 +1,6 @@
 // The HTML widgets plugin's own names, which its facets share: not its public API, so no other plugin imports them.
 
-import type { WorkspaceId } from "@earendil-works/p4/v1";
+import type { WorkspaceId } from "@smart-bot/p4/v1";
 import type { ErrorReport, FrameAnswer, WidgetId } from "./contract.ts";
 import { htmlWidgetsPlugin } from "./plugin.ts";
 

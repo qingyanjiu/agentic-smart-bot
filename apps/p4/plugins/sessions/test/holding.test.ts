@@ -24,16 +24,10 @@ import {
 	type SessionId,
 	str,
 	until,
-} from "@earendil-works/p4/v1";
-import { thingInterface, thingServer } from "@earendil-works/p4/v1/server";
-import { within } from "@earendil-works/p4/v1/testing";
-import {
-	HeldThings,
-	type Holding,
-	interfaceSlot,
-	thingHarness,
-	thingTools,
-} from "@earendil-works/p4/v1/worker/harness";
+} from "@smart-bot/p4/v1";
+import { thingInterface, thingServer } from "@smart-bot/p4/v1/server";
+import { within } from "@smart-bot/p4/v1/testing";
+import { HeldThings, type Holding, interfaceSlot, thingHarness, thingTools } from "@smart-bot/p4/v1/worker/harness";
 import { type HarnessWorld, harnessWorld } from "../../../test/harness-world.ts";
 import { DEVICES, Local } from "../../../test/things/devices.ts";
 import { BY } from "../../../test/things/kind-server.ts";

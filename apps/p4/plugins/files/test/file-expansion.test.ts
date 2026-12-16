@@ -13,13 +13,13 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT, type Ctx, type P4Principal } from "@earendil-works/p4/v1";
-import type { MachineId } from "@earendil-works/p4/v1/environments";
-import type { LocationInput } from "@earendil-works/p4/v1/harness";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/p4/v1/testing";
-import { NodeExecutionEnv } from "@earendil-works/p4/v1/worker";
-import type { SessionObjects } from "@earendil-works/p4/v1/worker/harness";
-import type { Budget, ExpandAt, Expanded } from "@earendil-works/p4/v1/worker/mentions";
+import { BACKGROUND_CONTEXT, type Ctx, type P4Principal } from "@smart-bot/p4/v1";
+import type { MachineId } from "@smart-bot/p4/v1/environments";
+import type { LocationInput } from "@smart-bot/p4/v1/harness";
+import { ids, ROOT_CONVERSATION } from "@smart-bot/p4/v1/testing";
+import { NodeExecutionEnv } from "@smart-bot/p4/v1/worker";
+import type { SessionObjects } from "@smart-bot/p4/v1/worker/harness";
+import type { Budget, ExpandAt, Expanded } from "@smart-bot/p4/v1/worker/mentions";
 import { ELSEWHERE, FILE_EXPANDER, FOLDER_NAMES, NO_MACHINE, NO_WORK } from "../file-expansion.ts";
 
 /** The expander's call scope: only its context is read (the environment's calls). */

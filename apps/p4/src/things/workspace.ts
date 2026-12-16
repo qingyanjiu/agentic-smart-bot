@@ -42,7 +42,7 @@ import {
 	type ViewId,
 	WorkspaceId,
 	whileFollowed,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import { ATTENTION, OpensWith, Party, RowSummary, THINGS_PLUGIN, WORKSPACE_KIND } from "./contract.ts";
 import { reachesOf } from "./interface.ts";
 import { type KindInfo, kindOf, type Make, type MakeDeclaration, makeOf } from "./kind.ts";
@@ -117,7 +117,7 @@ const MakeArgs = obj({ kind: KindName, name: Name, input: unknown() });
  * right below (`children`: whole and live, followed only while watched: watching it is expanding the node), its row's
  * facts (`activity`, followed only while watched: a turn changes them, and no reader of `info` gets them), and every
  * change one of its ticks gives; held inert on a path to where they are present (`info`, `children` toward their
- * presence). `workspace` `""` holds Pi, whatever its id (`useWorkspace(PI_WORKSPACE)`). Method names differ from tick
+ * presence). `workspace` `""` holds Pi, whatever its id (`useWorkspace(SMART_BOT_WORKSPACE)`). Method names differ from tick
  * names (decision 173): Move gives `removeThing`, `moveThing` (things), `archiveWorkspace`, `removeWorkspace` and
  * `moveWorkspace` (a workspace right below; what a move would take is `MovePreview`'s); Rename `setName` and
  * `setOpensWith` (the workspace itself), `renameThing` and `setView` (things here); Hide `hideThing` and
@@ -130,7 +130,7 @@ export const Workspace = thingsPlugin.remote("workspace", {
 	// plugin roles offered here (`roles`, given by `share`), which `setRole` checks `extras` against; `moveReport` and
 	// `invitePreview` leave for the objects `MovePreview` and `InvitePreview`, `InviteAgents`; a child row's `leaf`.
 	version: 5,
-	// `""` is Pi, resolved on the server: a page starts a reader's tree at `useWorkspace(PI_WORKSPACE)` without naming
+	// `""` is Pi, resolved on the server: a page starts a reader's tree at `useWorkspace(SMART_BOT_WORKSPACE)` without naming
 	// Pi's id (a param can't be optional: Chord's params are required scalars).
 	params: { workspace: WorkspaceId },
 	hostAddress: () => Server(),

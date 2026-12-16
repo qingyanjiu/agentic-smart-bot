@@ -8,7 +8,7 @@
 // Editor of their session, don't). The tools act on the conversation's location, never on the thing. Data only: every
 // facet imports it.
 
-import { admin, arr, bool, editor, type IdOf, method, obj, oneOf, str, viewer } from "@earendil-works/p4/v1";
+import { admin, arr, bool, editor, type IdOf, method, obj, oneOf, str, viewer } from "@smart-bot/p4/v1";
 import { messages } from "./messages.ts";
 import { toolsPlugin } from "./plugin.ts";
 

@@ -5,8 +5,8 @@
 // A hold is released at its context's abort: the harness aborts each part's `ready` or `effect` context and each tool
 // call's at its end and at its close, and Durable aborts an invocation's signal when it ends, also on success.
 
-import type { Contract, Ctx, Host, ParamsOf, Reference } from "@earendil-works/chord";
-import { type Context, createContextKey, withContextValue } from "@earendil-works/chord/context";
+import type { Contract, Ctx, Host, ParamsOf, Reference } from "@smart-bot/chord";
+import { type Context, createContextKey, withContextValue } from "@smart-bot/chord/context";
 import type { P4Principal } from "../../../app.ts";
 
 /** The key under which a Durable context carries the session worker's host. */

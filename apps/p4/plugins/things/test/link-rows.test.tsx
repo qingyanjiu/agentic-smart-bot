@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type EpochMs, type LinkPerson, type LinkRow } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
+import { BACKGROUND_CONTEXT as context, type EpochMs, type LinkPerson, type LinkRow } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
 import { waitFor } from "@testing-library/dom";
 import { LinkRowView, LinkSheet } from "../link-rows.tsx";
 import type { ShareTicks } from "../share-ticks.ts";
@@ -49,7 +49,7 @@ describe("an open invite link", () => {
 				builtIns: ["things"],
 				tree: {
 					workspace: pi,
-					kind: ids.kind("pi.things.pi"),
+					kind: ids.kind("pi.things.smart-bot"),
 					name: "Root",
 					invites: [{ ...LINK, people: PEOPLE }],
 				},

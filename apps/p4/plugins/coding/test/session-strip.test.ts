@@ -8,8 +8,8 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import type { ThingId } from "@earendil-works/p4/v1";
-import { BROWSER_SKIP, PHONE, SHOTS } from "@earendil-works/p4/v1/testing";
+import type { ThingId } from "@smart-bot/p4/v1";
+import { BROWSER_SKIP, PHONE, SHOTS } from "@smart-bot/p4/v1/testing";
 import { address, areaWorld, makeNotes, noErrors, thingPane, visible, writeCall } from "../../../test/coding-area.ts";
 import { at } from "../../../test/page-tools.ts";
 

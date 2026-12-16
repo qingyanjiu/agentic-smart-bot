@@ -10,7 +10,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -20,7 +20,7 @@ import {
 	type PagePerson,
 	person,
 	thingsStore,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { recordFrames, sentHolds } from "../../../test/page-tools.ts";
 import { hrefIs } from "../../../test/plugins/framing-host/href-is.ts";
 import { LINK_BASE } from "../../../test/plugins/framing-host/link-base.ts";
@@ -28,7 +28,7 @@ import { eventually } from "../../../test/until.ts";
 import { statusNames } from "./chrome-page.ts";
 
 /** A web facet that builds. */
-const WEB_OK = 'import { defineFacet } from "@earendil-works/p4/v1";\nexport default defineFacet(() => {});\n';
+const WEB_OK = 'import { defineFacet } from "@smart-bot/p4/v1";\nexport default defineFacet(() => {});\n';
 
 const CHIP = `document.querySelector("[data-plugins-chip]")`;
 

@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it, mock } from "node:test";
-import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal, PluginError, until } from "@earendil-works/p4/v1";
+import { type Ctx, BACKGROUND_CONTEXT as context, type P4Principal, PluginError, until } from "@smart-bot/p4/v1";
 import {
 	ids,
 	owner as machineOwner,
@@ -20,9 +20,9 @@ import {
 	testModelProvider,
 	testServer,
 	within,
-} from "@earendil-works/p4/v1/testing";
-import type { SessionObjects } from "@earendil-works/p4/v1/worker/harness";
-import type { Budget, ExpandAt } from "@earendil-works/p4/v1/worker/mentions";
+} from "@smart-bot/p4/v1/testing";
+import type { SessionObjects } from "@smart-bot/p4/v1/worker/harness";
+import type { Budget, ExpandAt } from "@smart-bot/p4/v1/worker/mentions";
 import { type ModelId, type ProviderId, SessionModels } from "../contract.ts";
 import { MODEL_EXPANDER, NOT_OFFERED_REASON, THINKING_EXPANDER } from "../model-expansion.ts";
 import { ModelProviderModels, NOT_OFFERED } from "../own.ts";

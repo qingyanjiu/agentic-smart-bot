@@ -11,10 +11,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/p4/v1";
-import { ids } from "@earendil-works/p4/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/p4/v1/testing/page";
-import { plugin, type SlotValue, slotOf } from "@earendil-works/p4/v1/web";
+import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@smart-bot/p4/v1";
+import { ids } from "@smart-bot/p4/v1/testing";
+import { type PageStandIns, pageStandIns } from "@smart-bot/p4/v1/testing/page";
+import { plugin, type SlotValue, slotOf } from "@smart-bot/p4/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { collected } from "../../../test/until.ts";
 import type { Message, UploadChip } from "../chips.tsx";
@@ -56,7 +56,10 @@ describe("a draft's uploads", () => {
 	// went as plain text and the draft cleared.
 	it("sends nothing while a chip's upload is the code before a reload's, and says so", async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" }, as: { person: anna, name: "Anna" } },
+			{
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
+				as: { person: anna, name: "Anna" },
+			},
 			context,
 		);
 		// What the code before the reload left: the chip uploading, its job gone with that code.
@@ -79,7 +82,10 @@ describe("a draft's uploads", () => {
 	/** Opens Anna's draft `notes` on a fresh page. */
 	async function opened(): Promise<{ readonly uploads: DraftUploads; readonly store: DraftStore }> {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" }, as: { person: anna, name: "Anna" } },
+			{
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
+				as: { person: anna, name: "Anna" },
+			},
 			context,
 		);
 		page.render(<Probe />);
@@ -179,7 +185,10 @@ describe("a draft's uploads", () => {
 
 	it("says at once, by its name, that a held chip the code before a reload had is to attach again; a send of it stops", async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" }, as: { person: anna, name: "Anna" } },
+			{
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
+				as: { person: anna, name: "Anna" },
+			},
 			context,
 		);
 		slotOf(page.host, Uploads, PART).set({
@@ -248,7 +257,10 @@ describe("a draft's uploads", () => {
 
 	it("says a failed upload the code before a reload started is to attach again, with no Retry", async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" }, as: { person: anna, name: "Anna" } },
+			{
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
+				as: { person: anna, name: "Anna" },
+			},
 			context,
 		);
 		slotOf(page.host, Uploads, PART).set({
@@ -269,7 +281,10 @@ describe("a draft's uploads", () => {
 
 	it("hides, once its notice is closed, only the files it named: a later one is said, a send stopped says them all", async () => {
 		page = await pageStandIns(
-			{ tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root" }, as: { person: anna, name: "Anna" } },
+			{
+				tree: { workspace: pi, kind: ids.kind("pi.things.smart-bot"), name: "Root" },
+				as: { person: anna, name: "Anna" },
+			},
 			context,
 		);
 		const slot = slotOf(page.host, Uploads, PART);

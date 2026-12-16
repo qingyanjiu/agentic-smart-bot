@@ -1,4 +1,4 @@
-import { BACKGROUND_CONTEXT, type Context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT, type Context } from "@smart-bot/chord/context";
 import {
 	type Change,
 	type Draft,
@@ -7,9 +7,9 @@ import {
 	type Prepared,
 	type Tracker,
 	track,
-} from "@earendil-works/chord/delta";
-import { copyJson, type JsonValue } from "@earendil-works/chord/json";
-import type { TelemetryCarrier } from "@earendil-works/pi-telemetry";
+} from "@smart-bot/chord/delta";
+import { copyJson, type JsonValue } from "@smart-bot/chord/json";
+import type { TelemetryCarrier } from "@smart-bot/pi-telemetry";
 import {
 	type AnyDocDefinition,
 	type AnyDocToken,

@@ -2,9 +2,9 @@
 // positions the input stored (`data.mentions`' `at` and `end`), never by reading the text. The inverse of a send:
 // what recalling or resending a message starts from.
 
-import type { JsonValue } from "@earendil-works/p4/v1";
-import { INPUT_ENTRY, inputMentions, saidParts } from "@earendil-works/p4/v1/harness";
-import type { EntryRecord } from "@earendil-works/p4/v1/web";
+import type { JsonValue } from "@smart-bot/p4/v1";
+import { INPUT_ENTRY, inputMentions, saidParts } from "@smart-bot/p4/v1/harness";
+import type { EntryRecord } from "@smart-bot/p4/v1/web";
 import type { MentionChip } from "./contract.web.ts";
 
 /**

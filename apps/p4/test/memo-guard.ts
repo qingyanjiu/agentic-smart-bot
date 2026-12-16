@@ -2,7 +2,7 @@
 // process. The memo's answer is stubbed (a test never edits the checkout, by the contract the check guards): the
 // process must end with exit code 1, naming the file.
 
-import { BuildMemo } from "@earendil-works/chord/surfaces";
-import "@earendil-works/p4/v1/testing";
+import { BuildMemo } from "@smart-bot/chord/surfaces";
+import "@smart-bot/p4/v1/testing";
 
 BuildMemo.prototype.changedInputs = () => ["/checkout/apps/p4/src/page.tsx"];

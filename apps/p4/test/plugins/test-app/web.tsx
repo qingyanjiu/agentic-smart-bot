@@ -23,7 +23,7 @@
 // (`pi.things.person`, `pi.things.group`). The global app at its piece `bar` fills the title bar with a title and
 // wide items, one of them mounted later though declared first.
 
-import { defineFacet, type PersonId, Translations, type ViewId, type WorkspaceId } from "@earendil-works/p4/v1";
+import { defineFacet, type PersonId, Translations, type ViewId, type WorkspaceId } from "@smart-bot/p4/v1";
 import {
 	AppCannotShow,
 	type AppProps,
@@ -40,15 +40,8 @@ import {
 	type WorkspaceViewProps,
 	workspacePage,
 	workspaceView,
-} from "@earendil-works/p4/v1/web";
-import {
-	Account,
-	AppSwitcher,
-	ChromeMenu,
-	TitleBarItem,
-	TitleBarTitle,
-	useChrome,
-} from "@earendil-works/p4/v1/web/chrome";
+} from "@smart-bot/p4/v1/web";
+import { Account, AppSwitcher, ChromeMenu, TitleBarItem, TitleBarTitle, useChrome } from "@smart-bot/p4/v1/web/chrome";
 import {
 	activatePane,
 	applyPaneEdit,
@@ -60,7 +53,7 @@ import {
 	paneTree,
 	parsePaneTree,
 	startPaneDrag,
-} from "@earendil-works/p4/v1/web/layout";
+} from "@smart-bot/p4/v1/web/layout";
 import { type ReactNode, useRef, useState } from "react";
 import {
 	TestApp,

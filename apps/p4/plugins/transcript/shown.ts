@@ -3,7 +3,7 @@
 // page reports nothing until it shows again. One `IntersectionObserver` per transcript, over its scroller. The tracker
 // attaches only while `listen`ed (from an effect), nothing when made.
 
-import type { EpochMs } from "@earendil-works/p4/v1";
+import type { EpochMs } from "@smart-bot/p4/v1";
 
 /** Tracks the answer rows on screen and reports the newest (see the file's head). */
 export class ShownTracker {

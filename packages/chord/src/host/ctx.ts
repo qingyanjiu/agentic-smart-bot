@@ -3,7 +3,7 @@
 // (old work during a reload, whether a commit under it passed the seal fence); and the abort signal of a call's context,
 // linked to long-lived sources until it settles.
 
-import type { SpanAttributes, TelemetrySpan } from "@earendil-works/pi-telemetry";
+import type { SpanAttributes, TelemetrySpan } from "@smart-bot/pi-telemetry";
 import { abortFrom } from "../context/abort-origin.ts";
 import { type Context, type ContextKey, withAbortSignal, withoutAbortSignal, withTelemetry } from "../context/index.ts";
 import type { Contract, ParamsOf } from "../contracts/index.ts";

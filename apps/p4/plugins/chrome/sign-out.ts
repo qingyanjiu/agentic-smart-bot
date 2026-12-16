@@ -1,8 +1,8 @@
 // The chrome's Sign out: the page's `signOut` with its failure in the chrome's words, so every place Sign out shows
 // says the same. On a failure the page stays signed in and Sign out stays offered: trying again is a click.
 
-import { type Context, isChordError, PluginError } from "@earendil-works/p4/v1";
-import { signOut } from "@earendil-works/p4/v1/web/sign-in";
+import { type Context, isChordError, PluginError } from "@smart-bot/p4/v1";
+import { signOut } from "@smart-bot/p4/v1/web/sign-in";
 import { messages } from "./messages.ts";
 import { chromePlugin } from "./plugin.ts";
 

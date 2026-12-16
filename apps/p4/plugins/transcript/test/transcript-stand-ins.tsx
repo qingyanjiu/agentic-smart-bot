@@ -6,17 +6,10 @@
 // transcript's and the mentions plugin's real page facets; the transcript's scroller sized, so it draws its rows; the
 // models a session gets served, none offered.
 
-import {
-	type Context,
-	type PersonId,
-	partyKey,
-	type ShareRow,
-	sessionOf,
-	type WorkspaceId,
-} from "@earendil-works/p4/v1";
-import type { ExpandedMention } from "@earendil-works/p4/v1/harness";
-import { type SendPart, SessionWorkspace } from "@earendil-works/p4/v1/sessions";
-import { ids, type Viewport } from "@earendil-works/p4/v1/testing";
+import { type Context, type PersonId, partyKey, type ShareRow, sessionOf, type WorkspaceId } from "@smart-bot/p4/v1";
+import type { ExpandedMention } from "@smart-bot/p4/v1/harness";
+import { type SendPart, SessionWorkspace } from "@smart-bot/p4/v1/sessions";
+import { ids, type Viewport } from "@smart-bot/p4/v1/testing";
 import {
 	type PageStandIns,
 	type PageStandInsOptions,
@@ -24,9 +17,9 @@ import {
 	type StandIn,
 	type StandInAnswers,
 	type StandInPlace,
-} from "@earendil-works/p4/v1/testing/page";
-import { useRegistry } from "@earendil-works/p4/v1/web";
-import { PageRoot } from "@earendil-works/p4/v1/web/kit";
+} from "@smart-bot/p4/v1/testing/page";
+import { useRegistry } from "@smart-bot/p4/v1/web";
+import { PageRoot } from "@smart-bot/p4/v1/web/kit";
 import type { ReactNode } from "react";
 import { agentRow, agentsStandIn } from "../../../test/agent-stand-in.ts";
 import { sessionModels } from "../../../test/coding-stand-ins.tsx";
@@ -157,7 +150,7 @@ export async function transcriptWorld(
 		);
 		const tree: StandInPlace = {
 			workspace: PI,
-			kind: ids.kind("pi.things.pi"),
+			kind: ids.kind("pi.things.smart-bot"),
 			name: "Root",
 			children: [
 				{

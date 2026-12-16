@@ -20,8 +20,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p4/v1";
-import { Project } from "@earendil-works/p4/v1/coding";
+import { BACKGROUND_CONTEXT as context } from "@smart-bot/p4/v1";
+import { Project } from "@smart-bot/p4/v1/coding";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -33,7 +33,7 @@ import {
 	TEST_PLACES,
 	thingsStore,
 	type Viewport,
-} from "@earendil-works/p4/v1/testing";
+} from "@smart-bot/p4/v1/testing";
 import { homeFolder } from "./home-folder.ts";
 import { starterOpensWith } from "./starter-coding.ts";
 

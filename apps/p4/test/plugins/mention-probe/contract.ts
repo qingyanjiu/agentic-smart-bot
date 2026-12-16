@@ -1,8 +1,8 @@
 // The mention probe's shared names: its two mention types (plans the agent reads but the secret one; a slow search the
 // test answers) and its texts.
 
-import { obj, plugin, str } from "@earendil-works/p4/v1";
-import { defineMentionType } from "@earendil-works/p4/v1/mentions";
+import { obj, plugin, str } from "@smart-bot/p4/v1";
+import { defineMentionType } from "@smart-bot/p4/v1/mentions";
 
 /** The maker of the probe's names. */
 export const mentionProbePlugin = plugin("p4-test-mention-probe");

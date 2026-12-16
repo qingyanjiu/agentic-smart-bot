@@ -1,6 +1,6 @@
 // A copy of this checkout's p4 (`apps/p4` without `dist`) that a test or a bench edits, base files included, and runs
 // as `p4 server` (testing.md rule 12): `<root>/apps/p4` with `<root>/node_modules` a directory of links,
-// `@earendil-works/p4` to the copy and every other entry to the repository's (linking the whole scope would resolve p4
+// `@smart-bot/p4` to the copy and every other entry to the repository's (linking the whole scope would resolve p4
 // to the checkout, and an edit of the copy would change nothing that runs). Removed by `remove`.
 
 import { cp, mkdir, mkdtemp, readdir, realpath, rm, symlink } from "node:fs/promises";

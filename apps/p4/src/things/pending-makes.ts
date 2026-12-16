@@ -28,7 +28,7 @@ import {
 	untilAborted,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/p4/v1";
+} from "@smart-bot/p4/v1";
 import type { RunningCalls } from "./calls.ts";
 import type { MadePending as MadePendingSchema } from "./contract.server.ts";
 import { type Source, Source as SourceSchema } from "./contract.ts";
