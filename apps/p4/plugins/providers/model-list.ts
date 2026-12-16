@@ -1,6 +1,6 @@
 // The model picker's list: the models grouped by model provider, or ranked by how well each matches while searching.
-// A group is headed by its provider's own name (its row's `name`: "Personal Radius" and "Radius" apart, though both
-// are Radius). The words and the match are the server's `SessionModels.list` rule (`search.ts`), folded once per change
+// A group is headed by its provider's own name (its row's `name`: "Personal OpenRouter" and "OpenRouter" apart,
+// though both are OpenRouter). The words and the match are the server's `SessionModels.list` rule (`search.ts`), folded once per change
 // of the rows. Plain TypeScript, so tests import it.
 
 import type { ModelInfo, ProviderId, ProviderRows } from "./contract.ts";

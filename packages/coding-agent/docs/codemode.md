@@ -37,7 +37,7 @@ The result starts with `Script completed` or `Script failed`, the wall time, and
 
 ## Call tools
 
-Every tool the session can call is a method of `tools`, named by its identifier: characters that are not valid in a JavaScript identifier become `_`, so the MCP tool `mcp__dev-radius__search` is `tools.mcp__dev_radius__search`. A name that differs from exactly one tool's only in case and punctuation calls that tool (`tools.Bash` is `tools.bash`), since models trained on other harnesses write such names. Each method takes one object with the tool's arguments.
+Every tool the session can call is a method of `tools`, named by its identifier: characters that are not valid in a JavaScript identifier become `_`, so the MCP tool `mcp__dev-github__search` is `tools.mcp__dev_github__search`. A name that differs from exactly one tool's only in case and punctuation calls that tool (`tools.Bash` is `tools.bash`), since models trained on other harnesses write such names. Each method takes one object with the tool's arguments.
 
 What a call resolves to depends on the tool:
 

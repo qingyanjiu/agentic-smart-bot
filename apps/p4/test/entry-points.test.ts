@@ -354,7 +354,6 @@ describe("the entry points", () => {
 			"placedFolder",
 			"processLock",
 			"pullSession",
-			"radiusGateway",
 			"runsAll",
 			"sameStart",
 			"scanHostKey",

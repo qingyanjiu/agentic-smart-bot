@@ -106,7 +106,7 @@ function ModelProviderSettings({
 	const again = manage?.signInAgain;
 	// Its own action: a refresh out never makes Sign in again busy, nor the other way round.
 	const refreshing = useAction(manage);
-	// `none`: models without a live catalog (Radius's, say): nothing refreshed, nothing to refresh.
+	// `none`: models without a live catalog (a gateway's, say): nothing refreshed, nothing to refresh.
 	const refresh = refreshed.kind === "none" ? undefined : manage?.refreshModels;
 	return (
 		<Stack data-providers-settings gap="xxSmall">

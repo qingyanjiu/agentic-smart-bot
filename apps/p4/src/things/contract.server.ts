@@ -672,7 +672,7 @@ export const ThingRecords = thingsPlugin.local("thing-records", {
 /**
  * The things layer for server code of any plugin (target §2, §4): making a thing (what `makeThing` calls, with names:
  * a local contract takes data, not tokens), deleting, renaming and naming one wherever it lives (a plugin's things it
- * keeps in step with the world outside: the Radius plugin's machines), the machine's owner, and the answer a caller
+ * keeps in step with the world outside), the machine's owner, and the answer a caller
  * gets for a thing now. Trusted: server code only.
  */
 export const Things = thingsPlugin.local("things", {

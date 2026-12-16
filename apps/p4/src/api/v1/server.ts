@@ -80,7 +80,7 @@ export * from "@earendil-works/pi-durable";
 export { type ExecutionEnv, FileError, type Result } from "@earendil-works/pi-durable/env";
 export { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
 // pi-env's client, for machine kinds' connections (This device through its daemon, remote machines: an SSH host's
-// connection and its host-key trust, a Radius machine's relayed channel as a `Transport`), programs started there
+// connection and its host-key trust), programs started there
 // with plain pipes (`openProcess`) and their kept terminals (`keptTerminals`, below); the daemons it starts are found
 // by `piEnvDaemons` (exported below).
 export {
@@ -144,7 +144,7 @@ export {
 	waitForLoopbackSignIn,
 } from "@earendil-works/pi-mcp/oauth";
 // `ws`'s WebSocket client, for server code whose refused upgrade must say why (Node's own WebSocket hides the
-// response's status): a Radius machine's channel.
+// response's status).
 export { WebSocket } from "ws";
 export { callerKey } from "../../app.ts";
 export { type PiEnvDaemons, piEnvDaemons } from "../../daemons.ts";
@@ -207,7 +207,7 @@ export { makeThing, makeWorkspace, setRowFacts, thingIdFor } from "../../things/
 // `/v1`'s, here too: a server facet checks its own trust boundaries with it, as every host does.
 export { checkValue } from "./shared/check-value.ts";
 export * from "./shared/control.ts";
-export { loadProvider, radiusGateway } from "./shared/providers.ts";
+export { loadProvider } from "./shared/providers.ts";
 export { SessionAccess } from "./shared/session-access.ts";
 
 /** The server's process values, for plugins: what only the base has. */

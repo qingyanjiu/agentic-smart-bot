@@ -1,6 +1,6 @@
 // The MCP server's Settings face: its status line (`McpServerStatus`) and its Settings part (`McpServerSettings`).
 // The Sign in sheet is the row's own: it goes with the server's HTTP address. A server signed in through a sign-in
-// source (Radius's) offers Reconnect alone: its address and sign-in are the source's. One column, desktop and phone.
+// source offers Reconnect alone: its address and sign-in are the source's. One column, desktop and phone.
 
 import { Button, CodeSnippet, Collapsible, CopyButton, Stack, Text } from "@earendil-works/elanor-react";
 import type { Context, Problem } from "@earendil-works/p4/v1";

@@ -4,7 +4,7 @@
 // pi-ai's OAuth flows and Bedrock's request code load late too, by literal imports registered here: without them pi-ai
 // loads them by a path next to its own module, which a release's bundle (its chunks) does not have.
 
-import type { OAuthCredential, Provider } from "@earendil-works/pi-ai";
+import type { Provider } from "@earendil-works/pi-ai";
 import { registerLazyBedrockProvider } from "@earendil-works/pi-ai/lazy-bedrock-provider";
 import { registerLazyOAuthFlows } from "@earendil-works/pi-ai/lazy-oauth";
 
@@ -16,26 +16,14 @@ export async function loadProvider(id: string): Promise<Provider | undefined> {
 	return Object.hasOwn(BUILT_IN, id) ? BUILT_IN[id]!() : undefined;
 }
 
-/** pi-ai's default Radius gateway (`DEFAULT_RADIUS_GATEWAY`). */
-const DEFAULT_RADIUS_GATEWAY = "https://radius.pi.dev";
-
 /** The host names that are this machine. */
 const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
-
-/**
- * The Radius gateway this Pi uses, one rule for pi-ai's Radius provider and the Radius plugin: `P4_RADIUS_GATEWAY`'s
- * origin when set (another Radius, a test's stand-in), `https:` unless it is this machine (a stand-in on a loopback
- * address); else Radius's own. Any other value throws, naming the variable.
- */
-export function radiusGateway(): string {
-	return configuredOrigin("P4_RADIUS_GATEWAY", DEFAULT_RADIUS_GATEWAY);
-}
 
 /** pi.dev, where live model catalogs come from unless `P4_MODEL_CATALOG` names another origin. */
 const PI_DEV = "https://pi.dev";
 
 /**
- * Where this Pi's server fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`), by `radiusGateway`'s rule:
+ * Where this Pi's server fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`), by `configuredOrigin`'s rule:
  * `P4_MODEL_CATALOG`'s origin when set, else pi.dev. Any other value throws, naming the variable.
  */
 export function modelCatalogOrigin(): string {
@@ -55,41 +43,6 @@ function configuredOrigin(variable: string, fallback: string): string {
 		throw new Error(`p4: ${variable} must be an https: origin, not ${configured}`);
 	}
 	return url.origin;
-}
-
-/**
- * Radius `provider` reading an OAuth credential that records no gateway as the default gateway's. pi-ai records the
- * issuing gateway in a Radius credential (`gateway`) and refuses another gateway's, but passes one without (it cannot
- * know where it came from). In p4 each such credential came from the default gateway (the base passed none to pi-ai's
- * Radius provider then), so with `P4_RADIUS_GATEWAY` set it is refused (sign in again) instead of sent there.
- */
-function withDefaultIssuer(provider: Provider): Provider {
-	const oauth = provider.auth.oauth;
-	const refreshModels = provider.refreshModels;
-	if (oauth === undefined) return provider;
-	const issued = (credential: OAuthCredential): OAuthCredential =>
-		credential.gateway === undefined ? { ...credential, gateway: DEFAULT_RADIUS_GATEWAY } : credential;
-	return {
-		...provider,
-		auth: {
-			...provider.auth,
-			oauth: {
-				...oauth,
-				refresh: (credential, signal) => oauth.refresh(issued(credential), signal),
-				toAuth: (credential) => oauth.toAuth(issued(credential)),
-			},
-		},
-		// The catalog refresh sends the credential's token to the gateway too.
-		...(refreshModels === undefined
-			? {}
-			: {
-					refreshModels: (context) =>
-						refreshModels({
-							...context,
-							credential: context.credential?.type === "oauth" ? issued(context.credential) : context.credential,
-						}),
-				}),
-	};
 }
 
 /** Each built-in provider's module, by provider id (the module's name), and its factory. */
@@ -139,11 +92,6 @@ const BUILT_IN: Readonly<Record<string, () => Promise<Provider>>> = {
 		(
 			await import("@earendil-works/pi-ai/providers/qwen-token-plan-individual-cn")
 		).qwenTokenPlanIndividualCnProvider(),
-	// The gateway this Pi uses (`radiusGateway`): the same one the Radius plugin connects through.
-	radius: async () =>
-		withDefaultIssuer(
-			(await import("@earendil-works/pi-ai/providers/radius")).radiusProvider({ gateway: radiusGateway() }),
-		),
 	together: async () => (await import("@earendil-works/pi-ai/providers/together")).togetherProvider(),
 	typesafe: async () => (await import("@earendil-works/pi-ai/providers/typesafe")).typesafeProvider(),
 	"vercel-ai-gateway": async () =>

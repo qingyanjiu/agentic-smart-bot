@@ -54,11 +54,11 @@ export default defineFacet((_host, self) => {
 				}
 				const how = await interaction.prompt({
 					type: "select",
-					// pi-ai's Radius choice, word for word: the form says it in the person's words (`pi-ai-texts.ts`).
-					message: "Sign in to Radius:",
+					// pi-ai's Anthropic choice, word for word: the form says it in the person's words (`pi-ai-texts.ts`).
+					message: "Select Anthropic login method:",
 					options: [
-						{ id: "browser", label: "Sign in with browser (recommended)" },
-						{ id: "device", label: "Sign in with device code (when signing in from another device)" },
+						{ id: "browser", label: "Browser login (default)" },
+						{ id: "device", label: "Copy code login (headless)" },
 					],
 					default: "browser",
 				});

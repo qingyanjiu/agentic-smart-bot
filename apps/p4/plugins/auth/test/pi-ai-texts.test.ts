@@ -295,7 +295,7 @@ describe("the sites, pinned to pi-ai's source", () => {
 		assert.deepEqual(unpinned(SOURCES), []);
 	});
 
-	it("fail when a text changes inside its literal (Astra: Anthropic's question extended, Radius's colon)", () => {
+	it("fail when a text changes inside its literal (Astra: Anthropic's question extended, OpenRouter's callback note)", () => {
 		const changed = new Map(SOURCES);
 		const edit = (file: string, from: string, to: string) => {
 			const source = changed.get(file)!;
@@ -307,11 +307,16 @@ describe("the sites, pinned to pi-ai's source", () => {
 			'message: "Select Anthropic login method:"',
 			'message: "Select Anthropic login method: choose one"',
 		);
-		// biome-ignore lint/suspicious/noTemplateCurlyInString: pi-ai's source, quoted.
-		edit("auth/oauth/radius.ts", "`Sign in to ${options.name}:`", "`Sign in to ${options.name}?`");
+		edit(
+			"auth/oauth/openrouter.ts",
+			// biome-ignore lint/suspicious/noTemplateCurlyInString: pi-ai's source, quoted.
+			"`Listening for OpenRouter OAuth callback on ${callback.redirectUri}`",
+			// biome-ignore lint/suspicious/noTemplateCurlyInString: pi-ai's source, quoted.
+			"`Listening for OpenRouter OAuth callback at ${callback.redirectUri}`",
+		);
 		assert.deepEqual(unpinned(changed), [
 			"auth/oauth/anthropic.ts: Select Anthropic login method:",
-			"auth/oauth/radius.ts: Sign in to Radius:",
+			"auth/oauth/openrouter.ts: Listening for OpenRouter OAuth callback on http://127.0.0.1:41234/callback",
 		]);
 	});
 
@@ -394,9 +399,9 @@ type Thrown =
 	| { readonly kind: "dynamic"; readonly made: string };
 
 /**
- * Every failure `source` makes, at every syntax that makes one: an `Error`'s text, a Radius response error's words, a
- * device poll's `failed` message, a poller's `…_MESSAGE` constant, and a `throw` of anything but a new `Error` or a
- * Radius response error (each one literal, or the expression as written, whitespace folded).
+ * Every failure `source` makes, at every syntax that makes one: an `Error`'s text, a device poll's `failed` message, a
+ * poller's `…_MESSAGE` constant, and a `throw` of anything but a new `Error` (each one literal, or the expression as
+ * written, whitespace folded).
  */
 function thrown(source: string): Thrown[] {
 	const found: Thrown[] = [];
@@ -412,13 +417,11 @@ function thrown(source: string): Thrown[] {
 	};
 	for (const match of source.matchAll(/\bnew Error\(/g))
 		made(match.index + match[0].length, ")", (e) => `new Error(${e})`);
-	for (const match of source.matchAll(/\breadOAuthResponseError\(response, /g))
-		made(match.index + match[0].length, ")", (e) => `readOAuthResponseError(response, ${e})`);
 	for (const match of source.matchAll(/status: "failed",\s*message: /g))
 		made(match.index + match[0].length, ",}", (e) => `{ status: "failed", message: ${e} }`);
 	for (const match of source.matchAll(/const [A-Z_]+_MESSAGE =\s*/g))
 		made(match.index + match[0].length, ";", (e) => e);
-	for (const match of source.matchAll(/\bthrow (?!new Error\(|await readOAuthResponseError\()/g)) {
+	for (const match of source.matchAll(/\bthrow (?!new Error\()/g)) {
 		const expression = expressionAt(source, match.index + match[0].length, ";")
 			.trim()
 			.replace(/\s+/g, " ");

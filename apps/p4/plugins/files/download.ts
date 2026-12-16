@@ -71,7 +71,7 @@ const PAGE_CSP =
 
 /**
  * What a page's answer to `request` adds: its CSP, framed by the page's own origin and by the request's framer (the
- * Radius shell around the page: `frame-ancestors` is checked against every ancestor, so without it the shell's page
+ * shell around the page: `frame-ancestors` is checked against every ancestor, so without it the shell's page
  * can't show the frame). With a framer, `frame-ancestors` alone speaks (`X-Frame-Options` names no origin); without
  * one, `SAMEORIGIN` replaces Chord's default `DENY`.
  */

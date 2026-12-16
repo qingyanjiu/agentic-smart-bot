@@ -17,7 +17,7 @@ const authWeb = plugin("pi.auth");
 export type SignInFormProps = {
 	readonly flow: FlowName;
 	readonly name: string;
-	/** The methods this form offers (the Pi's Radius connection: OAuth only); omitted: every method of the flow. */
+	/** The methods this form offers (one method only, say a connection's OAuth sign-in); omitted: every method of the flow. */
 	readonly methods?: readonly string[];
 	/** The press's words; omitted: "Sign in". */
 	readonly label?: string;

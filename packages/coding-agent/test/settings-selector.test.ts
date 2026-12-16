@@ -81,9 +81,9 @@ describe("SettingsSelectorComponent", () => {
 		const list = new SettingsSelectorComponent(config, callbacks).getSettingsList();
 		list.selectItem("share-destination");
 
-		for (let i = 0; i < 3; i++) list.handleInput("\r");
+		for (let i = 0; i < 2; i++) list.handleInput("\r");
 
-		expect(onSessionShareDestinationChange.mock.calls.flat()).toEqual(["gist", "radius", "auto"]);
+		expect(onSessionShareDestinationChange.mock.calls.flat()).toEqual(["gist", "auto"]);
 	});
 
 	it("toggles individual notices in the notices submenu", () => {

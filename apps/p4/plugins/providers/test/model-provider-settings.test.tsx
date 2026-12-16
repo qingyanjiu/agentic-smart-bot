@@ -60,8 +60,8 @@ function tiersOf(tiers: ReturnType<typeof standInValue<PromptCacheTier[]>>): Sta
 
 /** Models with a live catalog, never refreshed yet. */
 const NOT_YET: ModelsRefreshedAt = { kind: "never" };
-const Radius = builtInKindOf("radius")!;
-const personal = ids.thing("personal", Radius);
+const Kind = builtInKindOf("openrouter")!;
+const personal = ids.thing("personal", Kind);
 
 function Provider({ thing }: { readonly thing: typeof personal }) {
 	return (
@@ -90,13 +90,13 @@ const model = (name: string): ModelInfo => ({
 	cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
 });
 
-describe("a Radius model provider", () => {
+describe("a built-in provider's own login", () => {
 	let page: PageStandIns;
 	const models = standInRows("models", ModelRows, [model("a")]);
 	/** Its `info`: signed in, its models listed (a case says they can't be). */
 	const info = standInValue<ModelProviderInfo>({
-		providerType: own.providerType("radius"),
-		providerName: "Radius",
+		providerType: own.providerType("openrouter"),
+		providerName: "OpenRouter",
 		method: "oauth",
 		status: "signedIn",
 		catalog: { kind: "listed" },
@@ -110,7 +110,7 @@ describe("a Radius model provider", () => {
 					workspace: pi,
 					kind: Pi.name,
 					name: "Root",
-					things: [{ thing: personal, kind: Radius.name, name: "Personal", ticks: ["manage", "read"] }],
+					things: [{ thing: personal, kind: Kind.name, name: "Personal", ticks: ["manage", "read"] }],
 				},
 				builtIns: ["things", "mentions", "transcript", "preferences", "providers"],
 				components: [componentOf(SignInForm, FinishedSignIn)],
@@ -118,11 +118,11 @@ describe("a Radius model provider", () => {
 				serve: [
 					models,
 					tiersOf(NO_TIERS),
-					standIn(Radius, ({ self, answer }) => ({
+					standIn(Kind, ({ self, answer }) => ({
 						info: info.watch(self),
 						models: models.list(self, "models").value,
 						source: constant({ kind: "stored" as const }),
-						// A person's own Radius login: its models have no live catalog.
+						// A person's own login: its models have no live catalog.
 						modelsRefreshedAt: constant({ kind: "none" as const }),
 						authorize: (args, ctx) => answer("authorize", args, ctx),
 						signInAgain: (args, ctx) => answer("signInAgain", args, ctx),

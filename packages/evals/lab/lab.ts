@@ -27,7 +27,7 @@ const USAGE = `Usage: node lab.ts <command> ...
       --presentation: what the model reads about directly offered tools in scripts (extension.ts).
   report [results dirs...]          Summarizes runs (default: every results dir), one line per dir.
   show <results dir> [run]          What the model wrote and got back in one run (default: the first).
-  api '<json args>' [--full]        Renders api(...) over the whole catalog, e.g. '["radius"]' or '[{"query":"x"}]'.
+  api '<json args>' [--full]        Renders api(...) over the whole catalog, e.g. '["github"]' or '[{"query":"x"}]'.
   api --bench                       Total size of api() answers to a fixed set of searches.
   eval <filter> [--model provider/id] [--reps N] [--parallel N] [--file evals/x.eval.ts]
       Runs an evals-package eval (default evals/codemode-tools.eval.ts, tests matching <filter>) N times.
@@ -64,7 +64,7 @@ async function run(args: string[]): Promise<void> {
 		args: dash === -1 ? args : args.slice(0, dash),
 		allowPositionals: true,
 		options: {
-			model: { type: "string", default: "radius/deepseek-v4.1-flash" },
+			model: { type: "string", default: "openai-codex/gpt-6.2-sol" },
 			thinking: { type: "string", default: "high" },
 			reps: { type: "string", default: "3" },
 			parallel: { type: "string", default: "1" },
@@ -370,7 +370,7 @@ function api(args: string[]): void {
 		console.log(`${String(total).padStart(6)}  total (~${Math.round(total / 4)} tokens)`);
 		return;
 	}
-	if (args[0] === undefined) throw new Error("api needs JSON arguments, e.g. '[\"radius\"]'");
+	if (args[0] === undefined) throw new Error("api needs JSON arguments, e.g. '[\"github\"]'");
 	const text = discover(catalog, "api", JSON.parse(args[0]) as unknown[]) as string;
 	console.log(args.includes("--full") || text.length <= 6000 ? text : `${text.slice(0, 6000)}\n… (--full for all)`);
 	console.error(`${text.length} chars, ~${Math.round(text.length / 4)} tokens`);
@@ -381,7 +381,7 @@ async function evalPackage(args: string[]): Promise<void> {
 		args,
 		allowPositionals: true,
 		options: {
-			model: { type: "string", default: "radius/deepseek-v4.1-flash" },
+			model: { type: "string", default: "openai-codex/gpt-6.2-sol" },
 			reps: { type: "string", default: "3" },
 			parallel: { type: "string", default: "1" },
 			file: { type: "string", default: "evals/codemode-tools.eval.ts" },

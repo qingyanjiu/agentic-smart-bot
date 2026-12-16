@@ -725,53 +725,7 @@ export const SITES: readonly Site[] = [
 		kind: "failure",
 		key: "cancelled",
 	},
-
-	// Radius.
-	{
-		file: `${A}radius.ts`,
-		source: "message: `Sign in to ${options.name}:`,",
-		said: "Sign in to Radius:",
-		kind: "question",
-		key: "chooseMethod",
-		with: [["providers/radius.ts", 'const name = options.name ?? "Radius";']],
-	},
-	{
-		file: `${A}radius.ts`,
-		source: '{ id: LOGIN_METHOD_BROWSER, label: "Sign in with browser (recommended)" },',
-		said: "Sign in with browser (recommended)",
-		kind: "option",
-		key: "withBrowser",
-	},
-	{
-		file: `${A}radius.ts`,
-		source: 'label: "Sign in with device code (when signing in from another device)",',
-		said: "Sign in with device code (when signing in from another device)",
-		kind: "option",
-		key: "codeElsewhere",
-	},
-	{
-		file: `${A}radius.ts`,
-		source:
-			'if (!caught) interaction.notify({ type: "progress", message: `Listening for OAuth callback on ${redirectUri}` });',
-		said: "Listening for OAuth callback on http://127.0.0.1:1456/oauth/callback",
-		kind: "note",
-		key: "waitingForYou",
-	},
-	{
-		file: `${A}radius.ts`,
-		source: 'instructions: "Continue in your browser.",',
-		said: "Continue in your browser.",
-		kind: "note",
-		key: "hidden",
-	},
-	{
-		file: `${A}radius.ts`,
-		source:
-			'"Continue in your browser. If the browser is on another machine, paste the final address from its address bar here:",',
-		said: "Continue in your browser. If the browser is on another machine, paste the final address from its address bar here:",
-		kind: "question",
-		key: "pasteAddress",
-	},
+	// The shared callback server, reading the address the person pasted.
 	{
 		file: `${A}callback-server.ts`,
 		source: 'throw new Error("Expected the full address from the browser\'s address bar");',
@@ -792,79 +746,6 @@ export const SITES: readonly Site[] = [
 		said: "Missing authorization code",
 		kind: "failure",
 		key: "noCodeInAddress",
-	},
-	{
-		file: `${A}radius.ts`,
-		source: 'throw await readOAuthResponseError(response, "Radius OAuth token request failed");',
-		said: "Radius OAuth token request failed: invalid_grant: tok-SECRET",
-		kind: "failure",
-		key: "notCompleted",
-		with: [[`${A}radius.ts`, "super(`${message}: ${detail}`);"]],
-	},
-	{
-		file: `${A}radius.ts`,
-		source: 'throw await readOAuthResponseError(response, "Radius OAuth device authorization failed");',
-		said: "Radius OAuth device authorization failed: tok-SECRET",
-		kind: "failure",
-		key: "notCompleted",
-		with: [[`${A}radius.ts`, "super(`${message}: ${detail}`);"]],
-	},
-	{
-		file: `${A}radius.ts`,
-		source: "`Could not load Radius OAuth config from ${gateway}: ${response.status} ${await response.text()}`,",
-		said: "Could not load Radius OAuth config from https://radius.example: 503 tok-SECRET",
-		kind: "failure",
-		key: "notCompleted",
-	},
-	{
-		file: `${A}radius.ts`,
-		source: "throw new Error(`Invalid Radius OAuth config from ${gateway}`);",
-		said: "Invalid Radius OAuth config from https://radius.example",
-		kind: "failure",
-		key: "notUnderstood",
-	},
-	{
-		file: `${A}radius.ts`,
-		source: 'throw new Error("Radius OAuth device authorization response is missing required fields");',
-		said: "Radius OAuth device authorization response is missing required fields",
-		kind: "failure",
-		key: "notUnderstood",
-	},
-	{
-		file: `${A}radius.ts`,
-		source: 'throw new Error("Untrusted verification_uri in Radius OAuth device authorization response");',
-		said: "Untrusted verification_uri in Radius OAuth device authorization response",
-		kind: "failure",
-		key: "notUnderstood",
-	},
-	{
-		file: `${A}radius.ts`,
-		source: 'return { status: "failed", message: "Device authorization expired." };',
-		said: "Device authorization expired.",
-		kind: "failure",
-		key: "codeRanOut",
-	},
-	{
-		file: `${A}radius.ts`,
-		source: 'return { status: "failed", message: "Device authorization was denied." };',
-		said: "Device authorization was denied.",
-		kind: "failure",
-		key: "declined",
-	},
-	{
-		file: `${A}radius.ts`,
-		source: 'throw new Error("Login cancelled");',
-		said: "Login cancelled",
-		kind: "failure",
-		key: "cancelled",
-	},
-	{
-		file: `${A}callback-server.ts`,
-		source: "finish({ error: new Error(`${providerName} authorization failed: ${description}`) });",
-		said: "Radius authorization failed: access_denied",
-		kind: "failure",
-		key: "refused",
-		with: [[`${A}radius.ts`, 'providerName: "Radius",']],
 	},
 
 	// OpenRouter.
@@ -1010,7 +891,6 @@ export const FLOW_FILES: readonly string[] = [
 	"kimi-coding.ts",
 	"meta.ts",
 	"xai.ts",
-	"radius.ts",
 	"openrouter.ts",
 	"callback-server.ts",
 	"device-code.ts",
@@ -1080,11 +960,6 @@ export const UNREACHED: readonly (readonly [file: string, source: string, why: s
 		"a refresh, never a sign-in",
 	],
 	[`${A}kimi-coding.ts`, '"Kimi Code token refresh failed"', "a refresh, never a sign-in"],
-	[
-		`${A}radius.ts`,
-		"`Unknown ${options.name} sign-in method: ${loginMethod}`",
-		"the server answers a choice only with one of its options",
-	],
 	[`${A}callback-server.ts`, '"OAuth callback server did not bind to TCP"', "a TCP listen always has a port"],
 	[`${A}callback-server.ts`, '"OAuth callback server closed"', "only once the flow is done with its callback server"],
 ];
@@ -1132,22 +1007,6 @@ export const DYNAMIC: readonly (readonly [file: string, made: string, why: strin
 	],
 	[`${A}xai.ts`, 'throw requestFailure("device authorization", response)', "`requestFailure`'s text, its site above"],
 	[`${A}xai.ts`, 'throw requestFailure("token refresh", response)', "a refresh, never a sign-in"],
-	[
-		`${A}radius.ts`,
-		"throw error",
-		"a request's own failure (Node's `fetch failed`, a parser's), which the server says in general words",
-	],
-	[
-		`${A}radius.ts`,
-		"throw error",
-		"a request's own failure (Node's `fetch failed`, a parser's), which the server says in general words",
-	],
-	[
-		`${A}radius.ts`,
-		"throw error",
-		"the token poll's request failing or a response error of another code: a request's own failure, or its site above",
-	],
-	[`${A}radius.ts`, "throw error", "a response error of another code than the poll's known ones: its site above"],
 	[
 		`${A}openrouter.ts`,
 		"throw error",

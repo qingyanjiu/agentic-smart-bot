@@ -1,5 +1,5 @@
 // The page's links to its own addresses (target §21, "Back, reload, links"): the link base and the page's one listener.
-// Addresses go under the link base a framing host (the Radius shell) gives, so Copy Link and a Ctrl or middle click
+// Addresses go under the link base a framing host gives, so Copy Link and a Ctrl or middle click
 // reach the host's page, never the bare Pi origin. A plain click on an own link moves the page in place, never a load;
 // every other click stays the browser's. Browser only, but `ownAddress` is pure.
 

@@ -157,7 +157,7 @@ export async function startOAuthCallbackServer<T>(
 }
 
 export interface AppOAuthRedirectOptions<T> {
-	/** Provider name used in error messages, for example `Radius`. */
+	/** Provider name used in error messages, for example `OpenRouter`. */
 	providerName: string;
 	accepts: AuthRedirectAccepts;
 	/** Expected `state` parameter. Omit when the provider does not send one. */

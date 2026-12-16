@@ -13,8 +13,8 @@ export interface ModelsStoreEntry {
 	 */
 	etag?: string;
 	/**
-	 * Where the provider fetched the catalog from, for a provider whose source can change between runs (Radius: its
-	 * gateway's origin). Stored verbatim; the provider ignores a catalog of another source.
+	 * Where the provider fetched the catalog from, for a provider whose source can change between runs (a gateway's
+	 * origin). Stored verbatim; the provider ignores a catalog of another source.
 	 */
 	source?: string;
 }

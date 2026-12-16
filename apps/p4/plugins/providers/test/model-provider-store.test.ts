@@ -1086,7 +1086,7 @@ describe("an old store", () => {
 		},
 	});
 
-	it("drops the rows version 3 kept that were no login: linked providers and the Radius plugin's credential", async () => {
+	it("drops the rows version 3 kept that were no login: linked providers and another plugin's credential", async () => {
 		const root = await mkdtemp(join(tmpdir(), "p4-providers-old-"));
 		await mkdir(join(root, "data"), { recursive: true });
 		const old = await world(
@@ -1119,13 +1119,13 @@ describe("an old store", () => {
 		);
 		const login = ids.thing("login", ModelProviderV2);
 		const linked = ids.thing("linked", ModelProviderV2);
-		// The Radius plugin's credential was keyed by the Radius thing's id.
-		const radius = ids.thing("radius-account", ModelProviderV2);
-		const RADIUS = own.providerType("radius");
+		// Another plugin's credential was keyed by its own thing's id.
+		const gateway = ids.thing("gateway-account", ModelProviderV2);
+		const GATEWAY = own.providerType("custom-gateway");
 		const store = await old.host.get(OldStoreV3, {}, context);
 		await store.put({ provider: login, providerType: TEST_OAUTH, token: "t", linked: false, signIn: "" }, context);
-		await store.put({ provider: linked, providerType: RADIUS, token: "", linked: true, signIn: "" }, context);
-		await store.put({ provider: radius, providerType: RADIUS, token: "r", linked: false, signIn: "s" }, context);
+		await store.put({ provider: linked, providerType: GATEWAY, token: "", linked: true, signIn: "" }, context);
+		await store.put({ provider: gateway, providerType: GATEWAY, token: "r", linked: false, signIn: "s" }, context);
 		await old.stop(context);
 		const opened = await providersServerIn(root);
 		try {
@@ -1143,8 +1143,8 @@ describe("an old store", () => {
 			});
 			assert.equal(storedProvider(opened.w, login)?.token, "t", "a login keeps its credential");
 			assert.equal(await one(linked), undefined, "a linked provider's row goes");
-			assert.equal(await one(radius), undefined, "the Radius plugin's credential goes");
-			assert.equal(storedProvider(opened.w, radius), undefined);
+			assert.equal(await one(gateway), undefined, "the other plugin's credential goes");
+			assert.equal(storedProvider(opened.w, gateway), undefined);
 		} finally {
 			await opened.close();
 		}

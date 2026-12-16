@@ -37,7 +37,7 @@ export type OpenTarget = {
 
 /**
  * What opening a target gave: the target with its settings as a choice stores them (what the page cannot know added:
- * Radius' organization; a folder placed on its machine), from that one open; or why not, as the owner reads it.
+ * a folder placed on its machine), from that one open; or why not, as the owner reads it.
  * `unreachable`: it may work later (another machine asleep, a drive unplugged, the network down): retried by itself.
  * `invalid`: it cannot work until the owner changes it (a path that is a file, a target inside the Pi's own data).
  */

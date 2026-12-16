@@ -362,13 +362,13 @@ describe("the catalog", () => {
 		await holdingCatalog((ref) => hasModel(ref, "claude-catalog-new"));
 	});
 
-	it("is fetched for pi-ai's built-in providers only, Radius not", async () => {
-		await holdingCatalog(async (radius) => {
-			assert.deepEqual(radius.refreshedAt.value, { kind: "none" });
-			// Anthropic's catalog, never saved, is checked at once: its check ends after Radius's schedule would have run.
+	it("is fetched for pi-ai's built-in providers only", async () => {
+		await holdingCatalog(async (other) => {
+			assert.deepEqual(other.refreshedAt.value, { kind: "none" });
+			// Anthropic's catalog, never saved, is checked at once: its check ends after the other provider's would have run.
 			await holdingCatalog(checkedOnce);
-		}, own.providerType("radius"));
-		assert.equal(requestsOf("radius").length, 0);
+		}, own.providerType("custom-gateway"));
+		assert.equal(requestsOf("custom-gateway").length, 0);
 	});
 });
 
@@ -401,10 +401,10 @@ describe("a Refresh", () => {
 		});
 	});
 
-	it("is refused for a provider without a catalog (Radius)", async () => {
-		await holdingCatalog(async (radius) => {
-			await refused(radius.refresh({}, context), "invalid", "noCatalog");
-		}, own.providerType("radius"));
+	it("is refused for a provider without a catalog", async () => {
+		await holdingCatalog(async (other) => {
+			await refused(other.refresh({}, context), "invalid", "noCatalog");
+		}, own.providerType("custom-gateway"));
 	});
 
 	it("is a model provider's `refreshModels` under Manage", async () => {

@@ -703,16 +703,6 @@ export class SettingsManager {
 		this.save();
 	}
 
-	getRadiusIntroShown(): boolean {
-		return this.settings.radiusIntroShown === true;
-	}
-
-	setRadiusIntroShown(): void {
-		this.globalSettings.radiusIntroShown = true;
-		this.markModified("radiusIntroShown");
-		this.save();
-	}
-
 	getExtensionChangelogVersion(key: string): string | undefined {
 		return this.settings.extensionChangelogVersions?.[key];
 	}
@@ -845,9 +835,7 @@ export class SettingsManager {
 
 	getSessionShareDestination(): SessionShareDestination {
 		const destination = this.settings.sessionShareDestination;
-		return destination === "gist" || destination === "radius"
-			? destination
-			: SETTINGS_DEFAULTS.sessionShareDestination;
+		return destination === "gist" ? destination : SETTINGS_DEFAULTS.sessionShareDestination;
 	}
 
 	setSessionShareDestination(destination: SessionShareDestination): void {

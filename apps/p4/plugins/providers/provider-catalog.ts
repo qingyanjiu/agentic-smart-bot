@@ -1,8 +1,7 @@
 // One pi-ai provider's chat models on the server (`ProviderCatalog`), shared by every account of it.
 // pi-ai's shipped models are merged with pi.dev's catalog, saved in the server's cache directory. The object goes live
 // only once it read the saved catalog, so no holder reads the shipped models while a saved catalog would change them;
-// a provider whose module won't load is told as data, its next registry entry tried again. Radius has no pi.dev
-// catalog (its gateway lists its models). Catalogs are checked only while the server fetches them
+// a provider whose module won't load is told as data, its next registry entry tried again. Catalogs are checked only while the server fetches them
 // (`ServerRuntime.modelCatalogOrigin`; `null` in tests: the shipped models and the saved file, nothing refreshed).
 //
 // A check runs once the last refresh is older than four hours, then every four hours while the object is held: nothing
@@ -127,9 +126,9 @@ export async function catalogModelsOf(
 	return value.kind === "listed" ? value.models.map(({ model }) => model as Model<Api>) : NO_MODELS;
 }
 
-/** Whether pi.dev keeps a catalog of `providerType`: pi-ai's built-in providers but Radius (its gateway lists them). */
+/** Whether pi.dev keeps a catalog of `providerType`: pi-ai's built-in providers. */
 function hasPiDevCatalog(providerType: ProviderTypeId): boolean {
-	return providerType !== "radius" && BUILT_IN_PROVIDERS.some((provider) => provider.providerType === providerType);
+	return BUILT_IN_PROVIDERS.some((provider) => provider.providerType === providerType);
 }
 
 /** A refusal of a Refresh of `providerType`'s models: they have no live catalog here. */

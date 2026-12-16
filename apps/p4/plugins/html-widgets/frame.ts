@@ -89,7 +89,7 @@ export const FRAME_CSP = [
 
 /**
  * What a framed version's answer adds: its CSP (the route's replaces the widget's), framed by the Pi's own page and by
- * the request's framer (the Radius shell around the Pi's page: `frame-ancestors` is checked against every ancestor).
+ * the request's framer (the shell around the Pi's page: `frame-ancestors` is checked against every ancestor).
  * With a framer, `frame-ancestors` alone speaks (`X-Frame-Options` names no origin); without one, `SAMEORIGIN`
  * replaces Chord's default `DENY`, as the Files widget route does.
  */

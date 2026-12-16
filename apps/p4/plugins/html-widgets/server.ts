@@ -3,7 +3,7 @@
 // makes the widget (`making`); its versions go when the thing goes (`deleted`).
 //
 // The route holds the widget as the person its address signs in, so admission applies (403 without Read). It serves the
-// HTML under the widget's own CSP, framed by the Pi's page and the Radius shell around it (`request.framer`).
+// HTML under the widget's own CSP, framed by the Pi's page and the framing shell around it (`request.framer`).
 import {
 	type Ctx,
 	callerKeyOf,

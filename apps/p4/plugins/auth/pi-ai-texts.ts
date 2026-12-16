@@ -64,7 +64,7 @@ export type FailureRule = {
 /** The questions pi-ai's flows ask (a prompt's message). */
 export const QUESTIONS: readonly QuestionRule[] = [
 	{
-		said: ["Select Anthropic login method:", "Select OpenAI Codex login method:", "Sign in to Radius:"],
+		said: ["Select Anthropic login method:", "Select OpenAI Codex login method:"],
 		as: "chooseMethod",
 	},
 	{
@@ -81,7 +81,6 @@ export const QUESTIONS: readonly QuestionRule[] = [
 			"Complete login in your browser, or paste the authorization code / redirect URL here:",
 			"Complete login in your browser, or paste the final redirect URL here:",
 			"Complete sign-in in your browser, or paste the authorization code / redirect URL here:",
-			"Continue in your browser. If the browser is on another machine, paste the final address from its address bar here:",
 		],
 		as: "pasteAddress",
 	},
@@ -90,12 +89,12 @@ export const QUESTIONS: readonly QuestionRule[] = [
 /** The choices of pi-ai's questions (an option's label). */
 export const OPTIONS: readonly OptionRule[] = [
 	{
-		said: ["Browser login (default)", "Sign in with browser (recommended)"],
+		said: ["Browser login (default)"],
 		as: "withBrowser",
 	},
 	{ said: ["Copy code login (headless)"], as: "pasteCode" },
 	{
-		said: ["Device code login (headless)", "Sign in with device code (when signing in from another device)"],
+		said: ["Device code login (headless)"],
 		as: "codeElsewhere",
 	},
 ];
@@ -114,7 +113,6 @@ export const NOTES: readonly NoteRule[] = [
 			"A browser window should open. Complete login to finish.",
 			"Complete sign-in in your browser. If the callback does not complete, paste the final redirect URL here.",
 			"Complete sign-in in your browser. If the browser is on another machine, paste the final redirect URL here.",
-			"Continue in your browser.",
 		],
 		as: "hidden",
 	},
@@ -123,10 +121,7 @@ export const NOTES: readonly NoteRule[] = [
 		as: "finishing",
 	},
 	{
-		said: [
-			/^Listening for OAuth callback on http:\/\/\S+$/,
-			/^Listening for OpenRouter OAuth callback on http:\/\/\S+$/,
-		],
+		said: [/^Listening for OpenRouter OAuth callback on http:\/\/\S+$/],
 		as: "waitingForYou",
 	},
 	{ said: ["Enabling models..."], as: "enablingModels" },
@@ -197,7 +192,6 @@ export const FAILURES: readonly FailureRule[] = [
 			"Device flow timed out",
 			"Kimi Code device authorization expired. Please restart login.",
 			"xAI device code expired",
-			"Device authorization expired.",
 			"Meta device authorization expired. Please restart login.",
 			/^Device flow failed: expired_token(?=: |$)/,
 		],
@@ -209,7 +203,6 @@ export const FAILURES: readonly FailureRule[] = [
 		said: [
 			"Kimi Code login was denied.",
 			"xAI device authorization was denied",
-			"Device authorization was denied.",
 			"Meta login was denied.",
 			/^Device flow failed: access_denied(?=: |$)/,
 		],
@@ -253,7 +246,6 @@ export const FAILURES: readonly FailureRule[] = [
 			/^OpenAI Codex token exchange failed \(\d+\)/,
 			/^OpenAI OAuth token request failed \(\d+\)/,
 			/^OpenRouter OAuth key exchange failed \(HTTP \d+\)/,
-			/^Radius OAuth token request failed(?=: |$)/,
 			/^Meta API key mint failed with status \d+/,
 			/^OpenAI Codex device code request failed with status \d+/,
 			/^OpenAI Codex device auth failed with status \d+/,
@@ -262,8 +254,6 @@ export const FAILURES: readonly FailureRule[] = [
 			/^Kimi Code device token request failed \(status \d+\)/,
 			/^Meta device authorization failed with status \d+/,
 			/^Meta device token request failed with status \d+/,
-			/^Radius OAuth device authorization failed(?=: |$)/,
-			/^Could not load Radius OAuth config from \S+: \d{3}(?= |$)/,
 			/^xAI OAuth device (authorization|token polling) failed \(HTTP \d+\)/,
 			/^Device flow failed: [a-z_]+(?=: |$)/,
 			// GitHub's answers, as Copilot's requests throw them: the status, its reason phrase (GitHub's: only the status
@@ -278,7 +268,7 @@ export const FAILURES: readonly FailureRule[] = [
 		said: [
 			// The error's code (ChatGPT's), or the provider's own words up to the description the browser brought back.
 			/^ChatGPT authorization failed: [a-z_]+/,
-			/^(Anthropic|OpenAI|OpenRouter|Radius) authorization failed(?=: |$)/,
+			/^(Anthropic|OpenAI|OpenRouter) authorization failed(?=: |$)/,
 		],
 		as: "refused",
 		detail: "shown",
@@ -297,7 +287,6 @@ export const FAILURES: readonly FailureRule[] = [
 			/^Token exchange returned invalid JSON\./,
 			/^Invalid xAI OAuth response field: [a-z_]+$/,
 			/^xAI OAuth returned invalid JSON \(HTTP \d+\)$/,
-			/^Invalid Radius OAuth config from https?:\/\/\S+$/,
 			/^OpenAI OAuth token response has invalid [a-z_]+$/,
 			/^OpenAI OAuth grant did not include \S+$/,
 			"Invalid Copilot models response",
@@ -308,8 +297,6 @@ export const FAILURES: readonly FailureRule[] = [
 			"Invalid Copilot token response fields",
 			"Untrusted verification_uri in device code response",
 			"Untrusted verification URI in xAI OAuth response",
-			"Untrusted verification_uri in Radius OAuth device authorization response",
-			"Radius OAuth device authorization response is missing required fields",
 			"Failed to extract accountId from token",
 			"OpenAI OAuth token response must be an object",
 			"OpenAI OAuth token response did not contain an ID token",

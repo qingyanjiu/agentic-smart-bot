@@ -223,11 +223,11 @@ describe("OAuthSelectorComponent", () => {
 		};
 
 		expect(getLoginProviderOptions.call(fakeThis).map(({ id, authType }) => `${id}:${authType}`)).toEqual([
-			"radius:oauth",
 			"openrouter:oauth",
 			"openrouter:api_key",
 			"anthropic:api_key",
 			"google:api_key",
+			"radius:oauth",
 			"zai:api_key",
 		]);
 	});
@@ -235,7 +235,7 @@ describe("OAuthSelectorComponent", () => {
 	it("shows the brand style of a preferred partner only on its selected row", () => {
 		const tui = { requestRender: () => {} } as unknown as TUI;
 		const providers = [
-			{ id: "radius", name: "Radius", authType: "oauth" as const },
+			{ id: "anthropic", name: "Anthropic", authType: "api_key" as const },
 			{ id: "openrouter", name: "OpenRouter", authType: "api_key" as const },
 		];
 		const selector = new OAuthSelectorComponent(
@@ -248,14 +248,16 @@ describe("OAuthSelectorComponent", () => {
 		);
 		try {
 			const output = selector.render(120).join("\n");
-			expect(output).not.toContain(theme.fg("accent", "Radius"));
+			expect(output).toContain(theme.fg("accent", "Anthropic"));
 			expect(output).toContain(theme.fg("text", "OpenRouter"));
-			expect(stripAnsi(output)).toContain("→ Radius");
+			expect(stripAnsi(output)).toContain("→ Anthropic");
 
 			selector.handleInput("\x1b[B");
 			const moved = selector.render(120).join("\n");
-			expect(moved).toContain(theme.fg("text", "Radius"));
+			expect(moved).toContain(theme.fg("text", "Anthropic"));
+			// Selected, the preferred partner glows in its brand color instead of the accent color.
 			expect(moved).not.toContain(theme.fg("accent", "OpenRouter"));
+			expect(moved).not.toContain(theme.fg("text", "OpenRouter"));
 			expect(stripAnsi(moved)).toContain("→ OpenRouter");
 		} finally {
 			selector.dispose();
@@ -286,7 +288,7 @@ describe("OAuthSelectorComponent", () => {
 		);
 
 		const output = stripAnsi(selector.render(120).join("\n"));
-		expect(output).toContain("→ Radius ✦ [subscription]");
+		expect(output).toContain("→ Radius [subscription]");
 		expect(output).toContain("  OpenRouter ✦ [API key]");
 		expect(output).toContain("  Anthropic [API key]");
 	});

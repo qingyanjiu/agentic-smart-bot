@@ -1,11 +1,7 @@
-import {
-	Container,
-	Editor,
-	getKeybindings,
-	setKeybindings,
-	stripTerminalSequences,
-	TuiMainScreen,
-} from "@earendil-works/pi-tui";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { Container, Editor, getKeybindings, setKeybindings, TuiMainScreen } from "@earendil-works/pi-tui";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { VirtualTerminal } from "../../tui/test/virtual-terminal.ts";
 import type { AgentSession } from "../src/core/agent-session.ts";
@@ -23,15 +19,33 @@ describe("bug report prompt", () => {
 		const previousKeybindings = getKeybindings();
 		const keybindings = new KeybindingsManager();
 		setKeybindings(keybindings);
+		const exportDir = mkdtempSync(join(tmpdir(), "pi-bug-report-"));
+		vi.spyOn(process, "cwd").mockReturnValue(exportDir);
+		const recorded: unknown[] = [];
 		try {
 			const ui = new TuiMainScreen(new VirtualTerminal());
 			const editorContainer = new Container();
 			const editor = new Editor(ui, getEditorTheme());
 			const session = {
 				model: undefined,
-				settingsManager: { getExternalEditorCommand: () => "nano" },
+				sessionId: "session-1",
+				messages: [],
+				thinkingLevel: "off",
+				resourceLoader: { getExtensions: () => ({ extensions: [], errors: [] }) },
+				sessionManager: {
+					getCwd: () => "/tmp",
+					getSessionId: () => "session-1",
+					getEntries: () => [],
+					appendCustomEntry: (_type: string, data: unknown) => recorded.push(data),
+				},
+				settingsManager: {
+					getExternalEditorCommand: () => "nano",
+					getGlobalSettings: () => ({}),
+					getProjectSettings: () => ({}),
+				},
 			} as unknown as AgentSession;
 			const showStatus = vi.fn();
+			const showError = vi.fn();
 
 			const report = reportBug({
 				session,
@@ -40,7 +54,7 @@ describe("bug report prompt", () => {
 				editor,
 				keybindings,
 				showStatus,
-				showError: vi.fn(),
+				showError,
 			});
 
 			const descriptionEditor = editorContainer.children[0];
@@ -57,7 +71,6 @@ describe("bug report prompt", () => {
 			expect(transcriptSelector.render(120).join("\n")).toContain("Include the session transcript?");
 			transcriptSelector.handleInput("j");
 			transcriptSelector.handleInput("\r");
-			expect(editorContainer.children[0]).toBe(editor);
 
 			await vi.waitFor(() => expect(editorContainer.children[0]).toBeInstanceOf(ExtensionSelectorComponent));
 			const summarySelector = editorContainer.children[0];
@@ -67,21 +80,19 @@ describe("bug report prompt", () => {
 			summarySelector.handleInput("\r");
 			expect(editorContainer.children[0]).toBe(editor);
 
-			await vi.waitFor(() => expect(editorContainer.children[0]).toBeInstanceOf(ExtensionSelectorComponent));
-			const deliverySelector = editorContainer.children[0];
-			if (!(deliverySelector instanceof ExtensionSelectorComponent)) throw new Error("Missing delivery selector");
-			const deliveryLines = deliverySelector.render(120).map(stripTerminalSequences);
-			expect(deliveryLines.some((line) => line.includes("Description: Request failed"))).toBe(true);
-			expect(deliveryLines.some((line) => line.includes("↳ pi exiting..."))).toBe(true);
-			expect(deliveryLines.some((line) => line.includes("stack trace"))).toBe(true);
-
-			deliverySelector.handleInput("j");
-			deliverySelector.handleInput("j");
-			deliverySelector.handleInput("\r");
 			await report;
-			expect(showStatus).toHaveBeenCalledWith("Bug report cancelled");
+
+			// The exported report keeps the pasted line breaks.
+			expect(showError).not.toHaveBeenCalled();
+			expect(recorded[0]).toMatchObject({
+				hint: "Request failed\n  ↳ pi exiting...\nstack trace",
+				delivery: "zip",
+			});
+			expect(showStatus).toHaveBeenCalledWith(expect.stringContaining("Bug report exported to:"));
 		} finally {
 			setKeybindings(previousKeybindings);
+			vi.restoreAllMocks();
+			rmSync(exportDir, { recursive: true, force: true });
 		}
 	});
 });

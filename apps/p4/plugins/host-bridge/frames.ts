@@ -9,7 +9,7 @@
  * app before that frame does: measured, 7 starts in 10 on macOS). The base's page template has only the root, empty
  * until the base renders into it (`src/web/page.tsx`): the plugins' page, or its signed-out view, so the first
  * contentful paint is that. A browser that does not report paints (WebKit as Playwright ships it, where
- * Radius's tests run) gives the render instead (`whenRendered`); the macOS app's WKWebView reports them.
+ * the browser suites run) gives the render instead (`whenRendered`); the macOS app's WKWebView reports them.
  */
 export function whenShown(done: () => void): () => void {
 	// Feature detection: paint timing is missing in some engines, and observing a type an engine lacks reports nothing.

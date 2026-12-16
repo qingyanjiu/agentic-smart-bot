@@ -248,7 +248,7 @@ interface BugReportFile {
 	data: string;
 }
 
-/** Files shared by upload and zip export. */
+/** Files written into the bug report archive. */
 export function bugReportFiles(bundle: BugReportBundle): BugReportFile[] {
 	const files: BugReportFile[] = [
 		{ name: "report.json", contentType: "application/json", data: `${JSON.stringify(bundle.metadata, null, 2)}\n` },

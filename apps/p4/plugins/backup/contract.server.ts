@@ -1,7 +1,7 @@
 // The backup plugin's contract for server code (`@earendil-works/p4/v1/server/backup`): what a plugin carries over a
 // restore (`RestoreCarryOvers`, a registry plugins contribute to). A restore replaces the new Pi whole: what its first
-// start set up before "Restore from a backup?" (a provider's login, the Radius sign-in, a machine, the owner's browser
-// sign-in) would be gone after the restart. Each plugin with such a step exports what it set up before the restore is
+// start set up before "Restore from a backup?" (a provider's login, a machine, the owner's browser sign-in) would be
+// gone after the restart. Each plugin with such a step exports what it set up before the restore is
 // staged, and applies it on top of the restored Pi after the restart (`carry-over.ts`).
 
 import type { Ctx, JsonValue, P4Principal, Schema, Static, TableItem } from "@earendil-works/p4/v1";
@@ -14,7 +14,7 @@ export { CARRY_OVER_FILE } from "./own.server.ts";
 /**
  * When a carried record applies after the restart, in this order: `browser` (the owner's browser sign-ins, first so the
  * owner's browser is signed in again as soon as the restored Pi is live), `vault` (the secrets plugin's key custody,
- * decided at the restore, so the rest can keep secrets), `sign-ins` (accounts and logins: Radius, model providers),
+ * decided at the restore, so the rest can keep secrets), `sign-ins` (accounts and logins: model providers),
  * then `machines` (what may need a sign-in to reach). Nothing waits for anyone after the restart.
  */
 export type CarryOverStage = (typeof CARRY_OVER_STAGES)[number];

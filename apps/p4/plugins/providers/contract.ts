@@ -65,7 +65,7 @@ export const LoginSourceInfo = union([
 ]);
 
 /**
- * Version 3's sources: also the Pi's own Radius sign-in (the Radius plugin's provider over it). Kept for its history.
+ * Version 3's sources: also a plugin's own sign-in over its provider (the removed Radius plugin's). Kept for its history.
  */
 const LoginSourceInfoV3 = union([LoginSourceInfo, obj({ kind: lit("radius") })]);
 
@@ -291,7 +291,7 @@ export const ModelProviderPromptCache = providersPlugin.remote("model-provider-p
 /** A make's input: a person's finished sign-in, never a secret. */
 export const ModelProviderInput = obj({ attempt: AttemptId });
 
-/** Version 3's input: a person's finished sign-in, or a link to the Pi's Radius sign-in. Kept for its history. */
+/** Version 3's input: a person's finished sign-in, or a link to a plugin's own sign-in. Kept for its history. */
 const ModelProviderInputV3 = obj({ attempt: opt(AttemptId), source: opt(lit("radius")) });
 
 /**
@@ -338,8 +338,8 @@ export function builtInKindOf(providerType: string): (typeof BUILT_IN_MODEL_PROV
 
 /**
  * One model provider's models as a picker lists them: the model provider (its thing's id), its name as people know it
- * there (`name`: the thing's, "Personal Radius", else its provider's when the thing has none; what tells two logins
- * of one provider apart), its pi-ai provider's name (`providerName`: "Radius") and its account's models.
+ * there (`name`: the thing's, "Personal OpenRouter", else its provider's when the thing has none; what tells two logins
+ * of one provider apart), its pi-ai provider's name (`providerName`: "OpenRouter") and its account's models.
  */
 export const ProviderRows = obj({ provider: ProviderId, name: str(), providerName: str(), models: arr(ModelInfo) });
 

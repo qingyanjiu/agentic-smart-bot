@@ -1,5 +1,5 @@
 // How the page's messages reach its host and the host's reach the page (`spec/README.md`, "Transports"): an app's
-// channel, else `postMessage` with a parent of another origin (the Radius shell), else no host. Every host message is
+// channel, else `postMessage` with a parent of another origin (a framing shell), else no host. Every host message is
 // read here, at the boundary, and only then may it pin the framed host's origin or give the departure port.
 
 import type { HostMessage, PageMessage } from "./spec/schemas.ts";
