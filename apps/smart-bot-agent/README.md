@@ -128,23 +128,31 @@ AGENT_BACKEND=smart-bot
 SMART_BOT_AGENT_URL=ws://127.0.0.1:8100/agent
 ```
 
-Model (`LLM_*`), business MCP (`mcp_server_config.yaml`, `MCP_BASE_URL`, `MCP_API_KEY`, `MCP_CALL_TIMEOUT`)
-and the system prompt (`SMART_BOT_SYSTEM_PROMPT_FILE`, default `agent/smart_bot_prompt.md`) stay configured in
-agentic-app and are pulled automatically from `http://<agentic-app>/internal/smart-bot/config`.
+Model (`LLM_*`), business MCP (`config/mcp_servers.yaml` or `MCP_SERVERS_JSON`, `MCP_BASE_URL`,
+`MCP_API_KEY`, `MCP_CALL_TIMEOUT`) and the system prompt (`SMART_BOT_SYSTEM_PROMPT_FILE`, default
+`config/smart_bot_prompt.md`) stay configured in agentic-app and are pulled automatically from
+`http://<agentic-app>/internal/smart-bot/config`.
 
 ## MCP configuration
 
-In integrated mode there is no `mcp.json` to maintain here: agentic-app converts `mcp_client/mcp_server_config.yaml`
-(complete URLs, `Authorization: Bearer <MCP_API_KEY>`, timeout `MCP_CALL_TIMEOUT`) into the config payload,
-skips `direct_client` entries (scene / knowledge), and the service writes `<agentDir>/mcp.json` with
-`exposure: "direct"` and env-referenced header values. Use agentic-app's
-`SMART_BOT_MCP_SERVERS=local,devicequery` to limit which yaml server keys are exposed. **This service currently
-loads only the MCP extension** (no codemode and no tool_search), so `direct` is required; `codemode` / `deferred`
-stay unreachable until `createCodemodeExtension` / `createToolSearchExtension` are added to
-`extensionFactories` in `src/sessions.ts`.
+In integrated mode there is no `mcp.json` to maintain here: agentic-app reads `config/mcp_servers.yaml`
+(or `MCP_SERVERS_JSON`) and converts every non-`direct_client` server into the config payload:
 
-Standalone `mcp.example.json` still shows the `mcpServers` shape pi accepts (`url`, `headers`, `exposure`,
-`timeout`, `enabled`, `toolExposure`); JSON has no comments, so the fields are listed in `.env.example`.
+- HTTP servers become `url` + `headers` (complete URL, `Authorization: Bearer <MCP_API_KEY>`, timeout
+  `MCP_CALL_TIMEOUT`); headers are written as env references.
+- stdio servers become `command` + `args` + `env` (plus timeout); env values are written as env references,
+  not plaintext, into `<agentDir>/mcp.json`.
+
+The service writes `<agentDir>/mcp.json` with `exposure: "direct"` and skips `direct_client` entries
+(scene / knowledge). Use agentic-app's `SMART_BOT_MCP_SERVERS=local,devicequery,search` to limit which
+server keys are exposed. The template includes `search` (`uvx free-search-mcp`, free and keyless; requires
+`uv`/`uvx` in the service PATH). **This service currently loads only the MCP extension** (no codemode and no
+tool_search), so `direct` is required; `codemode` / `deferred` stay unreachable until `createCodemodeExtension`
+/ `createToolSearchExtension` are added to `extensionFactories` in `src/sessions.ts`.
+
+Standalone `mcp.example.json` shows the `mcpServers` shape pi accepts (`url`, `headers`, or `command`,
+`args`, `env`; `exposure`, `timeout`, `enabled`, `toolExposure`); JSON has no comments, so the fields are
+listed in `.env.example`.
 
 ## Security notes
 

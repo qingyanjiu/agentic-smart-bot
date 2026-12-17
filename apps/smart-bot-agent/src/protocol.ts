@@ -10,11 +10,20 @@ export interface LlmConfig {
 	readonly max_tokens?: number;
 }
 
-export interface McpServerConfig {
-	readonly url: string;
-	readonly headers: Readonly<Record<string, string>>;
-	readonly timeout?: number;
-}
+export type McpServerConfig =
+	| {
+			readonly kind: "http";
+			readonly url: string;
+			readonly headers: Readonly<Record<string, string>>;
+			readonly timeout?: number;
+	  }
+	| {
+			readonly kind: "stdio";
+			readonly command: string;
+			readonly args: readonly string[];
+			readonly env: Readonly<Record<string, string>>;
+			readonly timeout?: number;
+	  };
 
 /** Runtime configuration pushed by agentic-app before each turn (single source of truth). */
 export interface AgentConfig {
@@ -113,19 +122,46 @@ function parseLlmConfig(raw: Record<string, unknown>): LlmConfig | undefined {
 
 function parseMcpServer(raw: unknown): McpServerConfig | undefined {
 	if (!isRecord(raw)) return undefined;
-	const url = nonEmptyString(raw.url);
-	if (url === undefined || !/^https?:\/\//i.test(url)) return undefined;
-	if (raw.headers !== undefined && !isRecord(raw.headers)) return undefined;
-	const headers: Record<string, string> = {};
-	if (isRecord(raw.headers)) {
-		for (const [key, value] of Object.entries(raw.headers)) {
-			if (typeof value !== "string") return undefined;
-			headers[key] = value;
-		}
-	}
 	const timeout = optionalPositiveNumber(raw.timeout);
 	if (timeout === null) return undefined;
-	return { url, headers, ...(timeout === undefined ? {} : { timeout }) };
+	const url = nonEmptyString(raw.url);
+	const command = nonEmptyString(raw.command);
+	if (url !== undefined && command !== undefined) return undefined;
+	if (url !== undefined) {
+		if (!/^https?:\/\//i.test(url)) return undefined;
+		const headers = parseStringRecord(raw.headers);
+		if (headers === undefined) return undefined;
+		return { kind: "http", url, headers, ...(timeout === undefined ? {} : { timeout }) };
+	}
+	if (command !== undefined) {
+		const args = parseStringArray(raw.args);
+		const env = parseStringRecord(raw.env);
+		if (args === undefined || env === undefined) return undefined;
+		return { kind: "stdio", command, args, env, ...(timeout === undefined ? {} : { timeout }) };
+	}
+	return undefined;
+}
+
+function parseStringRecord(raw: unknown): Record<string, string> | undefined {
+	if (raw === undefined) return {};
+	if (!isRecord(raw)) return undefined;
+	const result: Record<string, string> = {};
+	for (const [key, value] of Object.entries(raw)) {
+		if (typeof value !== "string") return undefined;
+		result[key] = value;
+	}
+	return result;
+}
+
+function parseStringArray(raw: unknown): readonly string[] | undefined {
+	if (raw === undefined) return [];
+	if (!Array.isArray(raw)) return undefined;
+	const result: string[] = [];
+	for (const value of raw) {
+		if (typeof value !== "string") return undefined;
+		result.push(value);
+	}
+	return result;
 }
 
 /** undefined = absent, null = invalid, number = valid positive finite value. */

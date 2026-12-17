@@ -42,7 +42,13 @@ describe("fetchUpstreamConfig", () => {
 		});
 		const config = await fetchUpstreamConfig({ url, token: "shared-secret", intervalMs: 30_000 });
 		assert.equal(seenToken, "shared-secret");
-		assert.deepEqual(config, CONFIG);
+		assert.deepEqual(config, {
+			llm: CONFIG.llm,
+			mcp_servers: {
+				local: { kind: "http", ...CONFIG.mcp_servers.local },
+			},
+			system_prompt: CONFIG.system_prompt,
+		});
 	});
 
 	it("omits the token header when no token is configured", async () => {

@@ -12,10 +12,11 @@ export const PUSHED_LLM_API_KEY_ENV = "SMART_BOT_AGENT_LLM_API_KEY";
 
 const PROMPT_FILE_NAME = "system-prompt.md";
 const MCP_HEADER_ENV_PREFIX = "SMART_BOT_AGENT_MCP_HEADER_";
+const MCP_ENV_ENV_PREFIX = "SMART_BOT_AGENT_MCP_ENV_";
 const APP_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-// Env vars that hold header values for the active pushed mcp.json (cleared on the next push).
-let pushedHeaderEnvNames: string[] = [];
+// Env vars that hold values for the active pushed mcp.json (cleared on the next push).
+let pushedMcpEnvNames: string[] = [];
 
 /** Where to poll agentic-app's `GET /internal/smart-bot/config` (single config source). */
 export interface UpstreamConfigSource {
@@ -190,28 +191,47 @@ export function applyPushedConfigToDir(config: ServiceConfig, agentConfig: Agent
 		maxTokens: agentConfig.llm.max_tokens ?? config.modelMaxTokens,
 	});
 
-	for (const name of pushedHeaderEnvNames) delete process.env[name];
-	pushedHeaderEnvNames = [];
+	for (const name of pushedMcpEnvNames) delete process.env[name];
+	pushedMcpEnvNames = [];
 	let headerIndex = 0;
+	let envIndex = 0;
 	const mcpServers: Record<string, unknown> = {};
 	for (const [name, server] of Object.entries(agentConfig.mcp_servers)) {
-		const headers: Record<string, string> = {};
-		for (const [headerName, headerValue] of Object.entries(server.headers)) {
-			const envName = `${MCP_HEADER_ENV_PREFIX}${headerIndex}`;
-			headerIndex += 1;
-			process.env[envName] = headerValue;
-			pushedHeaderEnvNames.push(envName);
-			headers[headerName] = `\${${envName}}`;
+		if (server.kind === "http") {
+			const headers: Record<string, string> = {};
+			for (const [headerName, headerValue] of Object.entries(server.headers)) {
+				const envName = `${MCP_HEADER_ENV_PREFIX}${headerIndex}`;
+				headerIndex += 1;
+				process.env[envName] = headerValue;
+				pushedMcpEnvNames.push(envName);
+				headers[headerName] = `\${${envName}}`;
+			}
+			mcpServers[name] = {
+				url: server.url,
+				headers,
+				exposure: "direct",
+				...(server.timeout === undefined ? {} : { timeout: server.timeout }),
+			};
+			continue;
+		}
+		const env: Record<string, string> = {};
+		for (const [envKey, envValue] of Object.entries(server.env)) {
+			const envName = `${MCP_ENV_ENV_PREFIX}${envIndex}`;
+			envIndex += 1;
+			process.env[envName] = envValue;
+			pushedMcpEnvNames.push(envName);
+			env[envKey] = `\${${envName}}`;
 		}
 		mcpServers[name] = {
-			url: server.url,
-			headers,
+			command: server.command,
+			args: [...server.args],
+			env,
 			exposure: "direct",
 			...(server.timeout === undefined ? {} : { timeout: server.timeout }),
 		};
 	}
 	const mcpPath = join(config.agentDir, "mcp.json");
-	writePrivateFile(mcpPath, `${JSON.stringify({ mcpServers }, null, "\t")}\n`);
+	writePrivateFile(mcpPath, `${JSON.stringify({ mcpServers }, null, String.fromCharCode(9))}${String.fromCharCode(10)}`);
 
 	const promptCandidate = join(config.agentDir, PROMPT_FILE_NAME);
 	let promptPath: string | undefined;
@@ -259,17 +279,38 @@ function sameMcpServers(
 		const prevServer = previous[name];
 		const nextServer = next[name];
 		if (prevServer === undefined || nextServer === undefined) return false;
-		if (prevServer.url !== nextServer.url || (prevServer.timeout ?? 0) !== (nextServer.timeout ?? 0)) return false;
-		if (!sameHeaders(prevServer.headers, nextServer.headers)) return false;
+		if (prevServer.kind !== nextServer.kind) return false;
+		if ((prevServer.timeout ?? 0) !== (nextServer.timeout ?? 0)) return false;
+		if (prevServer.kind === "http") {
+			if (nextServer.kind !== "http") return false;
+			if (prevServer.url !== nextServer.url || !sameStringRecord(prevServer.headers, nextServer.headers)) return false;
+			continue;
+		}
+		if (nextServer.kind !== "stdio") return false;
+		if (
+			prevServer.command !== nextServer.command ||
+			!sameStringArray(prevServer.args, nextServer.args) ||
+			!sameStringRecord(prevServer.env, nextServer.env)
+		) {
+			return false;
+		}
 	}
 	return true;
 }
 
-function sameHeaders(previous: Readonly<Record<string, string>>, next: Readonly<Record<string, string>>): boolean {
+function sameStringRecord(previous: Readonly<Record<string, string>>, next: Readonly<Record<string, string>>): boolean {
 	const keys = Object.keys(previous);
 	if (keys.length !== Object.keys(next).length) return false;
 	for (const key of keys) {
 		if (previous[key] !== next[key]) return false;
+	}
+	return true;
+}
+
+function sameStringArray(previous: readonly string[], next: readonly string[]): boolean {
+	if (previous.length !== next.length) return false;
+	for (let index = 0; index < previous.length; index++) {
+		if (previous[index] !== next[index]) return false;
 	}
 	return true;
 }

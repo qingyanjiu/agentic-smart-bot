@@ -9,6 +9,12 @@
 			"url": "http://10.204.146.44:2223/mcp/devicequery",
 			"headers": { "Authorization": "Bearer ${MCP_API_KEY}" },
 			"exposure": "direct"
+		},
+		"search": {
+			"command": "uvx",
+			"args": ["free-search-mcp"],
+			"env": {},
+			"exposure": "direct"
 		}
 	}
 }

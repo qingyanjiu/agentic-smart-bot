@@ -50,7 +50,9 @@ afterEach(() => {
 		else process.env[key] = value;
 	}
 	for (const key of Object.keys(process.env)) {
-		if (key.startsWith("SMART_BOT_AGENT_MCP_HEADER_")) delete process.env[key];
+		if (key.startsWith("SMART_BOT_AGENT_MCP_HEADER_") || key.startsWith("SMART_BOT_AGENT_MCP_ENV_")) {
+			delete process.env[key];
+		}
 	}
 	rmSync(dir, { recursive: true, force: true });
 });
@@ -187,8 +189,16 @@ describe("applyPushedConfigToDir", () => {
 		},
 		mcp_servers: {
 			personStatus: {
+				kind: "http",
 				url: "http://localhost:2223/mcp/personStatus",
 				headers: { Authorization: "Bearer mcp-token" },
+				timeout: 15,
+			},
+			search: {
+				kind: "stdio",
+				command: "uvx",
+				args: ["free-search-mcp"],
+				env: { SEARCH_KEY: "search-secret" },
 				timeout: 15,
 			},
 		},
@@ -201,7 +211,7 @@ describe("applyPushedConfigToDir", () => {
 		const prepared = applyPushedConfigToDir(service, config);
 
 		assert.equal(prepared.mcpSource, "pushed");
-		assert.equal(prepared.mcpServers, 1);
+		assert.equal(prepared.mcpServers, 2);
 		assert.equal(process.env[PUSHED_LLM_API_KEY_ENV], "pushed-key");
 		assert.equal(prepared.promptPath, join(service.agentDir, "system-prompt.md"));
 		assert.equal(readFileSync(prepared.promptPath!, "utf8"), "你是智慧园区的数据查询助手。");
@@ -221,8 +231,16 @@ describe("applyPushedConfigToDir", () => {
 				exposure: "direct",
 				timeout: 15,
 			},
+			search: {
+				command: "uvx",
+				args: ["free-search-mcp"],
+				env: { SEARCH_KEY: "${SMART_BOT_AGENT_MCP_ENV_0}" },
+				exposure: "direct",
+				timeout: 15,
+			},
 		});
 		assert.equal(process.env.SMART_BOT_AGENT_MCP_HEADER_0, "Bearer mcp-token");
+		assert.equal(process.env.SMART_BOT_AGENT_MCP_ENV_0, "search-secret");
 	});
 
 	it("removes the pushed prompt file when the config has no system_prompt", () => {
@@ -242,7 +260,7 @@ describe("sameAgentConfig", () => {
 	const base: AgentConfig = {
 		llm: { base_url: "https://a/v1", model: "m1", api_key: "k1", max_tokens: 8192 },
 		mcp_servers: {
-			a: { url: "http://localhost:1/mcp/a", headers: { Authorization: "Bearer t" }, timeout: 15 },
+			a: { kind: "http", url: "http://localhost:1/mcp/a", headers: { Authorization: "Bearer t" }, timeout: 15 },
 		},
 		system_prompt: "prompt",
 	};
@@ -252,7 +270,7 @@ describe("sameAgentConfig", () => {
 			sameAgentConfig(base, {
 				llm: { ...base.llm },
 				mcp_servers: {
-					a: { url: base.mcp_servers.a!.url, headers: { ...base.mcp_servers.a!.headers }, timeout: 15 },
+					a: { ...base.mcp_servers.a!, headers: { ...base.mcp_servers.a!.headers }, timeout: 15 },
 				},
 				system_prompt: "prompt",
 			}),

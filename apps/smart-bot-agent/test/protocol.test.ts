@@ -79,6 +79,7 @@ describe("parseAgentConfig", () => {
 			llm: { base_url: "https://token.sensenova.cn/v1", model: "m1", api_key: "k1", max_tokens: 8192 },
 			mcp_servers: {
 				local: {
+					kind: "http",
 					url: "http://localhost:2223/mcp/personStatus",
 					headers: { Authorization: "Bearer t" },
 					timeout: 15,
@@ -100,6 +101,22 @@ describe("parseAgentConfig", () => {
 		});
 	});
 
+	it("parses stdio mcp servers with command, args and env", () => {
+		const parsed = parseAgentConfig({
+			llm: { base_url: "http://localhost:11434/v1", model: "m", api_key: "k" },
+			mcp_servers: {
+				search: { command: "uvx", args: ["free-search-mcp"], env: { FOO: "bar" }, timeout: 15 },
+			},
+		});
+		assert.deepEqual(parsed?.mcp_servers.search, {
+			kind: "stdio",
+			command: "uvx",
+			args: ["free-search-mcp"],
+			env: { FOO: "bar" },
+			timeout: 15,
+		});
+	});
+
 	it("rejects incomplete or invalid config payloads", () => {
 		assert.equal(parseAgentConfig(null), undefined);
 		assert.equal(parseAgentConfig({ mcp_servers: {} }), undefined);
@@ -111,6 +128,11 @@ describe("parseAgentConfig", () => {
 			{ ...config, mcp_servers: { local: { url: "http://x/mcp", headers: { a: 1 } } } },
 			{ ...config, mcp_servers: { local: { url: "http://x/mcp", timeout: -1 } } },
 			{ ...config, mcp_servers: { local: { url: "ftp://x/mcp" } } },
+			{ ...config, mcp_servers: { search: { command: "" } } },
+			{ ...config, mcp_servers: { search: { command: "uvx", args: "free-search-mcp" } } },
+			{ ...config, mcp_servers: { search: { command: "uvx", args: [1] } } },
+			{ ...config, mcp_servers: { search: { command: "uvx", env: { FOO: 1 } } } },
+			{ ...config, mcp_servers: { search: { url: "https://x/mcp", command: "uvx" } } },
 		];
 		for (const item of bad) assert.equal(parseAgentConfig(item), undefined);
 	});

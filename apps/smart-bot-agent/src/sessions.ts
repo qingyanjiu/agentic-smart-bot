@@ -104,8 +104,10 @@ export class SessionRegistry {
 			entry.session.dispose();
 			this.entries.delete(key);
 		}
+		const serverNames = Object.keys(config.mcp_servers).sort().join(",") || "-";
+		const source = this.config.upstreamConfig?.url ?? "standalone";
 		console.info(
-			`[smart-bot-agent] config applied -- model=${config.llm.model} mcp=${prepared.mcpServers} prompt=${prepared.promptPath === undefined ? "no" : "yes"} staleSessions=${kept}`,
+			`[smart-bot-agent] config applied -- source=${source} model=${config.llm.model} mcp=${prepared.mcpServers} [${serverNames}] prompt=${prepared.promptPath === undefined ? "no" : "yes"} staleSessions=${kept} at=${new Date().toISOString()}`,
 		);
 		return true;
 	}
