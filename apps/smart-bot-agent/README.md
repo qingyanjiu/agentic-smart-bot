@@ -154,6 +154,23 @@ Standalone `mcp.example.json` shows the `mcpServers` shape pi accepts (`url`, `h
 `args`, `env`; `exposure`, `timeout`, `enabled`, `toolExposure`); JSON has no comments, so the fields are
 listed in `.env.example`.
 
+## Skills
+
+pi skill discovery is enabled through `DefaultResourceLoader`; no skill is bundled by default. Each skill
+is a directory containing `SKILL.md`, discovered from:
+
+- agent-level: `<SMART_BOT_AGENT_DIR>/skills/<name>/SKILL.md` (default `data/agent/skills/`)
+- project-level: `<SMART_BOT_AGENT_WORKSPACE>/.smart-bot/skills/<name>/SKILL.md` (default
+  `data/knowledge/.smart-bot/skills/`)
+
+Available skills are injected into the system prompt at session creation; the model reads `SKILL.md` with
+the `read` tool. Skills are loaded only when a pi session is created, so after adding or editing a skill
+use a new session (`session_id`), restart the service, or wait for a config update to dispose old sessions.
+There is no dedicated skill env var, management API, or agentic-app config delivery yet; skills are
+filesystem-managed on the smart-bot-agent host. Only `read`, `ls`, `grep`, `find`, and `mcp__*` tools are
+enabled (`bash`, `edit`, `write` are disabled), so skills that need shell execution or file writes do not
+work; use instruction-only skills or MCP-backed skills.
+
 ## Security notes
 
 - The config endpoint carries the model key and MCP tokens over HTTP. Keep both services on loopback or a
