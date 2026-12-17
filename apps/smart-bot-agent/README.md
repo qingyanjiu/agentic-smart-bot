@@ -77,6 +77,7 @@ Process-level settings (used in both integrated and standalone modes):
 | `SMART_BOT_AGENT_PATH` | `/agent` | WebSocket path (must match the path of agentic-app's `SMART_BOT_AGENT_URL`) |
 | `SMART_BOT_AGENT_CONFIG_URL` | — | agentic-app's `GET /internal/smart-bot/config` URL; enables periodic config pulling |
 | `SMART_BOT_AGENT_CONFIG_TOKEN` | — | Shared token (`X-Smart-Bot-Token`) when agentic-app sets `SMART_BOT_CONFIG_TOKEN` |
+| `SMART_BOT_AGENT_WS_TOKEN` | — | Shared token for the `/agent` WebSocket upgrade (`X-Smart-Bot-Token`); falls back to `SMART_BOT_AGENT_CONFIG_TOKEN`; empty keeps local dev open |
 | `SMART_BOT_AGENT_CONFIG_POLL_SECONDS` | `30` | Poll interval after a successful pull; failures retry every 5s |
 | `SMART_BOT_AGENT_HOME` | `apps/smart-bot-agent/data` | Base directory |
 | `SMART_BOT_AGENT_DIR` | `<home>/agent` | agent directory (models.json, mcp.json, system-prompt.md, settings) |
@@ -145,8 +146,8 @@ In integrated mode there is no `mcp.json` to maintain here: agentic-app reads `c
 
 The service writes `<agentDir>/mcp.json` with `exposure: "direct"` and skips `direct_client` entries
 (scene / knowledge). Use agentic-app's `SMART_BOT_MCP_SERVERS=local,devicequery,search` to limit which
-server keys are exposed. The template includes `search` (`uvx free-search-mcp`, free and keyless; requires
-`uv`/`uvx` in the service PATH). **This service currently loads only the MCP extension** (no codemode and no
+server keys are exposed. The template includes `search` (`uvx --from free-search-mcp==1.0.1 free-search-mcp`,
+pinned version, free and keyless; requires `uv`/`uvx` in the service PATH). **This service currently loads only the MCP extension** (no codemode and no
 tool_search), so `direct` is required; `codemode` / `deferred` stay unreachable until `createCodemodeExtension`
 / `createToolSearchExtension` are added to `extensionFactories` in `src/sessions.ts`.
 
@@ -175,8 +176,9 @@ work; use instruction-only skills or MCP-backed skills.
 
 - The config endpoint carries the model key and MCP tokens over HTTP. Keep both services on loopback or a
   trusted network; set `SMART_BOT_CONFIG_TOKEN` in agentic-app and the same value in
-  `SMART_BOT_AGENT_CONFIG_TOKEN` here when not on loopback. The agent WebSocket has no built-in
-  authentication, so do not expose it to untrusted clients.
+  `SMART_BOT_AGENT_CONFIG_TOKEN` here when not on loopback. The `/agent` WebSocket requires the same
+  shared token in `X-Smart-Bot-Token` when `SMART_BOT_AGENT_WS_TOKEN` (or `SMART_BOT_AGENT_CONFIG_TOKEN`)
+  is set; it has no per-user auth, so never expose it to untrusted clients.
 - Only read-only file tools are enabled, but `read`/`grep` can still read every file the service user
   can read. Run the service as a dedicated low-privilege user/container and keep secrets outside the
   workspace; for hard isolation use a read-only mount or container.

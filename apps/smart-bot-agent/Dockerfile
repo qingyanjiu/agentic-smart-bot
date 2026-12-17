@@ -25,7 +25,16 @@ COPY apps/p4/package.json ./apps/p4/package.json
 
 RUN npm ci --ignore-scripts && npm run build
 
-ENV NODE_ENV=production
+# 运行期使用非 root 用户；可写数据目录只有 /data/smart-bot（由 compose 挂载覆盖）
+RUN groupadd --system --gid 10001 smartbot && \
+    useradd --system --uid 10001 --gid smartbot --home-dir /home/smartbot --create-home --shell /usr/sbin/nologin smartbot && \
+    mkdir -p /data/smart-bot && \
+    chown -R smartbot:smartbot /data/smart-bot /home/smartbot
+
+ENV NODE_ENV=production \
+    HOME=/home/smartbot \
+    UV_CACHE_DIR=/tmp/uv-cache
+USER smartbot
 EXPOSE 8100
 
 CMD ["node", "apps/smart-bot-agent/src/main.ts"]

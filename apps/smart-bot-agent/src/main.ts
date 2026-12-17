@@ -7,6 +7,7 @@ import { loadServiceConfig, prepareAgentDir } from "./config.ts";
 import { type ClientFrame, parseClientFrame, type ServerEvent, sessionKey } from "./protocol.ts";
 import { SessionRegistry } from "./sessions.ts";
 import { CONFIG_RETRY_MS, type ConfigPoller, fetchUpstreamConfig, startConfigPoller } from "./upstream-config.ts";
+import { isAuthorizedWsToken, wsAuthTokenFromEnv } from "./ws-auth.ts";
 
 type RawData = Buffer | ArrayBuffer | Buffer[];
 
@@ -119,7 +120,26 @@ async function main(): Promise<void> {
 		response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
 		response.end("not found");
 	});
-	const wss = new WebSocketServer({ server, path: config.path });
+	const wsAuthToken = wsAuthTokenFromEnv();
+	if (wsAuthToken === undefined) {
+		console.warn(
+			"[smart-bot-agent] WS auth disabled: set SMART_BOT_AGENT_WS_TOKEN or SMART_BOT_AGENT_CONFIG_TOKEN",
+		);
+	}
+	const wss = new WebSocketServer({
+		server,
+		path: config.path,
+		verifyClient: (info, callback) => {
+			const header = info.req.headers["x-smart-bot-token"];
+			const provided = Array.isArray(header) ? header[0] : header;
+			if (isAuthorizedWsToken(provided, wsAuthToken)) {
+				callback(true);
+				return;
+			}
+			console.warn("[smart-bot-agent] rejected WebSocket upgrade: invalid or missing token");
+			callback(false, 401, "Unauthorized");
+		},
+	});
 	wss.on("connection", (ws) => serveConnection(ws, registry));
 
 	const shutdown = (): void => {

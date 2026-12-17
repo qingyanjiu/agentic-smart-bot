@@ -12,7 +12,7 @@
 		},
 		"search": {
 			"command": "uvx",
-			"args": ["free-search-mcp"],
+			"args": ["--from", "free-search-mcp==1.0.1", "free-search-mcp"],
 			"env": {},
 			"exposure": "direct"
 		}
