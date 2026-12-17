@@ -78,7 +78,7 @@ function optionalPath(name: string, base: string): string | undefined {
 export function loadServiceConfig(): ServiceConfig {
 	const home = resolve(env("SMART_BOT_AGENT_HOME", join(APP_ROOT, "data")));
 	const agentDir = resolve(env("SMART_BOT_AGENT_DIR", join(home, "agent")));
-	const workspace = resolve(env("SMART_BOT_AGENT_WORKSPACE", join(home, "knowledge")));
+	const workspace = resolve(env("SMART_BOT_AGENT_WORKSPACE", join(home, "default")));
 
 	const baseUrl = env("LLM_BASE_URL");
 	const modelId = env("LLM_MODEL");

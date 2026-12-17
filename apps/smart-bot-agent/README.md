@@ -28,7 +28,7 @@ Standalone debugging (no agentic-app) still works through optional `LLM_*` / `SM
   disposed after `SMART_BOT_AGENT_SESSION_TTL_SECONDS`, default 1800).
 - Tools: `read`, `ls`, `grep`, `find` (read-only file tools) plus every MCP tool (`mcp__*`).
   `bash`, `edit`, and `write` stay disabled.
-- Working directory `SMART_BOT_AGENT_WORKSPACE` (default `<SMART_BOT_AGENT_HOME>/knowledge`): put business rules,
+- Working directory `SMART_BOT_AGENT_WORKSPACE` (default `<SMART_BOT_AGENT_HOME>/default`): put business rules,
   field dictionaries, examples, or skills there; pi reads them with the read-only tools and discovers
   `AGENTS.md`/skills from it.
 - Own agent directory `SMART_BOT_AGENT_DIR` (default `<SMART_BOT_AGENT_HOME>/agent`): the service writes the
@@ -81,7 +81,7 @@ Process-level settings (used in both integrated and standalone modes):
 | `SMART_BOT_AGENT_CONFIG_POLL_SECONDS` | `30` | Poll interval after a successful pull; failures retry every 5s |
 | `SMART_BOT_AGENT_HOME` | `apps/smart-bot-agent/data` | Base directory |
 | `SMART_BOT_AGENT_DIR` | `<home>/agent` | agent directory (models.json, mcp.json, system-prompt.md, settings) |
-| `SMART_BOT_AGENT_WORKSPACE` | `<home>/knowledge` | Agent working directory (read-only knowledge files) |
+| `SMART_BOT_AGENT_WORKSPACE` | `<home>/default` | Agent working directory (read-only knowledge files) |
 | `SMART_BOT_AGENT_MODEL_CONTEXT_WINDOW` | `128000` | Model context window written to models.json (also for pulled config) |
 | `SMART_BOT_AGENT_MODEL_MAX_TOKENS` | `16384` | Fallback max output tokens when the pulled config has no `max_tokens` |
 | `SMART_BOT_AGENT_SESSION_TTL_SECONDS` | `1800` | Idle session lifetime |
@@ -162,7 +162,7 @@ is a directory containing `SKILL.md`, discovered from:
 
 - agent-level: `<SMART_BOT_AGENT_DIR>/skills/<name>/SKILL.md` (default `data/agent/skills/`)
 - project-level: `<SMART_BOT_AGENT_WORKSPACE>/.smart-bot/skills/<name>/SKILL.md` (default
-  `data/knowledge/.smart-bot/skills/`)
+  `data/default/.smart-bot/skills/`)
 
 Available skills are injected into the system prompt at session creation; the model reads `SKILL.md` with
 the `read` tool. Skills are loaded only when a pi session is created, so after adding or editing a skill

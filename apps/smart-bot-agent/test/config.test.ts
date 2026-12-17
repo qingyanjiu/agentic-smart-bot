@@ -65,7 +65,7 @@ describe("loadServiceConfig", () => {
 		assert.equal(config.port, 8100);
 		assert.equal(config.path, "/agent");
 		assert.equal(config.agentDir, join(dir, "agent"));
-		assert.equal(config.workspace, join(dir, "knowledge"));
+		assert.equal(config.workspace, join(dir, "default"));
 		assert.equal(config.sessionTtlMs, 1800 * 1000);
 	});
 
