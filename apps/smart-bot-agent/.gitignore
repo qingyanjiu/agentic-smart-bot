@@ -1,3 +1,4 @@
 data/
 .env
 mcp.local.json
+dist/

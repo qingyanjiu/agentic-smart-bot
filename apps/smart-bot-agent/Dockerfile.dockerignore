@@ -1,0 +1,10 @@
+.git
+node_modules
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+
+# 本地调试配置和运行数据不进入构建上下文
+apps/smart-bot-agent/.env
+apps/smart-bot-agent/data
+apps/smart-bot-agent/mcp.local.json

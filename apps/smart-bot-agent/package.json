@@ -5,6 +5,7 @@
 	"type": "module",
 	"description": "Standalone SMART_BOT agent WebSocket service for external business apps (agentic-app bridge protocol).",
 	"scripts": {
+		"build": "esbuild src/main.ts --bundle --platform=node --format=esm --minify --sources-content=false --external:@smart-bot/pi-coding-agent --external:ws --outfile=dist/main.mjs",
 		"start": "node --env-file-if-exists=.env src/main.ts"
 	},
 	"dependencies": {
